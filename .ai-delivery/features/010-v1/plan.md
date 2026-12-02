@@ -24,10 +24,10 @@
 | TD-1001 | 新增云依赖 `glossary-store`：Azure Storage 账户（StorageV2、Standard LRS、TLS1.2、禁止公开访问）+ 私有容器；IaC `infra/glossary-store/main.tf`，探测 `infra/probes/glossary-store.sh`，声明见 `docs/dependencies.json` | FR-041“服务重启后仍是同一份”要求服务端持久保存，而现状服务端无任何存储（现状 §1、§7.1）。数据只有一份、≤500 条、整份 < 1 MB、读多写少；一个 blob 加 ETag 条件写就能同时满足原子保存、唯一性与上限（FR-052）。项目现有依赖都是平台按 IaC 创建的 Azure 资源，宪章要求“支持时使用 managed identity”，Blob 支持托管身份（Storage Blob Data Contributor） | PostgreSQL 等数据库容器：多一个有状态容器与凭据，只能用密码认证，对一份 < 1 MB 的文档过重。Azure Table：每条一行，跨行的唯一性与条数上限需要额外的一致性处理。服务容器本地文件：部署声明不支持给服务挂卷，重启或重建即丢失 |
 | TD-1002 | 用 SDK `@azure/storage-blob`（^12，生产依赖）访问 Blob。`credential` 模式用 `StorageSharedKeyCredential(ACCOUNT, KEY)`；`platform-identity` 模式复用现有的 `DefaultAzureCredential` 实例（`azureAuth.ts` 中按需动态导入的同一个）。SDK 重试设为 `maxTries: 2`，每次调用都传 `abortSignal`（超时见 TD-1005） | SharedKey 签名、ETag 条件头与错误码都由 SDK 处理，比手写 REST 签名风险小；现有 `@azure/identity` 已在依赖中 | 手写 REST + SharedKey 签名：易错，且只为省一个包 |
 | TD-1003 | 文档模型：`glossary.json` = `{ "schemaVersion": 1, "terms": [ { "id", "source", "target" } ] }`（字段见 §3）。不存修改人、时间与历史 | 规格只要求原文与译法（FR-007、FR-008）；不做修改历史与按人记录（意图不做的事）。`id` 用于修改与删除时定位条目，并在“已被别人删除”时可靠判断（FR-013、AC17） | 用原文当主键：修改原文后就无法区分“改了原文”和“被别人删了” |
-| TD-1004 | 写入串行化：进程内一个异步互斥锁，锁内“条件读取最新 → 校验 → 应用 → `PUT` 带 `If-Match: <etag>`（文档不存在时 `If-None-Match: *`）”；收到 412/409（别的实例先写了）时重读重试，最多 3 次，仍冲突返回 502 `upstream_unavailable` | FR-013“以最后保存的为准”、FR-052 唯一性与上限在并发下不被破坏、“术语表不发生部分改变”（规格“错误与恢复”）。互斥锁避免同一实例内自相冲突；ETag 条件保证将来多实例（例如滚动更新期间新旧两个容器同时运行）也不丢写 | 只靠进程内锁：多实例时会丢失并发写入 |
+| TD-1004 | 写入串行化：进程内一个异步互斥锁，锁内“条件读取最新 → 校验 → 应用 → `PUT` 带 `If-Match: <etag>`（文档不存在时 `If-None-Match: *`）”；收到 412/409（别的实例先写了）时重读重试，最多 3 次，仍冲突返回 502 `upstream_unavailable`。（实现时补充：两次尝试之间随机退避 20～100 ms×次数，减少两个实例反复相撞。） | FR-013“以最后保存的为准”、FR-052 唯一性与上限在并发下不被破坏、“术语表不发生部分改变”（规格“错误与恢复”）。互斥锁避免同一实例内自相冲突；ETag 条件保证将来多实例（例如滚动更新期间新旧两个容器同时运行）也不丢写 | 只靠进程内锁：多实例时会丢失并发写入 |
 | TD-1005 | 读取：`GlossaryStore.read()` 带 `If-None-Match: <缓存的 etag>` 条件 GET；304 返回内存中的上一份，200 更新缓存，404（文档不存在）视为空表。同一时刻的多次读取合并为一次在途请求。超时：接口读写 5 秒；翻译前读取 1.5 秒 | AC5、AC7、A-6 要求“保存之后才开始翻译的句子”就用新内容，且对其他电脑的页面同样生效：每次翻译开始时都向存储确认最新版本，就不依赖“只有一个实例”的假设，也不需要任何推送通道。304 的条件读取只有请求头往返，开销小 | 只用进程内缓存：单实例时正确，但多实例时其他实例看不到新内容，AC7 会偶发失败。定时轮询：保存后有时间窗口，不满足“之后才开始翻译的句子按新内容” |
 | TD-1006 | 翻译前取不到术语表（超时、存储错误）时，本次翻译不带术语照常进行，并记一条 `upstream_error`（`upstream: "glossary-store"`，warn 级）；不向浏览器返回错误，不改变字幕流程 | 规格“错误与恢复”：“翻译时无法取得术语表 → 字幕照常翻译（不按术语表），不因此出现失败提示或结束运行” | 用过期缓存继续套用：可能把已删除的术语继续套用，违反 AC8 |
-| TD-1007 | 命中规则在服务端 `src/server/glossary/matcher.ts` 中实现：所有原文按长度从长到短拼成一个带 `iu` 标志的正则（结果按文档 etag 缓存）。原文首字符（或尾字符）属于“以空格分词的文字”的字母或数字时，要求它前面（或后面）不是字母、数字或组合符号（`\p{L}\p{N}\p{M}`）；首尾字符属于汉字、平假名、片假名、谚文时不加边界条件 | FR-021（不区分大小写、整词）、A-5（同一处按较长原文）、A-7（不以空格分词的文字按连续相同文字匹配）。谚文的处理见 §9.3 第 1 条 | 交给模型自己判断：Helix / Helixa 的区分（AC15）无法保证 |
+| TD-1007 | 命中规则在服务端 `src/server/glossary/matcher.ts` 中实现：所有原文（NFC、逐代码点转小写）建成一棵前缀树，对识别文字做“最左最长”扫描（结果按文档 etag 缓存）。（实现时调整：原计划为按长度从长到短拼成一个带 `iu` 标志的正则；实测 500 条时 V8 首次执行该正则约 0.5 秒，前缀树 < 5 ms，规则不变。）原文首字符（或尾字符）属于“以空格分词的文字”的字母或数字时，要求它前面（或后面）不是字母、数字或组合符号（`\p{L}\p{N}\p{M}`）；首尾字符属于汉字、平假名、片假名、谚文时不加边界条件 | FR-021（不区分大小写、整词）、A-5（同一处按较长原文）、A-7（不以空格分词的文字按连续相同文字匹配）。谚文的处理见 §9.3 第 1 条 | 交给模型自己判断：Helix / Helixa 的区分（AC15）无法保证 |
 | TD-1008 | 中文发言不套术语：沿用 `translator.ts` 中 `sourceLangAttribute` 的判定，结果以 `zh` 开头（即识别语言为中文且文字确实是中文）时不做命中，不加术语提示 | FR-025“术语表不改变中文发言的字幕” | — |
 | TD-1009 | 提示词：只在命中至少一条时，在系统提示词末尾追加术语规则说明，并在用户消息 `<source>` 之前追加 `<glossary>` 数据块，每条 `<term><from>原文</from><to>译法</to></term>`（内容沿用 `escapeSource` 转义 `& < >`，并声明其中只是数据）。说明要求：遇到 `<from>` 中的词时，译文对应位置必须原样写出 `<to>` 的内容，不得改写、音译、加注原文或省略。临时与定稿、重译请求一样处理 | FR-020、FR-022（临时也按同样译法）、FR-011/AC16（译法可为英文，原样写出）；只发命中的术语，提示词短、不会把未出现的术语带进译文（AC15、AC8）；转义与“只是数据”的声明沿用现状 §9.1 的提示注入防护 | 每次都发送整份术语表：最多 500 条，增加延迟与成本，并可能让模型把未出现的术语译法带进译文 |
 | TD-1010 | 定稿请求结束后，服务端检查每个命中术语的译法是否原样出现在输出中，把命中数与缺失数作为数字字段 `glossaryTerms`、`glossaryMissed` 记入 `translation_completed`；不重试、不改写输出 | 为 H1（§9.1）提供运行时证据，便于判断是否需要后备做法；只记数字，不记内容（FR-051） | 缺失时自动重译：增加一倍延迟，且 H1 成立时没有必要；H1 不成立时改用后备做法（§9.1） |
@@ -257,7 +257,7 @@ export interface MatchedTerm { source: string; target: string }
 | --- | --- |
 | `src/web/glossaryClient.ts`（新增） | `fetchGlossary(signal)`、`createTerm`、`updateTerm`、`deleteTerm`：`fetch` 同源、`cache: 'no-store'`；返回判别联合 `{ kind: 'ok', terms, term? } \| { kind: 'invalid', problems } \| { kind: 'duplicate', conflictId, terms } \| { kind: 'full', terms } \| { kind: 'not-found', terms } \| { kind: 'unavailable' }`（网络错误、5xx、429、无法解析都归为 `unavailable`） |
 | `src/web/recognition.ts` | `createRecognitionSession(stream, token, handlers, phrases: readonly string[] = [])`，按 TD-1011 加入 `PhraseListGrammar` |
-| `src/web/main.ts` | 开始流程：取得采集后，`Promise.all([fetchSpeechToken(...), phrasesForStart()])`；`phrasesForStart` 3 秒超时、任何失败返回 `[]`；把 `phrases` 传给 `createRecognitionSession`。不改采集的同步发起、令牌刷新与其他流程 |
+| `src/web/main.ts` | 开始流程：取得采集后，`Promise.all([fetchSpeechToken(...), phrasesForStart()])`；`phrasesForStart` 3 秒超时、任何失败返回 `[]`（实现时放在 `glossaryClient.ts`，便于单元测试）；把 `phrases` 传给 `createRecognitionSession`。不改采集的同步发起、令牌刷新与其他流程 |
 | `tests/unit/recognition.test.ts` | 假 SDK 记录 `PhraseListGrammar.fromRecognizer` / `addPhrase`：非空时逐条加入且早于 `startContinuousRecognitionAsync`；为空时不调用 |
 | `tests/unit/glossaryClient.test.ts`（新增） | 各状态码到结果的映射；网络失败为 `unavailable` |
 | `tests/integration/speechPhraseList.int.test.ts`（新增） | 验证 H2（§9.1）：与浏览器相同的识别配置（universal/v2 + 连续语言识别）加短语列表后，对 `glossary` 素材的识别不出现取消、有识别结果；并记录短语列表实际随哪条 `speech.context` 消息发送、位于哪个 JSON 路径（写进实现报告，供端到端断言使用） |
@@ -281,7 +281,7 @@ export interface MatchedTerm { source: string; target: string }
 | --- | --- |
 | `tests/fixtures/sentences.en.json` | 新增句子集 `glossary`（6 句英语，每句含“Apollo”一次，第 3、5 句另含“Kubernetes”，第 4 句含“Helixa”；句间停顿 4 秒），新增集 `glossary-short`（2 句，含“Apollo”） |
 | `tests/support/tts.ts` | `EnglishSetName` 增加上述两个集合名，支持按集合指定句间停顿 |
-| `tests/e2e/fixtures.ts` | worker 级 `server` 夹具：环境变量 `AIDH_SERVICE_WEB_URL` 存在时直接使用该地址（`remote: true`，`readLog` / `readTestLog` 返回空串），否则沿用现有做法启动本地构建产物；新增辅助 `glossaryApi(baseURL)`（带 `Origin` 头调用公开接口造数与清理，遇 429 按 `Retry-After` 等待）、`openGlossary(page)`、`glossaryPanel(page)` |
+| `tests/e2e/fixtures.ts` | worker 级 `server` 夹具：环境变量 `AIDH_SERVICE_WEB_URL` 存在时直接使用该地址（`remote: true`，`readLog` / `readTestLog` 返回空串），否则沿用现有做法启动本地构建产物。（实现时调整：辅助函数 `glossaryApi(baseURL)`、`openGlossary(page)`、`glossaryPanel(page)` 等放在新文件 `tests/e2e/glossaryHelpers.ts`。） |
 | `tests/e2e/globalSetup.ts` | 远程模式（有 `AIDH_SERVICE_WEB_URL`）不检查 `dist/`；只合成本次需要的素材集 |
 | `tests/e2e/glossary*.spec.ts`（新增） | §7.3 的 GL-01～GL-13 |
 | `playwright.functional.config.ts`（新增） | 与 `playwright.config.ts` 相同的浏览器与超时设置，`testMatch: 'glossary*.spec.ts'`，供 `functionalTests` 对着测试环境运行 |
@@ -433,7 +433,7 @@ export interface MatchedTerm { source: string; target: string }
 | GL-08 | 公开翻译接口：对测试环境 `POST /api/translations` 发送固定文字，覆盖 Apollo（含两次出现、小写）、Helixa、Kubernetes、删除后、中文句 | AC4、AC8、AC15、AC16、FR-021、FR-025 |
 | GL-09 | 正在听时修改（主路径）：术语 `Apollo → 日神号`；点“开始”（`glossary` 素材），`speech.context` 的短语列表含 `Apollo`；前两句定稿含“日神号”；在同一页面打开面板把译法改为“日神计划”并保存（提示含“识别提示词从下次……”），不停止；保存之后才出现的句子定稿含“日神计划”，保存前已显示的定稿仍为“日神号”；字幕小窗中同一句文字与主页面相同；停止后导出文件中各行文字与主页面定稿相同；再次“开始”时短语列表为当时的全部原文 | AC4、AC5、AC9、AC11、FR-022～FR-024、FR-026、FR-031 |
 | GL-10 | 别人修改、我正在听：上下文 B 正在听（`glossary` 素材）；上下文 A 把 Apollo 的译法改掉；B 不刷新、不重开，之后的新定稿用新译法；之后 A 删除 Apollo，B 之后的定稿不再出现该译法 | AC7、AC8、FR-023 |
-| GL-11 | 布局：1366×768 与 1920×1080 顶栏 1 行、480 宽最多 2 行（含“术语表”按钮）；1366 宽打开面板时面板在右侧、字幕区仍可见且两者不重叠超过面板宽度；480 宽面板完整在视口内、无横向滚动；按术语翻译的字幕没有下划线等标记（与普通定稿字幕计算样式相同） | FR-015、LF-001、LF-002、LF-011 |
+| GL-11 | 布局：1366×768 与 1920×1080 顶栏 1 行、480 宽最多 2 行（含“术语表”按钮）；1366 宽打开面板时面板在右侧、字幕区仍可见且两者不重叠超过面板宽度；480 宽面板完整在视口内、无横向滚动。（实现时调整：“按术语翻译的字幕没有标记”（LF-011）的断言放在 GL-09，那里有按术语翻译的真实字幕。） | FR-015、LF-001、LF-002、LF-011 |
 | GL-12 | 日志不含术语（仅本地模式，远程跳过）：GL-02、GL-09 的术语字符串都不出现在服务日志中 | AC10 |
 | GL-13 | 读取与保存失败：浏览器端让 `/api/glossary` 失败 → 面板显示“术语表读取失败”与“重试”，点“重试”仍失败时提示“仍然读取失败”，恢复后点“重试”显示列表；让一次保存失败 → 提示保存失败、已填内容保留，再点保存成功；读取失败期间字幕照常（开始后出现定稿字幕） | 规格“错误与恢复”、LF-008 |
 

@@ -19,21 +19,34 @@ import { UpstreamError } from '../errors.js';
 import type { AppLogger } from '../logger.js';
 import type { SpeechTokenService } from '../speech/tokenService.js';
 import type { Translator } from '../translation/translator.js';
+import type { GlossaryService } from '../glossary/service.js';
+import { registerGlossaryRoutes } from './glossaryRoutes.js';
 import { TokenBucketLimiter } from './rateLimit.js';
 
 export interface RateLimits {
   speechTokenPerMinute: number;
   partialPerMinute: number;
   finalPerMinute: number;
+  /** Defaults to 600 (TD-1016). */
+  glossaryReadPerMinute?: number;
+  /** Create, update and delete together; defaults to 1200 (TD-1016). */
+  glossaryWritePerMinute?: number;
 }
 
-export const DEFAULT_LIMITS: RateLimits = { speechTokenPerMinute: 120, partialPerMinute: 2400, finalPerMinute: 1200 };
+export const DEFAULT_LIMITS: RateLimits = {
+  speechTokenPerMinute: 120,
+  partialPerMinute: 2400,
+  finalPerMinute: 1200,
+  glossaryReadPerMinute: 600,
+  glossaryWritePerMinute: 1200,
+};
 
 export interface AppDeps {
   config: AppConfig;
   logger: AppLogger;
   tokenService: SpeechTokenService;
   translator: Translator;
+  glossary: GlossaryService;
   webRoot: string;
   limits?: RateLimits;
 }
@@ -80,6 +93,16 @@ export function securityHeaders(config: AppConfig): Record<string, string> {
   };
 }
 
+/**
+ * Same-origin requirement for GET APIs (TD-1017): browsers do not send Origin on same-origin GETs,
+ * so Sec-Fetch-Site decides when present; otherwise a matching Origin is required.
+ */
+export function isSameOriginRead(request: FastifyRequest): boolean {
+  const fetchSite = request.headers['sec-fetch-site'];
+  if (fetchSite !== undefined) return fetchSite === 'same-origin' && (!request.headers.origin || isSameOrigin(request));
+  return isSameOrigin(request);
+}
+
 /** Same-origin requirement for POST APIs (TD-010). */
 export function isSameOrigin(request: FastifyRequest): boolean {
   const fetchSite = request.headers['sec-fetch-site'];
@@ -105,6 +128,8 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
     speechToken: new TokenBucketLimiter({ perMinute: limits.speechTokenPerMinute }),
     partial: new TokenBucketLimiter({ perMinute: limits.partialPerMinute }),
     final: new TokenBucketLimiter({ perMinute: limits.finalPerMinute }),
+    glossaryRead: new TokenBucketLimiter({ perMinute: limits.glossaryReadPerMinute ?? 600 }),
+    glossaryWrite: new TokenBucketLimiter({ perMinute: limits.glossaryWritePerMinute ?? 1200 }),
   };
   const headers = securityHeaders(config);
 
@@ -200,6 +225,17 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
     return body;
   });
 
+  registerGlossaryRoutes(app, {
+    service: deps.glossary,
+    logger,
+    readLimiter: limiters.glossaryRead,
+    writeLimiter: limiters.glossaryWrite,
+    isSameOriginRead,
+    isSameOrigin,
+    enforceLimit,
+    sendError,
+  });
+
   app.post<{ Body: TranslationRequest }>(
     '/api/translations',
     { onRequest: requireSameOrigin, schema: { body: translationBodySchema } },
@@ -247,9 +283,20 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
 
       void (async () => {
         try {
+          // The glossary is read when translation starts (A-6, TD-1005); failures translate without it (TD-1006).
+          const match = await deps.glossary.matchFor(body, controller.signal);
+          if (!match.ok && !controller.signal.aborted) {
+            logger.warn('upstream_error', 'glossary unavailable for translation', {
+              ...baseFields,
+              upstream: 'glossary-store',
+              errorCode: match.errorCode,
+            });
+          }
+          const glossary = match.ok ? match.terms : [];
           const result = await deps.translator.translate(body, {
             signal: controller.signal,
             onDelta: (text) => writeLine({ type: 'delta', text }),
+            glossary,
           });
           if (result.ok) {
             writeLine({ type: 'done' });
@@ -261,6 +308,8 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
               durationMs: Math.round(performance.now() - started),
               reasoningTokens: result.reasoningTokens,
               model: result.model,
+              glossaryTerms: match.ok ? glossary.length : undefined,
+              glossaryMissed: result.glossaryMissed,
             });
           } else if (result.code === 'client_aborted') {
             logger.info('translation_completed', 'translation aborted by client', {

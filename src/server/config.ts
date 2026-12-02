@@ -20,6 +20,14 @@ export interface AppConfig {
     deployment: string;
     auth: AuthConfig;
   };
+  /** Team glossary document store (TD-1001). */
+  glossary: {
+    /** Blob service host without the default :443. */
+    endpointHost: string;
+    account: string;
+    container: string;
+    auth: AuthConfig;
+  };
 }
 
 /** Thrown when configuration is invalid. `problems` contains variable names only, never values. */
@@ -33,6 +41,8 @@ export class ConfigError extends Error {
 const DEFAULT_LANGUAGES = ['en-US', 'zh-CN', 'ja-JP', 'ko-KR'];
 const LOG_LEVELS = new Set(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']);
 const HOST_PATTERN = /^[A-Za-z0-9.-]+(:\d{1,5})?$/;
+const STORAGE_ACCOUNT_PATTERN = /^[a-z0-9]{3,24}$/;
+const CONTAINER_PATTERN = /^[a-z0-9](?!.*--)[a-z0-9-]{1,61}[a-z0-9]$/;
 
 export function stripDefaultHttpsPort(host: string): string {
   return host.endsWith(':443') ? host.slice(0, -4) : host;
@@ -93,6 +103,12 @@ export function loadConfig(env: NodeJS.ProcessEnv): AppConfig {
   const chatEndpoint = host('AIDH_DEP_CHAT_MODEL_ENDPOINT');
   const deployment = required('AIDH_DEP_CHAT_MODEL_DEPLOYMENT');
   const chatAuth = auth('AIDH_DEP_CHAT_MODEL');
+  const glossaryEndpoint = host('AIDH_DEP_GLOSSARY_STORE_ENDPOINT');
+  const glossaryAccount = required('AIDH_DEP_GLOSSARY_STORE_ACCOUNT');
+  if (glossaryAccount && !STORAGE_ACCOUNT_PATTERN.test(glossaryAccount)) problems.push('AIDH_DEP_GLOSSARY_STORE_ACCOUNT');
+  const glossaryContainer = required('AIDH_DEP_GLOSSARY_STORE_CONTAINER');
+  if (glossaryContainer && !CONTAINER_PATTERN.test(glossaryContainer)) problems.push('AIDH_DEP_GLOSSARY_STORE_CONTAINER');
+  const glossaryAuth = auth('AIDH_DEP_GLOSSARY_STORE');
 
   const port = integer('PORT', 8080, 1, 65535);
   const segmentationSilenceMs = integer('SEGMENTATION_SILENCE_MS', 800, 300, 2000);
@@ -135,6 +151,12 @@ export function loadConfig(env: NodeJS.ProcessEnv): AppConfig {
       baseUrl: hostToHttpsBase(chatEndpoint),
       deployment,
       auth: chatAuth,
+    },
+    glossary: {
+      endpointHost: stripDefaultHttpsPort(glossaryEndpoint),
+      account: glossaryAccount,
+      container: glossaryContainer,
+      auth: glossaryAuth,
     },
   };
 }

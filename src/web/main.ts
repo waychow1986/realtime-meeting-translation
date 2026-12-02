@@ -4,6 +4,8 @@ import { DomCaptionView } from './captionView.js';
 import { downloadText } from './download.js';
 import { exportFileName, formatExport } from './exportText.js';
 import { initGuide } from './guide.js';
+import { phrasesForStart } from './glossaryClient.js';
+import { initGlossaryPanel } from './glossaryPanel.js';
 import type { InputSource } from '../shared/contracts.js';
 import { acquireMicrophone, type AcquiredAudio } from './audioSource.js';
 import { ShareError, requestDisplayAudio, type AudioContextLike, type DisplayAudioDeps } from './displayAudio.js';
@@ -277,7 +279,8 @@ function init(): void {
     current.audio = audio;
 
     try {
-      const token = await fetchSpeechToken(current.tokenAbort.signal);
+      // Glossary sources become recognition hints for this run; read in parallel so starting is not slower (TD-1011).
+      const [token, phrases] = await Promise.all([fetchSpeechToken(current.tokenAbort.signal), phrasesForStart()]);
       if (run !== current) return;
       const epoch = current.epoch;
       const noteResult = (text: string): void => {
@@ -307,7 +310,7 @@ function init(): void {
             stopRun('error');
           }
         },
-      });
+      }, phrases);
       await current.session.start();
       if (run !== current) return;
       setState('running');
@@ -364,6 +367,8 @@ function init(): void {
   applyCaptionSpacing(preferences.captionSpacing());
   setState('idle');
   showNotice(null);
+  // The glossary panel never changes the run state (FR-001); it only asks whether we are listening (FR-012).
+  initGlossaryPanel(() => state === 'running');
   initGuide(
     requireElement('guide', HTMLDialogElement),
     requireElement('guide-open', HTMLButtonElement),

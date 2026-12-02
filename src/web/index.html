@@ -45,6 +45,7 @@
           <button id="pip-button" type="button" aria-pressed="false">弹出字幕小窗</button>
           <span id="pip-unsupported" class="pip-unsupported" role="note" hidden></span>
         </div>
+        <button id="glossary-button" type="button" class="glossary-button" aria-expanded="false" aria-controls="glossary-panel">术语表</button>
         <button id="guide-open" type="button" class="guide-open" aria-label="使用引导" title="使用引导">
           <span class="guide-icon" aria-hidden="true">?</span><span class="guide-label" aria-hidden="true">使用引导</span>
         </button>
@@ -101,6 +102,41 @@
         </details>
       </aside>
     </main>
+    <aside id="glossary-panel" class="glossary-panel" aria-labelledby="glossary-title" hidden>
+      <header class="glossary-head">
+        <div class="glossary-titlebar">
+          <h2 id="glossary-title">术语表</h2>
+          <button id="glossary-refresh" type="button" class="small" title="重新读取，查看别人刚做的修改">刷新</button>
+          <button id="glossary-close" type="button" class="small glossary-close" aria-label="关闭术语表"><span aria-hidden="true">×</span></button>
+        </div>
+        <p class="glossary-intro">全团队共用一份。翻译时遇到“原文”，字幕使用这里的“中文译法”。保存后，之后新出现的字幕马上按新译法翻译；已经显示的字幕不变。</p>
+      </header>
+      <div id="glossary-tools" class="glossary-tools" hidden>
+        <input id="glossary-search" type="search" placeholder="按原文或译法查找" aria-label="查找术语" autocomplete="off" />
+        <button id="glossary-add" type="button" class="small primary"><span class="glossary-plus" aria-hidden="true">＋</span>新增术语</button>
+        <p id="glossary-count" class="glossary-count"></p>
+      </div>
+      <div id="glossary-banner" class="glossary-banner" role="alert" hidden></div>
+      <div id="glossary-body" class="glossary-body"></div>
+    </aside>
+    <dialog id="glossary-delete" class="glossary-dialog" aria-labelledby="glossary-delete-title">
+      <h2 id="glossary-delete-title">删除这条术语？</h2>
+      <p id="glossary-delete-text" class="glossary-dialog-term"></p>
+      <p>删除后，之后的新字幕不再按这个译法翻译；已经显示的字幕不变。删除后不能撤销。</p>
+      <div class="glossary-dialog-actions">
+        <button id="glossary-delete-cancel" type="button">取消</button>
+        <button id="glossary-delete-confirm" type="button" class="danger">删除</button>
+      </div>
+    </dialog>
+    <dialog id="glossary-discard" class="glossary-dialog" aria-labelledby="glossary-discard-title">
+      <h2 id="glossary-discard-title">放弃未保存的修改？</h2>
+      <p>你正在新增或修改的术语还没有保存。关闭后，填写的内容不会保留。</p>
+      <div class="glossary-dialog-actions">
+        <button id="glossary-discard-keep" type="button">继续编辑</button>
+        <button id="glossary-discard-confirm" type="button" class="danger">放弃并关闭</button>
+      </div>
+    </dialog>
+    <div id="glossary-toast" class="glossary-toast" role="status" hidden></div>
     <dialog id="guide" class="guide" aria-labelledby="guide-title">
       <h2 id="guide-title">使用引导</h2>
       <ol class="guide-steps">

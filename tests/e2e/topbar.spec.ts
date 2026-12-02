@@ -20,7 +20,7 @@ import {
  * rows at about 480 px wide. Accessible names stay unchanged.
  */
 
-const TOPBAR_ITEMS = ['h1', '#input-source', '#start-button', '#stop-button', '.status-box', '#display-button', '#pip-button', '#guide-open'];
+const TOPBAR_ITEMS = ['h1', '#input-source', '#start-button', '#stop-button', '.status-box', '#display-button', '#pip-button', '#glossary-button', '#guide-open'];
 /** Controls whose height, corner radius and look must match (the "pill" items of the control bar). */
 const UNIFORM_CONTROLS = [
   '#input-source label',
@@ -29,6 +29,7 @@ const UNIFORM_CONTROLS = [
   '.status-box',
   '#display-button',
   '#pip-button',
+  '#glossary-button',
   '#guide-open',
 ];
 

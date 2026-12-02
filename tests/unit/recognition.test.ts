@@ -5,7 +5,8 @@ type RecognitionModule = {
     stream: unknown,
     token: typeof TOKEN,
     handlers: Record<'onRecognizing' | 'onRecognized' | 'onFailure' | 'onSessionEnded', (...args: never[]) => void>,
-  ): { dispose(): Promise<void> };
+    phrases?: readonly string[],
+  ): { start(): Promise<void>; dispose(): Promise<void> };
 };
 
 type Handler = (sender: unknown, event: unknown) => void;
@@ -23,6 +24,8 @@ interface FakeRecognizer {
 
 const created: FakeRecognizer[] = [];
 const configProperties = new Map<unknown, string>();
+/** Order of phrase-list and start calls on the fake SDK (TD-1011). */
+const sdkCalls: string[] = [];
 
 vi.mock('microsoft-cognitiveservices-speech-sdk', async (importOriginal) => {
   const actual = await importOriginal<typeof import('microsoft-cognitiveservices-speech-sdk')>();
@@ -36,11 +39,20 @@ vi.mock('microsoft-cognitiveservices-speech-sdk', async (importOriginal) => {
       }),
     },
     AutoDetectSourceLanguageConfig: { fromLanguages: () => ({}) },
+    PhraseListGrammar: {
+      fromRecognizer: () => {
+        sdkCalls.push('fromRecognizer');
+        return { addPhrase: (phrase: string) => sdkCalls.push(`addPhrase:${phrase}`) };
+      },
+    },
     AudioConfig: { fromStreamInput: () => ({}) },
     SpeechRecognizer: {
       FromConfig: () => {
         const recognizer: FakeRecognizer = {
-          startContinuousRecognitionAsync: (ok) => ok(),
+          startContinuousRecognitionAsync: (ok) => {
+            sdkCalls.push('start');
+            ok();
+          },
           stopContinuousRecognitionAsync: (ok) => ok(),
           close: () => undefined,
         };
@@ -144,5 +156,25 @@ describe('createRecognitionSession: SDK timers under the page CSP and in backgro
     } finally {
       vi.unstubAllGlobals();
     }
+  });
+});
+
+describe('createRecognitionSession: glossary sources as recognition phrases (TD-1011, AC11)', () => {
+  const handlers = () => ({ onRecognizing: vi.fn(), onRecognized: vi.fn(), onFailure: vi.fn(), onSessionEnded: vi.fn() });
+
+  beforeEach(() => {
+    sdkCalls.length = 0;
+  });
+
+  it('adds every source as written, before recognition starts', async () => {
+    const s = createRecognitionSession({}, TOKEN, handlers(), ['Apollo', 'Helix Pro', 'アポロ']);
+    await s.start();
+    expect(sdkCalls).toEqual(['fromRecognizer', 'addPhrase:Apollo', 'addPhrase:Helix Pro', 'addPhrase:アポロ', 'start']);
+  });
+
+  it('does not create a phrase list when there are no phrases', async () => {
+    await createRecognitionSession({}, TOKEN, handlers(), []).start();
+    await createRecognitionSession({}, TOKEN, handlers()).start();
+    expect(sdkCalls).toEqual(['start', 'start']);
   });
 });

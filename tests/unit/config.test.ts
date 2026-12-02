@@ -3,6 +3,7 @@ import { ConfigError, hostToHttpsBase, loadConfig } from '../../src/server/confi
 
 const SECRET_A = 'unit-test-secret-value-aaaa';
 const SECRET_B = 'unit-test-secret-value-bbbb';
+const SECRET_C = 'unit-test-secret-value-cccc';
 
 function baseEnv(overrides: Record<string, string | undefined> = {}): NodeJS.ProcessEnv {
   return {
@@ -15,6 +16,11 @@ function baseEnv(overrides: Record<string, string | undefined> = {}): NodeJS.Pro
     AIDH_DEP_CHAT_MODEL_DEPLOYMENT: 'gpt-5.1',
     AIDH_DEP_CHAT_MODEL_AUTH_MODE: 'credential',
     AIDH_DEP_CHAT_MODEL_KEY: SECRET_B,
+    AIDH_DEP_GLOSSARY_STORE_ENDPOINT: 'exampleglossary.blob.core.windows.net:443',
+    AIDH_DEP_GLOSSARY_STORE_ACCOUNT: 'exampleglossary',
+    AIDH_DEP_GLOSSARY_STORE_CONTAINER: 'glossary',
+    AIDH_DEP_GLOSSARY_STORE_AUTH_MODE: 'credential',
+    AIDH_DEP_GLOSSARY_STORE_KEY: SECRET_C,
     ...overrides,
   };
 }
@@ -99,5 +105,34 @@ describe('loadConfig', () => {
     expect(cfg.candidateLanguages).toEqual(['en-US', 'ja-JP']);
     expect(cfg.segmentationSilenceMs).toBe(1000);
     expect(cfg.trustedProxyHops).toBe(0);
+  });
+
+  it('reads the glossary store settings (TD-1001, TD-1002)', () => {
+    const cfg = loadConfig(baseEnv());
+    expect(cfg.glossary).toEqual({
+      endpointHost: 'exampleglossary.blob.core.windows.net',
+      account: 'exampleglossary',
+      container: 'glossary',
+      auth: { mode: 'credential', key: SECRET_C },
+    });
+    const identity = loadConfig(
+      baseEnv({ AIDH_DEP_GLOSSARY_STORE_AUTH_MODE: 'platform-identity', AIDH_DEP_GLOSSARY_STORE_KEY: undefined }),
+    );
+    expect(identity.glossary.auth).toEqual({ mode: 'platform-identity' });
+  });
+
+  it.each([
+    ['AIDH_DEP_GLOSSARY_STORE_ENDPOINT', undefined],
+    ['AIDH_DEP_GLOSSARY_STORE_ENDPOINT', 'https://host/x'],
+    ['AIDH_DEP_GLOSSARY_STORE_ACCOUNT', undefined],
+    ['AIDH_DEP_GLOSSARY_STORE_ACCOUNT', 'Bad_Account'],
+    ['AIDH_DEP_GLOSSARY_STORE_CONTAINER', undefined],
+    ['AIDH_DEP_GLOSSARY_STORE_CONTAINER', 'Bad--Name'],
+    ['AIDH_DEP_GLOSSARY_STORE_AUTH_MODE', undefined],
+    ['AIDH_DEP_GLOSSARY_STORE_KEY', undefined],
+  ])('requires a valid %s (value %s)', (name, value) => {
+    const err = captureError(() => loadConfig(baseEnv({ [name]: value })));
+    expect(err.problems).toContain(name);
+    expect(JSON.stringify(err.problems)).not.toContain(SECRET_C);
   });
 });

@@ -14,10 +14,12 @@
     "start": "node dist/server/main.js",
     "test": "vitest run --config vitest.config.ts",
     "test:integration": "vitest run --config vitest.integration.config.ts",
-    "test:e2e": "npm run build && xvfb-run -a --server-args=\"-screen 0 1920x1080x24\" playwright test"
+    "test:e2e": "npm run build && xvfb-run -a --server-args=\"-screen 0 1920x1080x24\" playwright test",
+    "test:functional": "xvfb-run -a --server-args=\"-screen 0 1920x1080x24\" playwright test -c playwright.functional.config.ts"
   },
   "dependencies": {
     "@azure/identity": "^4.14.1",
+    "@azure/storage-blob": "^12.34.0",
     "@fastify/static": "^10.1.12",
     "fastify": "^5.12.8",
     "microsoft-cognitiveservices-speech-sdk": "^1.53.0",

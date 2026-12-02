@@ -3,6 +3,7 @@ import {
   AutoDetectSourceLanguageConfig,
   CancellationReason,
   OutputFormat,
+  PhraseListGrammar,
   PropertyId,
   ResultReason,
   SpeechConfig,
@@ -101,6 +102,8 @@ export function createRecognitionSession(
   stream: MediaStream,
   token: SpeechTokenResponse,
   handlers: RecognitionHandlers,
+  /** Glossary sources read when "开始" was clicked, used as recognition hints for this session (TD-1011, FR-030). */
+  phrases: readonly string[] = [],
 ): RecognitionSession {
   const config = SpeechConfig.fromEndpoint(new URL(token.sttEndpoint));
   config.authorizationToken = token.token;
@@ -111,6 +114,10 @@ export function createRecognitionSession(
   const audio = AudioConfig.fromStreamInput(stream);
   installSdkTimers(() => new Worker(SDK_TIMER_WORKER_URL));
   const recognizer = SpeechRecognizer.FromConfig(config, lid, audio);
+  if (phrases.length > 0) {
+    const phraseList = PhraseListGrammar.fromRecognizer(recognizer);
+    for (const phrase of phrases) phraseList.addPhrase(phrase);
+  }
   let disposed = false;
 
   recognizer.recognizing = (_sender, event) => {

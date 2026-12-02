@@ -45,7 +45,11 @@ export type ApiErrorCode =
   | 'rate_limited'
   | 'upstream_unavailable'
   | 'not_found'
-  | 'internal_error';
+  | 'internal_error'
+  | 'invalid_term'
+  | 'duplicate_source'
+  | 'glossary_full'
+  | 'term_not_found';
 
 export interface ApiError {
   error: ApiErrorCode;

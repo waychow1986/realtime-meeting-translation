@@ -39,7 +39,7 @@ export interface LogFields {
   deltaCount?: number;
   ttfbMs?: number;
   reasoningTokens?: number;
-  upstream?: 'speech-sts' | 'chat-model';
+  upstream?: 'speech-sts' | 'chat-model' | 'glossary-store';
   upstreamStatus?: number;
   errorCode?: LoggedErrorCode;
   authMode?: string;
@@ -53,6 +53,10 @@ export interface LogFields {
   errorClass?: string;
   /** Comma separated names (never values) of invalid configuration variables. */
   configKeys?: string;
+  /** Number of glossary terms matched in the translated text (count only, never the terms; FR-051). */
+  glossaryTerms?: number;
+  /** Final requests: matched targets missing from the output (TD-1010). */
+  glossaryMissed?: number;
 }
 
 type Validator = (value: unknown) => boolean;
@@ -78,7 +82,7 @@ const VALIDATORS: Record<keyof LogFields, Validator> = {
   deltaCount: isFiniteNumber,
   ttfbMs: isFiniteNumber,
   reasoningTokens: isFiniteNumber,
-  upstream: oneOf(['speech-sts', 'chat-model']),
+  upstream: oneOf(['speech-sts', 'chat-model', 'glossary-store']),
   upstreamStatus: isFiniteNumber,
   errorCode: oneOf(ERROR_CODES),
   authMode: oneOf(['credential', 'platform-identity']),
@@ -88,6 +92,8 @@ const VALIDATORS: Record<keyof LogFields, Validator> = {
   model: matches(/^[A-Za-z0-9._:-]{1,64}$/),
   errorClass: matches(/^[A-Za-z][A-Za-z0-9_]{0,63}$/),
   configKeys: matches(/^[A-Z0-9_]+(,[A-Z0-9_]+)*$/),
+  glossaryTerms: isFiniteNumber,
+  glossaryMissed: isFiniteNumber,
 };
 
 export function sanitizeFields(fields: object): Record<string, unknown> {

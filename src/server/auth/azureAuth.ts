@@ -21,7 +21,8 @@ interface TokenCredentialLike {
 
 let sharedCredential: Promise<TokenCredentialLike> | undefined;
 
-async function defaultCredential(): Promise<TokenCredentialLike> {
+/** The single DefaultAzureCredential of the process, also used by the glossary store's Blob client (TD-1002). */
+export async function sharedDefaultCredential(): Promise<TokenCredentialLike> {
   sharedCredential ??= import('@azure/identity').then(({ DefaultAzureCredential }) => new DefaultAzureCredential());
   return sharedCredential;
 }
@@ -30,7 +31,7 @@ export function identityAuth(credential?: TokenCredentialLike): AuthProvider {
   return {
     mode: 'platform-identity',
     headers: async () => {
-      const cred = credential ?? (await defaultCredential());
+      const cred = credential ?? (await sharedDefaultCredential());
       const token = await cred.getToken(COGNITIVE_SERVICES_SCOPE);
       if (!token) throw new Error('managed identity token unavailable');
       return { Authorization: `Bearer ${token.token}` };

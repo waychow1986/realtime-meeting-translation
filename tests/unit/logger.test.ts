@@ -89,4 +89,23 @@ describe('whitelist logger', () => {
     log.error('unhandled_error', 'unhandled error', {});
     expect(sink.records().map((r) => r.event)).toEqual(['unhandled_error']);
   });
+
+  it('keeps the glossary counters and the glossary-store upstream, never term contents (FR-051, AC10)', () => {
+    const sink = new MemoryLogSink();
+    const log = createLogger({ level: 'info', destination: sink });
+    log.info('translation_completed', 'translation completed', {
+      kind: 'final',
+      glossaryTerms: 2,
+      glossaryMissed: 0,
+      ...({ glossary: [{ source: 'Apollo', target: '日神号' }], terms: 'Helix→盘龙' } as object),
+    });
+    log.warn('upstream_error', 'upstream error', { upstream: 'glossary-store', upstreamStatus: 503, errorCode: 'timeout' });
+    log.info('translation_completed', 'translation completed', { glossaryTerms: 'Apollo' as never });
+    const [done, upstream, bad] = sink.records();
+    expect(done).toMatchObject({ glossaryTerms: 2, glossaryMissed: 0 });
+    expect(upstream).toMatchObject({ upstream: 'glossary-store', upstreamStatus: 503, errorCode: 'timeout' });
+    expect(bad).not.toHaveProperty('glossaryTerms');
+    for (const text of ['Apollo', '日神号', 'Helix', '盘龙']) expect(sink.raw()).not.toContain(text);
+  });
 });
+
