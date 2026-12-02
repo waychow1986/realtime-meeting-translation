@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "按退回意见只改端到端命令：docs/deployment.json 声明 3 条按文件划分、互不依赖、可并行的 fullEndToEndCommands（stall 约 20 分钟；主流程与小窗、术语表与界面各约 16 分钟），经新增的 scripts/e2e-run.sh 在各自的副本、临时目录与虚拟屏幕中运行；functionalTests 只运行 captionFlow.spec.ts 与 IQA-119（约 10 分钟）；新增单元检查保证每个端到端文件恰好在一条全量命令中；010-v1 的 4 条失败用例逐条列出现状（均已处理，IQA-119 由本次修复），不放宽断言、不新增跳过；并行可能触发 chat-model 50K TPM 限流，作为待验证假设 H6 附后备做法。其余计划内容不变。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/011-v1/plan.md",
+    ".ai-delivery/features/011-v1/runtime/deployment.json",
+    "docs/deployment.json"
+  ]
+}
