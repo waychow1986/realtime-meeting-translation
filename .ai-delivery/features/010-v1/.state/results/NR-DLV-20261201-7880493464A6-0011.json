@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "写出团队术语表的编码计划：新增云依赖 glossary-store（Azure Blob 单文档 + ETag 条件读写）保存唯一一份术语表，新增 /api/glossary 增删改查接口与右侧术语表面板，服务端在每个翻译请求开始时取最新术语表并只把命中的术语对写进提示词，点“开始”时把全部原文加入 Speech SDK 短语列表；附字段级接口契约、可测性约定、13 条对着测试环境运行的端到端用例、依赖与部署声明及 IaC、探测脚本，不拆分。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/010-v1/plan.md",
+    ".ai-delivery/features/010-v1/runtime/deployment.json",
+    "docs/dependencies.json",
+    "docs/deployment.json",
+    "infra/glossary-store/main.tf",
+    "infra/probes/glossary-store.sh"
+  ]
+}
