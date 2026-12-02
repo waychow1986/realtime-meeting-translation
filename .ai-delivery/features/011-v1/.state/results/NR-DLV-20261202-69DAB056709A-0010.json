@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "编码计划已写出：根因已用实验证实，是交付“导出字幕”（e81d73d）改动字幕区网格后，窄窗口（≤1099.98 px）中字幕内容把字幕区撑高，字幕区不再滚动、不再跟随，第 2 句以后的字幕落在视口之外；字幕小窗也受同一原因影响。修复为给 .caption-scroll 与 body.pip .pip-scroll 各加一条 contain: size；先写复现用例 FIN-1～FIN-4（麦克风 / 系统声音 × 窄 / 宽窗口，使用 meeting 素材），窄窗口两条应在旧代码上失败；再去掉 IQA-119 的远程跳过；依赖与部署声明不变。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/011-v1/plan.md",
+    ".ai-delivery/features/011-v1/runtime/deployment.json"
+  ]
+}

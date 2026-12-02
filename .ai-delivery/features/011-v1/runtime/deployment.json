@@ -1,0 +1,12 @@
+{
+  "developerSetupCommands": ["npm ci"],
+  "developerValidationCommands": {
+    "staticAnalysis": ["npm run lint", "npm run typecheck"],
+    "build": ["npm run build"],
+    "developerTests": ["npm test"],
+    "integrationTests": ["npm run test:integration"],
+    "functionalTests": [
+      "npm ci --no-audit --no-fund && PLAYWRIGHT_BROWSERS_PATH=\"${PLAYWRIGHT_BROWSERS_PATH:-/ms-playwright}\" npm run test:functional"
+    ]
+  }
+}
