@@ -1,56 +1,20 @@
 {
-  "schemaVersion" : 1,
+  "schemaVersion" : 2,
   "cases" : [ {
-    "id" : "SMK-001",
-    "title" : "正在听时切换字幕行距，已显示字幕立即按新档位显示、翻译不中断",
-    "path" : "SMK-001",
+    "id" : "SMK-005",
+    "title" : "GL-02 术语表增改删主路径（新增、排序、修改、删除确认、查找，无需登录）",
+    "command" : "npm ci --no-audit --no-fund && PLAYWRIGHT_BROWSERS_PATH=\"${PLAYWRIGHT_BROWSERS_PATH:-/ms-playwright}\" npm run test:functional -- -g \"GL-02\"",
     "source" : {
-      "deliveryId" : "DLV-20261124-CDD1D5B4A4A5",
-      "scenario" : "TS-07"
+      "deliveryId" : "DLV-20261201-7880493464A6"
     },
-    "lastRun" : {
-      "seconds" : 25,
-      "deliveryId" : "DLV-20261125-7D9E684D4E7C",
-      "at" : "2026-11-25T08:34:40.062007100Z"
-    }
+    "lastSeconds" : null
   }, {
-    "id" : "SMK-002",
-    "title" : "选择的字幕行距在同一浏览器再次打开时恢复",
-    "path" : "SMK-002",
+    "id" : "SMK-006",
+    "title" : "GL-08 公开翻译接口按术语表翻译（Apollo 多次与小写、Helixa 不匹配、Kubernetes 保留、删除后恢复、中文句不变）",
+    "command" : "npm ci --no-audit --no-fund && PLAYWRIGHT_BROWSERS_PATH=\"${PLAYWRIGHT_BROWSERS_PATH:-/ms-playwright}\" npm run test:functional -- -g \"GL-08\"",
     "source" : {
-      "deliveryId" : "DLV-20261124-CDD1D5B4A4A5",
-      "scenario" : "TS-09"
+      "deliveryId" : "DLV-20261201-7880493464A6"
     },
-    "lastRun" : {
-      "seconds" : 13,
-      "deliveryId" : "DLV-20261125-7D9E684D4E7C",
-      "at" : "2026-11-25T08:35:03.823230300Z"
-    }
-  }, {
-    "id" : "SMK-003",
-    "title" : "（补的老主路径）开始收听英文语音后出现中文字幕，停止后字幕保留",
-    "path" : "SMK-003",
-    "source" : {
-      "deliveryId" : "DLV-20261124-CDD1D5B4A4A5",
-      "scenario" : null
-    },
-    "lastRun" : {
-      "seconds" : 22,
-      "deliveryId" : "DLV-20261125-7D9E684D4E7C",
-      "at" : "2026-11-25T08:35:37.017062200Z"
-    }
-  }, {
-    "id" : "SMK-004",
-    "title" : "已停止时导出字幕：下载 1 个 .txt，内容与页面中文定稿字幕一致",
-    "path" : "SMK-004",
-    "source" : {
-      "deliveryId" : "DLV-20261125-7D9E684D4E7C",
-      "scenario" : "TS-03"
-    },
-    "lastRun" : {
-      "seconds" : 33,
-      "deliveryId" : "DLV-20261125-7D9E684D4E7C",
-      "at" : "2026-11-25T08:36:18.404730600Z"
-    }
+    "lastSeconds" : null
   } ]
 }
