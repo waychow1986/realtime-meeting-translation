@@ -1,0 +1,29 @@
+{
+  "status": 200,
+  "body": {
+    "terms": [
+      {
+        "id": "6df88039-19f0-4063-a1d1-65b09d2f40b8",
+        "source": "Zephyr",
+        "target": "和风"
+      },
+      {
+        "id": "beb1ef36-07cc-4698-a973-24697196c212",
+        "source": "apollo",
+        "target": "日神号"
+      },
+      {
+        "id": "69e3b761-f0be-4990-a17d-a5e099168bb4",
+        "source": "Helix",
+        "target": "盘龙"
+      },
+      {
+        "id": "5e44833a-097f-4acb-8539-247ab23bd3a7",
+        "source": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "target": "长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长"
+      }
+    ],
+    "maxTerms": 500,
+    "maxChars": 100
+  }
+}

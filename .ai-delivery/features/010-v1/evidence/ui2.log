@@ -1,0 +1,20 @@
+[2026-12-02T08:20:42.827Z] saved AC19-AC2-api-rules.json
+[2026-12-02T08:20:42.827Z] api statuses empty=400 blank=400 tooLong=400 dupCase=409 ok100=201 trim=201 extraField=400 noOrigin=403 after=200
+[2026-12-02T08:20:42.827Z] trim stored: {"id":"a7b86b80-da1e-49aa-b965-89de389c5ebf","source":"GLV Trim  Mid","target":"修剪"}
+[2026-12-02T08:20:42.895Z] filling 498
+[2026-12-02T08:20:51.582Z] count now 500
+[2026-12-02T08:20:51.590Z] 501 -> 409 glossary_full
+[2026-12-02T08:20:55.218Z] 500: add disabled true count: 共 500 条（最多 500 条）。已达上限，不能再新增；请先删除不再使用的术语。
+[2026-12-02T08:20:55.278Z] screenshot AC19-500-full.png
+[2026-12-02T08:20:57.221Z] 500: modify ok 满时修改 count 500
+[2026-12-02T08:20:59.013Z] after delete one: add disabled false count: 共 499 条（最多 500 条）
+[2026-12-02T08:20:59.079Z] screenshot AC19-499-after-delete.png
+[2026-12-02T08:20:59.091Z] saved AC19-500-api.json
+[2026-12-02T08:21:08.082Z] cleaned, count 2
+[2026-12-02T08:21:17.398Z] AC17 A panel: 术语表 | 刷新 | × | 全团队共用一份。翻译时遇到“原文”，字幕使用这里的“中文译法”。保存后，之后新出现的字幕马上按新译法翻译；已经显示的字幕不变。 | ＋ | 新增术语 | 共 2 条（最多 500 条） | 这条术语已被别人删除，你的修改没有保存。术语表已刷新为最新内容。 | 原文 ↑	中文译法	 | 操作 | Apollo	日神号	修改删除 | Zephyr	和风	修改删除
+[2026-12-02T08:21:17.417Z] AC17 A alerts: ["这条术语已被别人删除，你的修改没有保存。术语表已刷新为最新内容。"]
+[2026-12-02T08:21:17.470Z] screenshot AC17-deleted-by-other.png
+[2026-12-02T08:21:17.498Z] saved AC17-api-after.json
+[2026-12-02T08:21:22.681Z] AC17b A alerts: ["“GLV-Gone”已被别人删除。术语表已刷新为最新内容。"] rows ["原文 ↑\t中文译法\t\n操作","Apollo\t日神号\t修改删除","Zephyr\t和风\t修改删除"]
+[2026-12-02T08:21:22.736Z] screenshot AC17-delete-already-deleted.png
+[2026-12-02T08:21:27.957Z] LWW api: 乙的译法

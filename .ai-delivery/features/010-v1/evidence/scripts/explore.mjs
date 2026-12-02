@@ -1,0 +1,14 @@
+import { launch, openPage, shot, log, setLog, sleep, EV } from './h.mjs';
+setLog('explore');
+const b = await launch();
+const p = await openPage(b);
+await shot(p, 'explore-main-1440');
+await p.getByRole('button', { name: '术语表' }).click();
+await sleep(2000);
+await shot(p, 'explore-panel-empty-1440');
+console.log(await p.locator('#glossary-panel').innerText());
+const pp = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+await pp.goto('file://' + EV + '/../prototype/index.html'); await sleep(500);
+await pp.click('#glossary-open'); await sleep(500);
+await pp.screenshot({ path: '/tmp/vt/proto-panel.png' });
+await b.close();

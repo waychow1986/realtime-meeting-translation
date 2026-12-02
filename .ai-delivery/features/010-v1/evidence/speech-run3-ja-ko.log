@@ -1,0 +1,12 @@
+[2026-12-02T08:31:54.322Z] add Apollo 201
+[2026-12-02T08:31:56.753Z] running
+[2026-12-02T08:32:46.815Z] screenshot FR025-ja-ko-captions.png
+[2026-12-02T08:32:48.349Z] final req 1 ja-JP  "Apolloのチームは、来週、新しいバージョンをリリースします。" => Apollo团队将于下周发布新版本。
+[2026-12-02T08:32:48.349Z] final req 2 ko-KR  "아폴론은 다음 주에 새 버전을 출시합니다." => 阿波隆将在下周发布新版本。
+[2026-12-02T08:32:48.349Z] final req 3 en-US  "The Apollo team will release a new version next week." => 日神号团队将于下周发布新版本。
+[2026-12-02T08:32:48.349Z] final req 4 ja-JP  "Apolloのチームは、来週、新しいバージョンをリリースします。" => Apollo团队将在下周发布新版本。
+[2026-12-02T08:32:48.349Z] final req 5 ko-KR  "아폴론은 다음 주에 새 버전을 출시합니다." => 阿波隆将在下周发布新版本。
+[2026-12-02T08:32:48.349Z] final req 6 en-US  "The Apollo team will release a new version next week." => 日神号团队将在下周发布新版本。
+[2026-12-02T08:32:48.349Z] final req 7 ja-JP  "Apolloのチームは、来週、新しいバージョンをリリースします。" => Apollo团队将于下周发布新版本。
+[2026-12-02T08:32:48.349Z] finals [{"id":"1","status":"final","text":"Apollo团队将于下周发布新版本。"},{"id":"2","status":"final","text":"阿波隆将在下周发布新版本。"},{"id":"3","status":"final","text":"日神号团队将于下周发布新版本。"},{"id":"4","status":"final","text":"Apollo团队将在下周发布新版本。"},{"id":"5","status":"final","text":"阿波隆将在下周发布新版本。"},{"id":"6","status":"final","text":"日神号团队将在下周发布新版本。"},{"id":"7","status":"final","text":"Apollo团队将于下周发布新版本。"}]
+[2026-12-02T08:32:48.350Z] saved speech-run3-ja-ko-data.json
