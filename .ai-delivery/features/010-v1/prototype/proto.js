@@ -53,7 +53,7 @@
     nextSave: 'ok'
   };
 
-  // ---------- 排序（待定 R2：按原文字母顺序，不区分大小写） ----------
+  // ---------- 排序（已定 R2：按原文字母顺序，不区分大小写） ----------
   function sorted() {
     return state.terms
       .map(function (t, i) { return { t: t, i: i }; })
@@ -96,8 +96,8 @@
     html += '</td></tr>';
     html += '<tr class="form-help ' + cls + '"><td colspan="3">' +
       '英文等字母不区分大小写（apollo 与 Apollo 视为同一原文）。' +
-      '按完整的词匹配，例如 “Helix” 不会匹配 “Helixa” 中的一部分 <span class="tbd" title="待定规则 R4：原文按完整的词匹配，不匹配单词中的一部分">待定 R4</span>。' +
-      '想让某个词保持原样不翻，把译法写成原文即可（如 Kubernetes → Kubernetes） <span class="tbd" title="待定规则 R5：中文译法允许是英文或含英文（保留原名）">待定 R5</span>。' +
+      '按完整的词匹配，例如 “Helix” 不会匹配 “Helixa” 中的一部分 <span class="tbd done" title="已定规则 R4（第 2 轮，产品负责人：按推荐）：原文按完整的词匹配，不匹配单词中的一部分">已定 R4</span>。' +
+      '想让某个词保持原样不翻，把译法写成原文即可（如 Kubernetes → Kubernetes） <span class="tbd done" title="已定规则 R5（第 2 轮，产品负责人：按推荐）：中文译法允许是英文或含英文（保留原名）">已定 R5</span>。' +
       '</td></tr>';
     return html;
   }
@@ -142,7 +142,7 @@
       return;
     }
 
-    html += '<table class="term-table"><thead><tr><th>原文 ↑ <span class="tbd" title="待定规则 R2：按原文字母顺序排列（不区分大小写）">待定 R2</span></th><th>中文译法</th><th><span class="sr">操作</span></th></tr></thead><tbody>';
+    html += '<table class="term-table"><thead><tr><th>原文 ↑ <span class="tbd done" title="已定规则 R2（第 2 轮，产品负责人：按推荐）：按原文字母顺序排列（不区分大小写）">已定 R2</span></th><th>中文译法</th><th><span class="sr">操作</span></th></tr></thead><tbody>';
     if (editingNow && state.editing.index === -1) html += editRowsHtml('adding');
     rows.forEach(function (r) {
       if (editingNow && state.editing.index === r.i) { html += editRowsHtml('editing'); return; }
@@ -185,7 +185,7 @@
   }
 
   function goneBanner() {
-    state.banner = { kind: 'info', html: '这条术语已被别人删除，你的修改没有保存。术语表已刷新为最新内容。<span class="tbd" title="待定规则 R6：编辑中的条目已被别人删除时，不保存并提示">待定 R6</span>' };
+    state.banner = { kind: 'info', html: '这条术语已被别人删除，你的修改没有保存。术语表已刷新为最新内容。<span class="tbd done" title="已定规则 R6（第 2 轮，产品负责人：按推荐）：编辑中的条目已被别人删除时，不保存并提示">已定 R6</span>' };
   }
 
   function save() {

@@ -199,3 +199,5 @@ dialog.confirm .acts { display: flex; justify-content: flex-end; gap: 8px; margi
 .file-frame mark { background: #ddf4ff; }
 .field .meta { font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
 .field .len { white-space: nowrap; }
+/* 已由产品负责人决定的规则（第 2 轮起） */
+.tbd.done { border-style: solid; border-color: #1a7f37; background: #dafbe1; color: #1a7f37; }

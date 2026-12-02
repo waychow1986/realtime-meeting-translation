@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "stepId": "prototype",
+  "result": "continue",
+  "reply": "已按您的回复“全部按推荐”更新为第 2 轮原型，目前没有待决定的规则。\n\n这一轮改了什么：\n- R1–R7 都按推荐定下来：\n  - R1 删除前先确认；\n  - R2 按原文字母顺序排列；\n  - R3 提供查找框；\n  - R4 原文按完整的词匹配；\n  - R5 译法允许填英文；\n  - R6 正在改的条目已被别人删除时，不保存，提示并刷新列表；\n  - R7 有未保存的输入时关闭，先询问。\n- 画面和交互没有改动。各处的“待定 Rn”标记改为绿色的“已定 Rn”，便于和 prototype/ROUNDS.md 的规则清单对照。\n- ROUNDS.md 已追加“第 2 轮”，7 条规则都标为“已定：按推荐（第 2 轮）”。\n\n入口仍是 prototype/index.html。请再看一遍；没有其他意见就可以批准原型，有意见我会在这一版上继续修改。",
+  "summary": "第 2 轮：按产品负责人“全部按推荐”把 R1–R7 改为已定，画面不变，没有待定规则。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/010-v1/prototype/index.html",
+    ".ai-delivery/features/010-v1/prototype/proto.js",
+    ".ai-delivery/features/010-v1/prototype/proto.css",
+    ".ai-delivery/features/010-v1/prototype/ROUNDS.md"
+  ],
+  "prototype": {
+    "entry": "prototype/index.html",
+    "round": 2,
+    "commitSha": null,
+    "newRules": []
+  }
+}
