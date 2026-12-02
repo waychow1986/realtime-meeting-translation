@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "needs-answer",
+  "summary": "按验收退回意见把 functionalTests 改为在测试环境运行 tests/e2e 下全部用例（playwright.functional.config.ts 改为 **/*.spec.ts，远程模式合成全部素材），没有修改任何既有断言。本次运行：lint、typecheck、build 通过；npm test 403 个全部通过（约 6 秒）；npm run test:integration 33 个全部通过（约 110 秒）。远程模式（对本机启动的服务）全量端到端 71 个用了 36.7 分钟：66 通过、4 失败、1 跳过（GL-12，按计划跳过）。4 个失败中，captions IQA-009 与 system IQA-104/105/114/116 读不到服务日志，属测试环境条件；isolation IQA-011 未随已上线的“导出字幕”更新；ui IQA-119 在本次交付之前的提交上同样失败，是既有问题。原因与建议的处理办法逐条写在实现报告里，需技术负责人决定。没有在测试环境运行；冒烟集没有运行。",
+  "asks": [
+    {
+      "kind": "decide",
+      "category": "technical",
+      "question": "captions.spec IQA-009 和 system.spec IQA-104/105/114/116 要读被测服务的日志，对着测试环境运行时读不到日志，所以会失败。怎么处理？",
+      "recommended": "把这两条用例中读服务日志的断言拆成独立用例，只在本地模式（npm run test:e2e，自起服务）运行；远程模式下标为跳过并写明原因（与已批准的 GL-12 做法相同）。其余断言照常在测试环境运行",
+      "alternatives": ["平台提供读取测试环境服务日志的途径后，远程模式改读该日志", "维持现状，接受这两条在测试环境失败"]
+    },
+    {
+      "kind": "decide",
+      "category": "technical",
+      "question": "isolation.spec IQA-011 断言页面上没有“导出”入口，但交付 DLV-20261125-7D9E684D4E7C 有意加了“导出字幕”按钮，这条用例因此失败（与测试环境和术语表都无关）。可以按已上线的功能更新这条用例吗？",
+      "recommended": "可以：把“导出字幕”排除在“不得出现的入口”之外，其余断言不变",
+      "alternatives": ["维持现状，接受这条失败"]
+    },
+    {
+      "kind": "decide",
+      "category": "technical",
+      "question": "ui.spec IQA-119 用 meeting 素材时，第 2 句停在临时字幕“新的…”，之后没有新的定稿，字幕区无法滚动，因而失败。这在本次交付之前的提交 cb184c1 上同样失败，不是本次引入。要不要在本次交付内处理？",
+      "recommended": "不在本次处理：作为既有缺陷另行登记调查",
+      "alternatives": ["在本次交付内调查并修复（扩大范围）"]
+    }
+  ],
+  "outputs": [
+    "playwright.functional.config.ts",
+    "tests/e2e/globalSetup.ts",
+    ".ai-delivery/features/010-v1/plan.md",
+    ".ai-delivery/features/010-v1/reports/implementation.md"
+  ]
+}

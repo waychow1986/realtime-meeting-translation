@@ -282,9 +282,9 @@ export interface MatchedTerm { source: string; target: string }
 | `tests/fixtures/sentences.en.json` | 新增句子集 `glossary`（6 句英语，每句含“Apollo”一次，第 3、5 句另含“Kubernetes”，第 4 句含“Helixa”；句间停顿 4 秒），新增集 `glossary-short`（2 句，含“Apollo”） |
 | `tests/support/tts.ts` | `EnglishSetName` 增加上述两个集合名，支持按集合指定句间停顿 |
 | `tests/e2e/fixtures.ts` | worker 级 `server` 夹具：环境变量 `AIDH_SERVICE_WEB_URL` 存在时直接使用该地址（`remote: true`，`readLog` / `readTestLog` 返回空串），否则沿用现有做法启动本地构建产物。（实现时调整：辅助函数 `glossaryApi(baseURL)`、`openGlossary(page)`、`glossaryPanel(page)` 等放在新文件 `tests/e2e/glossaryHelpers.ts`。） |
-| `tests/e2e/globalSetup.ts` | 远程模式（有 `AIDH_SERVICE_WEB_URL`）不检查 `dist/`；只合成本次需要的素材集 |
+| `tests/e2e/globalSetup.ts` | 远程模式（有 `AIDH_SERVICE_WEB_URL`）不检查 `dist/`；~~只合成本次需要的素材集~~（验收退回意见调整：远程模式同样合成全部素材集，供既有用例在测试环境运行） |
 | `tests/e2e/glossary*.spec.ts`（新增） | §7.3 的 GL-01～GL-13 |
-| `playwright.functional.config.ts`（新增） | 与 `playwright.config.ts` 相同的浏览器与超时设置，`testMatch: 'glossary*.spec.ts'`，供 `functionalTests` 对着测试环境运行 |
+| `playwright.functional.config.ts`（新增） | 与 `playwright.config.ts` 相同的浏览器与超时设置，~~`testMatch: 'glossary*.spec.ts'`~~ `testMatch: '**/*.spec.ts'`（验收退回意见调整：覆盖 `tests/e2e` 下全部用例），供 `functionalTests` 对着测试环境运行 |
 | `package.json` | 脚本 `"test:functional": "xvfb-run -a --server-args=\"-screen 0 1920x1080x24\" playwright test -c playwright.functional.config.ts"`；`test:e2e` 不变（本地全量，含新用例） |
 
 ### 步骤 8：收尾
@@ -333,9 +333,9 @@ export interface MatchedTerm { source: string; target: string }
 | `build` | `npm run build` | 约 10 秒 |
 | `developerTests` | `npm test`（单元，含本次新增约 8 个文件） | 约 40 秒 |
 | `integrationTests` | `npm run test:integration`（现有 6 个文件 + `glossaryStore`、`translationGlossary`、`speechPhraseList`） | 约 7 分钟（现有约 5 分钟 + 本次约 2 分钟） |
-| `functionalTests` | `npm ci --no-audit --no-fund && PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-/ms-playwright}" npm run test:functional` | 约 15 分钟（安装约 1 分钟；GL-01～GL-13，含 4 个真实语音用例各 1.5～2.5 分钟、GL-04 约 2 分钟） |
+| `functionalTests` | `npm ci --no-audit --no-fund && PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-/ms-playwright}" npm run test:functional` | 约 45 分钟（验收退回意见调整：`tests/e2e` 下全部用例，既有用例约 30 分钟 + GL-01～GL-13 约 15 分钟；安装约 1 分钟） |
 
-`functionalTests` 在测试环境的全新检出上运行（没有依赖目录与构建产物），因此命令自己先 `npm ci`；用例从 `AIDH_SERVICE_WEB_URL` 取被测地址，用注入的 `AIDH_DEP_SPEECH_*`（test 实例）合成测试语音。本地开发时的全量端到端仍是现有的 `npm run test:e2e`（先构建、启动本地服务，含新用例），约 40 分钟，不放进平台命令（与现状一致）。
+`functionalTests` 在测试环境的全新检出上运行（没有依赖目录与构建产物），因此命令自己先 `npm ci`；用例从 `AIDH_SERVICE_WEB_URL` 取被测地址，用注入的 `AIDH_DEP_SPEECH_*`（test 实例）合成测试语音。本地开发时的全量端到端仍是现有的 `npm run test:e2e`（先构建、启动本地服务，含新用例），约 40 分钟。（验收退回意见调整：`functionalTests` 改为对着测试环境运行 `tests/e2e` 下的全部用例，既有用例在远程模式下的情况见实现报告“既有端到端用例在测试环境运行”。）
 
 ## 6. 可测性约定
 
@@ -400,7 +400,7 @@ export interface MatchedTerm { source: string; target: string }
 
 ### 6.6 端到端用例怎么运行
 
-- 对着测试环境：`functionalTests` 命令（§5.3）；被测地址取 `AIDH_SERVICE_WEB_URL`。远程模式下读服务日志的断言（GL-12）跳过。
+- 对着测试环境：`functionalTests` 命令（§5.3）；被测地址取 `AIDH_SERVICE_WEB_URL`，覆盖 `tests/e2e` 下全部用例（验收退回意见调整）。远程模式下读服务日志的断言（GL-12）跳过；既有用例中读服务日志的断言不跳过，处理办法见实现报告。
 - 本地（编码自测）：`npm run test:e2e`（全量），或 `npm run build && xvfb-run -a --server-args="-screen 0 1920x1080x24" npx playwright test tests/e2e/glossary` 只跑本次用例。
 
 ## 7. 怎么证明做对
