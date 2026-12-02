@@ -1,0 +1,61 @@
+[2026-12-02T11:17:47.178Z] AC1 empty: heading visible; rows= 0 searchbox visible= false
+[2026-12-02T11:17:47.225Z] screenshot AC1-empty-1440.png
+[2026-12-02T11:17:47.234Z] saved AC1-empty-api.json
+[2026-12-02T11:17:47.327Z] screenshot LF-006-edit-row-new.png
+[2026-12-02T11:17:48.168Z] AC2 both empty -> panel text: 术语表 | 刷新 | × | 全团队共用一份。翻译时遇到“原文”，字幕使用这里的“中文译法”。保存后，之后新出现的字幕马上按新译法翻译；已经显示的字幕不变。 | ＋ | 新增术语 | 共 0 条（最多 500 条） | 原文 ↑	中文译法	 | 操作 | 请填写原文（不能为空或只有空格） | 0 / 100 | 	 | 请填写中文译法（不能为空或只有空格） | 0 / 100 | 取消 | 保存 | 英文等字母不区分大小写（apollo 与 Apollo 视为同一原文）。按完整的词匹配，例如 “Helix” 不会匹配 “Helixa” 中的一部分。想让某个词保持原样不翻，把译法写成原文即可（如 Kubernetes → Kubernetes）。
+[2026-12-02T11:17:48.210Z] screenshot AC2-empty-both.png
+[2026-12-02T11:17:49.050Z] AC2 whitespace -> panel text: 术语表 | 刷新 | × | 全团队共用一份。翻译时遇到“原文”，字幕使用这里的“中文译法”。保存后，之后新出现的字幕马上按新译法翻译；已经显示的字幕不变。 | ＋ | 新增术语 | 共 0 条（最多 500 条） | 原文 ↑	中文译法	 | 操作 | 请填写原文（不能为空或只有空格） | 0 / 100 | 	 | 请填写中文译法（不能为空或只有空格） | 0 / 100 | 取消 | 保存 | 英文等字母不区分大小写（apollo 与 Apollo 视为同一原文）。按完整的词匹配，例如 “Helix” 不会匹配 “Helixa” 中的一部分。想让某个词保持原样不翻，把译法写成原文即可（如 Kubernetes → Kubernetes）。
+[2026-12-02T11:17:49.059Z] aria-invalid src/tgt: true true values kept: "   " "　 　"
+[2026-12-02T11:17:49.109Z] screenshot AC2-whitespace.png
+[2026-12-02T11:17:49.966Z] AC2 target-only empty -> panel text: 术语表 | 刷新 | × | 全团队共用一份。翻译时遇到“原文”，字幕使用这里的“中文译法”。保存后，之后新出现的字幕马上按新译法翻译；已经显示的字幕不变。 | ＋ | 新增术语 | 共 0 条（最多 500 条） | 原文 ↑	中文译法	 | 操作 | 6 / 100 | 	 | 请填写中文译法（不能为空或只有空格） | 0 / 100 | 取消 | 保存 | 英文等字母不区分大小写（apollo 与 Apollo 视为同一原文）。按完整的词匹配，例如 “Helix” 不会匹配 “Helixa” 中的一部分。想让某个词保持原样不翻，把译法写成原文即可（如 Kubernetes → Kubernetes）。
+[2026-12-02T11:17:50.010Z] screenshot AC2-target-empty.png
+[2026-12-02T11:17:50.019Z] saved AC2-after-invalid-api.json
+[2026-12-02T11:17:51.583Z] toast: 未开始 || 已保存“Zephyr → 和风”。之后新出现的字幕按此译法翻译，已显示的字幕不变。
+[2026-12-02T11:17:51.626Z] screenshot AC2-saved-zephyr.png
+[2026-12-02T11:17:51.635Z] saved AC2-after-save-api.json
+[2026-12-02T11:17:54.818Z] AC14 rows: ["原文 ↑ 中文译法 操作","apollo 日神号 修改删除","Helix 盘龙 修改删除","Zephyr 和风 修改删除"]
+[2026-12-02T11:17:54.820Z] count text: 共 3 条（最多 500 条）
+[2026-12-02T11:17:54.860Z] screenshot AC14-LF-005-list-sorted.png
+[2026-12-02T11:17:55.372Z] AC14 search "和" rows: ["原文 ↑ 中文译法 操作","Zephyr 和风 修改删除"] count: 找到 1 条，共 3 条（最多 500 条） body: 按新译法翻译；已经显示的字幕不变。 | ＋ | 新增术语 | 找到 1 条，共 3 条（最多 500 条） | 原文 ↑	中文译法	 | 操作 | Zephyr	和风	修改删除
+[2026-12-02T11:17:55.427Z] screenshot AC14-search-he.png
+[2026-12-02T11:17:55.938Z] AC14 search "APOL" rows: ["原文 ↑ 中文译法 操作","apollo 日神号 修改删除"] count: 找到 1 条，共 3 条（最多 500 条） body: 新译法翻译；已经显示的字幕不变。 | ＋ | 新增术语 | 找到 1 条，共 3 条（最多 500 条） | 原文 ↑	中文译法	 | 操作 | apollo	日神号	修改删除
+[2026-12-02T11:17:56.450Z] AC14 search "盘" rows: ["原文 ↑ 中文译法 操作","Helix 盘龙 修改删除"] count: 找到 1 条，共 3 条（最多 500 条） body: 上按新译法翻译；已经显示的字幕不变。 | ＋ | 新增术语 | 找到 1 条，共 3 条（最多 500 条） | 原文 ↑	中文译法	 | 操作 | Helix	盘龙	修改删除
+[2026-12-02T11:17:56.962Z] AC14 search "无此词" rows: ["原文 ↑ 中文译法 操作"] count: 找到 0 条，共 3 条（最多 500 条） body: 新译法翻译；已经显示的字幕不变。 | ＋ | 新增术语 | 找到 0 条，共 3 条（最多 500 条） | 原文 ↑	中文译法	 | 操作 | 没有找到包含“无此词”的术语。
+[2026-12-02T11:17:57.008Z] screenshot AC14-search-none.png
+[2026-12-02T11:17:57.424Z] AC14 cleared rows: 4
+[2026-12-02T11:17:58.516Z] AC19 dup -> panel text: 术语表 | 刷新 | × | 全团队共用一份。翻译时遇到“原文”，字幕使用这里的“中文译法”。保存后，之后新出现的字幕马上按新译法翻译；已经显示的字幕不变。 | ＋ | 新增术语 | 共 3 条（最多 500 条） | 原文 ↑	中文译法	 | 操作 | 该原文已存在：“apollo → 日神号”（英文字母不区分大小写），同一原文只能有一条 | 6 / 100 | 	 | 2 / 100 | 取消 | 保存 | 英文等字母不区分大小写（apollo 与 Apollo 视为同一原文）。按完整的词匹配，例如 “Helix” 不会匹配 “Helixa” 中的一部分。想让某个词保持原样不翻，把译法写成原文即可（如 Kubernetes → Kubernetes）。 | apollo	日神号	修改删除 | Helix	盘龙	修改删除 | Zephyr	和风	修改删除
+[2026-12-02T11:17:58.562Z] screenshot AC19-duplicate.png
+[2026-12-02T11:17:58.875Z] counters: 101 / 100,101 / 100
+[2026-12-02T11:17:59.900Z] AC19 101 -> panel text: 术语表 | 刷新 | × | 全团队共用一份。翻译时遇到“原文”，字幕使用这里的“中文译法”。保存后，之后新出现的字幕马上按新译法翻译；已经显示的字幕不变。 | ＋ | 新增术语 | 共 3 条（最多 500 条） | 原文 ↑	中文译法	 | 操作 | 原文最多 100 个字符，现在是 101 个 | 101 / 100 | 	 | 中文译法最多 100 个字符，现在是 101 个 | 101 / 100 | 取消 | 保存 | 英文等字母不区分大小写（apollo 与 Apollo 视为同一原文）。按完整的词匹配，例如 “Helix” 不会匹配 “Helixa” 中的一部分。想让某个词保持原样不翻，把译法写成原文即可（如 Kubernetes → Kubernetes）。 | apollo	日神号	修改删除 | Helix	盘龙	修改删除 | Zephyr	和风	修改删除
+[2026-12-02T11:17:59.945Z] screenshot AC19-101chars.png
+[2026-12-02T11:18:00.258Z] counters100: 100 / 100,100 / 100
+[2026-12-02T11:18:01.841Z] AC19 100 saved: true
+[2026-12-02T11:18:01.841Z] saved AC19-after-ui-api.json
+[2026-12-02T11:18:03.418Z] AC19 self case-only modify rows: ["原文 ↑ 中文译法 操作","AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA 长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长 修改删除","Apollo 日神号 修改删除","Helix 盘龙 修改删除","Zephyr 和风 修改删除"]
+[2026-12-02T11:18:03.513Z] screenshot LF-006-edit-row-modify.png
+[2026-12-02T11:18:05.068Z] AC3 modify toast: 未开始 || 已保存“Helix2 → 螺旋”。之后新出现的字幕按此译法翻译，已显示的字幕不变。
+[2026-12-02T11:18:05.070Z] AC3 rows after modify: ["原文 ↑ 中文译法 操作","AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA 长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长 修改删除","Apollo 日神号 修改删除","Helix2 螺旋 修改删除","Zephyr 和风 修改删除"]
+[2026-12-02T11:18:05.112Z] screenshot AC3-modified.png
+[2026-12-02T11:18:05.120Z] saved AC3-after-modify-api.json
+[2026-12-02T11:18:06.199Z] AC19 modify-dup text: 术语表 | 刷新 | × | 全团队共用一份。翻译时遇到“原文”，字幕使用这里的“中文译法”。保存后，之后新出现的字幕马上按新译法翻译；已经显示的字幕不变。 | ＋ | 新增术语 | 共 4 条（最多 500 条） | 原文 ↑	中文译法	 | 操作 | AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA	长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长	修改删除 | Apollo	日神号	修改删除 | 该原文已存在：“Zephyr → 和风”（英文字母不区分大小写），同一原文只能有一条 | 6 / 100 | 	 | 2 / 100 | 取消 | 保存 | 英文等字母不区分大小写（apollo 与 Apollo 视为同一原文）。按完整的词匹配，例如 “Helix” 不会匹配 “Helixa” 中的一部分。想让某个词保持原样不翻，把译法写成原文即可（如 Kubernetes → Kubernetes）。 | Zephyr	和风	修改删除
+[2026-12-02T11:18:06.754Z] LF-009 dialog text: 删除这条术语？ | “Helix2 → 螺旋” | 删除后，之后的新字幕不再按这个译法翻译；已经显示的字幕不变。删除后不能撤销。 | 取消 | 删除
+[2026-12-02T11:18:06.823Z] screenshot AC13-LF-009-delete-confirm.png
+[2026-12-02T11:18:07.668Z] AC13 after cancel rows: ["原文 ↑ 中文译法 操作","AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA 长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长 修改删除","Apollo 日神号 修改删除","Helix2 螺旋 修改删除","Zephyr 和风 修改删除"]
+[2026-12-02T11:18:07.677Z] saved AC13-after-cancel-api.json
+[2026-12-02T11:18:09.232Z] AC13 delete toast: 未开始 || 已删除“Helix2”。之后的新字幕不再按此译法翻译，已显示的字幕不变。
+[2026-12-02T11:18:09.235Z] AC3/AC13 rows after delete: ["原文 ↑ 中文译法 操作","AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA 长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长 修改删除","Apollo 日神号 修改删除","Zephyr 和风 修改删除"]
+[2026-12-02T11:18:09.278Z] screenshot AC3-AC13-deleted.png
+[2026-12-02T11:18:09.287Z] saved AC3-after-delete-api.json
+[2026-12-02T11:18:09.367Z] LF-010 dialog text: 放弃未保存的修改？ | 你正在新增或修改的术语还没有保存。关闭后，填写的内容不会保留。 | 继续编辑 | 放弃并关闭
+[2026-12-02T11:18:09.423Z] screenshot AC18-LF-010-discard-confirm.png
+[2026-12-02T11:18:09.969Z] AC18 after continue: panel visible true values GLV-discard 放弃测试
+[2026-12-02T11:18:10.033Z] screenshot AC18-continue-editing.png
+[2026-12-02T11:18:10.540Z] AC18 Esc -> discard dialog visible: true
+[2026-12-02T11:18:11.366Z] AC18 after discard: panel visible false
+[2026-12-02T11:18:11.404Z] screenshot AC18-discarded-closed.png
+[2026-12-02T11:18:11.414Z] saved AC18-after-discard-api.json
+[2026-12-02T11:18:13.416Z] AC18 modify-close dialog visible: true
+[2026-12-02T11:18:14.239Z] AC18 Apollo target after discard: 日神号
+[2026-12-02T11:18:16.281Z] AC18 no-edit close: dialog visible false panel visible false
+[2026-12-02T11:18:16.282Z] state before/after idle idle
+[2026-12-02T11:18:16.282Z] page errors []

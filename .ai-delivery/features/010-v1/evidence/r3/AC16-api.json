@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "body": {
+    "terms": [
+      {
+        "id": "d5dd4ed9-f8ba-43a6-9ca2-923f840f3085",
+        "source": "Kubernetes",
+        "target": "Kubernetes"
+      }
+    ],
+    "maxTerms": 500,
+    "maxChars": 100
+  }
+}

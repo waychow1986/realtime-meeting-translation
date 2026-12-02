@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "body": {
+    "terms": [
+      {
+        "id": "6ed40308-4bac-4d43-8854-5c82ede287fd",
+        "source": "Zephyr",
+        "target": "和风"
+      }
+    ],
+    "maxTerms": 500,
+    "maxChars": 100
+  }
+}

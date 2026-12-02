@@ -1,0 +1,6 @@
+[2026-12-02T11:29:00.907Z] toast ["未开始","已保存“Kubernetes → Kubernetes”。之后新出现的字幕按此译法翻译，已显示的字幕不变。"]
+[2026-12-02T11:29:00.911Z] rows ["原文 ↑\t中文译法\t\n操作","Kubernetes\tKubernetes\t修改删除"]
+[2026-12-02T11:29:00.968Z] screenshot AC16-saved-kubernetes.png
+[2026-12-02T11:29:01.011Z] saved AC16-api.json
+[2026-12-02T11:29:02.118Z] translate 200 "我们昨天把所有东西都部署在Kubernetes上了。"
+[2026-12-02T11:29:02.159Z] cleaned []

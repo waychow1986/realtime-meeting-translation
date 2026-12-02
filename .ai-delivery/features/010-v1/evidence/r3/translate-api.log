@@ -1,0 +1,11 @@
+[2026-12-02T11:28:30.918Z] baseline-empty | The Apollo team met the Helix group and the Helixa vendor about Kubernetes. => Apollo团队与Helix小组和Helixa供应商就Kubernetes进行了会面。 {"type":"done"}
+[2026-12-02T11:28:32.886Z] AC4 twice | The Apollo team finished the first test, and Apollo is now ready. => 日神号团队完成了第一次测试，日神号现在已经准备就绪。 {"type":"done"}
+[2026-12-02T11:28:34.706Z] AC4 lowercase | we will ship apollo next week. => 我们下周会发货日神号。 {"type":"done"}
+[2026-12-02T11:28:35.718Z] AC15 Helixa only | We also tested the Helixa prototype from our partner. => 我们也测试了合作伙伴提供的 Helixa 原型。 {"type":"done"}
+[2026-12-02T11:28:36.932Z] AC15 Helix | The Helix dashboard is ready for review. => 盘龙仪表板已准备好进行审阅。 {"type":"done"}
+[2026-12-02T11:28:38.369Z] AC16 Kubernetes | We deployed everything on Kubernetes yesterday. => 我们昨天把所有东西都部署在Kubernetes上了。 {"type":"done"}
+[2026-12-02T11:28:39.907Z] FR-025 chinese | 我们明天讨论 Apollo 项目。 => 我们明天讨论阿波罗项目。 {"type":"done"}
+[2026-12-02T11:28:40.856Z] ja | Apolloのチームは来週リリースします。 => 日神号团队将在下周发布。 {"type":"done"}
+[2026-12-02T11:28:43.388Z] AC5 after modify | The Apollo team finished the first test, and Apollo is now ready. => 日神计划团队完成了第一次测试，日神计划现在已经准备就绪。 {"type":"done"}
+[2026-12-02T11:28:44.494Z] AC8 after delete | The Apollo team finished the first test, and Apollo is now ready. => 阿波罗团队已经完成了第一次测试，阿波罗现在已经准备就绪。 {"type":"done"}
+[2026-12-02T11:28:44.495Z] saved translate-api.json

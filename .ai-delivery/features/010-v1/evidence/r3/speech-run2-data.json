@@ -1,0 +1,1347 @@
+{
+  "tMod": 1796210681578,
+  "tDel": 1796210724836,
+  "navs": 1,
+  "finals": [
+    {
+      "id": "1",
+      "status": "final",
+      "text": "大家早上好。今天我们将讨论日神号项目。"
+    },
+    {
+      "id": "2",
+      "status": "final",
+      "text": "日神号团队完成了第一次测试，日神号现在已经准备好进入下一阶段。"
+    },
+    {
+      "id": "3",
+      "status": "final",
+      "text": "我们昨天把所有的服务都部署到了 Kubernetes 上。"
+    },
+    {
+      "id": "4",
+      "status": "final",
+      "text": "盘龙仪表板已准备好供审阅。"
+    },
+    {
+      "id": "5",
+      "status": "final",
+      "text": "我们还测试了合作伙伴提供的Helixa原型。"
+    },
+    {
+      "id": "6",
+      "status": "final",
+      "text": "请在星期五之前把日神号报告发给我。"
+    },
+    {
+      "id": "7",
+      "status": "final",
+      "text": "各位早上好。今天我们将讨论日神号项目。"
+    },
+    {
+      "id": "8",
+      "status": "final",
+      "text": "日神计划团队完成了第一次测试，日神计划现在已经准备好进入下一阶段。"
+    },
+    {
+      "id": "9",
+      "status": "final",
+      "text": "我们昨天把所有的服务都部署到 Kubernetes 上了。"
+    },
+    {
+      "id": "10",
+      "status": "final",
+      "text": "盘龙 控制面板已经准备好可以审阅了。"
+    },
+    {
+      "id": "11",
+      "status": "final",
+      "text": "我们也测试了来自合作伙伴的Helixa原型。"
+    },
+    {
+      "id": "12",
+      "status": "final",
+      "text": "请在星期五之前把日神计划报告发给我。"
+    },
+    {
+      "id": "13",
+      "status": "final",
+      "text": "大家早上好。今天我们要讨论日神计划项目。"
+    },
+    {
+      "id": "14",
+      "status": "final",
+      "text": "阿波罗团队已经完成了第一轮测试，阿波罗现在已准备好进入下一阶段。"
+    },
+    {
+      "id": "15",
+      "status": "final",
+      "text": "我们昨天把所有的服务都部署到了 Kubernetes 上。"
+    },
+    {
+      "id": "16",
+      "status": "final",
+      "text": "盘龙仪表盘已准备好进行审查。"
+    },
+    {
+      "id": "17",
+      "status": "final",
+      "text": "我们也测试了合作伙伴提供的Helixa原型。"
+    },
+    {
+      "id": "18",
+      "status": "final",
+      "text": "请在星期五之前把阿波罗报告发给我。"
+    },
+    {
+      "id": "19",
+      "status": "final",
+      "text": "大家早上好。今天我们要讨论阿波罗项目。"
+    },
+    {
+      "id": "20",
+      "status": "final",
+      "text": "阿波罗团队已经完成了第一项测试，阿波罗现在已准备好进入下一阶段。"
+    },
+    {
+      "id": "21",
+      "status": "final",
+      "text": "我们昨天把所有的服务都部署到了 Kubernetes 上。"
+    }
+  ],
+  "translations": [
+    {
+      "t": 1796210643255,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "good morning"
+    },
+    {
+      "t": 1796210644007,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "Good morning, everyone. Today we will talk about the Apollo project."
+    },
+    {
+      "t": 1796210645919,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo"
+    },
+    {
+      "t": 1796210646925,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team finished the"
+    },
+    {
+      "t": 1796210647880,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team finished the first test"
+    },
+    {
+      "t": 1796210648892,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team finished the first test and Apollo is now ready"
+    },
+    {
+      "t": 1796210649909,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team finished the first test and Apollo is now ready for the next stage"
+    },
+    {
+      "t": 1796210650725,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "The Apollo team finished the first Test and Apollo is now ready for the next stage."
+    },
+    {
+      "t": 1796210652952,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "we"
+    },
+    {
+      "t": 1796210653963,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "we deployed all of our"
+    },
+    {
+      "t": 1796210654925,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "we deployed all of our services on kuber"
+    },
+    {
+      "t": 1796210655950,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "we deployed all of our services on kubernetes yesterday"
+    },
+    {
+      "t": 1796210656473,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "We deployed all of our services on Kubernetes yesterday."
+    },
+    {
+      "t": 1796210658819,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the"
+    },
+    {
+      "t": 1796210660365,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Helix dashboard is ready"
+    },
+    {
+      "t": 1796210661381,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Helix dashboard is ready for review"
+    },
+    {
+      "t": 1796210661448,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "The Helix dashboard is ready for review."
+    },
+    {
+      "t": 1796210663723,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "we also"
+    },
+    {
+      "t": 1796210666373,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "we also tested the helixa prototype from our partner"
+    },
+    {
+      "t": 1796210666806,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "We also tested the Helixa prototype from our partner."
+    },
+    {
+      "t": 1796210669226,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "please send"
+    },
+    {
+      "t": 1796210670064,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "please send the Apollo"
+    },
+    {
+      "t": 1796210671611,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "please send the Apollo report to me before friday"
+    },
+    {
+      "t": 1796210672086,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "Please send the Apollo report to me before Friday."
+    },
+    {
+      "t": 1796210676944,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "good morning"
+    },
+    {
+      "t": 1796210677868,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "good morning everyone"
+    },
+    {
+      "t": 1796210678916,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "good morning everyone today we will talk about"
+    },
+    {
+      "t": 1796210679803,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "good morning everyone today we will talk about the Apollo"
+    },
+    {
+      "t": 1796210680714,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "Good morning, everyone. Today we will talk about the Apollo project."
+    },
+    {
+      "t": 1796210683048,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo"
+    },
+    {
+      "t": 1796210684019,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team"
+    },
+    {
+      "t": 1796210684993,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team finished the first test"
+    },
+    {
+      "t": 1796210685948,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team finished the first test and Apollo is"
+    },
+    {
+      "t": 1796210687548,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team finished the first test and Apollo is now ready for the next stage"
+    },
+    {
+      "t": 1796210687706,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "The Apollo team finished the first Test and Apollo is now ready for the next stage."
+    },
+    {
+      "t": 1796210690135,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "we"
+    },
+    {
+      "t": 1796210691218,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "we deployed all of our"
+    },
+    {
+      "t": 1796210692855,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "we deployed all of our services on kubernetes yesterday"
+    },
+    {
+      "t": 1796210693711,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "We deployed all of our services on Kubernetes yesterday."
+    },
+    {
+      "t": 1796210695956,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the"
+    },
+    {
+      "t": 1796210696979,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Helix dashboard is"
+    },
+    {
+      "t": 1796210697982,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Helix dashboard is ready for review"
+    },
+    {
+      "t": 1796210698532,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "The Helix dashboard is ready for review."
+    },
+    {
+      "t": 1796210700857,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "we also"
+    },
+    {
+      "t": 1796210701830,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "we also tested the"
+    },
+    {
+      "t": 1796210703405,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "we also tested the helixa prototype from our partner"
+    },
+    {
+      "t": 1796210704044,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "We also tested the Helixa prototype from our partner."
+    },
+    {
+      "t": 1796210706449,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "please send"
+    },
+    {
+      "t": 1796210707361,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "please send the Apollo report"
+    },
+    {
+      "t": 1796210708380,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "please send the Apollo report to me before friday"
+    },
+    {
+      "t": 1796210709200,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "Please send the Apollo report to me before Friday."
+    },
+    {
+      "t": 1796210714040,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "good morning"
+    },
+    {
+      "t": 1796210714924,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "good morning everyone"
+    },
+    {
+      "t": 1796210715929,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "good morning everyone today we will talk"
+    },
+    {
+      "t": 1796210716975,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "good morning everyone today we will talk about the Apollo"
+    },
+    {
+      "t": 1796210717798,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "Good morning, everyone. Today we will talk about the Apollo project."
+    },
+    {
+      "t": 1796210720137,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo"
+    },
+    {
+      "t": 1796210721624,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team finished the 1st"
+    },
+    {
+      "t": 1796210723162,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team finished the first test and Apollo is now ready"
+    },
+    {
+      "t": 1796210724226,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team finished the first test and Apollo is now ready for the next stage"
+    },
+    {
+      "t": 1796210724906,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "The Apollo team finished the first Test and Apollo is now ready for the next stage."
+    },
+    {
+      "t": 1796210727251,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "we"
+    },
+    {
+      "t": 1796210728257,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "we deployed all of our"
+    },
+    {
+      "t": 1796210729247,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "we deployed all of our services on kuber"
+    },
+    {
+      "t": 1796210730610,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "we deployed all of our services on kubernetes yesterday"
+    },
+    {
+      "t": 1796210730795,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "We deployed all of our services on Kubernetes yesterday."
+    },
+    {
+      "t": 1796210733132,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the"
+    },
+    {
+      "t": 1796210733999,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Helix dashboard"
+    },
+    {
+      "t": 1796210734932,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Helix dashboard is ready for"
+    },
+    {
+      "t": 1796210735653,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "The Helix dashboard is ready for review."
+    },
+    {
+      "t": 1796210737932,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "we also"
+    },
+    {
+      "t": 1796210738759,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "we also tested the"
+    },
+    {
+      "t": 1796210740276,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "we also tested the helixa prototype from our"
+    },
+    {
+      "t": 1796210741108,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "We also tested the Helixa prototype from our partner."
+    },
+    {
+      "t": 1796210743532,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "please send"
+    },
+    {
+      "t": 1796210744889,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "please send the Apollo report to me"
+    },
+    {
+      "t": 1796210746340,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "Please send the Apollo report to me before Friday."
+    },
+    {
+      "t": 1796210751172,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "good morning"
+    },
+    {
+      "t": 1796210752634,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "good morning everyone today we"
+    },
+    {
+      "t": 1796210753806,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "good morning everyone today we will talk about the Apollo"
+    },
+    {
+      "t": 1796210755012,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "Good morning, everyone. Today we will talk about the Apollo project."
+    },
+    {
+      "t": 1796210757355,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo"
+    },
+    {
+      "t": 1796210758925,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team finished the 1st"
+    },
+    {
+      "t": 1796210759933,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team finished the first test and Apollo"
+    },
+    {
+      "t": 1796210760949,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team finished the first test and Apollo is now ready for the next"
+    },
+    {
+      "t": 1796210761958,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team finished the first test and Apollo is now ready for the next stage"
+    },
+    {
+      "t": 1796210762006,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "The Apollo team finished the first Test and Apollo is now ready for the next stage."
+    },
+    {
+      "t": 1796210764331,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "we"
+    },
+    {
+      "t": 1796210767031,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "we deployed all of our services on kubernetes yesterday"
+    },
+    {
+      "t": 1796210767956,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "We deployed all of our services on Kubernetes yesterday."
+    },
+    {
+      "t": 1796210770263,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the"
+    }
+  ],
+  "ctx": [
+    {
+      "t": 1796210638815,
+      "hasDgi": true,
+      "phrases": [
+        "Apollo",
+        "Helix"
+      ],
+      "dgiGroupTypes": [
+        "Generic"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "t": 1796210643254,
+      "id": "1",
+      "status": "interim",
+      "text": ""
+    },
+    {
+      "t": 1796210644005,
+      "id": "1",
+      "status": "finalizing",
+      "text": ""
+    },
+    {
+      "t": 1796210645303,
+      "id": "1",
+      "status": "final",
+      "text": "大家早上好。今天我们将讨论日神号项目。"
+    },
+    {
+      "t": 1796210645918,
+      "id": "2",
+      "status": "interim",
+      "text": ""
+    },
+    {
+      "t": 1796210646924,
+      "id": "2",
+      "status": "interim",
+      "text": "日神号"
+    },
+    {
+      "t": 1796210647879,
+      "id": "2",
+      "status": "interim",
+      "text": "日神号团队完成了"
+    },
+    {
+      "t": 1796210648892,
+      "id": "2",
+      "status": "interim",
+      "text": "日神号团队完成了第一次测试"
+    },
+    {
+      "t": 1796210649908,
+      "id": "2",
+      "status": "interim",
+      "text": "日神号团队完成了第一次测试，日神号现在已经准备就绪"
+    },
+    {
+      "t": 1796210650724,
+      "id": "2",
+      "status": "finalizing",
+      "text": "日神号团队完成了第一次测试，日神号现在已经准备就绪"
+    },
+    {
+      "t": 1796210651798,
+      "id": "2",
+      "status": "final",
+      "text": "日神号团队完成了第一次测试，日神号现在已经准备好进入下一阶段。"
+    },
+    {
+      "t": 1796210652951,
+      "id": "3",
+      "status": "interim",
+      "text": ""
+    },
+    {
+      "t": 1796210653963,
+      "id": "3",
+      "status": "interim",
+      "text": "我们"
+    },
+    {
+      "t": 1796210654924,
+      "id": "3",
+      "status": "interim",
+      "text": "我们部署了我们所有的"
+    },
+    {
+      "t": 1796210655949,
+      "id": "3",
+      "status": "interim",
+      "text": "我们把所有的服务都部署在kuber上"
+    },
+    {
+      "t": 1796210656472,
+      "id": "3",
+      "status": "finalizing",
+      "text": "我们把所有的服务都部署在kuber上"
+    },
+    {
+      "t": 1796210657773,
+      "id": "3",
+      "status": "final",
+      "text": "我们昨天把所有的服务都部署到了 Kubernetes 上。"
+    },
+    {
+      "t": 1796210658818,
+      "id": "4",
+      "status": "interim",
+      "text": ""
+    },
+    {
+      "t": 1796210660364,
+      "id": "4",
+      "status": "interim",
+      "text": "这"
+    },
+    {
+      "t": 1796210661380,
+      "id": "4",
+      "status": "interim",
+      "text": "盘龙仪表板已经准备好了"
+    },
+    {
+      "t": 1796210661448,
+      "id": "4",
+      "status": "finalizing",
+      "text": "盘龙仪表板已经准备好了"
+    },
+    {
+      "t": 1796210663470,
+      "id": "4",
+      "status": "final",
+      "text": "盘龙仪表板已准备好供审阅。"
+    },
+    {
+      "t": 1796210663722,
+      "id": "5",
+      "status": "interim",
+      "text": ""
+    },
+    {
+      "t": 1796210666372,
+      "id": "5",
+      "status": "interim",
+      "text": "我们也"
+    },
+    {
+      "t": 1796210666805,
+      "id": "5",
+      "status": "finalizing",
+      "text": "我们也"
+    },
+    {
+      "t": 1796210667803,
+      "id": "5",
+      "status": "final",
+      "text": "我们还测试了合作伙伴提供的Helixa原型。"
+    },
+    {
+      "t": 1796210669225,
+      "id": "6",
+      "status": "interim",
+      "text": ""
+    },
+    {
+      "t": 1796210670063,
+      "id": "6",
+      "status": "interim",
+      "text": "请发送"
+    },
+    {
+      "t": 1796210671610,
+      "id": "6",
+      "status": "interim",
+      "text": "请发送日神号"
+    },
+    {
+      "t": 1796210672086,
+      "id": "6",
+      "status": "finalizing",
+      "text": "请发送日神号"
+    },
+    {
+      "t": 1796210673099,
+      "id": "6",
+      "status": "final",
+      "text": "请在星期五之前把日神号报告发给我。"
+    },
+    {
+      "t": 1796210676943,
+      "id": "7",
+      "status": "interim",
+      "text": ""
+    },
+    {
+      "t": 1796210677867,
+      "id": "7",
+      "status": "interim",
+      "text": "早上好"
+    },
+    {
+      "t": 1796210678915,
+      "id": "7",
+      "status": "interim",
+      "text": "大家早上好"
+    },
+    {
+      "t": 1796210679803,
+      "id": "7",
+      "status": "interim",
+      "text": "大家早上好，今天我们要谈论"
+    },
+    {
+      "t": 1796210680714,
+      "id": "7",
+      "status": "finalizing",
+      "text": "大家早上好，今天我们要谈论"
+    },
+    {
+      "t": 1796210682189,
+      "id": "7",
+      "status": "final",
+      "text": "各位早上好。今天我们将讨论日神号项目。"
+    },
+    {
+      "t": 1796210683047,
+      "id": "8",
+      "status": "interim",
+      "text": ""
+    },
+    {
+      "t": 1796210684018,
+      "id": "8",
+      "status": "interim",
+      "text": "这个日神计划"
+    },
+    {
+      "t": 1796210684992,
+      "id": "8",
+      "status": "interim",
+      "text": "日神计划团队"
+    },
+    {
+      "t": 1796210685947,
+      "id": "8",
+      "status": "interim",
+      "text": "日神计划团队完成了第一次测试"
+    },
+    {
+      "t": 1796210687547,
+      "id": "8",
+      "status": "interim",
+      "text": "日神计划团队完成了第一次测试，而且日神计划正在"
+    },
+    {
+      "t": 1796210687706,
+      "id": "8",
+      "status": "finalizing",
+      "text": "日神计划团队完成了第一次测试，而且日神计划正在"
+    },
+    {
+      "t": 1796210688723,
+      "id": "8",
+      "status": "final",
+      "text": "日神计划团队完成了第一次测试，日神计划现在已经准备好进入下一阶段。"
+    },
+    {
+      "t": 1796210690134,
+      "id": "9",
+      "status": "interim",
+      "text": ""
+    },
+    {
+      "t": 1796210691217,
+      "id": "9",
+      "status": "interim",
+      "text": "我们"
+    },
+    {
+      "t": 1796210692855,
+      "id": "9",
+      "status": "interim",
+      "text": "我们部署了我们所有的"
+    },
+    {
+      "t": 1796210693710,
+      "id": "9",
+      "status": "finalizing",
+      "text": "我们部署了我们所有的"
+    },
+    {
+      "t": 1796210695464,
+      "id": "9",
+      "status": "final",
+      "text": "我们昨天把所有的服务都部署到 Kubernetes 上了。"
+    },
+    {
+      "t": 1796210695955,
+      "id": "10",
+      "status": "interim",
+      "text": ""
+    },
+    {
+      "t": 1796210696978,
+      "id": "10",
+      "status": "interim",
+      "text": "这"
+    },
+    {
+      "t": 1796210697982,
+      "id": "10",
+      "status": "interim",
+      "text": "这个盘龙仪表板是"
+    },
+    {
+      "t": 1796210698531,
+      "id": "10",
+      "status": "finalizing",
+      "text": "这个盘龙仪表板是"
+    },
+    {
+      "t": 1796210699544,
+      "id": "10",
+      "status": "final",
+      "text": "盘龙 控制面板已经准备好可以审阅了。"
+    },
+    {
+      "t": 1796210700856,
+      "id": "11",
+      "status": "interim",
+      "text": ""
+    },
+    {
+      "t": 1796210701829,
+      "id": "11",
+      "status": "interim",
+      "text": "我们也"
+    },
+    {
+      "t": 1796210703404,
+      "id": "11",
+      "status": "interim",
+      "text": "我们还测试了"
+    },
+    {
+      "t": 1796210704043,
+      "id": "11",
+      "status": "finalizing",
+      "text": "我们还测试了"
+    },
+    {
+      "t": 1796210705127,
+      "id": "11",
+      "status": "final",
+      "text": "我们也测试了来自合作伙伴的Helixa原型。"
+    },
+    {
+      "t": 1796210706448,
+      "id": "12",
+      "status": "interim",
+      "text": ""
+    },
+    {
+      "t": 1796210707361,
+      "id": "12",
+      "status": "interim",
+      "text": "请发送"
+    },
+    {
+      "t": 1796210708379,
+      "id": "12",
+      "status": "interim",
+      "text": "请发送日神计划报告"
+    },
+    {
+      "t": 1796210709199,
+      "id": "12",
+      "status": "finalizing",
+      "text": "请发送日神计划报告"
+    },
+    {
+      "t": 1796210710200,
+      "id": "12",
+      "status": "final",
+      "text": "请在星期五之前把日神计划报告发给我。"
+    },
+    {
+      "t": 1796210714039,
+      "id": "13",
+      "status": "interim",
+      "text": ""
+    },
+    {
+      "t": 1796210714923,
+      "id": "13",
+      "status": "interim",
+      "text": "早上好"
+    },
+    {
+      "t": 1796210715928,
+      "id": "13",
+      "status": "interim",
+      "text": "大家早上好"
+    },
+    {
+      "t": 1796210716974,
+      "id": "13",
+      "status": "interim",
+      "text": "大家早上好，今天我们将讨论"
+    },
+    {
+      "t": 1796210717797,
+      "id": "13",
+      "status": "finalizing",
+      "text": "大家早上好，今天我们将讨论"
+    },
+    {
+      "t": 1796210719539,
+      "id": "13",
+      "status": "final",
+      "text": "大家早上好。今天我们要讨论日神计划项目。"
+    },
+    {
+      "t": 1796210720136,
+      "id": "14",
+      "status": "interim",
+      "text": ""
+    },
+    {
+      "t": 1796210721623,
+      "id": "14",
+      "status": "interim",
+      "text": "这个日神计划"
+    },
+    {
+      "t": 1796210723161,
+      "id": "14",
+      "status": "interim",
+      "text": "日神计划团队完成了第一个"
+    },
+    {
+      "t": 1796210724225,
+      "id": "14",
+      "status": "interim",
+      "text": "日神计划团队完成了第一次测试，日神计划现在已经准备就绪"
+    },
+    {
+      "t": 1796210724905,
+      "id": "14",
+      "status": "finalizing",
+      "text": "日神计划团队完成了第一次测试，日神计划现在已经准备就绪"
+    },
+    {
+      "t": 1796210726563,
+      "id": "14",
+      "status": "final",
+      "text": "阿波罗团队已经完成了第一轮测试，阿波罗现在已准备好进入下一阶段。"
+    },
+    {
+      "t": 1796210727250,
+      "id": "15",
+      "status": "interim",
+      "text": ""
+    },
+    {
+      "t": 1796210728256,
+      "id": "15",
+      "status": "interim",
+      "text": "我们"
+    },
+    {
+      "t": 1796210729246,
+      "id": "15",
+      "status": "interim",
+      "text": "我们部署了我们所有的"
+    },
+    {
+      "t": 1796210730609,
+      "id": "15",
+      "status": "interim",
+      "text": "我们把所有的服务都部署在kuber上"
+    },
+    {
+      "t": 1796210730794,
+      "id": "15",
+      "status": "finalizing",
+      "text": "我们把所有的服务都部署在kuber上"
+    },
+    {
+      "t": 1796210732541,
+      "id": "15",
+      "status": "final",
+      "text": "我们昨天把所有的服务都部署到了 Kubernetes 上。"
+    },
+    {
+      "t": 1796210733131,
+      "id": "16",
+      "status": "interim",
+      "text": ""
+    },
+    {
+      "t": 1796210733998,
+      "id": "16",
+      "status": "interim",
+      "text": "这"
+    },
+    {
+      "t": 1796210734932,
+      "id": "16",
+      "status": "interim",
+      "text": "盘龙仪表板"
+    },
+    {
+      "t": 1796210735652,
+      "id": "16",
+      "status": "finalizing",
+      "text": "盘龙仪表板"
+    },
+    {
+      "t": 1796210736312,
+      "id": "16",
+      "status": "final",
+      "text": "盘龙仪表盘已准备好进行审查。"
+    },
+    {
+      "t": 1796210737931,
+      "id": "17",
+      "status": "interim",
+      "text": ""
+    },
+    {
+      "t": 1796210738758,
+      "id": "17",
+      "status": "interim",
+      "text": "我们也"
+    },
+    {
+      "t": 1796210740275,
+      "id": "17",
+      "status": "interim",
+      "text": "我们也测试了这个"
+    },
+    {
+      "t": 1796210741107,
+      "id": "17",
+      "status": "finalizing",
+      "text": "我们也测试了这个"
+    },
+    {
+      "t": 1796210742150,
+      "id": "17",
+      "status": "final",
+      "text": "我们也测试了合作伙伴提供的Helixa原型。"
+    },
+    {
+      "t": 1796210743531,
+      "id": "18",
+      "status": "interim",
+      "text": ""
+    },
+    {
+      "t": 1796210744889,
+      "id": "18",
+      "status": "interim",
+      "text": "请发送"
+    },
+    {
+      "t": 1796210746339,
+      "id": "18",
+      "status": "finalizing",
+      "text": "请发送"
+    },
+    {
+      "t": 1796210748358,
+      "id": "18",
+      "status": "final",
+      "text": "请在星期五之前把阿波罗报告发给我。"
+    },
+    {
+      "t": 1796210751171,
+      "id": "19",
+      "status": "interim",
+      "text": ""
+    },
+    {
+      "t": 1796210752634,
+      "id": "19",
+      "status": "interim",
+      "text": "早上好"
+    },
+    {
+      "t": 1796210753805,
+      "id": "19",
+      "status": "interim",
+      "text": "大家早上好，今天我们"
+    },
+    {
+      "t": 1796210755011,
+      "id": "19",
+      "status": "finalizing",
+      "text": "大家早上好，今天我们"
+    },
+    {
+      "t": 1796210756048,
+      "id": "19",
+      "status": "final",
+      "text": "大家早上好。今天我们要讨论阿波罗项目。"
+    },
+    {
+      "t": 1796210757354,
+      "id": "20",
+      "status": "interim",
+      "text": ""
+    },
+    {
+      "t": 1796210758924,
+      "id": "20",
+      "status": "interim",
+      "text": "阿波罗"
+    },
+    {
+      "t": 1796210759932,
+      "id": "20",
+      "status": "interim",
+      "text": "阿波罗团队完成了第一个"
+    },
+    {
+      "t": 1796210760948,
+      "id": "20",
+      "status": "interim",
+      "text": "阿波罗团队完成了第一次测试，而且阿波罗"
+    },
+    {
+      "t": 1796210761957,
+      "id": "20",
+      "status": "interim",
+      "text": "阿波罗团队完成了第一次测试，阿波罗现在已经准备好进行下一步"
+    },
+    {
+      "t": 1796210762006,
+      "id": "20",
+      "status": "finalizing",
+      "text": "阿波罗团队完成了第一次测试，阿波罗现在已经准备好进行下一步"
+    },
+    {
+      "t": 1796210763392,
+      "id": "20",
+      "status": "final",
+      "text": "阿波罗团队已经完成了第一项测试，阿波罗现在已准备好进入下一阶段。"
+    },
+    {
+      "t": 1796210764330,
+      "id": "21",
+      "status": "interim",
+      "text": ""
+    },
+    {
+      "t": 1796210767030,
+      "id": "21",
+      "status": "interim",
+      "text": "我们"
+    },
+    {
+      "t": 1796210767955,
+      "id": "21",
+      "status": "finalizing",
+      "text": "我们"
+    },
+    {
+      "t": 1796210768988,
+      "id": "21",
+      "status": "final",
+      "text": "我们昨天把所有的服务都部署到了 Kubernetes 上。"
+    },
+    {
+      "t": 1796210770262,
+      "id": "22",
+      "status": "interim",
+      "text": ""
+    }
+  ]
+}

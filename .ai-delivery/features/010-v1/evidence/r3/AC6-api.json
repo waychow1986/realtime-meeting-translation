@@ -1,0 +1,19 @@
+{
+  "status": 200,
+  "body": {
+    "terms": [
+      {
+        "id": "35fe04cb-2015-4bd5-9a6d-c6ff7a241802",
+        "source": "GLV-Nimbus",
+        "target": "云雀二号"
+      },
+      {
+        "id": "62509291-303b-492b-80c0-83c9032bb8ac",
+        "source": "GLV-FromFirefox",
+        "target": "火狐新增"
+      }
+    ],
+    "maxTerms": 500,
+    "maxChars": 100
+  }
+}

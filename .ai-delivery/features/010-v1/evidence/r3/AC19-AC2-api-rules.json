@@ -1,0 +1,209 @@
+{
+  "before": {
+    "status": 200,
+    "body": {
+      "terms": [
+        {
+          "id": "6ed40308-4bac-4d43-8854-5c82ede287fd",
+          "source": "Zephyr",
+          "target": "和风"
+        },
+        {
+          "id": "d1548e5c-b651-4a19-a010-2e3da83f8a3b",
+          "source": "Apollo",
+          "target": "日神号"
+        },
+        {
+          "id": "6c0bcd95-9a2f-4a81-8ade-c5964d4095a9",
+          "source": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "target": "长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长"
+        }
+      ],
+      "maxTerms": 500,
+      "maxChars": 100
+    }
+  },
+  "empty": {
+    "status": 400,
+    "body": {
+      "error": "invalid_term",
+      "problems": [
+        {
+          "field": "source",
+          "reason": "empty"
+        }
+      ]
+    }
+  },
+  "blank": {
+    "status": 400,
+    "body": {
+      "error": "invalid_term",
+      "problems": [
+        {
+          "field": "source",
+          "reason": "empty"
+        },
+        {
+          "field": "target",
+          "reason": "empty"
+        }
+      ]
+    }
+  },
+  "tooLong": {
+    "status": 400,
+    "body": {
+      "error": "invalid_term",
+      "problems": [
+        {
+          "field": "source",
+          "reason": "too_long",
+          "length": 101
+        },
+        {
+          "field": "target",
+          "reason": "too_long",
+          "length": 101
+        }
+      ]
+    }
+  },
+  "dupCase": {
+    "status": 409,
+    "body": {
+      "error": "duplicate_source",
+      "conflictId": "6ed40308-4bac-4d43-8854-5c82ede287fd",
+      "terms": [
+        {
+          "id": "6ed40308-4bac-4d43-8854-5c82ede287fd",
+          "source": "Zephyr",
+          "target": "和风"
+        },
+        {
+          "id": "d1548e5c-b651-4a19-a010-2e3da83f8a3b",
+          "source": "Apollo",
+          "target": "日神号"
+        },
+        {
+          "id": "6c0bcd95-9a2f-4a81-8ade-c5964d4095a9",
+          "source": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "target": "长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长"
+        }
+      ]
+    }
+  },
+  "ok100": {
+    "status": 201,
+    "body": {
+      "term": {
+        "id": "21328ed4-3e20-4bd9-bd5e-ebfc122c021d",
+        "source": "GLV-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "target": "甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲"
+      },
+      "terms": [
+        {
+          "id": "6ed40308-4bac-4d43-8854-5c82ede287fd",
+          "source": "Zephyr",
+          "target": "和风"
+        },
+        {
+          "id": "d1548e5c-b651-4a19-a010-2e3da83f8a3b",
+          "source": "Apollo",
+          "target": "日神号"
+        },
+        {
+          "id": "6c0bcd95-9a2f-4a81-8ade-c5964d4095a9",
+          "source": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "target": "长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长"
+        },
+        {
+          "id": "21328ed4-3e20-4bd9-bd5e-ebfc122c021d",
+          "source": "GLV-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "target": "甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲"
+        }
+      ]
+    }
+  },
+  "trim": {
+    "status": 201,
+    "body": {
+      "term": {
+        "id": "717724cf-f42a-406b-9aaa-0d67641b92fd",
+        "source": "GLV Trim  Mid",
+        "target": "修剪"
+      },
+      "terms": [
+        {
+          "id": "6ed40308-4bac-4d43-8854-5c82ede287fd",
+          "source": "Zephyr",
+          "target": "和风"
+        },
+        {
+          "id": "d1548e5c-b651-4a19-a010-2e3da83f8a3b",
+          "source": "Apollo",
+          "target": "日神号"
+        },
+        {
+          "id": "6c0bcd95-9a2f-4a81-8ade-c5964d4095a9",
+          "source": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "target": "长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长"
+        },
+        {
+          "id": "21328ed4-3e20-4bd9-bd5e-ebfc122c021d",
+          "source": "GLV-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "target": "甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲"
+        },
+        {
+          "id": "717724cf-f42a-406b-9aaa-0d67641b92fd",
+          "source": "GLV Trim  Mid",
+          "target": "修剪"
+        }
+      ]
+    }
+  },
+  "extraField": {
+    "status": 400,
+    "body": {
+      "error": "invalid_request"
+    }
+  },
+  "noOrigin": {
+    "status": 403,
+    "body": "{\"error\":\"forbidden_origin\"}"
+  },
+  "after": {
+    "status": 200,
+    "body": {
+      "terms": [
+        {
+          "id": "6ed40308-4bac-4d43-8854-5c82ede287fd",
+          "source": "Zephyr",
+          "target": "和风"
+        },
+        {
+          "id": "d1548e5c-b651-4a19-a010-2e3da83f8a3b",
+          "source": "Apollo",
+          "target": "日神号"
+        },
+        {
+          "id": "6c0bcd95-9a2f-4a81-8ade-c5964d4095a9",
+          "source": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "target": "长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长"
+        },
+        {
+          "id": "21328ed4-3e20-4bd9-bd5e-ebfc122c021d",
+          "source": "GLV-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "target": "甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲"
+        },
+        {
+          "id": "717724cf-f42a-406b-9aaa-0d67641b92fd",
+          "source": "GLV Trim  Mid",
+          "target": "修剪"
+        }
+      ],
+      "maxTerms": 500,
+      "maxChars": 100
+    }
+  }
+}

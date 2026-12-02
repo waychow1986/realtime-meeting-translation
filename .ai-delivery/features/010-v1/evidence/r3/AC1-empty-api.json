@@ -1,0 +1,8 @@
+{
+  "status": 200,
+  "body": {
+    "terms": [],
+    "maxTerms": 500,
+    "maxChars": 100
+  }
+}

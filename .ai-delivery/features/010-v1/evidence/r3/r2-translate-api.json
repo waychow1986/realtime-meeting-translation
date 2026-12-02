@@ -1,0 +1,155 @@
+[
+  {
+    "lang": "ja-JP",
+    "input": "Apolloのチームは来週リリースします。",
+    "expectContains": "日神号",
+    "output": "日神号团队将于下周发布。",
+    "status": 200,
+    "contains": true,
+    "ok": true
+  },
+  {
+    "lang": "ja-JP",
+    "input": "Apolloのチームは、来週、新しいバージョンをリリースします。",
+    "expectContains": "日神号",
+    "output": "日神号团队将于下周发布新版本。",
+    "status": 200,
+    "contains": true,
+    "ok": true
+  },
+  {
+    "lang": "ja-JP",
+    "input": "来週はApolloをリリースします。",
+    "expectContains": "日神号",
+    "output": "我们下周将发布日神号。",
+    "status": 200,
+    "contains": true,
+    "ok": true
+  },
+  {
+    "lang": "ja-JP",
+    "input": "新しいApollo計画です。",
+    "expectContains": "日神号",
+    "output": "这是新的日神号计划。",
+    "status": 200,
+    "contains": true,
+    "ok": true
+  },
+  {
+    "lang": "ja-JP",
+    "input": "apolloの報告書を金曜日までに送ってください。",
+    "expectContains": "日神号",
+    "output": "请在星期五之前把日神号的报告书发给我。",
+    "status": 200,
+    "contains": true,
+    "ok": true
+  },
+  {
+    "lang": "ja-JP",
+    "input": "Apolloのチームは、Apolloの新しいバージョンを来週出します。",
+    "expectContains": "日神号",
+    "output": "日神号团队将在下周发布日神号的新版本。",
+    "status": 200,
+    "contains": true,
+    "ok": true
+  },
+  {
+    "lang": "ko-KR",
+    "input": "Apollo는 다음 주에 출시됩니다.",
+    "expectContains": "日神号",
+    "output": "日神号将于下周发布。",
+    "status": 200,
+    "contains": true,
+    "ok": true
+  },
+  {
+    "lang": "ko-KR",
+    "input": "Apollo의 팀은 새 버전을 출시합니다.",
+    "expectContains": "日神号",
+    "output": "日神号团队将发布新版本。",
+    "status": 200,
+    "contains": true,
+    "ok": true
+  },
+  {
+    "lang": "ko-KR",
+    "input": "다음 주에Apollo를 출시합니다.",
+    "expectContains": "日神号",
+    "output": "我们下周将发布日神号。",
+    "status": 200,
+    "contains": true,
+    "ok": true
+  },
+  {
+    "lang": "ja-JP",
+    "input": "Apollo のチームは来週リリースします。",
+    "expectContains": "日神号",
+    "output": "日神号团队将在下周发布。",
+    "status": 200,
+    "contains": true,
+    "ok": true
+  },
+  {
+    "lang": "ko-KR",
+    "input": "Apollo 팀은 다음 주에 출시합니다.",
+    "expectContains": "日神号",
+    "output": "日神号团队将于下周发布。",
+    "status": 200,
+    "contains": true,
+    "ok": true
+  },
+  {
+    "lang": "en-US",
+    "input": "The Apollo team finished the first test, and Apollo is now ready.",
+    "expectContains": "日神号",
+    "output": "日神号团队完成了第一次测试，日神号现在已经准备就绪。",
+    "status": 200,
+    "contains": true,
+    "ok": true
+  },
+  {
+    "lang": "es-ES",
+    "input": "El equipo de Apollo lanzará la versión la próxima semana.",
+    "expectContains": "日神号",
+    "output": "日神号团队将在下周发布该版本。",
+    "status": 200,
+    "contains": true,
+    "ok": true
+  },
+  {
+    "lang": "ja-JP",
+    "input": "Helixaのプロトタイプをテストしました。",
+    "expectContains": "不含 盘龙",
+    "output": "我测试了Helixa的原型。",
+    "status": 200,
+    "contains": false,
+    "ok": true
+  },
+  {
+    "lang": "ja-JP",
+    "input": "Helixのダッシュボードは準備できました。",
+    "expectContains": "盘龙",
+    "output": "盘龙的仪表盘已经准备好了。",
+    "status": 200,
+    "contains": true,
+    "ok": true
+  },
+  {
+    "lang": "en-US",
+    "input": "We also tested the Helixa prototype from our partner.",
+    "expectContains": "不含 盘龙",
+    "output": "我们还测试了合作伙伴提供的 Helixa 原型。",
+    "status": 200,
+    "contains": false,
+    "ok": true
+  },
+  {
+    "lang": "ja-JP",
+    "input": "Apollo2のチームは来週リリースします。",
+    "expectContains": "不含 日神号",
+    "output": "Apollo2团队将于下周发布。",
+    "status": 200,
+    "contains": false,
+    "ok": true
+  }
+]
