@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>原型 · 导出的字幕文件</title>
+    <link rel="stylesheet" href="proto.css" />
+    <script src="data.js"></script>
+    <script src="shared.js"></script>
+  </head>
+  <body class="sample-page">
+    <a class="back" href="index.html">← 返回主页面</a>
+    <h1>导出的字幕文件（现有格式，本次不改）</h1>
+    <p class="desc">点“导出字幕”下载的文本文件内容如下。文件只包含定稿字幕，与主页面字幕区的定稿字幕条数、顺序和文字一致，6 句都在（AC7）；按现有规则不包含临时字幕、被中断字幕和“（此句未能翻译成中文）”提示。</p>
+    <p class="desc" id="src-note"></p>
+    <div class="file-frame">
+      <div class="fname" id="fname"></div>
+      <pre id="content"></pre>
+    </div>
+    <script>
+      const { items, fromMain } = window.protoCaptions();
+      document.getElementById('src-note').textContent = fromMain
+        ? '数据来自你刚才在主页面原型中的操作（时间为原型模拟时间）。'
+        : '主页面原型还没有字幕，这里显示修复后 6 句全部定稿的示例。';
+      document.getElementById('fname').textContent = '字幕-20261202-140130.txt';
+      const lines = items.filter((c) => c.status === 'final').map((c) => `${c.time} ${c.text}`);
+      document.getElementById('content').textContent = `导出日期：2026-12-02\n\n${lines.join('\n')}\n`;
+    </script>
+  </body>
+</html>
