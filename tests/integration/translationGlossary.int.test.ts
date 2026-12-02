@@ -119,6 +119,22 @@ describe('translation follows the glossary with the real model', () => {
     expect(observed.at(-1)?.glossary).toEqual([]);
   });
 
+  it('applies Latin terms written directly against Japanese or Korean text (FR-025, verify feedback AC4)', async () => {
+    const cases: Array<[string, string]> = [
+      ['Apolloのチームは、来週、新しいバージョンをリリースします。', 'ja-JP'],
+      ['新しいバージョンはApolloを使います。', 'ja-JP'],
+      ['Apollo는 다음 주에 출시됩니다.', 'ko-KR'],
+    ];
+    const misses: string[] = [];
+    for (const [text, lang] of cases) {
+      const out = await translate(text, lang);
+      expect(HAN.test(out)).toBe(true);
+      expect(observed.at(-1)?.glossary?.map((g) => g.target)).toContain('日神号');
+      if (!out.includes('日神号')) misses.push(`${lang}: ${cases.findIndex((c) => c[0] === text) + 1}`);
+    }
+    expect(misses).toEqual([]);
+  });
+
   it('keeps an English target and still yields Chinese (AC16)', async () => {
     const out = await translate('Kubernetes makes our deployments much simpler.', 'en-US');
     expect(out).toContain('Kubernetes');

@@ -20,6 +20,14 @@ function needsBoundary(ch: string | undefined): boolean {
   return ch !== undefined && WORD_CHAR.test(ch) && !UNSPACED.test(ch);
 }
 
+/**
+ * Whether a neighbouring character continues the same word. Han, kana and Hangul are written directly against
+ * Latin words ("Apolloの", "Apollo는", "发布Apollo"), so they end a Latin word instead of extending it (FR-025).
+ */
+function continuesWord(ch: string | undefined): boolean {
+  return ch !== undefined && BOUNDARY_CHAR.test(ch) && !UNSPACED.test(ch);
+}
+
 interface TrieNode {
   next: Map<string, TrieNode>;
   /** Index into the entry list when a source ends here. */
@@ -40,7 +48,8 @@ function fold(text: string): string[] {
 /**
  * Leftmost-longest scan over a code point trie (TD-1007): at each position the longest source that also satisfies
  * its word boundaries wins (A-5). Sources whose first/last character is a letter or digit of a space-separated script
- * only match as whole words (FR-021); Han, kana and Hangul edges match inside continuous text (A-7).
+ * only match as whole words (FR-021), where Han, kana and Hangul neighbours count as word ends (FR-025); Han, kana and
+ * Hangul edges match inside continuous text (A-7).
  * A trie is used instead of one large regular expression because V8 needs ~0.5 s to compile a 500-way
  * alternation with per-term lookarounds; this scan is linear in text length × longest source.
  */
@@ -77,7 +86,7 @@ export function compileMatcher(terms: readonly GlossaryTerm[]): GlossaryMatcher 
       const seen = new Set<number>();
       let i = 0;
       while (i < folded.length) {
-        const prevIsWord = i > 0 && BOUNDARY_CHAR.test(raw[i - 1] ?? '');
+        const prevIsWord = i > 0 && continuesWord(raw[i - 1]);
         let node: TrieNode | undefined = root;
         let best: { entry: number; end: number } | undefined;
         for (let j = i; j < folded.length && node; j += 1) {
@@ -86,7 +95,7 @@ export function compileMatcher(terms: readonly GlossaryTerm[]): GlossaryMatcher 
           const entry = entries[node.entry];
           if (!entry) continue;
           if (entry.leadBoundary && prevIsWord) continue;
-          if (entry.tailBoundary && j + 1 < raw.length && BOUNDARY_CHAR.test(raw[j + 1] ?? '')) continue;
+          if (entry.tailBoundary && continuesWord(raw[j + 1])) continue;
           best = { entry: node.entry, end: j + 1 };
         }
         if (!best) {

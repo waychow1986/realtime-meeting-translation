@@ -431,6 +431,7 @@ export interface MatchedTerm { source: string; target: string }
 | GL-06 | 别人删除：A 正在修改某条时，B（另一个上下文）删除它；A 点保存 → 提示“这条术语已被别人删除，你的修改没有保存……”，列表已不含该条；A 删除一条已被 B 删除的条目 → 对应提示；A、B 先后修改同一条，以后保存的为准 | AC17、FR-013 |
 | GL-07 | 放弃确认：编辑中点关闭 → 出现“放弃未保存的修改？”，“继续编辑”后内容仍在；再关闭选“放弃并关闭” → 面板关闭，术语表无变化；未改动时直接关闭不询问；Esc 与关闭按钮行为相同 | AC18、FR-014、LF-010 |
 | GL-08 | 公开翻译接口：对测试环境 `POST /api/translations` 发送固定文字，覆盖 Apollo（含两次出现、小写）、Helixa、Kubernetes、删除后、中文句 | AC4、AC8、AC15、AC16、FR-021、FR-025 |
+| GL-08b | 公开翻译接口：拉丁字母原文紧接日文 / 韩文字符（“Apolloの”“はApolloを”“Apollo는”）时按术语表翻（核验反馈修复时补充） | AC4、FR-025 |
 | GL-09 | 正在听时修改（主路径）：术语 `Apollo → 日神号`；点“开始”（`glossary` 素材），`speech.context` 的短语列表含 `Apollo`；前两句定稿含“日神号”；在同一页面打开面板把译法改为“日神计划”并保存（提示含“识别提示词从下次……”），不停止；保存之后才出现的句子定稿含“日神计划”，保存前已显示的定稿仍为“日神号”；字幕小窗中同一句文字与主页面相同；停止后导出文件中各行文字与主页面定稿相同；再次“开始”时短语列表为当时的全部原文 | AC4、AC5、AC9、AC11、FR-022～FR-024、FR-026、FR-031 |
 | GL-10 | 别人修改、我正在听：上下文 B 正在听（`glossary` 素材）；上下文 A 把 Apollo 的译法改掉；B 不刷新、不重开，之后的新定稿用新译法；之后 A 删除 Apollo，B 之后的定稿不再出现该译法 | AC7、AC8、FR-023 |
 | GL-11 | 布局：1366×768 与 1920×1080 顶栏 1 行、480 宽最多 2 行（含“术语表”按钮）；1366 宽打开面板时面板在右侧、字幕区仍可见且两者不重叠超过面板宽度；480 宽面板完整在视口内、无横向滚动。（实现时调整：“按术语翻译的字幕没有标记”（LF-011）的断言放在 GL-09，那里有按术语翻译的真实字幕。） | FR-015、LF-001、LF-002、LF-011 |
@@ -444,7 +445,7 @@ export interface MatchedTerm { source: string; target: string }
 | AC1 | glossaryModel | GL-01、GL-02 | — |
 | AC2 | glossaryRules、glossaryService、app | GL-02、GL-03 | — |
 | AC3 | glossaryService | GL-02 | — |
-| AC4 | glossaryMatcher、translator、translationGlossary | GL-08、GL-09 | — |
+| AC4 | glossaryMatcher、translator、translationGlossary | GL-08、GL-08b、GL-09 | — |
 | AC5 | glossaryStore（跨实例立即可见） | GL-09 | — |
 | AC6 | glossaryStore（新实例读到同样内容） | GL-05 | “服务重启后”：测试环境中无法从公开入口重启服务，由集成测试证明（新的存储实例读取同一文档），核验时可作为 `test-gap` |
 | AC7 | glossaryStore | GL-10 | — |

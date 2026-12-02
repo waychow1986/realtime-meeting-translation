@@ -66,6 +66,26 @@ describe('compileMatcher (TD-1007, FR-021, A-5, A-7)', () => {
     expect(m.match('아폴로는 오늘 출시됩니다')).toEqual([{ source: '아폴로', target: '日神号' }]);
   });
 
+  it('matches Latin sources directly attached to Han, kana or Hangul text (FR-025, verify feedback)', () => {
+    const m = compileMatcher([term('Apollo', '日神号'), term('Project Zephyr', '和风计划')]);
+    const hit = [{ source: 'Apollo', target: '日神号' }];
+    for (const text of [
+      'Apolloのチームは、来週、新しいバージョンをリリースします。',
+      '新しいバージョンはApolloを使います。',
+      'apolloチーム',
+      'Apollo는 오늘 출시됩니다',
+      '우리는Apollo를 씁니다',
+      '我们用Apollo发布',
+    ]) {
+      expect(m.match(text)).toEqual(hit);
+    }
+    expect(m.match('来週Project Zephyrが始まります')).toEqual([{ source: 'Project Zephyr', target: '和风计划' }]);
+    // still whole words with respect to Latin letters and digits next to the CJK text
+    expect(m.match('Apolloxの話')).toEqual([]);
+    expect(m.match('のxApollo')).toEqual([]);
+    expect(m.match('Apollo2のチーム')).toEqual([]);
+  });
+
   it('matches multi-word sources with the same spacing', () => {
     const m = compileMatcher([term('Project Zephyr', '和风计划')]);
     expect(m.match('project zephyr starts')).toEqual([{ source: 'Project Zephyr', target: '和风计划' }]);

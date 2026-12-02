@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "修复核验 AC4/FR-025：根因是 matcher.ts 整词判断把相邻的日文假名、汉字、韩文字母当作同一词的一部分，导致“Apolloの”“はApolloを”“Apollo는”不命中；改为这些文字视为词边界（拉丁字母/数字相邻仍不匹配）。新增单元、集成（真实模型）、端到端 GL-08b 各 1 个复现用例，修改前均失败、修改后均通过。运行结果：lint/typecheck/build 通过（约 7 秒）；npm test 403/403 通过（约 6 秒）；npm run test:integration 33/33 通过（约 125 秒）；glossary.translate.spec.ts 本地模式 5/5 通过（约 66 秒）。未运行：其余既有端到端用例与冒烟集（由平台在准备测试环境时运行），未在测试环境验证。",
+  "asks": [],
+  "outputs": [
+    "src/server/glossary/matcher.ts",
+    "tests/unit/glossaryMatcher.test.ts",
+    "tests/integration/translationGlossary.int.test.ts",
+    "tests/e2e/glossary.translate.spec.ts",
+    ".ai-delivery/features/010-v1/plan.md",
+    ".ai-delivery/features/010-v1/reports/implementation.md"
+  ]
+}

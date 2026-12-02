@@ -77,6 +77,21 @@ test('GL-08 the public translation API follows the glossary (AC4, AC8, AC15, AC1
   expect(await translate(base, 'The Apollo release is scheduled for next Monday.')).not.toContain('日神号');
 });
 
+test('GL-08b Latin terms written directly against Japanese or Korean text follow the glossary (AC4, FR-025)', async ({ server }) => {
+  test.setTimeout(180_000);
+  await api.create('Apollo', '日神号');
+  const base = server.baseURL;
+  for (const [text, lang] of [
+    ['Apolloのチームは、来週、新しいバージョンをリリースします。', 'ja-JP'],
+    ['新しいバージョンはApolloを使います。', 'ja-JP'],
+    ['Apollo는 다음 주에 출시됩니다.', 'ko-KR'],
+  ] as const) {
+    const out = await translate(base, text, lang);
+    expect(HAN.test(out)).toBe(true);
+    expect(out, `${lang} sentence`).toContain('日神号');
+  }
+});
+
 /** Caption entries (in order) with the time they first appeared and their final text, if any. */
 function entriesOf(timeline: CaptionEvent[]) {
   return captionEntries(timeline).map((events) => {

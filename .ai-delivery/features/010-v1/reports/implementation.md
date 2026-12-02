@@ -13,6 +13,7 @@
   - 步骤 6 界面：`index.html`、`messages.ts`、`glossaryModel.ts`、`glossaryPanel.ts`、`styles.css`、`main.ts`；`topbar.spec.ts` 纳入新按钮。
   - 步骤 7 端到端：`glossary.panel.spec.ts`、`glossary.sync.spec.ts`、`glossary.translate.spec.ts`、`glossaryHelpers.ts`、`fixtures.ts`（远程模式）、`globalSetup.ts`、`playwright.functional.config.ts`、`npm run test:functional`、测试素材 `glossary` / `glossary-short`。
   - 步骤 8 收尾：README、本报告、观感检查点截图。
+- 核验反馈修复（第 2 次 implement，2026-12-02）：已完成。AC4 / FR-025——拉丁字母原文紧接日文或韩文字符（“Apolloの”“はApolloを”“Apollo는”）时不按术语表翻。详见文末“核验反馈修复：拉丁原文紧接日文 / 韩文”。
 - 正在做：无。
 - 剩余：无（测试环境部署、核验由后续步骤进行）。
 - 关键决定：见下文“与计划的差异”“实现中自定的事项”。
@@ -98,3 +99,22 @@
 ## 冒烟用例更新
 
 无。本次没有有意改动老功能；冒烟用例 SMK-001～SMK-004 用 `getByRole('status').first()` 读取运行状态，新增的提示条（同为 `status` 角色）在页面结构中位于其后且默认隐藏，不影响这些用例。
+
+## 核验反馈修复：拉丁原文紧接日文 / 韩文（2026-12-02）
+
+- 症状（核验 AC4）：日语识别结果“Apolloのチームは、…”的定稿字幕未用“日神号”；“はApolloを”“Apollo는”同样不生效，中间有空格时才生效。
+- 根因：`src/server/glossary/matcher.ts` 的整词判断把相邻的任何字母（`\p{L}`）都当作同一个词的一部分，日文假名、汉字和韩文字母也算在内，于是“Apolloの”被当成“单词中的一部分”而不命中，模型收不到术语对。
+- 修改：相邻字符属于汉字、假名、韩文（不以空格分词的文字）时视为词的边界；拉丁字母与数字相邻时仍不命中（“Helixa”“Apollo2のチーム”“のxApollo”照旧不匹配，FR-021 第 2 项不变）。中文发言照现状不套用术语表（TD-1008，在 `translator.ts` 中先行排除），不受此修改影响。
+- 复现测试与前后结果：
+  - 单元 `glossaryMatcher.test.ts` 新增 1 个用例：修改前失败（`expected [] to equal [{Apollo→日神号}]`），修改后通过。
+  - 集成 `translationGlossary.int.test.ts` 新增 1 个用例（真实翻译模型，日 2 句、韩 1 句）：修改前失败（`expected [] to include '日神号'`），修改后通过。
+  - 端到端 `glossary.translate.spec.ts` 新增 GL-08b（公开翻译接口，同上 3 句）：修改前失败，修改后通过。已在 `plan.md` §7.3 用例表补上 GL-08b（非实质，同一提交）。
+- 本次运行：`npm run lint`、`npm run typecheck`、`npm run build` 通过（约 7 秒）；`npm test` 27 个文件 403 个用例全部通过（约 6 秒）；`npm run test:integration` 9 个文件 33 个用例全部通过（约 125 秒）；`glossary.translate.spec.ts` 本地模式 5 个用例全部通过（约 66 秒）。其余既有端到端用例与冒烟集未运行（由平台在准备测试环境时运行）。
+
+### 实现中自定的事项（本次）
+
+无。（汉字、假名、韩文字符作为拉丁原文的词边界，是 FR-021 第 2 项“完整的词”与 FR-025 在这些语言下的直接含义，不是新增规则。）
+
+### 冒烟用例更新（本次）
+
+无。
