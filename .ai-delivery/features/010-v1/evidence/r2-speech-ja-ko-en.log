@@ -1,0 +1,34 @@
+[2026-12-02T08:51:19.017Z] screenshot r2-AC4-term-saved-1440.png
+[2026-12-02T08:51:19.057Z] glossary {"terms":[{"id":"68a2a3a7-f2d9-4d92-90a9-981758f4cc43","source":"Apollo","target":"日神号"}],"maxTerms":500,"maxChars":100}
+[2026-12-02T08:51:20.105Z] running
+[2026-12-02T08:52:05.150Z] screenshot r2-AC4-captions-1440-mid.png
+[2026-12-02T08:52:45.212Z] screenshot r2-AC4-captions-1440.png
+[2026-12-02T08:52:46.022Z] 390 hscroll {"scrollW":375,"clientW":375}
+[2026-12-02T08:52:46.061Z] screenshot r2-AC4-captions-390.png
+[2026-12-02T08:52:47.603Z] final req 1 ja-JP  "Apolloのチームは、来週、新しいバージョンをリリースします。"
+[2026-12-02T08:52:47.603Z] final req 2 ko-KR  "아폴론은 다음 주에 새 버전을 출시합니다."
+[2026-12-02T08:52:47.603Z] final req 3 en-US  "The Apollo team finished the first Test and Apollo is now ready for the next stage."
+[2026-12-02T08:52:47.603Z] final req 4 ja-JP  "金曜日までにアポロの報告書を送ってください。"
+[2026-12-02T08:52:47.603Z] final req 5 en-US  "Please send the Apollo report to me before Friday."
+[2026-12-02T08:52:47.603Z] final req 6 ja-JP  "Apolloのチームは、来週、新しいバージョンをリリースします。"
+[2026-12-02T08:52:47.603Z] final req 7 ko-KR  "아폴론은 다음 주에 새 버전을 출시합니다."
+[2026-12-02T08:52:47.603Z] final req 8 en-US  "The Apollo team finished the first Test and Apollo is now ready for the next stage."
+[2026-12-02T08:52:47.603Z] final req 9 ja-JP  "金曜日までにアポロの報告書を送ってください。"
+[2026-12-02T08:52:47.603Z] final req 10 en-US  "Please send the Apollo report to me before Friday."
+[2026-12-02T08:52:47.603Z] final req 11 ja-JP  "ポロのチームは来週、新しいバージョンをリリースします。"
+[2026-12-02T08:52:47.603Z] final req 12 ko-KR  "아폴론은 다음 주에 새 버전을 출시합니다."
+[2026-12-02T08:52:47.603Z] final 1 "日神号团队将于下周发布新版本。"
+[2026-12-02T08:52:47.603Z] final 2 "阿波隆将于下周发布新版本。"
+[2026-12-02T08:52:47.603Z] final 3 "日神号团队完成了第一次测试，日神号现在已准备好进入下一个阶段。"
+[2026-12-02T08:52:47.603Z] final 4 "请在星期五之前把阿波罗的报告书发给我。"
+[2026-12-02T08:52:47.603Z] final 5 "请在星期五之前把日神号报告发给我。"
+[2026-12-02T08:52:47.603Z] final 6 "日神号团队将在下周发布新版本。"
+[2026-12-02T08:52:47.603Z] final 7 "阿波隆将在下周发布新版本。"
+[2026-12-02T08:52:47.603Z] final 8 "日神号团队完成了第一次测试，日神号现在已经准备好进入下一阶段。"
+[2026-12-02T08:52:47.604Z] final 9 "请在星期五之前把阿波罗的报告书发给我。"
+[2026-12-02T08:52:47.604Z] final 10 "请在星期五之前把日神号报告发给我。"
+[2026-12-02T08:52:47.604Z] final 11 "波罗团队将在下周发布新版本。"
+[2026-12-02T08:52:47.604Z] final 12 "阿波隆将在下周发布新版本。"
+[2026-12-02T08:52:47.605Z] state stopped pageerrors []
+[2026-12-02T08:52:47.605Z] saved r2-speech-ja-ko-en-data.json
+[2026-12-02T08:52:47.674Z] cleaned {"terms":[],"maxTerms":500,"maxChars":100}

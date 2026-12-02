@@ -1,0 +1,23 @@
+[2026-12-02T08:50:29.712Z] add Apollo {"term":{"id":"d5addf52-5919-4028-b3c2-a818c0dfe02c","source":"Apollo","target":"日神号"},"terms":[{"id":"d5addf52-5919-4028-b3c2-a818c0dfe02c","source":"Apollo","target":"日神号"}]}
+[2026-12-02T08:50:29.727Z] add Helix {"term":{"id":"c8e180c9-b09f-4fa2-8650-bcd2df803a1e","source":"Helix","target":"盘龙"},"terms":[{"id":"d5addf52-5919-4028-b3c2-a818c0dfe02c","source":"Apollo","target":"日神号"},{"id":"c8e180c9-b09f-4fa2-8650-bcd2df803a1e","source":"Helix","target":"盘龙"}]}
+[2026-12-02T08:50:29.734Z] glossary {"terms":[{"id":"d5addf52-5919-4028-b3c2-a818c0dfe02c","source":"Apollo","target":"日神号"},{"id":"c8e180c9-b09f-4fa2-8650-bcd2df803a1e","source":"Helix","target":"盘龙"}],"maxTerms":500,"maxChars":100}
+[2026-12-02T08:50:30.923Z] ja-JP "Apolloのチームは来週リリースします。" => "日神号团队将在下周发布。" OK
+[2026-12-02T08:50:31.987Z] ja-JP "Apolloのチームは、来週、新しいバージョンをリリースします。" => "日神号团队将于下周发布新版本。" OK
+[2026-12-02T08:50:33.561Z] ja-JP "来週はApolloをリリースします。" => "下周我们将发布日神号。" OK
+[2026-12-02T08:50:35.215Z] ja-JP "新しいApollo計画です。" => "这是新的日神号计划。" OK
+[2026-12-02T08:50:36.903Z] ja-JP "apolloの報告書を金曜日までに送ってください。" => "请在星期五之前把日神号的报告书发给我。" OK
+[2026-12-02T08:50:38.583Z] ja-JP "Apolloのチームは、Apolloの新しいバージョンを来週出します。" => "日神号团队将于下周发布日神号的新版本。" OK
+[2026-12-02T08:50:39.625Z] ko-KR "Apollo는 다음 주에 출시됩니다." => "日神号将于下周发布。" OK
+[2026-12-02T08:50:41.247Z] ko-KR "Apollo의 팀은 새 버전을 출시합니다." => "日神号团队正在发布新版本。" OK
+[2026-12-02T08:50:42.941Z] ko-KR "다음 주에Apollo를 출시합니다." => "我们下周将推出日神号。" OK
+[2026-12-02T08:50:44.105Z] ja-JP "Apollo のチームは来週リリースします。" => "日神号团队将在下周发布。" OK
+[2026-12-02T08:50:45.832Z] ko-KR "Apollo 팀은 다음 주에 출시합니다." => "日神号团队将在下周发布。" OK
+[2026-12-02T08:50:47.628Z] en-US "The Apollo team finished the first test, and Apollo is now ready." => "日神号团队完成了第一次测试，日神号现在已经准备就绪。" OK
+[2026-12-02T08:50:48.765Z] es-ES "El equipo de Apollo lanzará la versión la próxima semana." => "日神号团队将在下周发布这个版本。" OK
+[2026-12-02T08:50:50.406Z] ja-JP "Helixaのプロトタイプをテストしました。" => "我测试了Helixa的原型。" OK
+[2026-12-02T08:50:51.409Z] ja-JP "Helixのダッシュボードは準備できました。" => "盘龙的仪表板已经准备好了。" OK
+[2026-12-02T08:50:52.555Z] en-US "We also tested the Helixa prototype from our partner." => "我们也测试了来自合作伙伴的Helixa原型。" OK
+[2026-12-02T08:50:54.282Z] ja-JP "Apollo2のチームは来週リリースします。" => "Apollo2团队将在下周发布。" OK
+[2026-12-02T08:50:54.283Z] saved r2-translate-api.json
+[2026-12-02T08:50:54.283Z] summary 17/17 ok
+[2026-12-02T08:50:54.324Z] cleaned {"terms":[],"maxTerms":500,"maxChars":100}
