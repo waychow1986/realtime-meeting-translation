@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "spec",
+  "result": "done",
+  "summary": "写出团队术语表产品规格：术语表查看与编辑、按术语表翻译与即时生效、服务端长期保存、识别提示词、日志与权限要求，覆盖意图 AC1–AC12 并按原型第 2 轮已定规则 R1–R7 补充 AC13–AC19 与观感检查点 LF-001–LF-011，无需决定的新问题。",
+  "asks": [],
+  "outputs": [".ai-delivery/features/010-v1/spec.md"]
+}
