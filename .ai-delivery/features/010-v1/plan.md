@@ -400,7 +400,7 @@ export interface MatchedTerm { source: string; target: string }
 
 ### 6.6 端到端用例怎么运行
 
-- 对着测试环境：`functionalTests` 命令（§5.3）；被测地址取 `AIDH_SERVICE_WEB_URL`，覆盖 `tests/e2e` 下全部用例（验收退回意见调整）。远程模式下读服务日志的断言（GL-12）跳过；既有用例中读服务日志的断言不跳过，处理办法见实现报告。
+- 对着测试环境：`functionalTests` 命令（§5.3）；被测地址取 `AIDH_SERVICE_WEB_URL`，覆盖 `tests/e2e` 下全部用例（验收退回意见调整）。远程模式下读服务日志的断言（GL-12）跳过；既有用例中读服务日志的断言（captions.spec IQA-009、system.spec IQA-104/105/114/116）按人的决定拆为单独用例，只在本地模式运行、远程模式跳过；isolation.spec IQA-011 按已上线的“导出字幕”更新；ui.spec IQA-119 为既有缺陷（cb184c1 上同样失败），远程模式标为已知失败并跳过（均为人的决定，见实现报告）。
 - 本地（编码自测）：`npm run test:e2e`（全量），或 `npm run build && xvfb-run -a --server-args="-screen 0 1920x1080x24" npx playwright test tests/e2e/glossary` 只跑本次用例。
 
 ## 7. 怎么证明做对

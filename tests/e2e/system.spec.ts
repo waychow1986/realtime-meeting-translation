@@ -83,10 +83,7 @@ test.describe('系统声音：主流程', () => {
   // The fake microphone plays the interference set the whole time: it must never reach the captions (AC-03).
   test.use({ audioSet: 'interference' });
 
-  test('IQA-102/117/104/105/114/112/115/116 共享播放中的标签页：只翻译该标签页的声音，原声照常播放，不使用画面', async ({
-    harness,
-    server,
-  }) => {
+  test('IQA-102/117/112/115 共享播放中的标签页：只翻译该标签页的声音，原声照常播放，不使用画面', async ({ harness }) => {
     test.setTimeout(240_000);
     const { page, context, frames } = harness;
     const audio = await ensureSpeechAudio('multi');
@@ -181,6 +178,40 @@ test.describe('系统声音：主流程', () => {
     expect(harness.browser.contexts()).toHaveLength(1);
     expect(downloads).toEqual([]);
 
+    // IQA-115: no credential reaches the browser in system mode either.
+    scanner.scan('dom', await page.content());
+    for (const frame of frames) {
+      scanner.scan(`ws-${frame.direction}`, typeof frame.payload === 'string' ? frame.payload : frame.payload.subarray(0, 4096));
+    }
+    expect(scanner.hits.map((hit) => `${hit.rule} @ ${hit.location}`)).toEqual([]);
+  });
+
+  /**
+   * IQA-104/105/114/116 read the service log, which only the local mode (`npm run test:e2e`, server started by the
+   * fixture) can reach; split out of the case above so its other assertions still run against the test environment
+   * (same as GL-12).
+   */
+  test('IQA-104/105/114/116 系统声音的翻译按输入来源与自动识别的语言记录，服务端日志无发言与字幕', async ({
+    harness,
+    server,
+  }) => {
+    test.skip(server.remote, 'remote mode (test environment): the deployed service log is not available to the test runner');
+    test.setTimeout(240_000);
+    const { page } = harness;
+    const audio = await ensureSpeechAudio('multi');
+    await page.goto('/');
+    const player = await harness.openPlayer('multi', LEAD_IN_MS);
+    const playingAt = await playMaterial(player);
+    const materialZero = playingAt + LEAD_IN_MS;
+    await selectSource(page, '系统声音');
+    await startButton(page).click();
+    await expect(statusText(page)).toHaveText(RUNNING, { timeout: 15_000 });
+    await waitForFinalCaptions(page, 3, 120_000);
+    const untilEnd = materialZero + audio.durationMs - 500 - Date.now();
+    if (untilEnd > 0) await page.waitForTimeout(untilEnd);
+    await stopButton(page).click();
+    await expect(statusText(page)).toHaveText(NOT_RUNNING, { timeout: 3_000 });
+
     // IQA-104/105/114: language detected automatically, translation logged with the input source.
     // Only this test's log lines: earlier tests of the same worker play Korean/Japanese material via system audio.
     const completed = logLines(await server.readTestLog()).filter(
@@ -191,13 +222,6 @@ test.describe('系统声音：主流程', () => {
       expect(line.sourceLanguage).toBe('en-US');
       expect(line.reasoningTokens).toBe(0);
     }
-
-    // IQA-115: no credential reaches the browser in system mode either.
-    scanner.scan('dom', await page.content());
-    for (const frame of frames) {
-      scanner.scan(`ws-${frame.direction}`, typeof frame.payload === 'string' ? frame.payload : frame.payload.subarray(0, 4096));
-    }
-    expect(scanner.hits.map((hit) => `${hit.rule} @ ${hit.location}`)).toEqual([]);
 
     // IQA-116: the server log carries neither the spoken text nor the captions.
     const log = await server.readLog();

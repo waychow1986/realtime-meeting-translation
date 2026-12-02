@@ -43,7 +43,7 @@ async function assertNoLanguageControls(page: import('@playwright/test').Page): 
   for (const text of controlTexts) expect(text).not.toMatch(LANGUAGE_WORDS);
 }
 
-test('IQA-001/003/007/008/009 打开即用：自动识别英语并逐句显示中文字幕，浏览器无长期凭据，服务端日志无客户内容', async ({
+test('IQA-001/003/007/008 打开即用：自动识别英语并逐句显示中文字幕，浏览器无长期凭据', async ({
   harness,
   server,
 }) => {
@@ -134,6 +134,21 @@ test('IQA-001/003/007/008/009 打开即用：自动识别英语并逐句显示�
   }
   expect(scanner.scannedItems).toBeGreaterThan(10);
   expect(scanner.hits.map((hit) => `${hit.rule} @ ${hit.location}`)).toEqual([]);
+});
+
+/**
+ * IQA-009 reads the service log, which only the local mode (`npm run test:e2e`, server started by the fixture) can
+ * reach; split out of the case above so its other assertions still run against the test environment (same as GL-12).
+ */
+test('IQA-009 服务端日志无客户内容（发言、字幕与凭据）', async ({ harness, server }) => {
+  test.skip(server.remote, 'remote mode (test environment): the deployed service log is not available to the test runner');
+  const { page } = harness;
+  await page.goto('/');
+  await startButton(page).click();
+  await expect(statusText(page)).toHaveText(RUNNING, { timeout: 10_000 });
+  await waitForFinalCaptions(page, 3);
+  await stopButton(page).click();
+  await expect(statusText(page)).toHaveText(NOT_RUNNING, { timeout: 3_000 });
 
   // IQA-009: server logs contain neither the spoken text nor the captions nor credentials.
   const log = await server.readLog();
