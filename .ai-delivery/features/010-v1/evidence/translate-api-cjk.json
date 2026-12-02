@@ -1,0 +1,44 @@
+[
+  {
+    "lang": "ja-JP",
+    "input": "Apolloのチームは来週リリースします。",
+    "output": "Apollo团队将于下周发布。",
+    "hasTerm": false
+  },
+  {
+    "lang": "ja-JP",
+    "input": "Apollo のチームは来週リリースします。",
+    "output": "日神号团队将于下周发布。",
+    "hasTerm": true
+  },
+  {
+    "lang": "ja-JP",
+    "input": "来週はApolloをリリースします。",
+    "output": "下周将发布Apollo。",
+    "hasTerm": false
+  },
+  {
+    "lang": "ko-KR",
+    "input": "Apollo는 다음 주에 출시됩니다.",
+    "output": "Apollo 将在下周发布。",
+    "hasTerm": false
+  },
+  {
+    "lang": "ko-KR",
+    "input": "Apollo 팀은 다음 주에 출시합니다.",
+    "output": "日神号团队将在下周发布。",
+    "hasTerm": true
+  },
+  {
+    "lang": "es-ES",
+    "input": "El equipo de Apollo lanzará la versión la próxima semana.",
+    "output": "日神号团队将于下周发布该版本。",
+    "hasTerm": true
+  },
+  {
+    "lang": "en-US",
+    "input": "Apollo's budget was approved.",
+    "output": "日神号的预算已经批准了。",
+    "hasTerm": true
+  }
+]

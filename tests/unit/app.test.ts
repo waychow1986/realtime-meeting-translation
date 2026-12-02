@@ -9,6 +9,8 @@ import { createLogger } from '../../src/server/logger.js';
 import { UpstreamError } from '../../src/server/errors.js';
 import type { Translator, TranslateResult } from '../../src/server/translation/translator.js';
 import { MemoryLogSink } from '../support/memoryLogSink.js';
+import { MemoryStore } from '../support/memoryGlossaryStore.js';
+import { createGlossaryService } from '../../src/server/glossary/service.js';
 import type { AddressInfo } from 'node:net';
 import {
   abortTranslationRequest,
@@ -47,6 +49,11 @@ function config(overrides: Record<string, string> = {}) {
     AIDH_DEP_CHAT_MODEL_DEPLOYMENT: 'gpt-5.1',
     AIDH_DEP_CHAT_MODEL_AUTH_MODE: 'credential',
     AIDH_DEP_CHAT_MODEL_KEY: SECRET,
+    AIDH_DEP_GLOSSARY_STORE_ENDPOINT: 'glossary.blob.example:443',
+    AIDH_DEP_GLOSSARY_STORE_ACCOUNT: 'glossaryunit',
+    AIDH_DEP_GLOSSARY_STORE_CONTAINER: 'glossary',
+    AIDH_DEP_GLOSSARY_STORE_AUTH_MODE: 'credential',
+    AIDH_DEP_GLOSSARY_STORE_KEY: SECRET,
     ...overrides,
   });
 }
@@ -71,6 +78,7 @@ async function harness(partial: Partial<AppDeps> = {}, env: Record<string, strin
     tokenService: { getToken: async () => 'speech-token-abc' },
     translator,
     webRoot,
+    glossary: createGlossaryService({ store: new MemoryStore() }),
     ...partial,
   });
   await app.ready();

@@ -81,6 +81,22 @@
           "anchor": "伦敦"
         }
       ]
+    },
+    "glossary": {
+      "description": "6 句英语，每句含 Apollo 一次（第 3、5 句另含 Kubernetes，第 4 句含 Helixa），句间停顿 4 秒；用于术语表端到端用例（GL-09、GL-10）与识别提示词集成测试",
+      "gapMs": 4000,
+      "sentences": [
+        "The Apollo team will present the new roadmap this afternoon.",
+        "Our customers have asked for more reports in Apollo.",
+        "Next month we will move Apollo to Kubernetes.",
+        "Apollo will also connect with the Helixa platform.",
+        "The Kubernetes cluster for Apollo needs two more servers.",
+        "Thank you all for the great work on Apollo this year."
+      ]
+    },
+    "glossary-short": {
+      "description": "2 句英语，含 Apollo；用于术语表端到端用例中较短的识别场景",
+      "sentences": ["Apollo is ready for the customer demo.", "Please send the Apollo report to the whole team."]
     }
   }
 }

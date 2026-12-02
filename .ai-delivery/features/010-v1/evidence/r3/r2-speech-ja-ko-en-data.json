@@ -1,0 +1,373 @@
+{
+  "glossary": "Apollo → 日神号（页面新增）",
+  "finals": [
+    {
+      "id": "1",
+      "status": "final",
+      "text": "日神号团队将在下周发布新版本。"
+    },
+    {
+      "id": "2",
+      "status": "final",
+      "text": "阿波隆将在下周发布新版本。"
+    },
+    {
+      "id": "3",
+      "status": "final",
+      "text": "日神号团队完成了第一次测试，日神号现在已经准备好进入下一阶段。"
+    },
+    {
+      "id": "4",
+      "status": "final",
+      "text": "请在星期五之前把阿波罗的报告书发给我。"
+    },
+    {
+      "id": "5",
+      "status": "final",
+      "text": "请在周五之前把日神号报告发给我。"
+    },
+    {
+      "id": "6",
+      "status": "final",
+      "text": "日神号团队将于下周发布新版本。"
+    },
+    {
+      "id": "7",
+      "status": "final",
+      "text": "阿波隆将在下周发布新版本。"
+    },
+    {
+      "id": "8",
+      "status": "final",
+      "text": "日神号团队完成了第一次测试，日神号现在已经准备好进入下一阶段。"
+    },
+    {
+      "id": "9",
+      "status": "final",
+      "text": "请在星期五之前发送阿波罗的报告。"
+    },
+    {
+      "id": "10",
+      "status": "final",
+      "text": "请在周五之前把日神号报告发给我。"
+    },
+    {
+      "id": "11",
+      "status": "final",
+      "text": "Poro团队将在下周发布新版本。"
+    },
+    {
+      "id": "12",
+      "status": "final",
+      "text": "阿波隆将在下周发布新版本。"
+    }
+  ],
+  "translationRequests": [
+    {
+      "t": 1796210793624,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "Apolloの"
+    },
+    {
+      "t": 1796210794262,
+      "kind": "final",
+      "sourceLanguage": "ja-JP",
+      "text": "Apolloのチームは、来週、新しいバージョンをリリースします。"
+    },
+    {
+      "t": 1796210797285,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "apple"
+    },
+    {
+      "t": 1796210798183,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "Apollo nunnan"
+    },
+    {
+      "t": 1796210799161,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "Apollo nunnanタウンジュエスエポジ"
+    },
+    {
+      "t": 1796210800190,
+      "kind": "partial",
+      "sourceLanguage": "ko-KR",
+      "text": "아폴론은 다음 주에 새 버전을"
+    },
+    {
+      "t": 1796210800423,
+      "kind": "final",
+      "sourceLanguage": "ko-KR",
+      "text": "아폴론은 다음 주에 새 버전을 출시합니다."
+    },
+    {
+      "t": 1796210804817,
+      "kind": "partial",
+      "sourceLanguage": "ko-KR",
+      "text": "퍼스트"
+    },
+    {
+      "t": 1796210805738,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team finished the 1st"
+    },
+    {
+      "t": 1796210806779,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team finished the first test and Apollo is now ready for the next"
+    },
+    {
+      "t": 1796210807785,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team finished the first test and Apollo is now ready for the next stage"
+    },
+    {
+      "t": 1796210807835,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "The Apollo team finished the first Test and Apollo is now ready for the next stage."
+    },
+    {
+      "t": 1796210811368,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "ginny obi"
+    },
+    {
+      "t": 1796210813008,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "ginny obi madeni Apollo no koch"
+    },
+    {
+      "t": 1796210814063,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "金曜日までにアポロの報告書を送って"
+    },
+    {
+      "t": 1796210814301,
+      "kind": "final",
+      "sourceLanguage": "ja-JP",
+      "text": "金曜日までにアポロの報告書を送ってください。"
+    },
+    {
+      "t": 1796210817158,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "please"
+    },
+    {
+      "t": 1796210818136,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "please send the ap"
+    },
+    {
+      "t": 1796210819144,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "please send the Apollo report to me before"
+    },
+    {
+      "t": 1796210819991,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "Please send the Apollo report to me before Friday."
+    },
+    {
+      "t": 1796210826205,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "Apollo no"
+    },
+    {
+      "t": 1796210827447,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "Apollo nocima raishu"
+    },
+    {
+      "t": 1796210829032,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "Apolloのチームは来週新しいバージョンをリリース"
+    },
+    {
+      "t": 1796210829311,
+      "kind": "final",
+      "sourceLanguage": "ja-JP",
+      "text": "Apolloのチームは、来週、新しいバージョンをリリースします。"
+    },
+    {
+      "t": 1796210832660,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "apple"
+    },
+    {
+      "t": 1796210834062,
+      "kind": "partial",
+      "sourceLanguage": "ko-KR",
+      "text": "아폴론은 다음 주에"
+    },
+    {
+      "t": 1796210835589,
+      "kind": "final",
+      "sourceLanguage": "ko-KR",
+      "text": "아폴론은 다음 주에 새 버전을 출시합니다."
+    },
+    {
+      "t": 1796210839505,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team"
+    },
+    {
+      "t": 1796210841028,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team finished the first test and Apollo"
+    },
+    {
+      "t": 1796210842033,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team finished the first test and Apollo is now ready for the next"
+    },
+    {
+      "t": 1796210843093,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team finished the first test and Apollo is now ready for the next stage"
+    },
+    {
+      "t": 1796210843219,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "The Apollo team finished the first Test and Apollo is now ready for the next stage."
+    },
+    {
+      "t": 1796210846736,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "quinoa bim"
+    },
+    {
+      "t": 1796210847709,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "金曜"
+    },
+    {
+      "t": 1796210848711,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "金曜日までにアポロの報告書を"
+    },
+    {
+      "t": 1796210849675,
+      "kind": "final",
+      "sourceLanguage": "ja-JP",
+      "text": "金曜日までにアポロの報告書を送ってください。"
+    },
+    {
+      "t": 1796210852581,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "please"
+    },
+    {
+      "t": 1796210853394,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "please send the ap"
+    },
+    {
+      "t": 1796210854805,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "please send the Apollo report to me before friday"
+    },
+    {
+      "t": 1796210855404,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "Please send the Apollo report to me before Friday."
+    },
+    {
+      "t": 1796210861136,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "Apollo"
+    },
+    {
+      "t": 1796210862372,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "Apollo noche mobile issue"
+    },
+    {
+      "t": 1796210863475,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "Apollo noche mobile issue atarachi"
+    },
+    {
+      "t": 1796210864460,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "ポロのチームは来週新しいバージョンを"
+    },
+    {
+      "t": 1796210864819,
+      "kind": "final",
+      "sourceLanguage": "ja-JP",
+      "text": "ポロのチームは来週、新しいバージョンをリリースします。"
+    },
+    {
+      "t": 1796210868061,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "apple"
+    },
+    {
+      "t": 1796210869054,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "Apollo lonin town"
+    },
+    {
+      "t": 1796210870923,
+      "kind": "partial",
+      "sourceLanguage": "ko-KR",
+      "text": "아폴론은 다음 주에 새 버전을 출시합니다"
+    },
+    {
+      "t": 1796210870987,
+      "kind": "final",
+      "sourceLanguage": "ko-KR",
+      "text": "아폴론은 다음 주에 새 버전을 출시합니다."
+    }
+  ],
+  "speechContext": [
+    {
+      "t": 1796210789093,
+      "hasDgi": true,
+      "phrases": [
+        "Apollo"
+      ],
+      "dgiGroupTypes": [
+        "Generic"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+[2026-12-02T08:22:57.367Z] 390 main hscroll {"scrollW":390,"clientW":390}
+[2026-12-02T08:22:57.434Z] screenshot mobile390-main.png
+[2026-12-02T08:22:57.456Z] 390 glossary button box {"x":122,"y":92,"width":64,"height":34}
+[2026-12-02T08:22:59.484Z] 390 empty panel hscroll {"scrollW":390,"clientW":390} panel box {"x":0,"y":135,"width":390,"height":709}
+[2026-12-02T08:22:59.559Z] screenshot mobile390-LF-007-empty.png
+[2026-12-02T08:23:00.549Z] screenshot mobile390-LF-006-edit-error.png
+[2026-12-02T08:23:00.551Z] 390 edit hscroll {"scrollW":390,"clientW":390}
+[2026-12-02T08:23:03.770Z] screenshot mobile390-list.png
+[2026-12-02T08:23:03.779Z] 390 list hscroll {"scrollW":390,"clientW":390} panel inner overflow 389,389
+[2026-12-02T08:23:03.787Z] 390 delete btn box {"x":336,"y":475.0625,"width":46,"height":28}
+[2026-12-02T08:23:04.500Z] screenshot mobile390-LF-009-delete-dialog.png
+[2026-12-02T08:23:06.828Z] screenshot mobile390-LF-010-discard-dialog.png
+[2026-12-02T08:23:07.537Z] screenshot mobile390-closed.png
+[2026-12-02T08:23:08.374Z] topbar 480: {"rows":2,"hs":[480,480]}
+[2026-12-02T08:23:08.402Z] screenshot LF-001-topbar-480.png
+[2026-12-02T08:23:09.222Z] topbar 1440: {"rows":1,"hs":[1440,1440]}
+[2026-12-02T08:23:09.256Z] screenshot LF-001-topbar-1440.png
+[2026-12-02T08:23:19.181Z] 1440 aria-expanded true search placeholder 按原文或译法查找 refresh title 重新读取，查看别人刚做的修改
+[2026-12-02T08:23:19.203Z] 1440 headers ["原文 ↑","中文译法","操作"] aria-sort ascending
+[2026-12-02T08:23:19.215Z] 1440 hscroll {"scrollW":1440,"clientW":1440} panel box {"x":920,"y":57,"width":520,"height":843} caption box {"x":20,"y":69,"width":1400,"height":815}
+[2026-12-02T08:23:19.267Z] screenshot LF-002-LF-003-LF-004-LF-005-panel-1440.png

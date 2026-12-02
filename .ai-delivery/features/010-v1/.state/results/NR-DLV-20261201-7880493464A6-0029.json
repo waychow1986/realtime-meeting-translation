@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "按人的决定处理了 4 个在测试环境失败的既有端到端用例，产品代码未改：captions.spec IQA-009 和 system.spec IQA-104/105/114/116 中读服务日志的断言拆成单独用例，只在本地模式运行、远程模式跳过；isolation.spec IQA-011 不再把“导出字幕”算作禁止的入口；ui.spec IQA-119 在远程模式标为已知失败并跳过（cb184c1 上同样失败）。已运行：lint、typecheck、build 通过（约 1 分钟）；npm test 403 个用例全部通过（约 6 秒）；npm run test:integration 第 1 次 33 个中失败 1 个（未能确认是哪一个），之后 2 次完整运行 33 个全部通过（每次约 2 分 15 秒）；改动的端到端用例在本地模式 5 个全部通过（约 2 分钟），在远程模式（对本机启动的服务）3 个通过、3 个按决定跳过（约 1.2 分钟）。未运行：未改动的其余既有端到端用例、冒烟集，以及对测试环境的 functionalTests。",
+  "asks": [],
+  "outputs": [
+    "tests/e2e/captions.spec.ts",
+    "tests/e2e/system.spec.ts",
+    "tests/e2e/isolation.spec.ts",
+    "tests/e2e/ui.spec.ts",
+    ".ai-delivery/features/010-v1/plan.md",
+    ".ai-delivery/features/010-v1/reports/implementation.md"
+  ]
+}

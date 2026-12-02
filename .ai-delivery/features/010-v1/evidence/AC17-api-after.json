@@ -1,0 +1,19 @@
+{
+  "status": 200,
+  "body": {
+    "terms": [
+      {
+        "id": "6df88039-19f0-4063-a1d1-65b09d2f40b8",
+        "source": "Zephyr",
+        "target": "和风"
+      },
+      {
+        "id": "beb1ef36-07cc-4698-a973-24697196c212",
+        "source": "Apollo",
+        "target": "日神号"
+      }
+    ],
+    "maxTerms": 500,
+    "maxChars": 100
+  }
+}

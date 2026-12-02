@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>原型 · 会议实时中文字幕 · 团队术语表</title>
+    <link rel="stylesheet" href="proto.css" />
+    <script src="proto.js" defer></script>
+  </head>
+  <body data-state="idle">
+    <header class="topbar">
+      <h1>会议实时中文字幕</h1>
+      <div class="controls">
+        <span class="seg">输入方式 <span class="opts"><b>麦克风</b><b>系统声音</b></span></span>
+        <button id="start" type="button" class="primary">开始</button>
+        <button id="stop" type="button" disabled>停止</button>
+        <span class="status-box"><span id="status-icon" aria-hidden="true">○</span><span class="cap">当前状态</span><strong id="status">未开始</strong></span>
+        <button type="button" disabled title="现有功能，原型中不演示">字幕显示 ▾</button>
+        <a href="pip.html"><button type="button" tabindex="-1">弹出字幕小窗</button></a>
+        <button id="glossary-open" type="button" class="glossary-open" aria-expanded="false" aria-controls="glossary">术语表<span class="new-mark">新</span></button>
+        <button type="button" disabled title="现有功能，原型中不演示">? 使用引导</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="caption-panel" aria-label="中文字幕">
+        <div class="caption-toolbar">
+          <a id="export-link" href="export-sample.html"><button id="export" type="button" tabindex="-1">导出字幕</button></a>
+          <p id="export-hint" class="hint-text">还没有可导出的字幕。出现中文定稿字幕后即可导出。</p>
+        </div>
+        <div class="caption-scroll" id="caption-scroll">
+          <p class="hint" id="caption-hint">选择输入方式后点击“开始”，发言内容会自动识别并以中文字幕显示在这里。</p>
+          <p class="proto-only-legend" id="term-legend" hidden>（原型标注：蓝色下划线表示按术语表翻译的词；产品中不显示下划线，字幕样式与现在相同。）</p>
+          <ol class="captions" id="captions"></ol>
+        </div>
+      </section>
+
+      <aside id="glossary" class="glossary" aria-labelledby="glossary-title" hidden>
+        <header>
+          <div class="row1">
+            <h2 id="glossary-title">术语表</h2>
+            <button id="glossary-refresh" type="button" class="small" title="重新读取，查看别人刚做的修改">刷新</button>
+            <button id="glossary-close" type="button" class="close" aria-label="关闭术语表">×</button>
+          </div>
+          <p class="intro">全团队共用一份。翻译时遇到“原文”，字幕使用这里的“中文译法”。保存后，之后新出现的字幕马上按新译法翻译；已经显示的字幕不变。</p>
+        </header>
+        <div class="tools" id="glossary-tools">
+          <input id="glossary-search" type="search" placeholder="按原文或译法查找" aria-label="查找术语" />
+          <span class="tbd done" title="已定规则 R3（第 2 轮，产品负责人：按推荐）：术语表界面提供“查找”框">已定 R3</span>
+          <button id="glossary-add" type="button" class="primary">＋ 新增术语</button>
+          <div class="count" id="glossary-count"></div>
+        </div>
+        <div class="body" id="glossary-body"></div>
+      </aside>
+    </main>
+
+    <dialog id="confirm-delete" class="confirm" aria-labelledby="confirm-title">
+      <h3 id="confirm-title">删除这条术语？<span class="tbd done" title="已定规则 R1（第 2 轮，产品负责人：按推荐）：删除前先确认">已定 R1</span></h3>
+      <p id="confirm-text"></p>
+      <p>删除后，之后的新字幕不再按这个译法翻译；已经显示的字幕不变。删除后不能撤销。</p>
+      <div class="acts">
+        <button type="button" id="confirm-cancel">取消</button>
+        <button type="button" id="confirm-ok" class="danger">删除</button>
+      </div>
+    </dialog>
+
+    <dialog id="confirm-discard" class="confirm" aria-labelledby="discard-title">
+      <h3 id="discard-title">放弃未保存的修改？<span class="tbd done" title="已定规则 R7（第 2 轮，产品负责人：按推荐）：有未保存的输入时关闭术语表先确认">已定 R7</span></h3>
+      <p>你正在新增或修改的术语还没有保存。关闭后，填写的内容不会保留。</p>
+      <div class="acts">
+        <button type="button" id="discard-cancel">继续编辑</button>
+        <button type="button" id="discard-ok" class="danger">放弃并关闭</button>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <details class="proto-ctl" open>
+      <summary>原型控制（不是产品界面）</summary>
+      <div class="inner">
+        <p class="note">用来切换数据与状态，演示各种情况。数据写死在页面里，刷新页面会恢复。</p>
+        <fieldset>
+          <legend>术语表的数据</legend>
+          <label><input type="radio" name="p-data" value="normal" checked />有 12 条术语</label>
+          <label><input type="radio" name="p-data" value="empty" />为空（第一次使用）</label>
+          <label><input type="radio" name="p-data" value="many" />很多：500 条（已到上限）</label>
+          <label><input type="radio" name="p-data" value="loadError" />读取失败</label>
+        </fieldset>
+        <fieldset>
+          <legend>下一次保存（新增 / 修改 / 删除）</legend>
+          <label><input type="radio" name="p-save" value="ok" checked />成功</label>
+          <label><input type="radio" name="p-save" value="fail" />失败（网络或服务不可用）</label>
+          <label><input type="radio" name="p-save" value="gone" />这条已被别人删除</label>
+        </fieldset>
+        <fieldset>
+          <legend>演示“改完马上生效”（AC5）</legend>
+          <button type="button" id="p-say" disabled>模拟：又有人说了一句含 Apollo 的话</button>
+          <span class="note">先点顶栏“开始”，再在术语表中修改 Apollo 的译法，然后点这里。</span>
+        </fieldset>
+        <fieldset>
+          <legend>其他画面</legend>
+          <a href="pip.html">字幕小窗（与主页面同一份字幕）</a>
+          <a href="export-sample.html">导出的字幕文件示例</a>
+          <a href="ROUNDS.md">本原型的修改说明与规则清单（ROUNDS.md）</a>
+        </fieldset>
+      </div>
+    </details>
+  </body>
+</html>

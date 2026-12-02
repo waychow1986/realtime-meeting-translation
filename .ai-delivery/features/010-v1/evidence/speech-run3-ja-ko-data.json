@@ -1,0 +1,191 @@
+{
+  "finals": [
+    {
+      "id": "1",
+      "status": "final",
+      "text": "Apollo团队将于下周发布新版本。"
+    },
+    {
+      "id": "2",
+      "status": "final",
+      "text": "阿波隆将在下周发布新版本。"
+    },
+    {
+      "id": "3",
+      "status": "final",
+      "text": "日神号团队将于下周发布新版本。"
+    },
+    {
+      "id": "4",
+      "status": "final",
+      "text": "Apollo团队将在下周发布新版本。"
+    },
+    {
+      "id": "5",
+      "status": "final",
+      "text": "阿波隆将在下周发布新版本。"
+    },
+    {
+      "id": "6",
+      "status": "final",
+      "text": "日神号团队将在下周发布新版本。"
+    },
+    {
+      "id": "7",
+      "status": "final",
+      "text": "Apollo团队将于下周发布新版本。"
+    }
+  ],
+  "translations": [
+    {
+      "t": 1796200320945,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "Apolloの"
+    },
+    {
+      "t": 1796200321632,
+      "kind": "final",
+      "sourceLanguage": "ja-JP",
+      "text": "Apolloのチームは、来週、新しいバージョンをリリースします。"
+    },
+    {
+      "t": 1796200324596,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "apple"
+    },
+    {
+      "t": 1796200325438,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "Apollo nunnen"
+    },
+    {
+      "t": 1796200326997,
+      "kind": "partial",
+      "sourceLanguage": "ko-KR",
+      "text": "아폴론은 다음 주에 새"
+    },
+    {
+      "t": 1796200327573,
+      "kind": "final",
+      "sourceLanguage": "ko-KR",
+      "text": "아폴론은 다음 주에 새 버전을 출시합니다."
+    },
+    {
+      "t": 1796200332745,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team"
+    },
+    {
+      "t": 1796200333340,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "The Apollo team will release a new version next week."
+    },
+    {
+      "t": 1796200339177,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "Apollo"
+    },
+    {
+      "t": 1796200340061,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "Apollo nocim"
+    },
+    {
+      "t": 1796200342034,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "Apolloのチームは来週新しいバージョンを"
+    },
+    {
+      "t": 1796200342805,
+      "kind": "final",
+      "sourceLanguage": "ja-JP",
+      "text": "Apolloのチームは、来週、新しいバージョンをリリースします。"
+    },
+    {
+      "t": 1796200346088,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "apple"
+    },
+    {
+      "t": 1796200346980,
+      "kind": "partial",
+      "sourceLanguage": "ko-KR",
+      "text": "아폴론은"
+    },
+    {
+      "t": 1796200348479,
+      "kind": "partial",
+      "sourceLanguage": "ko-KR",
+      "text": "아폴론은 다음 주에 새 버전을 출시합니다"
+    },
+    {
+      "t": 1796200348981,
+      "kind": "final",
+      "sourceLanguage": "ko-KR",
+      "text": "아폴론은 다음 주에 새 버전을 출시합니다."
+    },
+    {
+      "t": 1796200352821,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team"
+    },
+    {
+      "t": 1796200354485,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "the Apollo team will release a new version next week"
+    },
+    {
+      "t": 1796200354848,
+      "kind": "final",
+      "sourceLanguage": "en-US",
+      "text": "The Apollo team will release a new version next week."
+    },
+    {
+      "t": 1796200360952,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "Apollo no"
+    },
+    {
+      "t": 1796200361981,
+      "kind": "partial",
+      "sourceLanguage": "en-US",
+      "text": "Apollo noche mobile issue"
+    },
+    {
+      "t": 1796200363732,
+      "kind": "partial",
+      "sourceLanguage": "ja-JP",
+      "text": "Apolloのチームは来週新しいバージョンを"
+    },
+    {
+      "t": 1796200364220,
+      "kind": "final",
+      "sourceLanguage": "ja-JP",
+      "text": "Apolloのチームは、来週、新しいバージョンをリリースします。"
+    }
+  ],
+  "ctx": [
+    {
+      "t": 1796200316349,
+      "hasDgi": true,
+      "phrases": [
+        "Apollo"
+      ],
+      "dgiGroupTypes": [
+        "Generic"
+      ]
+    }
+  ]
+}

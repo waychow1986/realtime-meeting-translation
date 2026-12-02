@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "system-current",
+  "result": "done",
+  "summary": "按分支代码把 .ai-delivery/system-current.md 更新为团队术语表（Feature 010）发布后的现状：新增 glossary-store 依赖与配置、术语表四个接口、Blob 中的术语表文档、按命中术语翻译与识别短语列表、术语表面板、日志字段、测试与约定，每条注明出处。",
+  "asks": [],
+  "outputs": [".ai-delivery/system-current.md"]
+}

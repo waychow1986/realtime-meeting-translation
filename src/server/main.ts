@@ -5,6 +5,8 @@ import { handleUnhandledRejection } from './clientAbort.js';
 import { ConfigError, loadConfig, type AppConfig } from './config.js';
 import { buildApp } from './http/app.js';
 import { createLogger } from './logger.js';
+import { createGlossaryService } from './glossary/service.js';
+import { createBlobGlossaryStore } from './glossary/store.js';
 import { createSpeechTokenService } from './speech/tokenService.js';
 import { createTranslator } from './translation/translator.js';
 
@@ -49,6 +51,7 @@ async function main(): Promise<void> {
       deployment: config.chat.deployment,
       auth: chatAuth(config.chat.auth),
     }),
+    glossary: createGlossaryService({ store: createBlobGlossaryStore(config.glossary) }),
   });
 
   await app.listen({ host: '0.0.0.0', port: config.port });

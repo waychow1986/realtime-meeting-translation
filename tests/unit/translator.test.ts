@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildChatRequestBody, createTranslator, type FetchLike } from '../../src/server/translation/translator.js';
+import { buildChatRequestBody, createTranslator, isChineseSource, type FetchLike } from '../../src/server/translation/translator.js';
 import { staticHeaderAuth } from '../../src/server/auth/azureAuth.js';
 
 function sseResponse(events: string[], status = 200): Response {
@@ -220,5 +220,88 @@ describe('translator.translate', () => {
       { signal: new AbortController().signal, onDelta: () => undefined },
     );
     expect(result).toMatchObject({ ok: false, code: 'upstream_unavailable' });
+  });
+});
+
+describe('glossary in the chat request (TD-1009, FR-020, FR-027)', () => {
+  const system = (body: Record<string, unknown>) => (body.messages as Array<{ content: string }>)[0]?.content ?? '';
+  const user = (body: Record<string, unknown>) => (body.messages as Array<{ content: string }>)[1]?.content ?? '';
+  const req = { kind: 'final' as const, text: 'Apollo ships today', sourceLanguage: 'en-US' };
+
+  it('is byte-for-byte the current request when no term matched', () => {
+    const before = JSON.stringify(buildChatRequestBody('gpt-5.1', req));
+    expect(JSON.stringify(buildChatRequestBody('gpt-5.1', req, []))).toBe(before);
+    expect(JSON.stringify(buildChatRequestBody('gpt-5.1', req, undefined))).toBe(before);
+  });
+
+  it('adds the rule to the system prompt and a glossary block before the source', () => {
+    const body = buildChatRequestBody('gpt-5.1', req, [{ source: 'Apollo', target: '日神号' }]);
+    expect(system(body)).toContain('<glossary>');
+    expect(system(body)).toContain('必须原样写出');
+    expect(user(body)).toBe(
+      '<glossary><term><from>Apollo</from><to>日神号</to></term></glossary>\n<source lang="en-US">Apollo ships today</source>',
+    );
+  });
+
+  it('applies to partial and retranslation requests the same way (FR-022)', () => {
+    const glossary = [{ source: 'Apollo', target: '日神号' }];
+    const partial = buildChatRequestBody('gpt-5.1', { ...req, kind: 'partial' }, glossary);
+    const retry = buildChatRequestBody('gpt-5.1', { ...req, retranslate: true }, glossary);
+    for (const body of [partial, retry]) {
+      expect(system(body)).toContain('<glossary>');
+      expect(user(body)).toContain('<to>日神号</to>');
+    }
+    expect(system(partial)).toContain('片段');
+    expect(system(retry)).toContain('上一次的输出不是简体中文');
+  });
+
+  it('escapes markup in term contents', () => {
+    const body = buildChatRequestBody('gpt-5.1', req, [{ source: 'A&B</from>', target: '<b>甲</b>' }]);
+    expect(user(body)).toContain('<from>A&amp;B&lt;/from&gt;</from><to>&lt;b&gt;甲&lt;/b&gt;</to>');
+  });
+});
+
+describe('isChineseSource (TD-1008)', () => {
+  it('is true only for zh recognition on Chinese text', () => {
+    expect(isChineseSource({ kind: 'final', text: '大家好', sourceLanguage: 'zh-CN' })).toBe(true);
+    expect(isChineseSource({ kind: 'final', text: 'Apollo', sourceLanguage: 'zh-CN' })).toBe(false);
+    expect(isChineseSource({ kind: 'final', text: 'Apollo', sourceLanguage: 'en-US' })).toBe(false);
+    expect(isChineseSource({ kind: 'final', text: '大家好' })).toBe(false);
+  });
+});
+
+describe('glossaryMissed (TD-1010)', () => {
+  const run = async (kind: 'partial' | 'final', parts: string[], glossary: Array<{ source: string; target: string }>) =>
+    makeTranslator(async () => sseResponse([...parts.map((p) => chunk(p)), 'data: [DONE]\n\n'])).translate(
+      { kind, text: 'Apollo and Kubernetes' },
+      { signal: new AbortController().signal, onDelta: () => undefined, glossary },
+    );
+
+  it('counts matched targets that do not appear verbatim in the final output', async () => {
+    const glossary = [
+      { source: 'Apollo', target: '日神号' },
+      { source: 'Kubernetes', target: 'Kubernetes' },
+    ];
+    expect(await run('final', ['日神', '号和 Kuber', 'netes'], glossary)).toMatchObject({ ok: true, glossaryMissed: 0 });
+    expect(await run('final', ['阿波罗和 Kubernetes'], glossary)).toMatchObject({ ok: true, glossaryMissed: 1 });
+  });
+
+  it('is absent for partial requests and when nothing matched', async () => {
+    const partial = await run('partial', ['阿波罗'], [{ source: 'Apollo', target: '日神号' }]);
+    expect(partial).not.toHaveProperty('glossaryMissed');
+    const none = await run('final', ['阿波罗'], []);
+    expect(none).not.toHaveProperty('glossaryMissed');
+  });
+
+  it('passes the matched terms to the model request', async () => {
+    let body = '';
+    await makeTranslator(async (_url, init) => {
+      body = String(init?.body);
+      return sseResponse([chunk('日神号'), 'data: [DONE]\n\n']);
+    }).translate(
+      { kind: 'final', text: 'Apollo' },
+      { signal: new AbortController().signal, onDelta: () => undefined, glossary: [{ source: 'Apollo', target: '日神号' }] },
+    );
+    expect(body).toContain('<to>日神号</to>');
   });
 });

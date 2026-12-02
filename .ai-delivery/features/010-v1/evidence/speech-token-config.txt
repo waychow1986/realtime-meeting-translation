@@ -1,0 +1,1 @@
+{'sttEndpoint': 'wss://eastus2.stt.speech.microsoft.com/speech/universal/v2', 'candidateLanguages': ['en-US', 'zh-CN', 'ja-JP', 'ko-KR'], 'segmentationSilenceMs': 800, 'refreshAfterSeconds': 240}

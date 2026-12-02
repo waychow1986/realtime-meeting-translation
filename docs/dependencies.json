@@ -127,6 +127,65 @@
       "sharing": {
         "description": "应用无状态，只做推理调用，不上传文件、不创建助手或存储数据；共享时只共享部署的 TPM/RPM 配额，无需隔离脚本。"
       }
+    },
+    {
+      "name": "glossary-store",
+      "kind": "azure-storage-blob",
+      "purpose": "团队共用术语表的长期保存（Feature 010）：服务端把唯一一份术语表作为一个 JSON 文档（容器内的 blob \"glossary.json\"）读写，写入带 ETag 条件（If-Match / If-None-Match）保证整份原子替换、同一原文唯一与 500 条上限在并发下成立；每次翻译开始时以 If-None-Match 条件读取最新版本，使保存后的修改对所有页面的新句子立即生效，服务重启、换电脑、换浏览器后内容不变。数据量小（最多 500 条、每条原文与译法各 ≤100 字符，整份 < 1 MB），读多写少。",
+      "recommendation": {
+        "form": "cloud",
+        "reason": "项目现有依赖全部为平台按 IaC 创建的 Azure 云资源，宪章要求“支持时使用 managed identity”：Azure Storage Blob 支持以托管身份（Storage Blob Data Contributor）访问，并原生提供 ETag 条件写，单个 blob 即可满足“一份术语表、长期保存、并发安全”，不需要数据库或额外容器。推荐 dev、test 各新建一个实例（或同一实例的不同容器，见 sharing），test 实例不与开发共用，避免开发与测试互相改动术语表。认证推荐 platform-identity，credential（账户密钥 SharedKey）同样支持。"
+      },
+      "realInstance": {
+        "dev": true,
+        "test": true
+      },
+      "access": {
+        "fields": [
+          {
+            "name": "ENDPOINT",
+            "purpose": "存储账户 Blob 服务主机与端口，服务端经 HTTPS 读写术语表文档",
+            "target": true,
+            "example": "<account>.blob.core.windows.net:443"
+          },
+          {
+            "name": "ACCOUNT",
+            "purpose": "存储账户名（credential 方式的 SharedKey 签名需要）",
+            "example": "<account-name>"
+          },
+          {
+            "name": "CONTAINER",
+            "purpose": "保存术语表文档的私有 blob 容器名；应用只读写其中的 blob \"glossary.json\"",
+            "example": "<container-name>"
+          },
+          {
+            "name": "KEY",
+            "purpose": "存储账户访问密钥，仅在 credential 认证方式下使用，只留在服务端",
+            "secret": true
+          }
+        ]
+      },
+      "probe": {
+        "path": "infra/probes/glossary-store.sh"
+      },
+      "cloud": {
+        "files": "infra/glossary-store",
+        "connection": {
+          "ENDPOINT": "{{output.blobHost}}",
+          "ACCOUNT": "{{output.accountName}}",
+          "CONTAINER": "{{output.containerName}}",
+          "KEY": "{{output.key}}"
+        },
+        "identityAccess": [
+          {
+            "role": "Storage Blob Data Contributor",
+            "resource": "resourceId"
+          }
+        ]
+      },
+      "sharing": {
+        "description": "应用只读写所配置容器中的一个 blob \"glossary.json\"（探测脚本另外临时写入并立即删除 \"aidh-probe-*.txt\"）。术语表全系统只有一份，同一容器被两个环境或两个项目共用时它们会看到并修改同一份术语表；共享同一存储账户时，每个使用方（每个环境）必须使用自己的容器（在接入字段 CONTAINER 中填写不同的容器名，容器需事先存在）。"
+      }
     }
   ],
   "secrets": []

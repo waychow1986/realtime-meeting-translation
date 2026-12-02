@@ -12,6 +12,8 @@ const LOG_DIR = path.resolve('test-results', 'server-logs');
 
 export interface ServerHandle {
   baseURL: string;
+  /** True when testing a deployed environment (`AIDH_SERVICE_WEB_URL`): no server log is available. */
+  remote: boolean;
   /** Everything the server process wrote to stdout/stderr so far (structured JSON log lines). */
   readLog(): Promise<string>;
   /**
@@ -182,6 +184,18 @@ export const test = base.extend<Options & { harness: Harness; serverLogMark: voi
   server: [
     // eslint-disable-next-line no-empty-pattern -- Playwright requires a destructuring pattern here
     async ({}, use, workerInfo) => {
+      // Against a deployed test environment (functionalTests): use its address, no local server and no log access.
+      const remoteURL = process.env.AIDH_SERVICE_WEB_URL?.trim();
+      if (remoteURL) {
+        await use({
+          baseURL: remoteURL.replace(/\/+$/, ''),
+          remote: true,
+          readLog: async () => '',
+          readTestLog: async () => '',
+          markTestStart: async () => undefined,
+        });
+        return;
+      }
       await mkdir(LOG_DIR, { recursive: true });
       const port = BASE_PORT + workerInfo.workerIndex;
       const logFile = path.join(LOG_DIR, `server-${workerInfo.workerIndex}.log`);
@@ -198,6 +212,7 @@ export const test = base.extend<Options & { harness: Harness; serverLogMark: voi
         let testStart = 0;
         await use({
           baseURL,
+          remote: false,
           readLog: () => readFile(logFile, 'utf8'),
           readTestLog: async () => (await readFile(logFile)).subarray(testStart).toString('utf8'),
           markTestStart: async () => {

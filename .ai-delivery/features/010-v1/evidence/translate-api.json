@@ -1,0 +1,106 @@
+{
+  "steps": [
+    {
+      "label": "baseline-empty",
+      "input": "The Apollo team met the Helix group and the Helixa vendor about Kubernetes.",
+      "status": 200,
+      "text": "Apollo团队与Helix小组和Helixa供应商就Kubernetes开了会。",
+      "end": {
+        "type": "done"
+      }
+    },
+    {
+      "label": "add Apollo",
+      "res": 201
+    },
+    {
+      "label": "add Helix",
+      "res": 201
+    },
+    {
+      "label": "add Kubernetes",
+      "res": 201
+    },
+    {
+      "label": "AC4 twice",
+      "input": "The Apollo team finished the first test, and Apollo is now ready.",
+      "status": 200,
+      "text": "日神号团队完成了第一次测试，日神号现在已经准备就绪。",
+      "end": {
+        "type": "done"
+      }
+    },
+    {
+      "label": "AC4 lowercase",
+      "input": "we will ship apollo next week.",
+      "status": 200,
+      "text": "我们下周会发货日神号。",
+      "end": {
+        "type": "done"
+      }
+    },
+    {
+      "label": "AC15 Helixa only",
+      "input": "We also tested the Helixa prototype from our partner.",
+      "status": 200,
+      "text": "我们也测试了合作伙伴提供的Helixa原型。",
+      "end": {
+        "type": "done"
+      }
+    },
+    {
+      "label": "AC15 Helix",
+      "input": "The Helix dashboard is ready for review.",
+      "status": 200,
+      "text": "盘龙仪表板已准备好供审阅。",
+      "end": {
+        "type": "done"
+      }
+    },
+    {
+      "label": "AC16 Kubernetes",
+      "input": "We deployed everything on Kubernetes yesterday.",
+      "status": 200,
+      "text": "我们昨天把所有东西都部署到了Kubernetes上。",
+      "end": {
+        "type": "done"
+      }
+    },
+    {
+      "label": "FR-025 chinese",
+      "input": "我们明天讨论 Apollo 项目。",
+      "status": 200,
+      "text": "我们明天讨论阿波罗项目。",
+      "end": {
+        "type": "done"
+      }
+    },
+    {
+      "label": "ja",
+      "input": "Apolloのチームは来週リリースします。",
+      "status": 200,
+      "text": "Apollo团队将在下周发布。",
+      "end": {
+        "type": "done"
+      }
+    },
+    {
+      "label": "AC5 after modify",
+      "input": "The Apollo team finished the first test, and Apollo is now ready.",
+      "status": 200,
+      "text": "日神计划团队完成了第一次测试，日神计划现在已经准备就绪。",
+      "end": {
+        "type": "done"
+      }
+    },
+    {
+      "label": "AC8 after delete",
+      "input": "The Apollo team finished the first test, and Apollo is now ready.",
+      "status": 200,
+      "text": "阿波罗团队已经完成了第一次测试，阿波罗现在已经准备就绪。",
+      "end": {
+        "type": "done"
+      }
+    }
+  ]
+}

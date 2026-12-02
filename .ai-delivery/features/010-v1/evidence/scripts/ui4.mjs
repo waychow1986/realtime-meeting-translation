@@ -1,0 +1,50 @@
+import { launch, openPage, shot, log, setLog, sleep, api, save, cleanup, hscroll } from './h.mjs';
+setLog('ui4');
+await cleanup(() => true);
+const cr = await launch();
+const M = await openPage(cr, { width: 390, height: 844 }, { isMobile: false, hasTouch: true, deviceScaleFactor: 2 });
+log('390 main hscroll', JSON.stringify(await hscroll(M)));
+await shot(M, 'mobile390-main');
+const btn = M.getByRole('button', { name: '术语表' });
+const bb = await btn.boundingBox(); log('390 glossary button box', JSON.stringify(bb));
+await btn.click(); await sleep(2000);
+log('390 empty panel hscroll', JSON.stringify(await hscroll(M)), 'panel box', JSON.stringify(await M.locator('#glossary-panel').boundingBox()));
+await shot(M, 'mobile390-LF-007-empty');
+await M.getByRole('button', { name: '新增第一条术语' }).click();
+await M.getByRole('textbox', { name: '外语原文' }).fill('GLV-Mobile Long Source Name'); await M.getByRole('textbox', { name: '希望的中文译法' }).fill('');
+await M.getByRole('button', { name: '保存', exact: true }).click(); await sleep(800);
+await shot(M, 'mobile390-LF-006-edit-error');
+log('390 edit hscroll', JSON.stringify(await hscroll(M)));
+await M.getByRole('textbox', { name: '希望的中文译法' }).fill('手机端新增');
+await M.getByRole('button', { name: '保存', exact: true }).click(); await sleep(1500);
+for (const [s, t] of [['GLV-Apollo Plus', '日神加'], ['GLV-zeta', '泽塔']]) await api('POST', '/api/glossary/terms', { source: s, target: t });
+await M.getByRole('button', { name: '刷新' }).click(); await sleep(1500);
+await shot(M, 'mobile390-list');
+log('390 list hscroll', JSON.stringify(await hscroll(M)), 'panel inner overflow', await M.locator('#glossary-panel').evaluate((e) => [e.scrollWidth, e.clientWidth]));
+const r = M.locator('#glossary-panel').getByRole('row').filter({ has: M.getByRole('cell', { name: 'GLV-zeta', exact: true }) });
+const del = r.getByRole('button', { name: '删除' }); log('390 delete btn box', JSON.stringify(await del.boundingBox()));
+await del.click(); await sleep(600);
+await shot(M, 'mobile390-LF-009-delete-dialog');
+await M.getByRole('dialog', { name: '删除这条术语？' }).getByRole('button', { name: '删除' }).click(); await sleep(1500);
+await M.getByRole('button', { name: '新增术语' }).click(); await M.getByRole('textbox', { name: '外语原文' }).fill('x');
+await M.getByRole('button', { name: '关闭术语表' }).click(); await sleep(600);
+await shot(M, 'mobile390-LF-010-discard-dialog');
+await M.getByRole('dialog', { name: '放弃未保存的修改？' }).getByRole('button', { name: '放弃并关闭' }).click(); await sleep(600);
+await shot(M, 'mobile390-closed');
+// 480 topbar rows, 1440 topbar
+for (const w of [480, 1440]) {
+  const P = await openPage(cr, { width: w, height: 800 });
+  const info = await P.evaluate(() => { const items = [...document.querySelectorAll('.topbar button, .topbar h1')].filter((e) => e.offsetParent); const tops = [...new Set(items.map((e) => Math.round(e.getBoundingClientRect().top / 10)))]; return { rows: tops.length, hs: [document.documentElement.scrollWidth, document.documentElement.clientWidth] }; });
+  log(`topbar ${w}:`, JSON.stringify(info));
+  await shot(P, `LF-001-topbar-${w}`, { clip: { x: 0, y: 0, width: w, height: 140 } });
+  await P.context().close();
+}
+// 1440 list for LF-003..005
+const D = await openPage(cr);
+await D.getByRole('button', { name: '术语表' }).click(); await sleep(2000);
+log('1440 aria-expanded', await D.getByRole('button', { name: '术语表' }).getAttribute('aria-expanded'), 'search placeholder', await D.getByRole('searchbox', { name: '查找术语' }).getAttribute('placeholder'), 'refresh title', await D.getByRole('button', { name: '刷新' }).getAttribute('title'));
+log('1440 headers', JSON.stringify(await D.getByRole('columnheader').allInnerTexts()), 'aria-sort', await D.getByRole('columnheader').first().getAttribute('aria-sort'));
+log('1440 hscroll', JSON.stringify(await hscroll(D)), 'panel box', JSON.stringify(await D.locator('#glossary-panel').boundingBox()), 'caption box', JSON.stringify(await D.locator('#caption-panel').boundingBox()));
+await shot(D, 'LF-002-LF-003-LF-004-LF-005-panel-1440');
+await cleanup(() => true);
+await cr.close();

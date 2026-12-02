@@ -16,7 +16,7 @@ AIDelivery Hub project: 会议中把外语发言实时翻译成中文字幕的 W
 
 | 路径 | 内容 |
 | --- | --- |
-| `src/server/` | Node.js 22 + Fastify 单服务：静态页面、`GET /healthz`、`POST /api/speech-token`（短时语音令牌）、`POST /api/translations`（NDJSON 流式翻译代理）、同源校验与限流、白名单日志 |
+| `src/server/` | Node.js 22 + Fastify 单服务：静态页面、`GET /healthz`、`POST /api/speech-token`（短时语音令牌）、`POST /api/translations`（NDJSON 流式翻译代理）、团队术语表接口（`/api/glossary`，`glossary/`）、同源校验与限流、白名单日志 |
 | `src/web/` | 浏览器端：输入采集（麦克风 / 系统声音，`audioSource.ts`、`displayAudio.ts`、平台识别 `support.ts`）、Speech SDK 连续识别、字幕状态机（`captionPipeline.ts`）、中文界面（状态与按钮可用性 `uiState.ts`、界面偏好 `preferences.ts`、首次使用引导 `guide.ts`） |
 | `src/shared/` | 前后端共用的接口约定、中文判定（`chineseText.ts`） |
 | `tests/unit/` | 单元测试（Vitest） |
@@ -30,6 +30,7 @@ AIDelivery Hub project: 会议中把外语发言实时翻译成中文字幕的 W
 | --- | --- |
 | `AIDH_DEP_SPEECH_ENDPOINT`、`AIDH_DEP_SPEECH_STT_HOST`、`AIDH_DEP_SPEECH_REGION`、`AIDH_DEP_SPEECH_AUTH_MODE`、`AIDH_DEP_SPEECH_KEY` | 语音依赖（平台注入）；`AUTH_MODE` 为 `credential` 时需要 `KEY`，为 `platform-identity` 时使用托管身份 |
 | `AIDH_DEP_CHAT_MODEL_ENDPOINT`、`AIDH_DEP_CHAT_MODEL_DEPLOYMENT`、`AIDH_DEP_CHAT_MODEL_AUTH_MODE`、`AIDH_DEP_CHAT_MODEL_KEY` | 大模型依赖（平台注入），同上 |
+| `AIDH_DEP_GLOSSARY_STORE_ENDPOINT`、`AIDH_DEP_GLOSSARY_STORE_ACCOUNT`、`AIDH_DEP_GLOSSARY_STORE_CONTAINER`、`AIDH_DEP_GLOSSARY_STORE_AUTH_MODE`、`AIDH_DEP_GLOSSARY_STORE_KEY` | 术语表存储依赖（Azure Blob，平台注入），同上；整份术语表是容器中的一个 JSON 文档 `glossary.json` |
 | `PORT` | 监听端口，默认 `8080` |
 | `LOG_LEVEL` | 默认 `info` |
 | `CANDIDATE_LANGUAGES` | 连续语言识别候选语言，默认 `en-US,zh-CN,ja-JP,ko-KR`（1～10 项） |
@@ -47,6 +48,7 @@ AIDelivery Hub project: 会议中把外语发言实时翻译成中文字幕的 W
 - 系统声音：选“系统声音”后点“开始”，浏览器弹出共享窗口（`getDisplayMedia`，只使用其中的音频轨道；浏览器附带的低帧率视频轨道从不被读取、显示、上传或保存，与音频轨道一起保留到停止或共享结束时才结束，以便感知“共享已结束”），翻译电脑正在播放的声音，原声照常播放（`suppressLocalAudioPlayback: false`）。选中时显示平台相关的操作说明与支持列表（`supportMatrix.ts`）：Windows 上的 Chrome / Edge 可共享整个屏幕并勾选“同时分享系统音频”或共享标签页；macOS 与 Linux 上的 Chrome / Edge 可靠的方式是共享标签页并勾选“同时分享标签页中的音频”（macOS 共享整个屏幕能否带上系统声音取决于系统与浏览器版本，Linux 共享整个屏幕通常采集不到声音）；Firefox、Safari 与移动端浏览器不支持（说明原因，“开始”不可用，麦克风照常可用）。取消共享、所选内容没有声音、被拒绝、共享中途结束（如关闭被共享的标签页）都会停止翻译并显示对应的中文说明（`messages.ts`）；停止时立即结束共享。翻译请求携带 `inputSource`（`microphone`/`system`），只用于日志统计。
 - 导出字幕（设计依据见 `.ai-delivery/features/009-v1/design.md`）：字幕区上方工具条中的“导出字幕”把本页出现过的中文定稿字幕按页面顺序保存为本地 UTF-8 文本文件 `字幕-YYYYMMDD-HHMMSS.txt`（首行 `导出日期：YYYY-MM-DD`、一行空行，之后每行 `HH:MM:SS 字幕文字`）。不含临时字幕、“此句未能翻译成中文”提示与识别原文；任何状态下只要已有中文定稿字幕即可导出，没有时按钮不可用并在旁边说明原因。文件在浏览器内生成（`captionTranscript.ts`、`exportText.ts`、`download.ts`），不经过服务端，也不写入浏览器存储；刷新或关闭页面后清空。
 - 字幕小窗：控制区“弹出字幕小窗”用 Document Picture-in-Picture（`documentPictureInPicture.requestWindow`，Chrome / Edge 116+）打开一个悬浮小窗（`pip.ts`），显示当前状态与字幕；字幕管线只有一份，`MirroredCaptionView`（`mirroredCaptionView.ts`）把每次变更先写主页面、再写小窗，两处内容与顺序一致，切换字号与行距同时作用于小窗（小窗内不放调整控件）。打开后按钮变为“关闭字幕小窗”；关闭小窗（按钮或小窗自身的关闭）不影响采集，主页面继续更新，再次弹出会复制当前全部字幕。小窗中不放任何音视频元素，也不请求任何接口。按是否存在 `documentPictureInPicture` 判断支持；浏览器不支持（如 Safari，或不在安全上下文中）时按钮不可用并在旁边用中文说明原因。小窗能否在全屏视频或会议软件之上保持可见由浏览器保证，自动化测试无法证明（设计 DD-101），需在 Windows 上的 Chrome / Edge 中人工试用确认。
+- 团队术语表（设计依据见 `.ai-delivery/features/010-v1/plan.md`）：顶栏“术语表”从右侧打开面板（不离开页面、不影响识别），可查看、查找、新增、修改、删除术语（原文 → 中文译法，各 1～100 个字符，最多 500 条，原文不区分大小写不可重复），无需登录。术语表全团队只有一份，保存在服务端（`GET /api/glossary`、`POST /api/glossary/terms`、`PUT`/`DELETE /api/glossary/terms/:id`），浏览器不缓存。每个翻译请求开始时服务端读取最新术语表（带 ETag 的条件读取），只把本句命中的术语（拉丁字母整词、不区分大小写，长者优先；汉字、假名、谚文按连续文字）写进提示词，因此保存后新出现的字幕立即按新译法翻译，已显示的字幕不变；中文发言不套用术语表；术语表读不到时照常翻译。点“开始”时全部原文作为语音识别短语列表（`PhraseListGrammar`），从下一次“开始”起按最新术语表设置。
 - 浏览器 `localStorage` 只保存三项界面偏好：`rtmt.guideSeen`（`1`）、`rtmt.captionSize`（`s`/`m`/`l`/`xl`）与 `rtmt.captionSpacing`（`compact`/`normal`/`loose`，无法识别的值按标准显示）；不保存任何字幕或发言内容，存储不可用时退回默认值。
 
 ## 开发者命令
@@ -58,7 +60,10 @@ npm run build                       # 构建到 dist/
 npm test                            # 单元测试
 npm run test:integration            # 集成测试：真实 dev 依赖实例（需 AIDH_DEP_* 变量）
 npm run test:e2e                    # 构建后用 Playwright 运行端到端测试（需 AIDH_DEP_* 变量）
+npm run test:functional             # 只运行术语表端到端用例（glossary*.spec.ts）；设置 AIDH_SERVICE_WEB_URL 时对着该地址运行（不启动本地服务）
 ```
+
+术语表端到端用例与集成测试使用真实存储：集成测试只读写自己的 `it-<uuid>.json` 并在结束时删除；端到端用例只创建保留原文（`Apollo`、`Helix`、`Kubernetes`、`Zephyr`、`GLTEST-` 前缀）并在前后清理，GL-01（空表）先备份再恢复整份术语表，GL-04（500 条上限）只补足并删除自己补的条目。
 
 本地运行：`npm run build && node dist/server/main.js`，访问 `http://localhost:8080`（localhost 为安全上下文，可使用麦克风）。
 
@@ -86,7 +91,7 @@ npm run test:e2e                    # 构建后用 Playwright 运行端到端测
 
 日志为 JSON 行（pino），只输出白名单字段，取值逐项校验，不合格的字段直接丢弃；从不记录识别原文、译文、令牌或密钥。
 
-字段：`event`、`reqId`、`method`、`route`、`status`、`durationMs`、`kind`、`textLength`、`deltaCount`、`ttfbMs`、`reasoningTokens`、`upstream`、`upstreamStatus`、`errorCode`、`authMode`、`sourceLanguage`、`inputSource`（`microphone`/`system`），以及下述例外字段。
+字段：`event`、`reqId`、`method`、`route`、`status`、`durationMs`、`kind`、`textLength`、`deltaCount`、`ttfbMs`、`reasoningTokens`、`upstream`（含 `glossary-store`）、`upstreamStatus`、`errorCode`、`authMode`、`sourceLanguage`、`inputSource`（`microphone`/`system`）、`glossaryTerms`（本次翻译命中的术语条数）、`glossaryMissed`（定稿译文中未原样出现的命中译法条数），以及下述例外字段。术语的原文与译法从不写入日志。
 
 **白名单例外（相对设计 TD-009 新增，理由如下）：**
 

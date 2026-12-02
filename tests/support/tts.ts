@@ -10,7 +10,7 @@ import { createSpeechTokenService, type SpeechTokenService } from '../../src/ser
 import { hostToHttpsBase, requireEnv } from './env.js';
 
 export type SentenceLanguage = 'en' | 'ko' | 'ja';
-type EnglishSetName = 'single' | 'multi' | 'meeting' | 'long' | 'interference';
+type EnglishSetName = 'single' | 'multi' | 'meeting' | 'long' | 'interference' | 'glossary' | 'glossary-short';
 /** English sets keep their plain names; other languages are `<language>-<set>` (e.g. `ko-drama`, TD-313). */
 export type SentenceSetName = EnglishSetName | 'ko-drama' | 'ja-drama';
 
@@ -23,6 +23,8 @@ export interface SentenceAnnotation {
 
 interface SentenceSet {
   description: string;
+  /** Silence between sentences for this set; defaults to SENTENCE_GAP_MS. */
+  gapMs?: number;
   sentences: string[];
   annotations?: SentenceAnnotation[];
 }
@@ -187,8 +189,9 @@ async function writeAtomic(file: string, data: Buffer | string): Promise<void> {
  * per-sentence start/end times are cached in the system temp directory. `gapMs` replaces the 2 s between
  * sentences (0 gives one continuous speech segment, used by the stall tests).
  */
-export async function ensureSpeechAudio(set: SentenceSetName, gapMs = SENTENCE_GAP_MS): Promise<SpeechAudio> {
+export async function ensureSpeechAudio(set: SentenceSetName, gapOverrideMs?: number): Promise<SpeechAudio> {
   const { fixture, data } = setOf(set);
+  const gapMs = gapOverrideMs ?? data.gapMs ?? SENTENCE_GAP_MS;
   const ssmls = data.sentences.map((sentence) => buildSentenceSsml(fixture.voice, fixture.locale, sentence));
   const digest = createHash('sha256')
     .update(JSON.stringify([ssmls, LEADING_SILENCE_MS, gapMs, TRAILING_SILENCE_MS]))

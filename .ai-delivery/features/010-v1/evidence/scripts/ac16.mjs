@@ -1,0 +1,16 @@
+import { launch, openPage, shot, log, setLog, sleep, api, save, cleanup } from './h.mjs';
+setLog('ac16');
+await cleanup(() => true);
+const b = await launch(); const p = await openPage(b);
+await p.getByRole('button', { name: '术语表', exact: true }).click(); await sleep(1500);
+await p.getByRole('button', { name: '新增第一条术语' }).click();
+await p.getByRole('textbox', { name: '外语原文' }).fill('Kubernetes'); await p.getByRole('textbox', { name: '希望的中文译法' }).fill('Kubernetes');
+await p.getByRole('button', { name: '保存', exact: true }).click(); await sleep(1500);
+log('toast', JSON.stringify(await p.getByRole('status').allInnerTexts()));
+log('rows', JSON.stringify(await p.locator('#glossary-panel').getByRole('row').allInnerTexts()));
+await shot(p, 'AC16-saved-kubernetes');
+const g = await api('GET', '/api/glossary'); save('AC16-api.json', g);
+const r = await fetch(process.env.AIDH_SERVICE_WEB_URL + '/api/translations', { method: 'POST', headers: { Origin: process.env.AIDH_SERVICE_WEB_URL, 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'final', text: 'We deployed everything on Kubernetes yesterday.', sourceLanguage: 'en-US', inputSource: 'microphone' }) });
+const t = await r.text(); log('translate', r.status, JSON.stringify(t.trim().split('\n').map((l) => JSON.parse(l)).filter((o) => o.type === 'delta').map((o) => o.text).join('')));
+await cleanup(() => true); log('cleaned', JSON.stringify((await api('GET', '/api/glossary')).body.terms));
+await b.close();

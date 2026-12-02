@@ -1,0 +1,24 @@
+[2026-12-02T11:20:08.468Z] AC6 A (chromium) rows: ["原文 ↑\t中文译法\t\n操作","GLV-Kestrel\t红隼平台\t修改删除","GLV-Nimbus\t云雀\t修改删除"]
+[2026-12-02T11:20:08.538Z] screenshot AC6-chromium-A-after-edits.png
+[2026-12-02T11:20:10.189Z] Firefox UA: Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0 localStorage keys: 1
+[2026-12-02T11:20:12.782Z] AC6 Firefox rows: ["原文 ↑\t中文译法\t\n操作","GLV-Kestrel\t红隼平台\t修改删除","GLV-Nimbus\t云雀\t修改删除"] same= true
+[2026-12-02T11:20:12.825Z] screenshot AC6-AC12-firefox-sees-same.png
+[2026-12-02T11:20:17.766Z] screenshot AC12-firefox-edited.png
+[2026-12-02T11:20:17.768Z] AC12 cookies in firefox ctx: []
+[2026-12-02T11:20:17.770Z] A rows before refresh: ["原文 ↑\t中文译法\t\n操作","GLV-Kestrel\t红隼平台\t修改删除","GLV-Nimbus\t云雀\t修改删除"]
+[2026-12-02T11:20:19.798Z] A rows after refresh: ["原文 ↑\t中文译法\t\n操作","GLV-FromFirefox\t火狐新增\t修改删除","GLV-Nimbus\t云雀二号\t修改删除"] status: ["未开始","已刷新，术语表已是最新内容。"]
+[2026-12-02T11:20:19.852Z] screenshot AC6-chromium-A-after-refresh.png
+[2026-12-02T11:20:22.711Z] AC6 fresh chromium context rows: ["原文 ↑\t中文译法\t\n操作","GLV-FromFirefox\t火狐新增\t修改删除","GLV-Nimbus\t云雀二号\t修改删除"]
+[2026-12-02T11:20:22.752Z] screenshot AC6-fresh-context.png
+[2026-12-02T11:20:26.392Z] AC6 A after clearing storage + reload rows: ["原文 ↑\t中文译法\t\n操作","GLV-FromFirefox\t火狐新增\t修改删除","GLV-Nimbus\t云雀二号\t修改删除"]
+[2026-12-02T11:20:26.436Z] screenshot AC6-cleared-data-reload.png
+[2026-12-02T11:20:26.488Z] saved AC6-api.json
+[2026-12-02T11:20:28.049Z] html-ish rendered as text: ["GLV-<b>x</b>\t<img src=x onerror=alert(1)>\t修改删除"] img count in panel: 0
+[2026-12-02T11:20:31.414Z] LF-008 panel: 术语表 | 刷新 | × | 全团队共用一份。翻译时遇到“原文”，字幕使用这里的“中文译法”。保存后，之后新出现的字幕马上按新译法翻译；已经显示的字幕不变。 | 术语表读取失败 | 网络或服务暂时不可用。字幕照常翻译，不受影响。 | 重试
+[2026-12-02T11:20:31.450Z] screenshot LF-008-load-failed.png
+[2026-12-02T11:20:33.013Z] LF-008 retry still failing: ["未开始","术语表仍然读取失败，请稍后重试。"] []
+[2026-12-02T11:20:35.043Z] LF-008 retry ok rows: 4
+[2026-12-02T11:20:35.086Z] screenshot LF-008-retry-ok.png
+[2026-12-02T11:20:36.681Z] save fail alerts: ["保存失败：网络或服务暂时不可用。填写的内容已保留，请再点“保存”重试。"] kept: GLV-SaveFail
+[2026-12-02T11:20:36.740Z] screenshot obs-save-failed.png
+[2026-12-02T11:20:38.306Z] save retry exists: true
