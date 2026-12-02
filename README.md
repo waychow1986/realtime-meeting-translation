@@ -75,6 +75,18 @@ npm run test:functional             # 只运行术语表端到端用例（glossa
 
 界面验收在 `tests/e2e/ui.spec.ts`（IQA-118～121：五种状态、字幕样式与 4 档字号、首次引导、5 种窗口尺寸 × 4 种状态的布局；测量辅助见 `tests/e2e/ui.ts`），截图与测量 JSON 写入各用例的 `test-results/` 输出目录。用例默认通过初始化脚本标记“已看过引导”，`test.use({ guideSeen: false })` 可模拟首次打开。
 
+逐句定稿与字幕区跟随（Feature 011）在 `tests/e2e/captionFlow.spec.ts`（FIN-1～FIN-4，麦克风 / 系统声音 × 窄窗口 900×600 / 宽窗口 1280×600，`meeting` 素材、特大字号，走真实服务）：6 句都在说完后 30 秒内定稿、结束 30 秒后没有临时字幕；停在底部时每次字幕变化后最新一条都在“字幕区 ∩ 视口”内完整可见；用滚轮往上翻不被拉回并出现“回到最新字幕 ↓”；运行中和停止后都能翻看到第一句；字幕小窗（FIN-1、FIN-2）与导出文件的定稿字幕与主页面一致。麦克风用例让假麦克风只播放一遍素材（`--use-file-for-fake-audio-capture=<WAV>%noloop`）。单独运行：`npm run build && xvfb-run -a --server-args="-screen 0 1920x1080x24" npx playwright test tests/e2e/captionFlow.spec.ts`（约 6 分钟）。
+
+测试环境中的全量端到端（`docs/deployment.json` 的 `fullEndToEndCommands`）分 3 条命令，由平台同时执行，都经 `scripts/e2e-run.sh <虚拟屏幕起始编号> <Playwright 参数…>` 运行（只对 `AIDH_SERVICE_WEB_URL` 指定的已部署环境运行；脚本在自己的临时副本中 `npm ci`、使用自己的 `TMPDIR` 与虚拟屏幕，结果复制回 `test-results/e2e-run-<编号>/`，因此多条命令可以同时运行）：
+
+| 编号 | 覆盖的文件 | 大致用时 |
+| --- | --- | --- |
+| E2E-1（111） | `stall` | 约 20 分钟 |
+| E2E-2（121） | `captionFlow`、`system`、`chinese-only`、`pip`、`stop`、`microphone`、`isolation` | 约 16 分钟（估计） |
+| E2E-3（131） | `glossary.panel`、`glossary.sync`、`glossary.translate`、`captionSpacing`、`exportCaptions`、`non-chinese`、`ui`、`captions`、`streaming`、`topbar` | 约 16 分钟（估计） |
+
+新增端到端用例文件时，要把它写进其中一条命令（三个 `glossary.*` 文件改同一份共享术语表，须留在同一条命令中）；`tests/unit/e2eCommands.test.ts`（`npm test`）检查每个 `tests/e2e/*.spec.ts` 恰好出现在一条命令中、命令不带 `-g` 等筛选参数。本机模拟：`npm run build && PORT=8099 npm start` 后，`AIDH_SERVICE_WEB_URL=http://localhost:8099 bash scripts/e2e-run.sh 151 tests/e2e/captionFlow.spec.ts`。
+
 只显示中文的验收（第 3 版）：
 
 - `tests/e2e/chinese-only.spec.ts`（IQA-301、302）：韩语、日语的 `drama` 素材各运行 3 次，走真实服务。素材见 `tests/fixtures/sentences.ko.json` 和 `sentences.ja.json`，TTS 声音分别为 `ko-KR-SunHiNeural` 和 `ja-JP-NanamiNeural`。韩语第 1 次运行打开字幕小窗。

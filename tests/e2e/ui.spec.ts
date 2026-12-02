@@ -180,14 +180,7 @@ test.describe('字幕区样式与字号', () => {
 
   test('IQA-119 字幕区最大、字号最大、对比度与行距达标、临时与定稿样式不同；运行中切换 4 档字号不中断，最新字幕始终可见', async ({
     harness,
-    server,
   }, testInfo) => {
-    test.skip(
-      server.remote,
-      'known failure, skipped in remote mode: with the meeting material sentence 2 stays an interim caption and no further '
-        + 'final arrives, so the caption area never scrolls; fails the same way on cb184c1 (before the glossary) and is '
-        + 'registered separately as an existing defect',
-    );
     test.setTimeout(240_000);
     const { page } = harness;
     await page.goto('/');
