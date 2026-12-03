@@ -3,7 +3,7 @@
   "services": [
     {
       "name": "web",
-      "description": "实时中文字幕 Web 应用（麦克风 / 系统声音两种输入、悬浮字幕小窗；字号与字幕行距可调并保存在本机浏览器；可把本次中文定稿字幕导出为本地文本文件（在浏览器内生成，不经服务器）；字幕只显示判定为中文的译文；系统声音模式识别静默停滞时转为出错并提示重新开始）：全团队共用一份术语表（任何能打开页面的人可查看、新增、修改、删除，保存在服务端 Blob 存储 glossary-store；翻译时按术语表译出，术语原文在点“开始”时作为识别提示词）：提供页面与脚本、语音授权令牌签发（/api/speech-token）、流式翻译代理（/api/translations，客户端中止按信息级记录）与术语表接口（/api/glossary）。",
+      "description": "实时中文字幕 Web 应用（麦克风 / 系统声音两种输入、悬浮字幕小窗；字号与字幕行距可调并保存在本机浏览器；可把本次中文定稿字幕与没能翻译的句子（原文）导出为本地文本文件（在浏览器内生成，不经服务器）；字幕只显示判定为中文的译文；系统声音模式识别静默停滞时转为出错并提示重新开始）：全团队共用一份术语表（任何能打开页面的人可查看、新增、修改、删除，保存在服务端 Blob 存储 glossary-store；翻译时按术语表译出，术语原文在点“开始”时作为识别提示词）：提供页面与脚本、语音授权令牌签发（/api/speech-token）、流式翻译代理（/api/translations，客户端中止按信息级记录）与术语表接口（/api/glossary）。",
       "build": {
         "context": ".",
         "file": "Dockerfile"
@@ -16,7 +16,8 @@
   "fullEndToEndCommands": [
     "bash scripts/e2e-run.sh 111 tests/e2e/stall.spec.ts",
     "bash scripts/e2e-run.sh 121 tests/e2e/captionFlow.spec.ts tests/e2e/system.spec.ts tests/e2e/chinese-only.spec.ts tests/e2e/pip.spec.ts tests/e2e/stop.spec.ts tests/e2e/microphone.spec.ts tests/e2e/isolation.spec.ts",
-    "bash scripts/e2e-run.sh 131 tests/e2e/glossary.panel.spec.ts tests/e2e/glossary.sync.spec.ts tests/e2e/glossary.translate.spec.ts tests/e2e/captionSpacing.spec.ts tests/e2e/exportCaptions.spec.ts tests/e2e/non-chinese.spec.ts tests/e2e/ui.spec.ts tests/e2e/captions.spec.ts tests/e2e/streaming.spec.ts tests/e2e/topbar.spec.ts"
+    "bash scripts/e2e-run.sh 131 tests/e2e/glossary.panel.spec.ts tests/e2e/glossary.sync.spec.ts tests/e2e/glossary.translate.spec.ts tests/e2e/captionSpacing.spec.ts tests/e2e/exportCaptions.spec.ts tests/e2e/non-chinese.spec.ts tests/e2e/ui.spec.ts tests/e2e/captions.spec.ts tests/e2e/streaming.spec.ts tests/e2e/topbar.spec.ts",
+    "bash scripts/e2e-run.sh 141 tests/e2e/failedCaption.spec.ts tests/e2e/pipNarrow.spec.ts"
   ],
   "operations": {
     "errorLogRules": [

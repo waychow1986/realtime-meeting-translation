@@ -1,0 +1,530 @@
+[
+{
+"at": 1796283212273,
+"n": 1,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 0
+},
+{
+"at": 1796283212873,
+"n": 1,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 0
+},
+{
+"at": 1796283213039,
+"n": 1,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 0
+},
+{
+"at": 1796283213573,
+"n": 1,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 0
+},
+{
+"at": 1796283216289,
+"n": 1,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 0
+},
+{
+"at": 1796283216740,
+"n": 2,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 0
+},
+{
+"at": 1796283217173,
+"n": 2,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 0
+},
+{
+"at": 1796283217723,
+"n": 2,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 0
+},
+{
+"at": 1796283218389,
+"n": 2,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 0
+},
+{
+"at": 1796283218890,
+"n": 2,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 0
+},
+{
+"at": 1796283219456,
+"n": 2,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 0
+},
+{
+"at": 1796283219623,
+"n": 2,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 0
+},
+{
+"at": 1796283220273,
+"n": 2,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 0
+},
+{
+"at": 1796283222989,
+"n": 2,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 0
+},
+{
+"at": 1796283223456,
+"n": 3,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 62
+},
+{
+"at": 1796283223906,
+"n": 3,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 62
+},
+{
+"at": 1796283224356,
+"n": 3,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 62
+},
+{
+"at": 1796283224973,
+"n": 3,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 62
+},
+{
+"at": 1796283225439,
+"n": 3,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 62
+},
+{
+"at": 1796283226023,
+"n": 3,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 110
+},
+{
+"at": 1796283226156,
+"n": 3,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 110
+},
+{
+"at": 1796283227156,
+"n": 3,
+"vis": true,
+"lastH": 80,
+"scH": 230,
+"overflow": 86
+},
+{
+"at": 1796283229472,
+"n": 3,
+"vis": true,
+"lastH": 80,
+"scH": 230,
+"overflow": 86
+},
+{
+"at": 1796283229873,
+"n": 4,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 148
+},
+{
+"at": 1796283230506,
+"n": 4,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 148
+},
+{
+"at": 1796283231089,
+"n": 4,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 148
+},
+{
+"at": 1796283231555,
+"n": 4,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 148
+},
+{
+"at": 1796283232022,
+"n": 4,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 196
+},
+{
+"at": 1796283232589,
+"n": 4,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 196
+},
+{
+"at": 1796283232639,
+"n": 4,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 196
+},
+{
+"at": 1796283233322,
+"n": 4,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 196
+},
+{
+"at": 1796283235972,
+"n": 4,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 196
+},
+{
+"at": 1796283236356,
+"n": 5,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 258
+},
+{
+"at": 1796283236905,
+"n": 5,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 258
+},
+{
+"at": 1796283237472,
+"n": 5,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 258
+},
+{
+"at": 1796283237956,
+"n": 5,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 258
+},
+{
+"at": 1796283238456,
+"n": 5,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 306
+},
+{
+"at": 1796283238872,
+"n": 5,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 306
+},
+{
+"at": 1796283239288,
+"n": 5,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 306
+},
+{
+"at": 1796283239755,
+"n": 5,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 306
+},
+{
+"at": 1796283242688,
+"n": 5,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 306
+},
+{
+"at": 1796283243072,
+"n": 6,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 368
+},
+{
+"at": 1796283243872,
+"n": 6,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 368
+},
+{
+"at": 1796283244288,
+"n": 6,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 368
+},
+{
+"at": 1796283244805,
+"n": 6,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 368
+},
+{
+"at": 1796283245405,
+"n": 6,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 416
+},
+{
+"at": 1796283246038,
+"n": 6,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 416
+},
+{
+"at": 1796283246489,
+"n": 6,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 416
+},
+{
+"at": 1796283249272,
+"n": 6,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 416
+},
+{
+"at": 1796283249721,
+"n": 7,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 478
+},
+{
+"at": 1796283250239,
+"n": 7,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 478
+},
+{
+"at": 1796283250805,
+"n": 7,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 478
+},
+{
+"at": 1796283251355,
+"n": 7,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 478
+},
+{
+"at": 1796283251922,
+"n": 7,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 478
+},
+{
+"at": 1796283252455,
+"n": 7,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 526
+},
+{
+"at": 1796283253038,
+"n": 7,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 526
+},
+{
+"at": 1796283253688,
+"n": 7,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 526
+},
+{
+"at": 1796283256387,
+"n": 7,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 526
+},
+{
+"at": 1796283257055,
+"n": 8,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 588
+},
+{
+"at": 1796283257438,
+"n": 8,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 588
+},
+{
+"at": 1796283257955,
+"n": 8,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 588
+},
+{
+"at": 1796283258638,
+"n": 8,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 636
+},
+{
+"at": 1796283258821,
+"n": 8,
+"vis": true,
+"lastH": 104,
+"scH": 230,
+"overflow": 636
+},
+{
+"at": 1796283259521,
+"n": 8,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 588
+},
+{
+"at": 1796283278753,
+"n": 8,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 588
+},
+{
+"at": 1796283293853,
+"n": 8,
+"vis": true,
+"lastH": 56,
+"scH": 230,
+"overflow": 588
+}
+]

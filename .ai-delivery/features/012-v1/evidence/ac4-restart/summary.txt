@@ -1,0 +1,27 @@
+initialHint {'hidden': False, 'visible': True, 'text': '还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。', 'disabled': True}
+firstFail {'finals': 1, 'failed': 1, 'hintHidden': True, 'hintVisible': False, 'disabled': False}
+state {'state': 'running', 'status': '正在听', 'notice': {'hidden': True, 'text': ''}}
+ M 1 final  大家早上好。感谢各位参加每周的项目会议。 None
+ M 2 failed  ⚠ 这句没能翻译Today we will review the release schedule for the mobile application. en-US
+ M 3 final  设计团队在上周五完成了新的登录界面。 None
+ M 4 final  我们还需要再招两名工程师来完成支付模块。 None
+ M 5 final  请把你的测试结果发送给那边。 None
+afterStop stopped / 已停止  main unchanged by stop: True  scrollBackSeen True
+styles {"failed": {"fontSize": "24px", "color": "rgb(208, 215, 222)", "borderLeft": "double 4px rgb(227, 179, 65)", "rects": 1}, "failedLabel": {"fontSize": "16px", "color": "rgb(227, 179, 65)", "borderLeft": "solid 1px rgba(227, 179, 65, 0.55)", "rects": 1}, "failedLabelBg": "rgba(210, 153, 34, 0.18)", "failedSource": {"fontSize": "24px", "color": "rgb(208, 215, 222)", "borderLeft": "none 0px rgb(208, 215, 222)", "rects": 1}, "final": {"fontSize": "32px", "color": "rgb(255, 255, 255)", "borderLeft": "solid 4px rgba(0, 0, 0, 0)", "rects": 1}, "notice": null, "scroll": {"sw": 1400, "cw": 1400, "sh": 769, "ch": 769}, "docOverflowX": 0, "bodyText": null}
+hintAtEnd {'hidden': True, 'visible': False, 'text': '还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。', 'disabled': False}
+ R 1 False None 1796283070763 microphone Good morning everyone. Thank you for joining the weekly project meetin
+ R 2 False retryfail 1796283077437 microphone Today we will review the release schedule for the mobile application.
+ R 2 False retryfail 1796283078437 microphone Today we will review the release schedule for the mobile application.
+ R 3 False None 1796283083965 microphone The design team finished the new login screen last Friday.
+ R 4 False None 1796283090459 microphone We still need two more engineers to complete the payment module.
+ R 5 False None 1796283095713 microphone Please send your test results to the.
+ R 1 False None 1796283132591 microphone Good morning everyone. Thank you for joining the weekly project meetin
+== exportAfter 字幕-20261203-073206.txt
+导出日期：2026-12-03
+
+07:31:11 大家早上好。感谢各位参加每周的项目会议。
+07:31:18 【这句没能翻译】原文：Today we will review the release schedule for the mobile application.
+07:31:24 设计团队在上周五完成了新的登录界面。
+07:31:30 我们还需要再招两名工程师来完成支付模块。
+07:31:36 请把你的测试结果发送给那边。
+

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>原型 · 会议实时中文字幕 · 翻译失败的句子留在字幕区</title>
+    <link rel="stylesheet" href="proto.css" />
+    <script src="data.js" defer></script>
+    <script src="shared.js" defer></script>
+    <script src="proto.js" defer></script>
+  </head>
+  <body data-state="idle" data-source="microphone" class="ctl-open">
+    <header class="topbar">
+      <h1>会议实时中文字幕</h1>
+      <div class="controls">
+        <fieldset id="input-source" class="segmented">
+          <legend>输入方式</legend>
+          <span class="opts">
+            <label><input type="radio" name="input-source" value="microphone" checked />麦克风</label>
+            <label><input type="radio" name="input-source" value="system" />系统声音</label>
+          </span>
+        </fieldset>
+        <button id="start" type="button" class="primary">开始</button>
+        <button id="stop" type="button" disabled>停止</button>
+        <span class="status-box"><span id="status-icon" aria-hidden="true">○</span><span class="cap">当前状态</span><strong id="status" role="status">未开始</strong></span>
+        <button type="button" disabled title="现有功能，原型中不演示">字幕显示 ▾</button>
+        <a href="pip.html" id="pip-link" target="proto012-pip"><button type="button" tabindex="-1">弹出字幕小窗</button></a>
+        <button type="button" disabled title="现有功能，原型中不演示">术语表</button>
+        <button type="button" disabled title="现有功能，原型中不演示">? 使用引导</button>
+      </div>
+    </header>
+    <p id="notice" class="notice error" role="alert" hidden></p>
+
+    <main class="workspace">
+      <section class="caption-panel" aria-label="中文字幕">
+        <div class="caption-toolbar">
+          <a id="export-link" href="export-sample.html" target="proto012-export"><button id="export" type="button" tabindex="-1" disabled>导出字幕</button></a>
+          <p id="export-hint" class="hint-text">还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。<span class="tbd" title="规则 R3">待定 R3</span></p>
+        </div>
+        <div class="caption-scroll" id="caption-scroll">
+          <p class="hint" id="caption-hint">选择输入方式后点击“开始”，发言内容会自动识别并以中文字幕显示在这里。</p>
+          <ol class="captions" id="captions" aria-live="polite"></ol>
+        </div>
+        <button id="jump-latest" type="button" class="jump-latest" hidden>回到最新字幕 ↓</button>
+      </section>
+
+      <aside id="system-panel" class="system-panel" hidden>
+        <details id="system-details" open>
+          <summary>系统声音：操作步骤与支持的浏览器</summary>
+          <ol>
+            <li>先在其它标签页或软件中准备好要翻译的视频或会议。</li>
+            <li>点击“开始”，浏览器会弹出共享选择窗口。</li>
+            <li>选择正在播放的标签页或整个屏幕，并打开“同时分享音频”。</li>
+            <li>点击“分享”，状态变为“正在听”后即开始出字幕。</li>
+            <li>结束：点击本页“停止”，或点击浏览器提示条上的“停止共享”。</li>
+          </ol>
+          <p style="color:var(--muted)">（现有说明栏，原型中简写；本次不改。）</p>
+        </details>
+      </aside>
+    </main>
+
+    <details class="proto-ctl" id="proto-ctl" open>
+      <summary>原型控制（不是产品界面）</summary>
+      <div class="inner">
+        <p class="note">点顶栏“开始”即模拟播放 meeting 素材（6 句英语，句间停顿 2 秒）。先在下面选好情形。数据写死在页面里，刷新页面恢复。</p>
+        <fieldset>
+          <legend>情形（开始前选）</legend>
+          <label><input type="radio" name="p-case" value="fail3" checked />第 3 句翻译失败：首次失败，1 秒后自动重试也失败（AC1–AC4、AC9）</label>
+          <label><input type="radio" name="p-case" value="reject3" />第 3 句被翻译服务直接拒绝，不重试（AC1）</label>
+          <label><input type="radio" name="p-case" value="mixed" />第 3 句翻译失败 + 第 5 句未能翻译成中文（两种提示对照，AC8、AC9）</label>
+          <label><input type="radio" name="p-case" value="three" />第 4、5、6 句连续翻译失败：翻译不可用，运行结束（AC5）</label>
+          <label><input type="radio" name="p-case" value="first" />第 1 句就翻译失败，之后点“停止”（只有失败句时也能导出）</label>
+          <label><input type="radio" name="p-case" value="normal" />翻译正常（与改动前一致，AC8）</label>
+        </fieldset>
+        <fieldset>
+          <legend>播放速度</legend>
+          <label><input type="radio" name="p-speed" value="1" />实际速度（约 50 秒）</label>
+          <label><input type="radio" name="p-speed" value="3" checked />3 倍速（约 17 秒）</label>
+        </fieldset>
+        <fieldset>
+          <legend>数据很多</legend>
+          <button type="button" id="p-many">先放入 120 条字幕（约 1 小时会议，其中 7 条没能翻译）</button>
+          <span class="note">放入后可往上翻，看到没能翻译的句子夹在中文字幕之间；导出文件里也在原位置。</span>
+        </fieldset>
+        <fieldset>
+          <legend>每句的进度（原型读数，产品中没有）</legend>
+          <div id="p-summary" class="summary-line">尚未开始</div>
+          <table class="progress" id="p-progress">
+            <thead><tr><th>句</th><th>说完</th><th>翻译</th><th>字幕区显示</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <label><input type="checkbox" id="p-tags" checked />在字幕前显示素材句号标注</label>
+        </fieldset>
+        <fieldset>
+          <legend>字号（现有“字幕显示”设置，原型中只用来看效果）</legend>
+          <span>
+            <label style="display:inline-flex"><input type="radio" name="p-size" value="24px" />小</label>
+            <label style="display:inline-flex"><input type="radio" name="p-size" value="32px" checked />中</label>
+            <label style="display:inline-flex"><input type="radio" name="p-size" value="40px" />大</label>
+            <label style="display:inline-flex"><input type="radio" name="p-size" value="52px" />特大</label>
+          </span>
+        </fieldset>
+        <fieldset>
+          <legend>三种字幕的样子（对照）</legend>
+          <div class="legend-demo">
+            <ol class="captions">
+              <li class="caption final">我们团队有十二名工程师和四名设计师。</li>
+              <li class="caption failed"><span class="failed-label">⚠ 这句没能翻译</span><span class="failed-source" lang="en">Our team has twelve engineers and four designers.</span></li>
+              <li class="caption notice">（此句未能翻译成中文）</li>
+            </ol>
+          </div>
+          <span class="note">① 正常中文定稿（不变）；② 本次新增：没能翻译的句子，琥珀色标签 + 识别原文，字号为字幕的 0.75 倍，左侧双线；③ 现有提示，不变。</span>
+          <span class="note">“定稿翻译失败、重试也失败”和“翻译服务直接拒绝”两种情况画面相同，不区分原因 <span class="tbd">待定 R2</span></span>
+        </fieldset>
+        <fieldset>
+          <legend>其他画面</legend>
+          <a href="pip.html" target="proto012-pip">字幕小窗（与主页面一致，AC3；随主页面实时更新）</a>
+          <a href="export-sample.html" target="proto012-export">导出的字幕文件（AC9）</a>
+          <a href="ROUNDS.md">本原型的修改说明与规则清单（ROUNDS.md）</a>
+        </fieldset>
+      </div>
+    </details>
+  </body>
+</html>

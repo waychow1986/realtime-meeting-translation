@@ -1,0 +1,23 @@
+{
+  "developerSetupCommands": [
+    "npm ci"
+  ],
+  "developerValidationCommands": {
+    "staticAnalysis": [
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "build": [
+      "npm run build"
+    ],
+    "developerTests": [
+      "npm test"
+    ],
+    "integrationTests": [
+      "npm run test:integration"
+    ],
+    "functionalTests": [
+      "bash scripts/e2e-run.sh 151 tests/e2e/failedCaption.spec.ts tests/e2e/pipNarrow.spec.ts tests/e2e/exportCaptions.spec.ts -g \"FAIL-|PIPN-|EXP-1 |EXP-5 \""
+    ]
+  }
+}

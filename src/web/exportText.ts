@@ -1,4 +1,5 @@
 import type { TranscriptEntry } from './captionTranscript.js';
+import { EXPORT_FAILED_PREFIX } from './messages.js';
 
 const LINE_BREAKS = /\r\n|[\r\n\u2028\u2029]/g;
 
@@ -18,7 +19,8 @@ function localTime(date: Date, separator: string): string {
 /**
  * The export file text (TD-903): `导出日期：YYYY-MM-DD`, a blank line, then one `HH:MM:SS 字幕文字` line per caption in
  * page order. A caption that became final after a later one is written with the earliest final time among the
- * captions after it, so the times never go backwards (D-1, TD-911).
+ * captions after it, so the times never go backwards (D-1, TD-911). A failed sentence (012 TD-1207) is written as
+ * `HH:MM:SS 【这句没能翻译】原文：识别原文` and takes part in the same ordering and time rule.
  */
 export function formatExport(entries: readonly TranscriptEntry[], exportedAt: Date): string {
   const ordered = [...entries].sort((a, b) => a.id - b.id);
@@ -28,7 +30,8 @@ export function formatExport(entries: readonly TranscriptEntry[], exportedAt: Da
     shown[i] = i === ordered.length - 1 ? own : Math.min(own, shown[i + 1]!);
   }
   const lines = ordered.map(
-    (entry, i) => `${localTime(new Date(shown[i]!), ':')} ${entry.text.replace(LINE_BREAKS, ' ')}`,
+    (entry, i) =>
+      `${localTime(new Date(shown[i]!), ':')} ${entry.kind === 'failed' ? EXPORT_FAILED_PREFIX : ''}${entry.text.replace(LINE_BREAKS, ' ')}`,
   );
   return [`导出日期：${localDate(exportedAt, '-')}`, '', ...lines].map((line) => `${line}\n`).join('');
 }

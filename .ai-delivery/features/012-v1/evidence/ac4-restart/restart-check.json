@@ -1,0 +1,108 @@
+{
+ "afterStop": {
+  "state": "stopped / 已停止",
+  "main": [
+   {
+    "id": "1",
+    "status": "final",
+    "kind": "",
+    "text": "大家早上好。感谢各位参加每周的项目会议。",
+    "label": null,
+    "source": null,
+    "lang": null
+   },
+   {
+    "id": "2",
+    "status": "failed",
+    "kind": "",
+    "text": "⚠ 这句没能翻译Today we will review the release schedule for the mobile application.",
+    "label": "⚠ 这句没能翻译",
+    "source": "Today we will review the release schedule for the mobile application.",
+    "lang": "en-US"
+   },
+   {
+    "id": "3",
+    "status": "final",
+    "kind": "",
+    "text": "设计团队在上周五完成了新的登录界面。",
+    "label": null,
+    "source": null,
+    "lang": null
+   },
+   {
+    "id": "4",
+    "status": "final",
+    "kind": "",
+    "text": "我们还需要再招两名工程师来完成支付模块。",
+    "label": null,
+    "source": null,
+    "lang": null
+   },
+   {
+    "id": "5",
+    "status": "final",
+    "kind": "",
+    "text": "请把你的测试结果发送给那边。",
+    "label": null,
+    "source": null,
+    "lang": null
+   }
+  ]
+ },
+ "afterRestart": [
+  {
+   "id": "1",
+   "status": "final",
+   "kind": "",
+   "text": "大家早上好。感谢各位参加每周的项目会议。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "2",
+   "status": "failed",
+   "kind": "",
+   "text": "⚠ 这句没能翻译Today we will review the release schedule for the mobile application.",
+   "label": "⚠ 这句没能翻译",
+   "source": "Today we will review the release schedule for the mobile application.",
+   "lang": "en-US"
+  },
+  {
+   "id": "3",
+   "status": "final",
+   "kind": "",
+   "text": "设计团队在上周五完成了新的登录界面。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "4",
+   "status": "final",
+   "kind": "",
+   "text": "我们还需要再招两名工程师来完成支付模块。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "5",
+   "status": "final",
+   "kind": "",
+   "text": "请把你的测试结果发送给那边。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "7",
+   "status": "final",
+   "kind": "",
+   "text": "大家早上好。感谢大家参加每周的项目会议。",
+   "label": null,
+   "source": null,
+   "lang": null
+  }
+ ]
+}

@@ -18,6 +18,19 @@ export type OverrideRule =
       delayMs?: number;
     }
   | {
+      kind: 'final';
+      sentence: number;
+      /**
+       * `all`: every final request of the sentence — the first one, the client's retry and any retranslation (012
+       * TD-1210). Rules are matched in order, so an `all` rule placed first wins over `first` / `retranslate` rules.
+       */
+      attempt: 'all' | 'first' | 'retranslate';
+      /** `error`: answer HTTP 200 with a single NDJSON `{"type":"error","code":…}` line, as the server does. */
+      action: 'error';
+      code: InjectedFailureCode;
+      delayMs?: number;
+    }
+  | {
       kind: 'partial';
       /** 1-based ordinal among all partial requests of the page. */
       nth: number;
@@ -33,7 +46,9 @@ export interface TranslationCall {
   sentence: number | null;
   /** Ordinal among partial requests, null for final ones. */
   partialNth: number | null;
-  overridden: 'hangul' | 'delay' | null;
+  overridden: 'hangul' | 'delay' | 'error' | null;
+  /** Recognized text sent in a final request (012: compared with the failed caption and the export); null for partials. */
+  text: string | null;
   /**
    * Epoch ms at which a Hangul override delivered its first delta (null otherwise). The page can react to the
    * override only from this moment on; `at` is taken synchronously in the same task in which the app may have just
@@ -92,7 +107,10 @@ export function translationOverrideScript(rules: OverrideRule[]): string {
     let body;
     try { body = JSON.parse(init.body); } catch { return original(input, init); }
     const retranslate = body.retranslate === true;
-    const call = { at: Date.now(), kind: body.kind, retranslate, sentence: null, partialNth: null, overridden: null, firstDeltaAt: null };
+    const call = {
+      at: Date.now(), kind: body.kind, retranslate, sentence: null, partialNth: null, overridden: null, firstDeltaAt: null,
+      text: body.kind === 'final' && typeof body.text === 'string' ? body.text : null,
+    };
     let rule;
     if (body.kind === 'partial') {
       partials += 1;
@@ -104,12 +122,18 @@ export function translationOverrideScript(rules: OverrideRule[]): string {
       call.sentence = state.ordinal;
       if (!retranslate) state.firsts += 1;
       const attempt = retranslate ? 'retranslate' : state.firsts === 1 ? 'first' : null;
-      rule = rules.find((r) => r.kind === 'final' && r.sentence === state.ordinal && r.attempt === attempt);
+      rule = rules.find(
+        (r) => r.kind === 'final' && r.sentence === state.ordinal && (r.attempt === 'all' || r.attempt === attempt),
+      );
     }
     calls.push(call);
     if (!rule) return original(input, init);
     call.overridden = rule.action;
     if (rule.delayMs) await sleep(rule.delayMs, init.signal);
+    if (rule.action === 'error') {
+      const line = JSON.stringify({ type: 'error', code: rule.code }) + '\\n';
+      return new Response(line, { status: 200, headers: { 'Content-Type': 'application/x-ndjson' } });
+    }
     return rule.action === 'hangul' ? hangulResponse(init.signal, call) : original(input, init);
   };
 })();`;

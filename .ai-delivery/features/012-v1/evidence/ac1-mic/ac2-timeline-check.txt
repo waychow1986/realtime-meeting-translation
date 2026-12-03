@@ -1,0 +1,8 @@
+states seen in timeline: ['running', 'starting', 'stopped']
+failed id 3 at snapshot 24 ; finals before it at that moment: [['1', 'final', '', '大家早上好。感谢各位参加每周的项目会议。'], ['2', 'final', '', '今天我们将回顾移动应用的发布计划。']]
+changes to earlier finals after failure: []
+snapshots missing earlier finals: 0
+states after failure (distinct, in order): ['running', 'stopped']
+distinct renderings of failed item after judged: {('3', 'failed', '', '⚠ 这句没能翻译The design team finished the new login screen last Friday.')}
+renderings before failure (last 3 distinct): [('3', 'interim', '', '设计团队完成了新的登录界面'), ('3', 'interim', '', '设计团队上周五完成了新的登录界面'), ('3', 'finalizing', '', '设计团队上周五完成了新的登录界面')]
+after failed id at end: [['4', 'final', '', '我们还需要再增加两名工程师才能完成支付模块。'], ['5', 'final', 'notice', '（此句未能翻译成中文）'], ['6', 'final', '', '客户要求我们把发布时间改到三月底。'], ['7', 'final', '', '我们下周一上午10点再见面确认方案。'], ['8', 'final', '', '谢谢大家，祝你们这一周工作顺利。']]

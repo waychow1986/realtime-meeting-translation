@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>原型 · 导出的字幕文件</title>
+    <link rel="stylesheet" href="proto.css" />
+    <script src="data.js"></script>
+    <script src="shared.js"></script>
+  </head>
+  <body class="sample-page">
+    <a class="back" href="index.html">← 返回主页面</a>
+    <h1>导出的字幕文件（本次：写入没能翻译的句子）</h1>
+    <p class="desc">点“导出字幕”下载的文本文件内容如下。没能翻译的句子在原位置（前后两句之间）写一行：时刻、“这句没能翻译”和原文（AC9），时刻取判定这句翻译失败的时刻，仍保持时间不倒序。其他各行与页面上的中文定稿字幕一致；“（此句未能翻译成中文）”提示、临时字幕、被中断字幕仍不导出（现有）。文件名与已有行的格式不变。</p>
+    <p class="desc">这一行的具体写法 <span class="tbd">待定 R1</span>：原型按“<code>HH:MM:SS 【这句没能翻译】原文：…</code>”画出（下面黄底的行）。</p>
+    <p class="desc" id="src-note"></p>
+    <div class="file-frame">
+      <div class="fname" id="fname"></div>
+      <pre id="content"></pre>
+    </div>
+    <script>
+      const { items, fromMain } = window.protoCaptions();
+      document.getElementById('src-note').textContent = fromMain
+        ? '数据来自你刚才在主页面原型中的操作（时间为原型模拟时间）。'
+        : '主页面原型还没有字幕，这里显示示例：第 3 句翻译失败、第 5 句未能翻译成中文（第 5 句不出现在文件中）。';
+      document.getElementById('fname').textContent = '字幕-20261203-140130.txt';
+      const pre = document.getElementById('content');
+      pre.append(document.createTextNode('导出日期：2026-12-03\n\n'));
+      for (const l of window.exportLines(items)) {
+        const span = document.createElement('span');
+        if (l.failed) span.className = 'failed-line';
+        span.textContent = l.line;
+        pre.append(span, document.createTextNode('\n'));
+      }
+    </script>
+  </body>
+</html>

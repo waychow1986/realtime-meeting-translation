@@ -8,7 +8,11 @@ function at(hours: number, minutes: number, seconds: number, ms = 0, day = 25): 
 }
 
 function entry(id: number, text: string, finalizedAt: number): TranscriptEntry {
-  return { id, text, finalizedAt };
+  return { id, kind: 'caption', text, finalizedAt };
+}
+
+function failed(id: number, source: string, judgedAt: number): TranscriptEntry {
+  return { id, kind: 'failed', text: source, finalizedAt: judgedAt };
 }
 
 const EXPORTED_AT = new Date(2026, 10, 25, 16, 2, 10);
@@ -103,6 +107,54 @@ describe('formatExport', () => {
       );
       expect(lines(text).slice(2, 6)).toEqual(['10:00:01 一', '10:00:04 二', '10:00:04 三', '10:00:08 四']);
     });
+  });
+});
+
+describe('formatExport with failed sentences (012 FR-014～FR-016)', () => {
+  it('writes a failed sentence as "HH:MM:SS 【这句没能翻译】原文：<source>" between its neighbours', () => {
+    const text = formatExport(
+      [
+        entry(1, '我们下午三点开始讨论预算。', at(14, 5, 32)),
+        failed(2, 'Next, the hiring plan for the third quarter.', at(14, 5, 41)),
+        entry(3, '最后是办公室搬迁。', at(14, 5, 50)),
+      ],
+      EXPORTED_AT,
+    );
+    expect(text).toBe(
+      '导出日期：2026-11-25\n\n' +
+        '14:05:32 我们下午三点开始讨论预算。\n' +
+        '14:05:41 【这句没能翻译】原文：Next, the hiring plan for the third quarter.\n' +
+        '14:05:50 最后是办公室搬迁。\n',
+    );
+  });
+
+  it('writes each line break inside the source text as one space', () => {
+    const text = formatExport([failed(1, 'one\r\ntwo\nthree\rfour\u2028five\u2029six', at(10, 0, 0))], EXPORTED_AT);
+    expect(lines(text)[2]).toBe('10:00:00 【这句没能翻译】原文：one two three four five six');
+  });
+
+  it('keeps times non-decreasing across both kinds of lines', () => {
+    const text = formatExport(
+      [entry(1, '一', at(10, 0, 1)), failed(2, 'Two.', at(10, 0, 9)), entry(3, '三', at(10, 0, 4)), failed(4, 'Four.', at(10, 0, 8))],
+      EXPORTED_AT,
+    );
+    expect(lines(text).slice(2, 6)).toEqual([
+      '10:00:01 一',
+      '10:00:04 【这句没能翻译】原文：Two.',
+      '10:00:04 三',
+      '10:00:08 【这句没能翻译】原文：Four.',
+    ]);
+  });
+
+  it('exports a file holding only failed sentences', () => {
+    const text = formatExport([failed(2, 'Two.', at(9, 0, 2)), failed(1, 'One.', at(9, 0, 1))], EXPORTED_AT);
+    expect(lines(text)).toEqual([
+      '导出日期：2026-11-25',
+      '',
+      '09:00:01 【这句没能翻译】原文：One.',
+      '09:00:02 【这句没能翻译】原文：Two.',
+      '',
+    ]);
   });
 });
 

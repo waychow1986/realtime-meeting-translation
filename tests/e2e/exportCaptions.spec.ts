@@ -22,7 +22,7 @@ import {
   translationCalls,
 } from "./translationOverride.js";
 
-const HINT = "还没有可导出的字幕。出现中文定稿字幕后即可导出。";
+const HINT = "还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。";
 const FINAL_CAPTIONS =
   '#captions li.caption[data-status="final"]:not([data-kind="notice"])';
 const LINE = /^(\d{2}):(\d{2}):(\d{2}) (.+)$/;
@@ -71,6 +71,35 @@ async function readExport(download: Download): Promise<ExportFile> {
 async function pageFinals(page: Page): Promise<string[]> {
   const texts = await page.locator(FINAL_CAPTIONS).allTextContents();
   return texts.map((text) => text.replace(/\r\n|[\r\n\u2028\u2029]/g, " "));
+}
+
+const FAILED_PREFIX = "【这句没能翻译】原文：";
+
+/**
+ * 012: page-order export rows — Chinese final captions as shown, failed sentences as
+ * `【这句没能翻译】原文：<recognized text>`; notices are not exported.
+ */
+async function pageExportRows(page: Page): Promise<string[]> {
+  const rows = await page
+    .locator(
+      '#captions li.caption[data-status="final"]:not([data-kind="notice"]), #captions li.caption[data-status="failed"]',
+    )
+    .evaluateAll((items) =>
+      items.map((item) => {
+        const li = item as unknown as {
+          dataset: { status?: string };
+          textContent: string | null;
+          querySelector(selector: string): { textContent: string | null } | null;
+        };
+        return li.dataset.status === "failed"
+          ? { failed: true, text: li.querySelector(".caption-failed-source")?.textContent ?? "" }
+          : { failed: false, text: li.textContent ?? "" };
+      }),
+    );
+  return rows
+    .map((row) => ({ ...row, text: row.text.replace(/\r\n|[\r\n\u2028\u2029]/g, " ") }))
+    .filter((row) => row.failed || row.text.trim())
+    .map((row) => (row.failed ? `${FAILED_PREFIX}${row.text}` : row.text));
 }
 
 /** First moment each Chinese final caption appeared on the page, in page order. */
@@ -335,7 +364,10 @@ test.describe("导出字幕", () => {
     const file = await exportCaptions(page);
     const finals = await pageFinals(page);
     expect(finals.length).toBeGreaterThanOrEqual(1);
-    expect(file.lines.map((line) => line.text)).toEqual(finals);
+    // 012 (FR-011, FR-014): the three failed sentences stay on the page and are exported in their place.
+    const shown = await pageExportRows(page);
+    expect(shown.filter((text) => text.startsWith(FAILED_PREFIX))).toHaveLength(3);
+    expect(file.lines.map((line) => line.text)).toEqual(shown);
     await expect(statusText(page)).toHaveText(ERROR);
   });
 });

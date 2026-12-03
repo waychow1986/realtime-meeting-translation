@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "编码计划已写出：定稿翻译失败（重试也失败或被直接拒绝）的句子改为在原位置保留为新终态 failed（标签“这句没能翻译”+ 识别原文），经现有镜像同步到小窗并以“【这句没能翻译】原文：”写入导出，计数与重试规则不变；新增 FAIL-1～FAIL-5 与小窗 560×260 窄窗口跟随用例 PIPN-1（一次性实验证实测试中小窗尺寸由 Playwright 视口模拟决定，可对小窗页面设为 560×260），列入新增的第 4 条全量端到端命令；不改服务端、接口与依赖。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/012-v1/plan.md",
+    ".ai-delivery/features/012-v1/runtime/deployment.json",
+    "docs/deployment.json"
+  ],
+  "narrowings": [
+    "FR-022（AC-6）：小窗窄窗口跟随测试只在默认字号“中”下运行，不覆盖“特大”等字号；因为实验表明特大字号下一句长字幕高于 560×260 小窗的字幕区（约 320 px 对 230 px），无论是否撤掉 TD-1102 都无法完整可见，规格也没有规定字号（plan.md §1、TD-1212、§9.3）。"
+  ]
+}

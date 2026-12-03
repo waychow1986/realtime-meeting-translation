@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "复核测试环境退回：失败都发生在点“开始”后到不了“正在听”。本交付没有改开始流程（只改字幕显示与导出），同一次检查中 E2E-3 的真实识别用例全部通过。本机用同一提交、按测试环境方式同时运行 4 条全量端到端命令、functionalTests 与冒烟组：E2E-1 stall 8/8、E2E-4 6/6、functionalTests 8/8、SMK-005/006/007 全部通过，开始阶段零失败。只有既有用例 IQA-301、IQA-304 各 1 条因 dev chat-model 在多组并行下被限流（429 共 189 次）失败；这两条在测试环境里是通过的，旧代码遇到同样情况也会失败。判断为测试环境的语音令牌或识别连接问题，不是产品错或用例错，产品与用例都没有改。另做了排除实验：术语表填满 500 条时 PIPN-1 仍通过。本次运行：lint、typecheck 通过；npm test 427 条通过（约 6 秒）；本机全量并行复现约 17 分钟。没有运行集成测试（没有改代码）；测试环境上的命令会话里无法访问，未运行。",
+  "asks": [
+    {
+      "kind": "ask",
+      "category": "technical",
+      "question": "测试环境检查中，E2E-1/2/4、functionalTests、SMK-007 都在点“开始”后到不了“正在听”（停在“正在启动…”或转为“出错”），E2E-3 的真实识别用例却通过了，本机用同样的并行方式复现不出来。请在平台日志中核查：检查时段内 /api/speech-token 的返回状态（request_completed 记录），以及语音 test 实例当时是否可用、是否被限流。之后重新准备测试环境即可；本次没有改代码。",
+      "recommended": "核查语音 test 实例与 /api/speech-token 日志后，直接重新准备测试环境",
+      "alternatives": [
+        "不核查，直接重新准备测试环境",
+        "若确认是语音 test 实例容量问题，按编码计划 H5 回到编码计划修订：减少同时运行的端到端命令，或提高依赖实例容量"
+      ]
+    }
+  ],
+  "outputs": [
+    ".ai-delivery/features/012-v1/reports/implementation.md"
+  ]
+}

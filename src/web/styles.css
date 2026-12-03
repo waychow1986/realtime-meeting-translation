@@ -10,6 +10,8 @@
   --caption-final: #ffffff;
   --caption-interim: #b6c2cf;
   --caption-notice: #c9b48f;
+  --caption-failed: #e3b341;
+  --caption-failed-source: #d0d7de;
   --caption-size: 32px;
   --caption-line-height: 1.5;
   --caption-pad-y: 4px;
@@ -630,6 +632,34 @@ body[data-source='system'] .workspace:has(#system-details:not([open])) {
   font-size: calc(var(--caption-size) * 0.75);
   border-left: 4px solid var(--caption-notice);
   font-style: normal;
+}
+
+/* 012 TD-1206: a sentence that could not be translated — kept in place, its recognized text in a muted colour after an
+   amber "⚠ 这句没能翻译" label; double marker so it reads apart from Chinese captions and the notice entry. */
+.caption[data-status='failed'] {
+  color: var(--caption-failed-source);
+  font-size: calc(var(--caption-size) * 0.75);
+  border-left: 4px double var(--caption-failed);
+  font-style: normal;
+}
+
+.caption-failed-label {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 0 8px;
+  border: 1px solid rgb(227 179 65 / 55%);
+  border-radius: 6px;
+  background: rgb(210 153 34 / 18%);
+  color: var(--caption-failed);
+  font-size: max(13px, calc(var(--caption-size) * 0.5));
+  font-weight: 600;
+  line-height: 1.7;
+  vertical-align: 0.15em;
+  white-space: nowrap;
+}
+
+.caption-failed-source {
+  overflow-wrap: anywhere;
 }
 
 .jump-latest {

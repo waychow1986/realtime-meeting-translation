@@ -1,0 +1,36 @@
+initialHint {'hidden': False, 'visible': True, 'text': '还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。', 'disabled': True}
+firstFail None
+state {'state': 'running', 'status': '正在听', 'notice': {'hidden': True, 'text': ''}}
+ M 1 final  大家早上好。感谢各位参加每周的项目会议。 None
+ M 2 final  今天我们将回顾这款移动应用的发布计划。 None
+ M 3 final  设计团队上周五完成了新的登录界面。 None
+ M 4 final  我们还需要再增加两名工程师才能完成支付模块。 None
+ M 5 final  请在星期三之前将你的测试结果发送给质量团队。 None
+ M 6 final  客户要求我们把发布日期改到三月底。 None
+ M 7 final  我们下周一上午10点再见面确认计划。 None
+ M 8 final  谢谢大家，祝你们本周工作顺利、高效。 None
+pip==main at end: True  pipAfterStop==afterStop main: True
+afterStop stopped / 已停止  main unchanged by stop: True  scrollBackSeen False
+styles {"failed": null, "failedLabel": null, "failedLabelBg": null, "failedSource": null, "final": {"fontSize": "32px", "color": "rgb(255, 255, 255)", "borderLeft": "solid 4px rgba(0, 0, 0, 0)", "rects": 1}, "notice": null, "scroll": {"sw": 1400, "cw": 1400, "sh": 769, "ch": 769}, "docOverflowX": 0, "bodyText": null}
+pipStyles {'failed': None, 'label': None, 'scroll': {'sw': 545, 'cw': 545}, 'exportCtl': False}
+hintAtEnd {'hidden': True, 'visible': False, 'text': '还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。', 'disabled': False}
+ R 1 False None 1796283068292 microphone Good morning everyone. Thank you for joining the weekly project meetin
+ R 2 False None 1796283074972 microphone Today we will review the release schedule for the mobile application.
+ R 3 False None 1796283081486 microphone The design team finished the new login screen last Friday.
+ R 4 False None 1796283087991 microphone We still need two more engineers to complete the payment module.
+ R 5 False None 1796283094677 microphone Please send your test results to the Quality team before Wednesday.
+ R 6 False None 1796283101377 microphone The customer asked us to move the launch date to the end of March.
+ R 7 False None 1796283108386 microphone Let us meet again next Monday at 10:00 to confirm the plan.
+ R 8 False None 1796283113965 microphone Thank you all and have a productive week.
+== exportAfter 字幕-20261203-073241.txt
+导出日期：2026-12-03
+
+07:31:08 大家早上好。感谢各位参加每周的项目会议。
+07:31:15 今天我们将回顾这款移动应用的发布计划。
+07:31:22 设计团队上周五完成了新的登录界面。
+07:31:28 我们还需要再增加两名工程师才能完成支付模块。
+07:31:35 请在星期三之前将你的测试结果发送给质量团队。
+07:31:41 客户要求我们把发布日期改到三月底。
+07:31:48 我们下周一上午10点再见面确认计划。
+07:31:54 谢谢大家，祝你们本周工作顺利、高效。
+

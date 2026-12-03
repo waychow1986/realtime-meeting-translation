@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "翻译失败（重试也失败或被直接拒绝）的句子改为留在原位，显示识别原文并标明“这句没能翻译”，主页面、小窗、停止后与导出都包含它；新增 PIPN-1 小窗 560×260 窄窗口跟随测试并列入 E2E-4。实际运行：lint、typecheck、build 通过；npm test 427 条通过（约 6 秒，旧代码上新增与改预期的 25 条先失败）；npm run test:integration 33 条通过（89 秒）；FAIL-1～FAIL-5 在旧代码上全部失败、新代码上全部通过；PIPN-1 在当前代码通过、撤掉 TD-1102 后失败在“最新一条完整可见”、恢复后通过（各约 71 秒）；本机服务上 E2E-4（6 条，396 秒）与 functionalTests（8 条，424 秒）同时运行全部通过，0 次限流。未运行：既有端到端用例（E2E-1～E2E-3 中未改动的部分，按规定由测试环境执行），未在测试环境验证。",
+  "asks": [],
+  "outputs": [
+    "src/web/captionPipeline.ts",
+    "src/web/captionTranscript.ts",
+    "src/web/captionView.ts",
+    "src/web/exportText.ts",
+    "src/web/index.html",
+    "src/web/messages.ts",
+    "src/web/mirroredCaptionView.ts",
+    "src/web/styles.css",
+    "tests/e2e/failedCaption.spec.ts",
+    "tests/e2e/pipNarrow.spec.ts",
+    "tests/e2e/translationOverride.ts",
+    "tests/e2e/exportCaptions.spec.ts",
+    "tests/e2e/stall.spec.ts",
+    "tests/unit/captionPipeline.test.ts",
+    "tests/unit/captionTranscript.test.ts",
+    "tests/unit/exportText.test.ts",
+    "tests/unit/mirroredCaptionView.test.ts",
+    "README.md",
+    ".ai-delivery/features/012-v1/plan.md",
+    ".ai-delivery/features/012-v1/reports/implementation.md",
+    ".ai-delivery/features/012-v1/reports/screenshots/"
+  ]
+}
