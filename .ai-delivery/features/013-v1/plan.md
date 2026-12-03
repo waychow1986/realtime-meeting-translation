@@ -100,6 +100,7 @@ export type Violation =
   | { rule: 'order'; sentence: number; positions: number[] }                                 // 锚点不在自己那一条（positions 为出现位置，1 起）
   | { rule: 'non-chinese-final'; sentence: number }                                          // 中文定稿不是中文
   | { rule: 'failed-late'; sentence: number; lateByMs: number }                              // 讲完后超过 30 秒才进入失败
+  | { rule: 'failed-untimed'; sentence: number; reason: 'no-failed-event' | 'no-sentence-end' } // 失败句时限无法核对（验收退回补充）
   | { rule: 'failed-changed'; sentence: number; changes: number }                            // 进入失败后又变化（状态 / 文字）
   | { rule: 'pip-mismatch'; samples: number }                                                // 小窗与主页面不一致的采样数
   | { rule: 'export'; line: number; expected: 'final' | 'failed' | 'none'; actual: 'final' | 'failed' | 'missing' | 'different' }
@@ -137,6 +138,7 @@ export function unexplainedSourceWindows(pageText: string, failedSources: string
 - `judgeCaptions` 的上限与考点只在出现失败句时才可能报出；没有失败句时它报出的只有 `count`、`non-chinese-final`、`source-trace`，与各文件原来的“条数 = 句数”“每条定稿是中文”“不出现原文”同义（FR-005）。
 - `count` 的 `finals`/`notices`/`failed` 是落定序列中各类条数；`expected` 为素材句数。
 - `failed-late`：第 s 句的已标明失败事件中最早一条的 `at` − `sentenceEndsAt[s-1]` > `limitMs`（30 000）时报，`lateByMs` 为超出的毫秒数。
+- `failed-untimed`：做时限检查时，落定序列中的失败句在时间线里找不到已标明失败的事件（`no-failed-event`），或 `sentenceEndsAt` 没有该句的句末时刻（`no-sentence-end`），各计一条违规，不静默跳过（验收退回意见，TD-1310）。
 - `failed-changed`：该条目第一条已标明失败事件之后，时间线中同一 `index` 的事件条数（任何变化都会产生新事件）；DOM 位置由落定序列与 `judgeOrder` 保证。
 - 所有 `Violation` 不含字幕、原文、导出行文字（AC-10），单元测试有专门检查（§7.1 U-10）。
 
@@ -323,6 +325,7 @@ export function unexplainedSourceWindows(pageText: string, failedSources: string
 | U-10 | 对 U-2～U-9、U-12～U-15 的全部违规记录做 `JSON.stringify`，任何输入字幕 / 原文 / 导出行文字都不是其子串 | 不含 | AC-10 |
 | U-11 | 小窗采样：与主页面一致且含 1 句失败句 → `[]`；某次采样不一致 → `pip-mismatch`；小窗出现未标明的谚文 → `source-trace`（`where: 'pip'`）；小窗最后落定条数不等于句数 → `count` | 如左 | AC-8 |
 | U-12 | 时限：失败事件在句末后 29 秒 → `[]`；31 秒 → `failed-late` | 如左 | FR-014 |
+| U-12b | 时限：失败句在时间线中没有已标明失败的事件 → `failed-untimed`（`no-failed-event`）；没有该句的句末时刻 → `failed-untimed`（`no-sentence-end`） | 如左 | FR-014、验收退回 |
 | U-13 | 稳定：失败事件之后同一条目又出现事件（状态变 `final` 或文字变化） | `failed-changed` | FR-014 |
 | U-14 | 导出：与页面一致（含失败句行）→ `[]`；缺失败句行、多一行、失败句行错位、有页面没有的失败句行、中文行文字不同 | `export`，行号正确 | FR-013 |
 | U-15 | streaming 4 词片段：片段只出现在失败句原文中 → 0；片段同时出现在中文定稿区 → 1 | 如左 | FR-001、TD-1309 |

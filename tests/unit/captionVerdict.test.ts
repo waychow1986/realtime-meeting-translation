@@ -203,6 +203,19 @@ describe('judgeCaptions', () => {
     ]);
   });
 
+  it('U-12b timing: a failed sentence without a marked-failed event or without a sentence end is reported', () => {
+    // The row is marked failed but the timeline never recorded the marked-failed state of that entry.
+    const { timeline, rows } = build(six({ 2: failed(2) }));
+    const withoutEvent = timeline.filter((event) => !(event.id === 's2' && event.status === 'failed'));
+    expect(
+      remember(judgeCaptions({ sentenceCount: 6, examined: [], timeline: withoutEvent, rows, isSourceTrace, timing: { sentenceEndsAt, limitMs: 30_000 } })),
+    ).toEqual([{ rule: 'failed-untimed', sentence: 3, reason: 'no-failed-event' }]);
+    // The sentence end of the failed sentence is unknown.
+    expect(judge(six({ 2: failed(2) }), { timing: { sentenceEndsAt: sentenceEndsAt.slice(0, 2), limitMs: 30_000 } })).toEqual([
+      { rule: 'failed-untimed', sentence: 3, reason: 'no-sentence-end' },
+    ]);
+  });
+
   it('U-13 stability: any change after the failed state is reported', () => {
     const changed: Entry = { events: [...failed(2).events, ['final', ZH[2]!, '', 6_000]] };
     expect(judge(six({ 2: changed }), { stability: true })).toEqual([{ rule: 'failed-changed', sentence: 3, changes: 1 }]);

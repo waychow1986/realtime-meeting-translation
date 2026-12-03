@@ -68,6 +68,8 @@ export type Violation =
   | { rule: 'non-chinese-final'; sentence: number }
   /** The failed state came later than the limit after the sentence ended. */
   | { rule: 'failed-late'; sentence: number; lateByMs: number }
+  /** The failed sentence's timing cannot be checked: no marked-failed event in the timeline, or no sentence end. */
+  | { rule: 'failed-untimed'; sentence: number; reason: 'no-failed-event' | 'no-sentence-end' }
   /** The entry changed after it showed the failed state (sentence 0: no longer a settled entry). */
   | { rule: 'failed-changed'; sentence: number; changes: number }
   /** Caption-window samples differing from the main page. */
@@ -151,7 +153,14 @@ export function judgeCaptions(input: VerdictInput): Violation[] {
     for (const slot of slots.filter((s) => s.kind === 'failed')) {
       const first = input.timeline.find((event) => event.id === slot.id && isMarkedFailed(event));
       const endedAt = sentenceEndsAt[slot.sentence - 1];
-      if (!first || endedAt === undefined) continue;
+      if (!first) {
+        violations.push({ rule: 'failed-untimed', sentence: slot.sentence, reason: 'no-failed-event' });
+        continue;
+      }
+      if (endedAt === undefined) {
+        violations.push({ rule: 'failed-untimed', sentence: slot.sentence, reason: 'no-sentence-end' });
+        continue;
+      }
       const late = first.at - endedAt - limitMs;
       if (late > 0) violations.push({ rule: 'failed-late', sentence: slot.sentence, lateByMs: late });
     }

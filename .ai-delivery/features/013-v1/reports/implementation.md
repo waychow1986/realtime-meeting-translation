@@ -9,8 +9,9 @@
   - 第 2 次会话（测试环境退回）：分析退回原因，当时依据本机压测推断“测试环境 `chat-model` 被压到限流”，以 `replan` 交回。该推断已被第 3 版计划否定（见“测试环境退回的判断”末尾的更正）。
   - 第 3 次会话（编码计划第 3 版）：确认 `docs/deployment.json` 与本 Feature 的 `runtime/deployment.json` 已还原为第 1 版内容，与提交 `3f758eb` 时相同（`git diff 3f758eb HEAD` 对两文件为空）；更正本报告的结论；lint / typecheck / build、单元测试（含 `tests/unit/e2eCommands.test.ts`）、集成测试全部通过（见“第 3 次会话运行记录”）。
   - 第 4 次会话（ai-review 退回）：streaming `runMeeting` 与 non-chinese `runRetranslate` 的“interim captions left”断言恢复为对全部临时 / 待定条目计数（见“ai-review 退回的修复（第 4 次会话）”）。
+  - 第 5 次会话（验收退回，自定事项 2）：失败句时限在找不到已标明失败事件或句末时刻时不再静默跳过，改报 `failed-untimed`（见“验收退回的修复（第 5 次会话）”）。
 - 正在做：无。
-- 剩余：无代码工作。验证交给测试环境按第 1 版编排重跑第 8 步（计划 H3）。
+- 剩余：无代码工作。验证交给测试环境重跑第 8 步。
 - 关键决定：按第 3 版计划保持第 1 版编排（全量 4 条、`functionalTests` TOL-1～TOL-6）；不放宽断言、不加重跑。
 - 下一步：测试环境重跑第 8 步。若测试环境日志中出现 `upstream_throttled`，按 H3 的后备做法以 `replan` 提出并附测试环境日志计数；若仍是 `upstream_unavailable` / `timeout` 等连接类错误，属于平台网络问题，向平台报告。
 
@@ -110,3 +111,30 @@
 ## 实现中自定的事项（第 4 次会话）
 
 无（只把判定恢复为改动前的样子）。
+
+## 验收退回的修复（第 5 次会话）
+
+**退回内容**：自定事项 2（失败句时限，TD-1310）。`tests/e2e/captionVerdict.ts` 的时限检查中，`if (!first || endedAt === undefined) continue;` 在时间线里找不到失败句的已标明失败事件、或拿不到该句的句末时刻时静默跳过，等于这一句的时限检查静默通过。
+
+**根因**：时限检查把“无法核对”当成“不用核对”处理，缺数据时直接 `continue`，没有记录任何违规。
+
+**修改**：`judgeCaptions` 的时限部分对这两种情况各报一条新违规 `{ rule: 'failed-untimed', sentence, reason: 'no-failed-event' | 'no-sentence-end' }`，只含句序号和原因，不含文字（AC-10）；调用方原有的 `expect(violations).toEqual([])` 因此判定不通过。其他判定、用例、编排都不变，没有放宽断言，也没有加重跑。`plan.md` 的 `Violation` 联合类型、规则细节和单元用例表（U-12b）在同一提交中同步更新。
+
+**复现测试**：`tests/unit/captionVerdict.test.ts` 新增 U-12b，包含两个反例：(1) 第 3 句的行已标明失败，但时间线里删掉它的已标明失败事件 → 期望 `no-failed-event`；(2) `sentenceEndsAt` 只给到第 2 句 → 期望 `no-sentence-end`。两条违规记录也进入 U-10 的“不含文字”检查。修改前运行：U-12b 失败（实际 `[]`），27 个用例中 26 个通过；修改后 27 个全部通过。
+
+### 第 5 次会话运行记录（本机，端到端为本地模式，连接真实 dev `speech` 与 `chat-model`）
+
+| 命令 | 结果 | 用时 |
+| --- | --- | --- |
+| `npm ci` | 通过 | 约 10 秒 |
+| `npx vitest run tests/unit/captionVerdict.test.ts`（修改前） | U-12b 失败，26 / 27 通过 | 约 1 秒 |
+| `npm run lint`、`npm run typecheck`、`npm run build` | 通过 | 约 20 秒 |
+| `npm test` | 29 个文件、454 个用例全部通过 | 5.4 秒 |
+| `npm run test:integration` | 9 个文件、33 个用例全部通过 | 1.7 分钟 |
+| streaming + captionFlow `-g "TOL-"`（TOL-3、TOL-4、TOL-5，用到时限检查） | 3 个通过 | 2.6 分钟 |
+
+未运行：`functionalTests` 命令本身（远程模式，需要已部署的地址）、其他既有端到端用例（按会话规则不运行）。没有在测试环境验证。
+
+## 实现中自定的事项（第 5 次会话）
+
+- 失败句时限无法核对时（时间线中没有该失败句的已标明失败事件，或没有该句的句末时刻），计为违规 `failed-untimed`，用例判定不通过（按验收退回意见补充自定事项 2）。
