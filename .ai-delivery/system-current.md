@@ -1,6 +1,6 @@
 # 系统现状：realtime-meeting-translation（会议实时中文字幕）
 
-> 本文件只记录仓库代码中已有的事实，每条注明出处（仓库相对路径）。对应代码版本：交付 DLV-20261201-7880493464A6（第 10 号 Feature“团队术语表”）分支发布后的状态。
+> 本文件只记录仓库代码中已有的事实，每条注明出处（仓库相对路径）。对应代码版本：交付 DLV-20261202-69DAB056709A（第 11 号 Feature“修复：第二句字幕一直停在临时状态，不会定稿”）分支发布后的状态。
 
 ## 1. 系统概览
 
@@ -88,7 +88,8 @@
 | `infra/speech/`、`infra/chat-model/` | 两个依赖的 Terraform（azurerm ≥ 4、< 5），只在平台注入的资源组中创建 `azurerm_cognitive_account`（模型另有 `azurerm_cognitive_deployment`） | `infra/speech/main.tf`、`infra/chat-model/main.tf` |
 | `infra/glossary-store/` | 术语表存储的 Terraform（azurerm ≥ 4.9.0、< 5.0.0，另用 `random`）：在平台注入的资源组中创建 `azurerm_storage_account`（名称 `rtmtgls<后缀><4 位随机>`，StorageV2、Standard LRS、TLS 1.2、仅 HTTPS、禁止公开 blob、保留账户密钥认证）与私有容器 `glossary`；输出 `resourceId`、`blobHost`（`<主机>:443`）、`accountName`、`containerName`、`key`（sensitive） | `infra/glossary-store/main.tf` |
 | `infra/probes/` | 依赖探测脚本 `speech.sh`、`chat-model.sh`、`glossary-store.sh`（后者写入、读回并删除临时 blob `aidh-probe-*.txt`，不碰 `glossary.json`） | `docs/dependencies.json`、`infra/probes/glossary-store.sh` |
-| `docs/` | `dependencies.json`（依赖声明）、`deployment.json`（部署声明）、`verification/`（历史验证记录） | `docs/` |
+| `scripts/` | `build.mjs`（构建）、`e2e-run.sh`（在独立副本中对已部署环境运行端到端用例，见 §4） | `scripts/` |
+| `docs/` | `dependencies.json`（依赖声明）、`deployment.json`（部署声明，含全量端到端命令 `fullEndToEndCommands`）、`verification/`（历史验证记录） | `docs/` |
 | `tests/` | `unit/`、`integration/`、`e2e/`、`fixtures/`（英、日、韩测试句，含术语表用例的 `glossary`、`glossary-short` 句组）、`support/`（测试辅助，含内存术语表存储 `memoryGlossaryStore.ts`、测试 blob 辅助 `glossaryBlob.ts`） | 仓库目录、`tests/e2e/globalSetup.ts` |
 
 ## 4. 命令
@@ -104,7 +105,9 @@
 | `npm run test:integration` | 集成测试：`tests/integration/**/*.test.ts`，针对真实依赖实例（需 `AIDH_DEP_*` 变量），文件串行，超时 120 秒 | `package.json`、`vitest.integration.config.ts` |
 | `npm run test:e2e` | 先构建，再在 `xvfb-run`（1920×1080×24）下运行 Playwright；`workers: 1`、不重试、单用例超时 150 秒、`locale: zh-CN` | `package.json`、`playwright.config.ts` |
 | `npm run test:functional` | 不构建，在 `xvfb-run` 下以 `playwright.functional.config.ts` 运行（继承 `playwright.config.ts`，`testMatch: '**/*.spec.ts'`，即 `tests/e2e` 下全部用例）；设置 `AIDH_SERVICE_WEB_URL` 时对着该地址运行、不启动本地服务、不读服务端日志 | `package.json`、`playwright.functional.config.ts`、`tests/e2e/fixtures.ts`、`tests/e2e/globalSetup.ts` |
+| `bash scripts/e2e-run.sh <虚拟屏幕编号> <Playwright 参数…>` | 只对 `AIDH_SERVICE_WEB_URL` 指定的已部署环境运行（未设置时退出码 2）：把仓库（不含 `node_modules`、`dist`、`test-results`、`playwright-report`、`.git`）复制到临时目录，在其中 `npm ci`，以自己的 `TMPDIR` 和 `xvfb-run -a -n <编号>`（1920×1080×24）运行 `npx playwright test -c playwright.functional.config.ts <参数…>`，结果复制回 `test-results/e2e-run-<编号>/`，退出码取 Playwright 的退出码；多条命令可同时运行 | `scripts/e2e-run.sh`、`README.md` |
 
+- 全量端到端（`docs/deployment.json` `fullEndToEndCommands`）分 3 条经 `scripts/e2e-run.sh` 运行、互不依赖的命令：`111`：`stall`；`121`：`captionFlow`、`system`、`chinese-only`、`pip`、`stop`、`microphone`、`isolation`；`131`：`glossary.panel`、`glossary.sync`、`glossary.translate`、`captionSpacing`、`exportCaptions`、`non-chinese`、`ui`、`captions`、`streaming`、`topbar`（出处：`docs/deployment.json`、`README.md`）。`tests/unit/e2eCommands.test.ts` 检查每个 `tests/e2e/*.spec.ts` 恰好出现在一条命令中、不列不存在的文件、每条命令以 `bash scripts/e2e-run.sh <编号>` 开头且编号互不相同、命令数 1～10、不带 `-g`/`--grep`/`--grep-invert`/`--last-failed`/`--only-changed` 筛选参数（出处：`tests/unit/e2eCommands.test.ts`）。
 - `README.md` 把 `npm run test:functional` 写为“只运行术语表端到端用例（glossary*.spec.ts）”，与 `playwright.functional.config.ts` 的 `testMatch: '**/*.spec.ts'`（全部端到端用例）不一致；以配置文件为准（出处：`README.md`、`playwright.functional.config.ts`）。
 
 ## 5. 外部依赖和配置
@@ -225,7 +228,7 @@
 ### 8.4 字幕区与“字幕显示”设置
 
 - 字幕区 `#caption-panel` 背景为 `--caption-bg`（`#0d1117`），定稿字幕白色 `--caption-final`；临时（`interim`/`finalizing`）为浅灰 `--caption-interim`、左侧虚线、末尾“…”；被中断（`interrupted`）为浅灰斜体；提示条目颜色 `--caption-notice`、字号为当前字号的 0.75 倍、左侧实线（出处：`src/web/styles.css`）。
-- 字幕区 `#caption-panel` 为两行网格（`grid-template-rows: auto minmax(0, 1fr)`）：第一行为导出工具条 `.caption-toolbar`（背景同为 `--caption-bg`，内边距 `10px 24px 0`，≤ 640 px 时 `8px 16px 0`，不随字幕滚动），第二行为 `.caption-scroll`（`position: relative`、`min-height: 0`）（出处：`src/web/styles.css`、`src/web/index.html`）。
+- 字幕区 `#caption-panel` 为两行网格（`grid-template-rows: auto minmax(0, 1fr)`）：第一行为导出工具条 `.caption-toolbar`（背景同为 `--caption-bg`，内边距 `10px 24px 0`，≤ 640 px 时 `8px 16px 0`，不随字幕滚动），第二行为 `.caption-scroll`（`position: relative`、`contain: size`、`min-height: 0`、纵向 `overflow-y: auto`）；`contain: size` 使字幕内容不参与网格行高计算，窄窗口布局（`body` 高度 `auto`、字幕区最小高度 55vh）下字幕列表也不会撑高字幕区和页面，而是在 `.caption-scroll` 内滚动（TD-1101）（出处：`src/web/styles.css`、`src/web/index.html`）。
 - 字幕区只在 `.caption-scroll` 内滚动；停留在底部（距底 ≤ 48 px）时新字幕自动跟随，否则显示“回到最新字幕 ↓”（出处：`src/web/captionView.ts`、`src/web/uiState.ts`、`src/web/styles.css`）。
 - “字幕显示”按钮通过 HTML `popover`（`popovertarget="display-panel"`）打开面板 `#display-panel`，面板内有两组单选：“字号”（`name="caption-size"`）与“行距”（`name="caption-spacing"`）；面板打开时由 `placeDisplayPanel` 以 `position: fixed` 定位在按钮下方 6 px 处，左右保持距视口边缘 ≥ 8 px；按钮的 `aria-expanded` 随面板开关更新；窗口尺寸变化时关闭面板；≤ 640 px 时面板内的“字号”“行距”分组标题仍然可见（出处：`src/web/index.html`、`src/web/main.ts`、`src/web/styles.css` `#display-panel`）。
 - 字号 4 档：`s` 小 24 px、`m` 中 32 px（默认）、`l` 大 40 px、`xl` 特大 52 px，由字幕区与小窗 `body` 上的 `data-caption-size` 设置 CSS 变量 `--caption-size`（出处：`src/web/styles.css`、`src/web/preferences.ts`）。
@@ -247,6 +250,7 @@
 - 用 `window.documentPictureInPicture.requestWindow({ width: 560, height: 260 })` 打开；不存在该 API 时按钮不可用并显示“当前浏览器不支持悬浮字幕小窗……”（出处：`src/web/pip.ts`、`src/web/messages.ts`）。
 - 小窗文档：引用同源 `/styles.css`，`body.pip`（背景 `--caption-bg`），包含状态条与字幕列表 `#pip-captions`；打开时复制主页面当前全部字幕，之后由 `MirroredCaptionView` 同步每次变更；小窗内没有任何调整控件、音视频元素或接口请求（出处：`src/web/pip.ts`、`src/web/styles.css`、`src/web/mirroredCaptionView.ts`）。
 - 小窗 `body` 在打开时写入主页面当前的 `data-caption-size` 与 `data-caption-spacing`；小窗打开期间主页面切换字号或行距时，`CaptionWindow.setCaptionSize`/`setCaptionSpacing` 直接更新小窗 `body` 的对应属性，切换行距后小窗滚动到最新字幕；小窗未打开时只记住最新值供下次打开使用（出处：`src/web/pip.ts`、`src/web/main.ts`）。
+- 小窗字幕列表所在的 `body.pip .pip-scroll`（网格第 2 行）同样带 `contain: size`、`min-height: 0`、`overflow-y: auto`：560 px 宽的小窗也落入窄窗口媒体查询，字幕只在 `.pip-scroll` 内滚动（TD-1102）（出处：`src/web/styles.css`）。
 - 小窗始终跟随最新字幕（无“回到最新字幕”按钮）；关闭小窗（按钮或小窗自身 `pagehide`）不影响主页面与采集（出处：`src/web/captionView.ts` `alwaysFollow`、`src/web/pip.ts`）。
 
 ### 8.6 使用引导
@@ -298,6 +302,7 @@
 ## 10. 部署
 
 - 部署声明（`docs/deployment.json`，schemaVersion 2）：一个服务 `web`，以仓库根目录和 `Dockerfile` 构建，端口 8080，健康检查 `/healthz`，对外暴露；服务描述包含“字号与字幕行距可调并保存在本机浏览器”“可把本次中文定稿字幕导出为本地文本文件（在浏览器内生成，不经服务器）”与“全团队共用一份术语表（……保存在服务端 Blob 存储 glossary-store……）”，并列出术语表接口 `/api/glossary`（出处：`docs/deployment.json`）。
+- 部署声明另有 `fullEndToEndCommands`：测试环境中全量端到端的 3 条命令（见 §4）（出处：`docs/deployment.json`）。
 - 错误日志规则：`app-error-or-fatal`（`level` 为 `error`/`fatal`，高）、`upstream-errors-burst`（`event=upstream_error` 5 分钟内 10 次，中）、`node-crash-output`（匹配 Node 崩溃输出，高）（出处：`docs/deployment.json` `operations.errorLogRules`）。
 - 镜像：两阶段构建，构建阶段 `npm ci` + `npm run build`，运行阶段 `npm ci --omit=dev`、只复制 `dist/`，`NODE_ENV=production`，`CMD ["node", "dist/server/main.js"]`；`.dockerignore` 排除 `tests`、`.ai-delivery`、`infra`、`docs` 等（出处：`Dockerfile`、`.dockerignore`）。
 
@@ -305,11 +310,13 @@
 
 | 层次 | 位置 | 说明 | 出处 |
 | --- | --- | --- | --- |
-| 单元 | `tests/unit/` | 覆盖 `app`、`captionPipeline`、`captionTranscript`、`chineseText`、`clientAbort`、`config`、`displayAudio`、`download`、`exportText`、`glossaryApi`、`glossaryClient`、`glossaryMatcher`、`glossaryModel`、`glossaryRules`、`glossaryService`、`logger`、`mirroredCaptionView`、`preferences`（含行距的默认值、无效值、存储异常）、`rateLimit`、`recognition`、`sdkTimers`、`stallWatchdog`、`support`、`tokenService`、`translateClient`、`translator`、`uiState` | `tests/unit/*.test.ts` |
+| 单元 | `tests/unit/` | 覆盖 `app`、`captionPipeline`、`captionTranscript`、`chineseText`、`clientAbort`、`config`、`displayAudio`、`download`、`e2eCommands`（全量端到端命令覆盖检查）、`exportText`、`glossaryApi`、`glossaryClient`、`glossaryMatcher`、`glossaryModel`、`glossaryRules`、`glossaryService`、`logger`、`mirroredCaptionView`、`preferences`（含行距的默认值、无效值、存储异常）、`rateLimit`、`recognition`、`sdkTimers`、`stallWatchdog`、`support`、`tokenService`、`translateClient`、`translator`、`uiState` | `tests/unit/*.test.ts` |
 | 集成 | `tests/integration/` | 真实依赖实例：语音令牌、流式识别、识别短语列表（`speechPhraseList`）、翻译、翻译中止、中文判定、翻译失败、按术语翻译（`translationGlossary`）、术语表存储（`glossaryStore`：空文档、重启后保留、两实例并发不丢写、条件读取、过期 ETag 写入被拒） | `tests/integration/*.int.test.ts` |
-| 端到端 | `tests/e2e/` | Playwright + headed Chromium，假麦克风播放 TTS 合成 WAV，服务端为构建产物，走真实依赖实例；用例文件：`captions`、`captionSpacing`、`chinese-only`、`exportCaptions`、`glossary.panel`、`glossary.sync`、`glossary.translate`、`isolation`、`microphone`、`non-chinese`、`pip`、`stall`、`stop`、`streaming`、`system`、`topbar`、`ui` | `tests/e2e/*.spec.ts`、`playwright.config.ts`、`tests/e2e/fixtures.ts` |
+| 端到端 | `tests/e2e/` | Playwright + headed Chromium，假麦克风播放 TTS 合成 WAV，服务端为构建产物，走真实依赖实例；用例文件：`captionFlow`、`captions`、`captionSpacing`、`chinese-only`、`exportCaptions`、`glossary.panel`、`glossary.sync`、`glossary.translate`、`isolation`、`microphone`、`non-chinese`、`pip`、`stall`、`stop`、`streaming`、`system`、`topbar`、`ui` | `tests/e2e/*.spec.ts`、`playwright.config.ts`、`tests/e2e/fixtures.ts` |
 
 - 行距端到端用例 `tests/e2e/captionSpacing.spec.ts`：三档与默认、实测行距与相邻字幕间距的大小关系、运行中切换、保存与恢复、无效保存值、存储不可用 / 只读、字幕小窗同步（出处：`tests/e2e/captionSpacing.spec.ts` 各 `test(...)` 标题）。
+- 逐句定稿与字幕区跟随用例 `tests/e2e/captionFlow.spec.ts`（`FIN-1`～`FIN-4`：麦克风 / 系统声音 × 窄窗口 900×600 / 宽窗口 1280×600，`meeting` 素材 6 句、特大字号、走真实服务；麦克风用例让假麦克风只播放一遍素材 `%noloop`）：6 句都在说完后 30 秒内定稿、结束 30 秒后没有临时字幕；停在底部时每次字幕变化后最新一条在“字幕区 ∩ 视口”内完整可见；往上翻不被拉回并出现“回到最新字幕 ↓”；运行中与停止后都能翻看到第一句；字幕小窗（FIN-1、FIN-2）与导出文件的定稿字幕与主页面一致（出处：`tests/e2e/captionFlow.spec.ts`、`README.md`）。
+- 界面用例 `IQA-119`（`tests/e2e/ui.spec.ts`）在远程模式下不再跳过，本地与远程都运行（出处：`tests/e2e/ui.spec.ts`）。
 - 导出端到端用例 `tests/e2e/exportCaptions.spec.ts`（`EXP-1`～`EXP-5`）：刚打开页面不可用且点击不下载并显示原因、只在主页面工具条；正在听与已停止时导出的内容、顺序、时刻与页面一致，不发请求、不写存储，刷新后清空且不可用；第 1 句晚于第 2 句定稿时的时间写法；未能翻译的提示与识别原文不导出；“出错”状态下仍可导出（出处：`tests/e2e/exportCaptions.spec.ts` 各 `test(...)` 标题）。
 - 术语表端到端用例：`glossary.panel.spec.ts`（空表无示例且开始时不带短语、面板管理术语无需登录且不改变运行状态、不能保存的原因与接口校验、第 501 条不能新增、未保存关闭确认与 Esc、控制区布局、读取失败与重试）；`glossary.translate.spec.ts`（GL-08 公开翻译接口按术语翻译、GL-08b 拉丁术语紧贴日 / 韩文字、正在听时改译法后新字幕立即用新译法且旧字幕不变并与小窗和导出一致、跟随别人的修改与删除无需刷新、GL-12 日志不含术语内容）；`glossary.sync.spec.ts`（GL-05 换浏览器看到同一份、GL-06 被别人删除时的编辑与最后保存者生效）（出处：`tests/e2e/glossary.*.spec.ts` 各 `test(...)` 标题）。
 - 术语表测试使用真实存储：集成测试只读写自己的 `it-<uuid>.json` / `it-realapp-<pid>.json` 并在结束时删除；端到端用例只创建保留原文（`Apollo`、`Helix`、`Kubernetes`、`Zephyr`、`GLTEST-` 前缀）并在前后清理，空表用例先备份再恢复整份术语表（出处：`tests/support/realApp.ts`、`tests/support/glossaryBlob.ts`、`tests/e2e/glossaryHelpers.ts`、`README.md`）。
