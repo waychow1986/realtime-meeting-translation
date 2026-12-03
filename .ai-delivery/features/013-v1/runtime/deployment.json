@@ -17,7 +17,7 @@
       "npm run test:integration"
     ],
     "functionalTests": [
-      "bash scripts/e2e-run.sh 151 tests/e2e/chinese-only.spec.ts -g \"TOL-1 \""
+      "bash scripts/e2e-run.sh 151 tests/e2e/chinese-only.spec.ts tests/e2e/streaming.spec.ts tests/e2e/captionFlow.spec.ts tests/e2e/non-chinese.spec.ts -g \"TOL-\""
     ]
   }
 }

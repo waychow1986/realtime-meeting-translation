@@ -14,8 +14,10 @@
     }
   ],
   "fullEndToEndCommands": [
-    "bash scripts/e2e-run.sh 111 tests/e2e/stall.spec.ts tests/e2e/failedCaption.spec.ts tests/e2e/pipNarrow.spec.ts tests/e2e/chinese-only.spec.ts tests/e2e/system.spec.ts",
-    "bash scripts/e2e-run.sh 121 tests/e2e/captionFlow.spec.ts tests/e2e/pip.spec.ts tests/e2e/stop.spec.ts tests/e2e/microphone.spec.ts tests/e2e/isolation.spec.ts tests/e2e/glossary.panel.spec.ts tests/e2e/glossary.sync.spec.ts tests/e2e/glossary.translate.spec.ts tests/e2e/captionSpacing.spec.ts tests/e2e/exportCaptions.spec.ts tests/e2e/non-chinese.spec.ts tests/e2e/ui.spec.ts tests/e2e/captions.spec.ts tests/e2e/streaming.spec.ts tests/e2e/topbar.spec.ts"
+    "bash scripts/e2e-run.sh 111 tests/e2e/stall.spec.ts",
+    "bash scripts/e2e-run.sh 121 tests/e2e/captionFlow.spec.ts tests/e2e/system.spec.ts tests/e2e/chinese-only.spec.ts tests/e2e/pip.spec.ts tests/e2e/stop.spec.ts tests/e2e/microphone.spec.ts tests/e2e/isolation.spec.ts",
+    "bash scripts/e2e-run.sh 131 tests/e2e/glossary.panel.spec.ts tests/e2e/glossary.sync.spec.ts tests/e2e/glossary.translate.spec.ts tests/e2e/captionSpacing.spec.ts tests/e2e/exportCaptions.spec.ts tests/e2e/non-chinese.spec.ts tests/e2e/ui.spec.ts tests/e2e/captions.spec.ts tests/e2e/streaming.spec.ts tests/e2e/topbar.spec.ts",
+    "bash scripts/e2e-run.sh 141 tests/e2e/failedCaption.spec.ts tests/e2e/pipNarrow.spec.ts"
   ],
   "operations": {
     "errorLogRules": [
