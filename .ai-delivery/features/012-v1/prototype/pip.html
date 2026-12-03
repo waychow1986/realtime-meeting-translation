@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>原型 · 字幕小窗</title>
+    <link rel="stylesheet" href="proto.css" />
+    <script src="data.js"></script>
+    <script src="shared.js"></script>
+  </head>
+  <body class="sample-page">
+    <a class="back" href="index.html">← 返回主页面</a>
+    <h1>字幕小窗（本次：没能翻译的句子与主页面一致）</h1>
+    <p class="desc">小窗与主页面是同一份字幕，没能翻译的句子在小窗中的位置、原文和“这句没能翻译”字样与主页面一致（AC3）；运行停止或出错后仍留在原处（AC4、AC5）。小窗没有导出控件，也没有“回到最新字幕 ↓”，始终跟随最新一条（现有）。下面左侧为小窗样子（默认 560 × 260），右侧为主页面字幕区的同一份字幕，用来对照。</p>
+    <p class="desc" id="src-note"></p>
+    <div class="compare">
+      <div>
+        <h2>字幕小窗（560 × 260）</h2>
+        <div class="pip-frame">
+          <div class="bar" id="pip-bar"></div>
+          <ol class="captions" id="pip-list"></ol>
+        </div>
+      </div>
+      <div>
+        <h2>主页面字幕区中的同一份字幕（按发言顺序）</h2>
+        <ol id="main-list" style="margin:0;padding-left:20px;max-width:440px;"></ol>
+      </div>
+    </div>
+    <div class="legend-box">
+      <h2>测试方面（AC6、AC7，界面不变）</h2>
+      <p style="margin:0">本次补一条自动测试：以默认尺寸 560 × 260 打开小窗（这个宽度落入窄窗口布局），连续出现超出小窗高度的多句字幕，每次字幕变化后检查最新一条在小窗中完整可见；列入项目全量端到端测试。上面的小窗样子就是这条测试所用的尺寸，可以看到字幕超过小窗高度后，最新一条始终完整显示在底部。</p>
+    </div>
+    <script>
+      const STATES = { idle: '○ 未开始', starting: '◔ 正在启动…', running: '● 正在听', stopped: '■ 已停止', error: '⚠ 出错' };
+      const LABEL = { final: '中文定稿', interim: '临时字幕', notice: '（此句未能翻译成中文）', failed: '这句没能翻译 + 原文', interrupted: '被中断' };
+      function draw() {
+        const { items, state, fromMain } = window.protoCaptions();
+        document.getElementById('src-note').textContent = fromMain
+          ? '数据来自主页面原型，主页面每次变化这里同步更新（可以把这一页放在另一个标签页里边播放边看）。'
+          : '主页面原型还没有字幕，这里显示示例：第 3 句翻译失败、第 5 句未能翻译成中文。';
+        document.getElementById('pip-bar').textContent = STATES[state] || STATES.running;
+        const pip = document.getElementById('pip-list');
+        pip.innerHTML = '';
+        for (const c of items) {
+          const li = document.createElement('li');
+          window.renderCaption(li, c, false);
+          pip.append(li);
+        }
+        pip.scrollTop = pip.scrollHeight;
+        const main = document.getElementById('main-list');
+        main.innerHTML = '';
+        for (const c of items) {
+          const li = document.createElement('li');
+          li.textContent = `【${LABEL[c.status]}】${c.text}`;
+          if (c.status === 'failed') li.style.background = '#fff8c5';
+          main.append(li);
+        }
+      }
+      draw();
+      window.addEventListener('storage', (e) => { if (e.key === window.PROTO_KEY) draw(); });
+    </script>
+  </body>
+</html>

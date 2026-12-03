@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "stepId": "prototype",
+  "result": "continue",
+  "reply": "第 1 轮原型已完成，在浏览器中打开 prototype/index.html 即可点击。右侧黄色框是原型控制，先选情形，再点顶栏的“开始”。\n\n画面要点：\n- 翻译失败的句子（重试也失败，或被服务直接拒绝）留在发言顺序的原位置，显示琥珀色标签“⚠ 这句没能翻译”和识别原文。字号为字幕的 0.75 倍，左侧双线，能和正常中文字幕、现有“（此句未能翻译成中文）”提示一眼区分开。\n- 重试等待期间仍显示最后一条临时字幕。连续 3 句失败时照现有规则进入“出错”，这 3 句都留在字幕区。停止后可以往回翻到它们。\n- 字幕小窗（pip.html，560×260）与主页面一致，并随主页面实时更新。\n- 导出文件（export-sample.html）在原位置写一行失败句；“（此句未能翻译成中文）”仍不导出。只有失败句时也能导出。\n- 可以先放入 120 条字幕（其中 7 条失败），看内容很多时的样子。\n- AC6/AC7 是测试方面的要求，界面不变，在小窗页面上做了说明。\n\n需要您决定的规则（原型已按推荐画出）：\n1. R1 导出文件中失败句那一行怎么写？推荐：`14:00:25 【这句没能翻译】原文：Our team has twelve engineers…`。备选：A) `14:00:25 （这句没能翻译）Our team has…`，不加“原文：”；B) `14:00:25 [这句没能翻译] Our team has…`，用英文方括号，方便其他工具处理。\n2. R2 “重试也失败”和“服务直接拒绝”两种情况，画面和导出是否都一样、不显示原因？推荐：一样，不显示原因，因为对看字幕的人来说结果相同。备选：拒绝时标签改为“这句没能翻译（服务拒绝）”。\n3. R3 “导出字幕”旁的说明文字（没有可导出内容时显示）改为“还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。”可以吗？推荐：用这句。备选：“还没有可导出的字幕。出现字幕后即可导出。”\n\n另外，标签颜色、字号等外观如有意见，请直接告诉我。",
+  "summary": "第 1 轮原型：翻译失败的句子在字幕区、小窗和导出中保留原文并标明“这句没能翻译”，另有 3 条待定规则。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/012-v1/prototype/index.html",
+    ".ai-delivery/features/012-v1/prototype/pip.html",
+    ".ai-delivery/features/012-v1/prototype/export-sample.html",
+    ".ai-delivery/features/012-v1/prototype/proto.css",
+    ".ai-delivery/features/012-v1/prototype/proto.js",
+    ".ai-delivery/features/012-v1/prototype/data.js",
+    ".ai-delivery/features/012-v1/prototype/shared.js",
+    ".ai-delivery/features/012-v1/prototype/ROUNDS.md"
+  ],
+  "prototype": {
+    "entry": "prototype/index.html",
+    "round": 1,
+    "commitSha": null,
+    "newRules": [
+      { "rule": "R1 导出文件中失败句一行的写法：HH:MM:SS 【这句没能翻译】原文：<识别原文>", "drawn": true },
+      { "rule": "R2 “重试也失败”与“服务直接拒绝”两种情况显示与导出完全相同，不显示失败原因", "drawn": true },
+      { "rule": "R3 “导出字幕”旁说明改为“还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。”", "drawn": true }
+    ]
+  }
+}
