@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "编码计划第 2 版：把测试环境的端到端编排从全量 4 条 + functionalTests（TOL-1～6）+ 冒烟（最多 6 个翻译页面，约每分钟 390 次请求）改为全量 2 条 + functionalTests 只跑 TOL-1 + 冒烟（最多 4 个页面，约每分钟 260 次），低于 chat-model 测试实例约每分钟 300 次的上限；改写 H3（同时运行 0 次 upstream_throttled 的验证方法，后备为由技术负责人提高配额），新增 H4（每条约 30 分钟，在单条时限内）与共用配额风险；代码与用例不变。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/013-v1/plan.md",
+    ".ai-delivery/features/013-v1/runtime/deployment.json",
+    "docs/deployment.json"
+  ],
+  "narrowings": [
+    "开发者命令 functionalTests 由第 1 版的 TOL-1～TOL-6 缩减为只跑 TOL-1：为降低测试环境同时翻译的页面数以免 chat-model 限流（TD-1316）；TOL-2～TOL-6 仍在全量端到端命令中各运行一次，规格的验收覆盖不变。"
+  ]
+}

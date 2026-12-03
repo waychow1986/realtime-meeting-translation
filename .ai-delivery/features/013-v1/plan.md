@@ -1,6 +1,8 @@
 # 编码计划：“只显示中文”类测试遇到翻译偶发失败时误报（Feature 013-v1）
 
-> 依据：意图第 2 版（已确认，AC-1～AC-10）、`spec.md`（FR-001～FR-014、PQ-001 人的答案“调整”）、`.ai-delivery/system-current.md`（下称“现状”）、项目宪章与仓库现状。现状中已有的结构、约定与命令一律沿用，本计划只写本次改什么。本次**只改测试**，不改 `src/**`、接口、依赖、IaC、部署方式。
+> 依据：意图第 2 版（已确认，AC-1～AC-10）、`spec.md`（FR-001～FR-014、PQ-001 人的答案“调整”）、`.ai-delivery/system-current.md`（下称“现状”）、项目宪章与仓库现状。现状中已有的结构、约定与命令一律沿用，本计划只写本次改什么。本次**只改测试与测试的运行编排**，不改 `src/**`、接口、依赖、IaC、服务的部署方式。
+
+> **第 2 版修订（实现会话以 `replan` 退回，测试环境 `chat-model` 被同时运行的端到端命令压到限流）**：第 1 版的步骤 1～8 已实现（提交 `3f758eb`），代码与用例本版不变。本版只修订：§0 摘要的“不改”、§4 新增步骤 9（端到端命令重新编排）与“不改的文件”、§5.2 `fullEndToEndCommands` 由 4 条改为 2 条（TD-1315）、§5.3 `functionalTests` 缩减为 TOL-1（TD-1316）、§6.6、§9.1 H3 改写并新增 H4、§9.2 新增配额风险。依据：`reports/implementation.md`“测试环境退回的判断”。
 
 ## 0. 结论摘要
 
@@ -12,7 +14,8 @@
 - **怎么证明**：
   - 单元测试 `tests/unit/captionVerdict.test.ts`：用按真实 DOM 形态构造的时间线 / 条目逐条覆盖 AC-1～AC-10 与 FR-013、FR-014 的通过与不通过情形（含产品正常时造不出来的“未标明的原文”等反例）。
   - 真实服务端到端核验 `TOL-1`～`TOL-6`（加在这 4 个文件里，沿用 `translationOverride.ts` 只让指定句的定稿请求失败，其余走真实服务，意图假设 4）：1 句非考点失败时 4 个文件的检查都通过（含小窗与导出），考点句失败、失败 2 句时判定恰好报出对应违规。
-- **不改**：`src/**`、`docs/dependencies.json`、`docs/deployment.json`（文件集合不变，全量命令不变）、`infra/**`、`scripts/**`、Playwright / Vitest 配置、4 个文件以外的用例、`.ai-delivery/smoke/**`。
+- **端到端运行编排（第 2 版）**：测试环境中全量命令、`functionalTests` 与冒烟同时运行，共用 `chat-model` 测试实例约每分钟 300 次请求的上限；第 1 版下最多 6 个页面同时翻译（约每分钟 390 次），句子被限流后标为没能翻译，连没改的用例也失败。改为全量 2 条命令 + `functionalTests` 只跑 TOL-1，同时翻译的页面最多 4 个（约每分钟 260 次），见 §5.2、§5.3。不放宽断言、不加重跑（FR-009、FR-012）。
+- **不改**：`src/**`、`docs/dependencies.json`、`infra/**`、`scripts/**`、Playwright / Vitest 配置、4 个文件以外的用例、`.ai-delivery/smoke/**`。`docs/deployment.json` 只改 `fullEndToEndCommands`（第 2 版，TD-1315）。
 - **规模**：一次交付即可完成，不拆分（§10）。
 
 ## 1. 现状要点（只列与本次相关、决定做法的事实）
@@ -27,7 +30,10 @@
 | `waitForFinalCaptions` 只数 `data-status="final"` 且有文字的条目 | `tests/e2e/fixtures.ts` | 等待改为“已落定”条目（TD-1304） |
 | 失败注入：`overrideTranslations(context, [{ kind: 'final', sentence, attempt: 'all', action: 'error', code }])`，句序号 = 识别文字第一次出现在定稿请求中的顺序 | `tests/e2e/translationOverride.ts`、现状 §11 | TOL-1～TOL-6 的造数方式；不需要新的测试入口 |
 | 冒烟 SMK-007 用 `-g "FIN-1"` 选 `captionFlow.spec.ts` 中的用例 | `.ai-delivery/smoke/index.json` | 新用例标题不得含“FIN-”，现有 FIN 用例标题不改（TD-1311） |
-| 全量端到端 4 条命令按文件分组，`tests/unit/e2eCommands.test.ts` 要求每个 spec 文件恰在一条命令中 | 现状 §4 | 不新增 spec 文件，全量命令不变 |
+| 全量端到端 4 条命令按文件分组，`tests/unit/e2eCommands.test.ts` 要求每个 spec 文件恰在一条命令中 | 现状 §4 | 不新增 spec 文件；第 2 版把 4 条合并为 2 条（TD-1315），该单元测试不改即可检查 |
+| 全量命令、`functionalTests` 与整组冒烟由平台**同时**执行，共用 `chat-model` 测试实例（50K TPM，`GlobalStandard`） | `runtime/candidate.md`；`infra/chat-model/main.tf`；依赖声明 `chat-model.sharing` | 同时翻译的页面数决定请求速率（§5.2 并发预算） |
+| 一个持续翻译的页面约每分钟 65 次翻译请求；本机远程模式压测时约每分钟 300～320 次开始出现 `upstream_throttled`；测试环境退回时最多 6 个页面同时翻译（约每分钟 390 次） | `reports/implementation.md`“测试环境退回的判断”第 2～4 条 | 第 1 版 H3 不成立；同时持续翻译的页面须不超过 4 个（含冒烟） |
+| 平台单条命令有时限；第 11 号 Feature 中单条约 45 分钟的命令“正好顶到时限”，退回意见要求每条明显短于 45 分钟 | `features/011-v1/plan.md` TD-1107、R3 | 合并后每条估计约 30 分钟（H4） |
 
 “专门在考的句子”（spec 领域术语、意图假设 3）按各用例现状落到句序号（1 起，按发言顺序 = 页面落定条目顺序）：
 
@@ -58,6 +64,8 @@
 | TD-1311 | 6 个真实服务核验用例用编号 `TOL-1`～`TOL-6`，加在这 4 个文件中，复用各文件改好的运行与判定函数；标题不含“FIN-”“IQA-”，现有用例的标题全部不改 | 新增文件需要改全量端到端命令分组，加在原文件中不需要；SMK-007 以 `-g "FIN-1"` 选用例，新标题若含“FIN-1”会被冒烟一并选中；`-g "TOL-"` 可单独运行核验 |
 | TD-1312 | TOL 中的失败一律用 `{ kind: 'final', sentence: N, attempt: 'all', action: 'error', code: 'upstream_unavailable' }`（首次与自动重试都失败，意图 AC-1“重试后仍失败”）；其余请求走真实服务 | 意图假设 4、现状 §11；不增加只在测试环境开放的入口 |
 | TD-1313 | 涉及的检查中原本会把字幕文字打进失败信息的断言改为计数 / 位置：`toHaveLength` 于文字数组或事件数组、`toEqual` 于文字数组、`toMatch(keyPoint)` 于字幕、`caption line: ${row}` 等；与本次无关的既有断言不改 | FR-011 / AC-10；不做的事第 5 条 |
+| TD-1315 | （第 2 版）`fullEndToEndCommands` 由 4 条合并为 2 条（§5.2），按文件分组、不拆文件、不带筛选，三个 `glossary.*` 文件留在同一条 | 测试环境同时持续翻译的页面须 ≤ 4 个（§5.2 并发预算），全量 2 条 + `functionalTests` 1 条 + 冒烟 1 组恰为 4；FR-009、FR-012 不允许放宽断言或重跑，只能减并发。不选“3 条全量 + 去掉 `functionalTests`”：`functionalTests` 是平台在第 8 步执行的本次端到端用例（`runtime/independent-test.md`），保留它；不选提高配额：改依赖，属技术负责人决定，作为 H3 的后备（§9.1） |
+| TD-1316 | （第 2 版）`functionalTests` 缩减为只跑 TOL-1（`chinese-only.spec.ts -g "TOL-1 "`） | 第 1 版的 TOL-1～TOL-6 与全量命令中的同一批用例完全重复；TOL-1 覆盖本次主路径（1 句非考点失败时主页面与小窗的只显示中文检查通过，AC-1、AC-2、AC-8），翻译时间约 1.5 分钟，比 6 条短得多，压低峰值持续时间。其余 TOL 只在全量命令中运行一次 |
 | TD-1314 | captionFlow 的证据附件 `caption-timeline.json` 中，已标明失败状态的事件把 `text` 写成空串并加 `failed: true`、`sourceLength`（原文字符数），不写原文 | FR-011“豁免失败句时同样不记录其原文”；其余字段照旧（现有做法） |
 
 ## 3. 接口契约与数据模型
@@ -222,9 +230,19 @@ export function unexplainedSourceWindows(pageText: string, failedSources: string
 - 实现报告 `.ai-delivery/features/013-v1/reports/implementation.md`：进度、实现中自定的事项（如断言信息措辞）、冒烟用例更新（见 §6.6）。
 - 全部开发者命令（§5.3）通过；TOL-1～TOL-6 与 4 个文件的全部用例在本机远程模式各跑通一次，记录用时。
 
+（步骤 1～8 已在第 1 版实现，提交 `3f758eb`。）
+
+### 步骤 9（第 2 版）：端到端运行编排 —— `docs/deployment.json`、`runtime/deployment.json`、`README.md`
+
+1. `docs/deployment.json`：`fullEndToEndCommands` 按 §5.2 的表整体替换为 2 条；其余字段（`services`、`operations`）不动（本计划已写出，平台按批准时的快照部署）。
+2. `.ai-delivery/features/013-v1/runtime/deployment.json`：`functionalTests` 按 §5.3 替换为 1 条（本计划已写出）。
+3. `README.md`：全量端到端一段改为“分 2 条命令”，表格按 §5.2 改写，并补一句“同时运行的端到端命令共用 `chat-model` 配额，新增持续翻译的命令前先按 §5.2 的并发预算核算”；Feature 013 一段的“单独运行”说明不变。
+4. `npm test`（含 `tests/unit/e2eCommands.test.ts`，不改）通过。
+5. 按 §9.1 H3、H4 的方法在本机远程模式模拟测试环境同时运行一次，结果（每条用时、通过 / 失败数、按分钟的翻译完成数与 `upstream_throttled` 数）写进实现报告。
+
 ### 不改的文件
 
-`src/**`、`docs/dependencies.json`、`docs/deployment.json`、`infra/**`（含探测脚本）、`scripts/**`、`Dockerfile`、`.dockerignore`、`package.json`、`package-lock.json`、`playwright*.config.ts`、`vitest*.config.ts`、`tests/e2e/translationOverride.ts`、`tests/unit/e2eCommands.test.ts`，以及 4 个文件以外的任何用例文件（`failedCaption.spec.ts` 等）。
+`src/**`、`docs/dependencies.json`、`infra/**`（含探测脚本）、`scripts/**`、`Dockerfile`、`.dockerignore`、`package.json`、`package-lock.json`、`playwright*.config.ts`、`vitest*.config.ts`、`tests/e2e/translationOverride.ts`、`tests/unit/e2eCommands.test.ts`，以及 4 个文件以外的任何用例文件（`failedCaption.spec.ts` 等）。`docs/deployment.json` 中除 `fullEndToEndCommands` 以外的字段不改。
 
 ## 5. 依赖与部署声明
 
@@ -232,10 +250,44 @@ export function unexplainedSourceWindows(pageText: string, failedSources: string
 
 不新增、不修改依赖，沿用现状 §5.1 的 `speech`、`chat-model`、`glossary-store` 及其推荐形态、IaC、探测脚本（`infra/probes/speech.sh`、`infra/probes/chat-model.sh`、`infra/probes/glossary-store.sh`，均已存在）与共享说明。本次涉及的用例只用 `speech`（识别与合成素材）与 `chat-model`（翻译），dev、test 均为真实实例（FR-012、宪章“测试与质量”）。应用机密 `secrets` 仍为空。
 
-### 5.2 部署声明（`docs/deployment.json`）：不变
+### 5.2 部署声明（`docs/deployment.json`）：只改 `fullEndToEndCommands`（第 2 版）
 
 - 服务、端口、健康检查、`description` 不变（产品不变）。
-- `fullEndToEndCommands` 不变：没有新增或改名的 spec 文件；TOL-1、TOL-2、TOL-5 随 `chinese-only`、`captionFlow` 进入 E2E-2（`121`），TOL-3、TOL-4、TOL-6 随 `streaming`、`non-chinese` 进入 E2E-3（`131`）。估计 E2E-2、E2E-3 各增加约 5 分钟（每个 TOL 约 1.5～2 分钟，依据：FIN / FAIL 用例实测每条 1.2～1.6 分钟，`features/012-v1/reports/implementation.md` H6），到约 20 分钟，与最长的 E2E-1 相当，不延长全量运行总时长。
+
+**并发预算**（TD-1315）：测试环境中同时运行的是全量命令、`functionalTests` 与整组冒烟（冒烟各用例依次执行，算 1 个页面；SMK-007 FIN-1、SMK-008 FAIL-1、SMK-009 PIPN-1 持续翻译）。按“每条命令任何时刻最多 1 个持续翻译的页面”保守计（`isolation`、`system`、`glossary.*` 等的第 2 个页面不出声或只读，不另计；`pip` 小窗不发请求）：
+
+| 编排 | 同时持续翻译的页面（峰值） | 峰值请求速率（每页约每分钟 65 次） | 与约每分钟 300 次上限比较 |
+| --- | --- | --- | --- |
+| 第 1 版：全量 4 + `functionalTests`（TOL-1～6）+ 冒烟 | 6 | 约 390 | 超出，测试环境实测限流 |
+| 第 2 版：全量 2 + `functionalTests`（TOL-1）+ 冒烟 | 4 | 约 260 | 余量约 13%；`functionalTests` 的翻译只持续约 1.5 分钟，其余时间最多 3 个页面（约 195） |
+
+**命令**（编号沿用 `111`、`121`；`131`、`141` 不再使用；`151` 为 `functionalTests`，`161`～`181` 为冒烟，互不冲突）：
+
+| 编号 | 命令 | 覆盖的文件（用例数） | 大致用时 |
+| --- | --- | --- | --- |
+| E2E-1 | `bash scripts/e2e-run.sh 111 tests/e2e/stall.spec.ts tests/e2e/failedCaption.spec.ts tests/e2e/pipNarrow.spec.ts tests/e2e/chinese-only.spec.ts tests/e2e/system.spec.ts` | `stall`（8）、`failedCaption`（5）、`pipNarrow`（1）、`chinese-only`（8，含 TOL-1、TOL-2）、`system`（10） | 约 30 分钟 |
+| E2E-2 | `bash scripts/e2e-run.sh 121 tests/e2e/captionFlow.spec.ts tests/e2e/pip.spec.ts tests/e2e/stop.spec.ts tests/e2e/microphone.spec.ts tests/e2e/isolation.spec.ts tests/e2e/glossary.panel.spec.ts tests/e2e/glossary.sync.spec.ts tests/e2e/glossary.translate.spec.ts tests/e2e/captionSpacing.spec.ts tests/e2e/exportCaptions.spec.ts tests/e2e/non-chinese.spec.ts tests/e2e/ui.spec.ts tests/e2e/captions.spec.ts tests/e2e/streaming.spec.ts tests/e2e/topbar.spec.ts` | `captionFlow`（5，含 TOL-5）、`pip`、`stop`、`microphone`、`isolation`、三个 `glossary.*`、`captionSpacing`、`exportCaptions`、`non-chinese`（含 TOL-6）、`ui`、`captions`、`streaming`（含 TOL-3、TOL-4）、`topbar` | 约 28 分钟 |
+
+用时估算（各含安装与合成素材约 2 分钟；数据来源：`stall` 与 `failedCaption`+`pipNarrow` 取 `features/012-v1/reports/implementation.md` 本机实测 15.5 / 6.7 分钟减安装；本 Feature 的 4 个文件取 `reports/implementation.md` 本机分段实测；其余沿用 `features/011-v1/plan.md` §5.2 的按文件估计）：
+
+| 文件 | 估计（分钟） | 所在命令 |
+| --- | --- | --- |
+| `stall` | 13.5 | E2E-1 |
+| `failedCaption`、`pipNarrow` | 4.7 | E2E-1 |
+| `chinese-only`（IQA-301 ×3、IQA-302 ×3、TOL-1、TOL-2） | 6.1 | E2E-1 |
+| `system` | 4 | E2E-1 |
+| `captionFlow`（FIN-1～4、TOL-5） | 7 | E2E-2 |
+| `pip`、`stop`、`microphone`、`isolation` | 2 | E2E-2 |
+| 三个 `glossary.*` | 3 | E2E-2 |
+| `captionSpacing`、`exportCaptions` | 4 | E2E-2 |
+| `non-chinese`（含 TOL-6） | 4.3 | E2E-2 |
+| `ui` | 3 | E2E-2 |
+| `captions`、`topbar` | 1 | E2E-2 |
+| `streaming`（含 TOL-3、TOL-4） | 1.8 | E2E-2 |
+
+合计 E2E-1 ≈ 28.3 + 2 ≈ 30 分钟，E2E-2 ≈ 26.1 + 2 ≈ 28 分钟；全量运行的总时长由约 20 分钟变为约 30 分钟，换取不被限流。每条仍明显短于约 45 分钟的单条时限（H4）。
+
+- 分组规则沿用 TD-1107：按文件整体分组、不用 `-g` 拆分；三个 `glossary.*` 改同一份共享术语表，留在同一条（E2E-2）中依次运行。
 - `operations.errorLogRules` 不变：服务端没有改动，没有新的日志写法。
 - `testIdentities`：不需要。应用没有登录与测试账号；失败注入在测试自己的浏览器页面中进行，不造服务端数据（§6.3）。
 
@@ -248,9 +300,9 @@ export function unexplainedSourceWindows(pageText: string, failedSources: string
 | `build` | `npm run build` | 约 10 秒 |
 | `developerTests` | `npm test`（含新增 `tests/unit/captionVerdict.test.ts`，§7.1） | 约 40 秒 |
 | `integrationTests` | `npm run test:integration`（不变；本次不改服务端） | 约 7 分钟 |
-| `functionalTests` | `bash scripts/e2e-run.sh 151 tests/e2e/chinese-only.spec.ts tests/e2e/streaming.spec.ts tests/e2e/captionFlow.spec.ts tests/e2e/non-chinese.spec.ts -g "TOL-"` | 约 12 分钟：TOL-1～TOL-6 各约 1.5～2 分钟，安装与合成素材约 2 分钟 |
+| `functionalTests` | `bash scripts/e2e-run.sh 151 tests/e2e/chinese-only.spec.ts -g "TOL-1 "` | 约 3.5 分钟：安装与合成素材约 2 分钟，TOL-1 约 1.5 分钟 |
 
-`functionalTests` 只运行本次新增的核验；4 个文件中改了判定的现有用例（无失败句时判定不变，AC-9）由同时执行的 `fullEndToEndCommands` 全部运行。经 `scripts/e2e-run.sh` 运行的理由与现有命令相同（与全量命令、冒烟同时执行，需要各自的副本、临时目录与虚拟屏幕，现状 §4）。
+`functionalTests` 只运行代表用例 TOL-1（第 2 版，TD-1316；`"TOL-1 "` 带空格，与冒烟候选同一写法）。TOL-1～TOL-6 与 4 个文件中改了判定的现有用例（无失败句时判定不变，AC-9）都在同时执行的 `fullEndToEndCommands` 中运行（§5.2），所以测试环境中每个 TOL 仍至少运行一次，TOL-1 两次。经 `scripts/e2e-run.sh` 运行的理由与现有命令相同（与全量命令、冒烟同时执行，需要各自的副本、临时目录与虚拟屏幕，现状 §4）。
 
 ## 6. 可测性约定
 
@@ -287,8 +339,8 @@ export function unexplainedSourceWindows(pageText: string, failedSources: string
 
 ### 6.6 端到端用例怎么运行
 
-- 对着测试环境：平台同时运行 `functionalTests`（§5.3）与 4 条 `fullEndToEndCommands`（不变）。
-- 本机模拟测试环境（远程模式）：`npm run build && PORT=8099 npm start` 后，`AIDH_SERVICE_WEB_URL=http://localhost:8099 bash scripts/e2e-run.sh 151 tests/e2e/chinese-only.spec.ts tests/e2e/streaming.spec.ts tests/e2e/captionFlow.spec.ts tests/e2e/non-chinese.spec.ts -g "TOL-"`。
+- 对着测试环境：平台同时运行 `functionalTests`（§5.3，TOL-1）、2 条 `fullEndToEndCommands`（§5.2）与整组冒烟。
+- 本机模拟测试环境（远程模式）：`npm run build && PORT=8099 npm start` 后，`AIDH_SERVICE_WEB_URL=http://localhost:8099 bash scripts/e2e-run.sh 151 tests/e2e/chinese-only.spec.ts tests/e2e/streaming.spec.ts tests/e2e/captionFlow.spec.ts tests/e2e/non-chinese.spec.ts -g "TOL-"`（只跑全部 TOL，约 10 分钟；不要与其他端到端命令同时运行，否则会多占一个翻译页面）。
 - 本地（自起服务）：`npm run build && xvfb-run -a --server-args="-screen 0 1920x1080x24" npx playwright test tests/e2e/chinese-only.spec.ts tests/e2e/streaming.spec.ts tests/e2e/captionFlow.spec.ts tests/e2e/non-chinese.spec.ts`（全部 23 个用例，约 40 分钟）；只跑核验加 `-g "TOL-"`（约 10 分钟）。
 - 冒烟：SMK-007（`captionFlow.spec.ts -g "FIN-1"`）仍只选中 FIN-1（TD-1311），标题与命令不变；它现在也不会因真实服务偶发失败一句而误报。实现报告的“冒烟用例更新”写“无需更新”，并给出候选：`TOL-1`（主路径：1 句失败时只显示中文检查与小窗比对通过）`bash scripts/e2e-run.sh 191 tests/e2e/chinese-only.spec.ts -g "TOL-1 "`，约 3.5 分钟（含安装）。
 
@@ -355,7 +407,7 @@ export function unexplainedSourceWindows(pageText: string, failedSources: string
 | 条款 | 本计划 |
 | --- | --- |
 | 保持已批准的业务意图和范围 | 只改 4 个文件中涉及的检查与其等待方式；产品、其他用例、与本次无关的检查不改（§4“不改的文件”） |
-| 最简单架构 | 一个纯判定模块 + 一个页面辅助；不新增依赖、不新增 spec 文件、不改全量命令 |
+| 最简单架构 | 一个纯判定模块 + 一个页面辅助；不新增依赖、不新增 spec 文件；全量命令只做合并（第 2 版，为降低共用配额上的并发，TD-1315） |
 | 凭据留在服务端；不记录 secret 或客户内容 | 违规记录与断言信息不含字幕与原文（TD-1302、TD-1313）；证据附件不写失败句原文（TD-1314）；不涉及任何凭据 |
 | 每项能力有可独立执行的验收场景 | TOL-1～TOL-6 可用 `-g "TOL-"` 单独运行；单元矩阵 `npm test` |
 | 外部 integration 针对真实测试服务；Mock 不替代 functional 证据 | 全部端到端照旧连真实 `speech`、`chat-model`，只对指定一句的定稿请求注入失败（意图假设 4）；不可能由真实产品造出的反例只用于判定逻辑的单元测试，不作为产品功能证据 |
@@ -368,10 +420,12 @@ export function unexplainedSourceWindows(pageText: string, failedSources: string
 | --- | --- | --- | --- | --- |
 | H1 | 失败句原文的 4 词片段在 `body.innerText` 中的写法与 `.caption-failed-source` 的 `innerText` 相同（小写后、按 `[a-z']+` 取词） | 两者都是 `innerText`，原文在一个 `span` 内，`overflow-wrap: anywhere` 只影响换行显示不插入字符 | TOL-3 通过；U-15 | 两边都先把空白折叠为单个空格再取词；仍不一致时改用 `textContent` 做两边的取词来源，并在实现报告中记录 |
 | H2 | 注入的句序号与页面第 N 条对应（识别把素材分成与原句相同的句子） | `failedCaption.spec.ts` 同一做法在 `meeting` 素材上稳定（012 实现报告） | TOL 用例断言注入命中且失败句位于第 N 条 | 用例按实际命中的句序号判定（读 `__rtmtTranslations` 中 `overridden: 'error'` 的 `sentence`），不放宽“恰 1 句”与考点判定 |
-| H3 | E2E-2、E2E-3 加入 TOL 后各约 20 分钟，同时执行不触发 `chat-model` 限流 | 012 中 4 条全量 + functionalTests 同时运行通过 | 本机远程模式运行 4 个文件全部用例并统计服务日志中的 `upstream_throttled`；测试环境的全量结果 | 不放宽断言；把 TOL 移到单独的新文件并放进 E2E-4（`141`，现约 6.7 分钟），同步修改 `docs/deployment.json` 的这一条命令——属于部署声明变化，以 `replan` 回到计划 |
+| H3 | （第 2 版改写）按 §5.2 的编排（全量 2 条 + `functionalTests` TOL-1 + 冒烟），测试环境同时持续翻译的页面不超过 4 个（约每分钟 260 次请求），`chat-model` 测试实例不限流 | 第 1 版的 H3 已被测试环境与本机压测否定（约每分钟 390 次时限流；本机约每分钟 320 次的下一分钟出现 120 次 `upstream_throttled`，约每分钟 164 次时为 0），见 `reports/implementation.md`。4 个页面约每分钟 260 次，低于观察到的开始限流水平。推断：50K TPM 的部署约每分钟 300 次请求上限（按 Azure OpenAI 每 1K TPM 约 6 RPM 的比例；未查到 test 实例的实际配额，dev 与 test 声明为同一规格） | 实现会话本机远程模式（dev 实例；服务 `LOG_LEVEL=info`，日志放仓库外）**同时**启动：E2E-1、E2E-2、`functionalTests` 三条命令，以及按冒烟清单顺序依次执行的 SMK-005～SMK-009（一个 shell 内串行）。记录：服务日志按分钟统计的翻译完成数与 `upstream_throttled` 数（须为 0）、每条命令的通过 / 失败数（须全部通过）、每分钟峰值请求数。另用同一方法做一次“5 个页面”的对照（多加一条 TOL 命令），确认余量方向：5 个页面时出现限流而 4 个不出现，说明预算的上限判断成立 | 不放宽断言、不加重跑。4 个页面时仍有 `upstream_throttled`：停下，提交已做的改动后以 `replan` 结束，在结果中以需要决定（`decide`，`technical`）提出：① 由技术负责人为 `chat-model` 的 test 实例提高容量（例如 100K TPM，依赖声明与依赖任务的变化）；② 把全量减为 1 条（约 58 分钟，超出约 45 分钟的单条时限，需平台放宽时限，不推荐）。附按分钟统计的证据 |
+| H4 | （第 2 版新增）合并后每条全量命令在测试环境约 30 分钟，在平台单条时限（约 45 分钟，未见明文，依据 `features/011-v1/plan.md` R3 的经历）以内 | §5.2 用时估算 | H3 的同时运行中记录每条命令的用时；测试环境的全量结果 | 任何一条本机超过 38 分钟：在两条之间整文件挪动重新平衡（例如把 `system` 挪到 E2E-2），属于非实质调整，在实现报告中说明并同步 README 与本表；两条合计超过约 80 分钟、无法平衡到 40 分钟以内时，按 H3 的后备 ① 以 `replan` 提出提高配额（配额提高后可恢复 3～4 条） |
 
 ### 9.2 风险
 
+- **（第 2 版）测试环境的 `chat-model` 配额由全量命令、`functionalTests` 与冒烟共用**：50K TPM 的 test 实例约每分钟 300 次请求（推断，见 H3），三类命令都由平台同时执行。被限流的句子在产品的自动重试后仍失败时被标为没能翻译，这对 TOL 判定的影响最直接：AC-4 / FR-009 规定一次运行最多 1 句，TOL-1/3/5/6 已注入 1 句，任何一句额外的限流都会使其判不通过；考点句（如 streaming 第 1 句）被限流也会判不通过（AC-3）；其他文件的既有用例（stall、export、glossary、SMK-006）同样会失败。第 2 版把峰值降到约每分钟 260 次（§5.2），余量约 13%，不大：今后冒烟集再登记持续翻译的用例不会增加峰值（冒烟依次执行），但新增全量命令或让 `functionalTests` 运行更多用例会增加峰值，须先按 §5.2 的并发预算核算（写进 README，步骤 9）。全量总时长由约 20 分钟增至约 30 分钟。
 - **核验本身受真实服务偶发失败影响**：TOL 已注入 1～2 句失败，若真实服务再让另一句失败，TOL-1/3/5/6 会因“失败句 2 句”判不通过，TOL-2 会变为 3 句。这是规格要求的上限本身的结果（FR-009），不重跑（FR-012）；概率与原用例偶发失败相同量级。
 - **反例只有单元证据**：AC-5～AC-7 的“产品出错”情形（未标明的原文、乱序、多一句）在真实产品上造不出，只能用构造输入验证判定逻辑（§6.3）；端到端只证明真实页面形态下“1 句失败通过、考点失败与 2 句失败不通过”。
 - **`fixtures.ts` 是共享辅助**：时间线加 `id` 字段对所有用例生效；已核对没有用例对整条事件对象做字面量比较，风险低（TD-1305）。
@@ -385,4 +439,4 @@ export function unexplainedSourceWindows(pageText: string, failedSources: string
 
 ## 10. 拆分建议
 
-不拆分。改动集中在 4 个用例文件、1 个新判定模块、1 个页面辅助、`fixtures.ts` 的一个字段与 1 个单元测试文件，一次实现会话可以完成（估计单元与模块约半天，4 个文件改造与 TOL 本机运行约 1 天）。
+不拆分。改动集中在 4 个用例文件、1 个新判定模块、1 个页面辅助、`fixtures.ts` 的一个字段与 1 个单元测试文件，一次实现会话可以完成（估计单元与模块约半天，4 个文件改造与 TOL 本机运行约 1 天）。第 2 版的步骤 9 只改两份声明与 README，加一次约 35 分钟的同时运行验证，在同一交付内完成。
