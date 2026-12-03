@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "stepId": "ai-review",
+  "result": "done",
+  "summary": "最终差异基本符合规格与编码计划，判定模块和单元测试能证明 AC-1～AC-10；但 streaming 与 IQA-303/304 的“没有留下半途字幕”检查被悄悄放宽，没有失败句的运行判定与改动前不同（违反 AC-9），需退回实现修正。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/013-v1/.state/results/NR-DLV-20261203-6D35A536C2E0-0029.json"
+  ],
+  "review": {
+    "mode": "final",
+    "conclusion": "审查范围：交付分支相对基线 ace3211 的全部改动，包括新增的判定模块 tests/e2e/captionVerdict.ts、页面辅助 tests/e2e/captionRows.ts、fixtures.ts 时间线新增的 id 字段、4 个端到端用例文件的改造与 TOL-1～TOL-6、单元测试 tests/unit/captionVerdict.test.ts 和 README。产品代码、依赖与部署声明、脚本和配置都没有改，与编码计划一致；开发者命令声明与计划第 5.3 节相同；新增端到端用例的地址取自环境变量（经 scripts/e2e-run.sh），失败只在测试自己的浏览器中注入，不造服务端数据，可以重复执行；没有凭据，违规记录与改动过的断言信息只含计数和位置。\n\n验收标准核对：AC-1、AC-2 由单元用例“U-3 one marked failed sentence…”“U-7…”和端到端 TOL-1、TOL-3、TOL-5、TOL-6 证明；AC-3 由 U-5 和 TOL-4 证明；AC-4 由 U-6 和 TOL-2 证明；AC-5 由 U-7、U-8 证明；AC-6 由 U-2、U-4 和各文件保留的提示条目断言证明；AC-7 由 U-9 证明；AC-8 由 U-11 和 TOL-1、TOL-5 证明；AC-10 由 U-10 证明。单元用例都用精确的违规记录做断言，去掉豁免、去掉上限或考点判断、计错句数时都会失败。AC-9 由 U-1、U-2 证明判定模块本身与原检查等价，但用例文件里有一处与本次无关的断言被放宽，导致没有失败句时的判定变了（见阻断问题），所以 AC-9 目前没有完全做到。\n\n另外核对了产品先替换失败句内容、再改状态的写法（captionPipeline 第 212～214 行在同一次同步调用中完成），时间线不会出现“状态未变但已显示原文”的中间事件，豁免逻辑不会因此误报。",
+    "items": [],
+    "findings": [
+      {
+        "ownerStep": "implement",
+        "title": "streaming 与 IQA-303/304 不再发现留在页面上的空白临时字幕，没有失败句时的判定与改动前不同",
+        "text": "位置：tests/e2e/streaming.spec.ts 的 runMeeting（“interim captions left”这条断言），tests/e2e/non-chinese.spec.ts 的 runRetranslate（同名断言，IQA-303/304 与 TOL-6 共用）。\n\n改动前这两处是 expect(pending).toEqual([])，只要主页面还留着任何临时或待定条目（包括还没有文字的条目）就判不通过；改动后变成 pending.filter((text) => text.trim()).length 为 0，没有文字的临时条目被忽略。产品在识别到一句开头时会先插入一个没有文字的临时条目（captionPipeline.createSegment → captionView.append），等第一条临时译文到达才有文字，所以这种条目是真实存在的“半途”状态。\n\n触发条件 → 后果：没有任何翻译失败的运行中，读取时页面上留着一个刚开始、还没有译文的临时条目（例如素材末尾的杂音或回放开头被识别成新的一句）→ 改动前 IQA-002/004/005、IQA-303/304 判不通过，改动后判通过。这违反 AC-9 和规格 FR-005（没有失败句时判定与改动前相同），也是编码规则不允许的放宽断言；编码计划 TD-1313 只要求把失败信息改成计数，没有要求忽略空条目，实现报告的偏离与“实现中自定的事项”里也没有写。\n\n修改方向：改成对全部临时与待定条目计数（例如 expect(pending.length, 'interim captions left').toBe(0)），既保持原来的判定，失败信息也只有计数。chinese-only 原来就过滤空文字，不受影响。",
+        "blocking": true,
+        "severity": "high"
+      },
+      {
+        "ownerStep": "implement",
+        "title": "失败句的时限检查找不到对应事件时会静默跳过",
+        "text": "位置：tests/e2e/captionVerdict.ts 的 judgeCaptions 时限部分（`if (!first || endedAt === undefined) continue;`）。落定序列里有失败句、但时间线中找不到同一 id 的已标明失败事件，或者句末时刻缺失时，这一句的“讲完后 30 秒内进入失败状态”检查直接跳过而不报违规。按现在的产品和时间线写法，这种情况正常不会出现（时间线已带 id，失败句一定有失败事件），所以不阻断；但时间线记录方式以后若有变化，这条检查会无声失效。建议找不到时也报一条违规（例如 failed-late 加一个“缺记录”的标记），与 captionFlow 中文定稿那一侧“final recorded”的写法一致。",
+        "blocking": false,
+        "severity": "observation"
+      },
+      {
+        "ownerStep": "implement",
+        "title": "单元测试 U-10 依赖同一文件里其他用例先运行",
+        "text": "位置：tests/unit/captionVerdict.test.ts 的“U-10 violation records”。它检查的是前面各用例累积在模块级数组 allViolations 和 seenTexts 中的违规记录，并要求至少 20 条。单独运行这一条（例如用 -t 过滤）或打乱用例顺序时，它会因为数量不够而失败，或者检查不到内容。目前 Vitest 按文件内顺序执行，所以全量运行时结论正确，不阻断；可以改成在这条用例里自己构造一组典型输入再检查，不依赖执行顺序。",
+        "blocking": false,
+        "severity": "observation"
+      }
+    ]
+  }
+}
