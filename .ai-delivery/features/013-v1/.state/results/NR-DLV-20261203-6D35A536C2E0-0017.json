@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "按计划只改测试：新增纯判定模块 tests/e2e/captionVerdict.ts（已标明“这句没能翻译”的失败句豁免、最多 1 句、考点句不豁免、句数/顺序/含义/时限/稳定/小窗/导出比对，违规记录只含计数与位置）与页面辅助 captionRows.ts（按“中文定稿或失败句”等待），4 个文件改用它并新增 TOL-1～TOL-6。复现：改动前 TOL-1 等待超时（2.0 分钟）、TOL-3 锚点误报（51 秒）。已运行：lint、typecheck、build 通过；npm test 29 个文件 453 个用例通过（含新增 26 个，约 6 秒）；npm run test:integration 33 个用例通过（1.5 分钟）；本机本地模式连接真实 speech 与 chat-model，4 个文件全部 23 个端到端用例通过（TOL-1/2 1.6 分钟，IQA-002 与 TOL-3/4/5 3.2 分钟，non-chinese 7 个 4.3 分钟，IQA-301/302 与 FIN-1～4 共 10 个 10.1 分钟）。未运行：经 e2e-run.sh 远程模式的 functionalTests 命令本身、其他文件的既有端到端用例；未在测试环境验证。",
+  "asks": [],
+  "outputs": [
+    "tests/e2e/captionVerdict.ts",
+    "tests/e2e/captionRows.ts",
+    "tests/e2e/fixtures.ts",
+    "tests/e2e/chinese-only.spec.ts",
+    "tests/e2e/streaming.spec.ts",
+    "tests/e2e/captionFlow.spec.ts",
+    "tests/e2e/non-chinese.spec.ts",
+    "tests/unit/captionVerdict.test.ts",
+    "README.md",
+    ".ai-delivery/features/013-v1/reports/implementation.md",
+    ".ai-delivery/features/013-v1/runtime/deployment.json"
+  ]
+}

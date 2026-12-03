@@ -72,8 +72,8 @@ interface Options {
  * Records every MediaStreamTrack obtained via getUserMedia or getDisplayMedia (with the call counts and the
  * getDisplayMedia options) so tests can check which source was captured and that stop really ends capture,
  * the time the first capture started (the fake microphone plays the WAV from its start at that moment) and a
- * timeline of every caption change: { at, index (order of appearance), status, kind (`data-kind`, '' for normal
- * captions), text }. Caption-window samples serialize rows as [segmentId, status, text, kind].
+ * timeline of every caption change: { at, index (order of appearance), id (`data-segment-id`, 013 TD-1305), status,
+ * kind (`data-kind`, '' for normal captions), text }. Caption-window samples serialize rows as [segmentId, status, text, kind].
  */
 // Kept as browser source text: the test tsconfig has no DOM lib.
 export const INSTRUMENTATION = `(() => {
@@ -95,7 +95,9 @@ export const INSTRUMENTATION = `(() => {
       const key = entry.status + '\\u0000' + entry.kind + '\\u0000' + entry.text;
       if (key === state.last) continue;
       state.last = key;
-      record.timeline.push({ at: Date.now(), index: state.index, status: entry.status, kind: entry.kind, text: entry.text });
+      record.timeline.push({
+        at: Date.now(), index: state.index, id: item.dataset.segmentId || '', status: entry.status, kind: entry.kind, text: entry.text,
+      });
     }
     pipSample();
   };
@@ -153,6 +155,8 @@ export const SEEN_GUIDE = `try { if (location.protocol.startsWith('http')) local
 export interface CaptionEvent {
   at: number;
   index: number;
+  /** `data-segment-id` of the entry (013 TD-1305). */
+  id: string;
   status: string;
   /** `data-kind` of the entry ('notice' for the untranslated notice, '' otherwise). */
   kind: string;
