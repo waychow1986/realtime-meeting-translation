@@ -1,0 +1,1492 @@
+{
+ "t0": 1796310053773,
+ "state": "stopped",
+ "rows": [
+  {
+   "id": "1",
+   "status": "failed",
+   "kind": "",
+   "label": "⚠ 这句没能翻译",
+   "source": "Good morning everyone. Let's start the weekly project meeting.",
+   "sourceLang": "en-US",
+   "text": "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+  },
+  {
+   "id": "2",
+   "status": "final",
+   "kind": "",
+   "label": null,
+   "source": null,
+   "sourceLang": null,
+   "text": "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+  },
+  {
+   "id": "3",
+   "status": "final",
+   "kind": "",
+   "label": null,
+   "source": null,
+   "sourceLang": null,
+   "text": "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+  },
+  {
+   "id": "4",
+   "status": "final",
+   "kind": "",
+   "label": null,
+   "source": null,
+   "sourceLang": null,
+   "text": "第三，我们需要再安排两名测试人员负责支付模块。"
+  },
+  {
+   "id": "5",
+   "status": "final",
+   "kind": "",
+   "label": null,
+   "source": null,
+   "sourceLang": null,
+   "text": "请在星期四之前把你的预算估算发送给财务部。"
+  },
+  {
+   "id": "6",
+   "status": "final",
+   "kind": "",
+   "label": null,
+   "source": null,
+   "sourceLang": null,
+   "text": "今天就到这里。感谢各位参加。"
+  }
+ ],
+ "pipRows": null,
+ "pipSamples": [],
+ "reqLog": [
+  {
+   "t": 1796310058377,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310058920,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310059056,
+   "kind": "final",
+   "retranslate": false,
+   "injected": "error",
+   "key": "good morning"
+  },
+  {
+   "t": 1796310060059,
+   "kind": "final",
+   "retranslate": false,
+   "injected": "error",
+   "key": "good morning"
+  },
+  {
+   "t": 1796310062428,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310062927,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310063428,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310063927,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310064675,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310065175,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310065674,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310066175,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310066534,
+   "kind": "final",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310070126,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310071102,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310071605,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310072105,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310073162,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310073758,
+   "kind": "final",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310077107,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310077653,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310078305,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310078805,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310079692,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310080045,
+   "kind": "final",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310083033,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310083576,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310084076,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310084576,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310085076,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310085909,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310086454,
+   "kind": "final",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310089698,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310090198,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310090788,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310091289,
+   "kind": "partial",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  },
+  {
+   "t": 1796310092037,
+   "kind": "final",
+   "retranslate": false,
+   "injected": null,
+   "key": null
+  }
+ ],
+ "exportText": "导出日期：2026-12-03\n\n15:01:00 【这句没能翻译】原文：Good morning everyone. Let's start the weekly project meeting.\n15:01:07 第一，数据库迁移已在上周五完成，没有任何数据丢失。\n15:01:14 其次，移动端版本的发布由于一个登录漏洞被延迟了一周。\n15:01:20 第三，我们需要再安排两名测试人员负责支付模块。\n15:01:27 请在星期四之前把你的预算估算发送给财务部。\n15:01:32 今天就到这里。感谢各位参加。\n",
+ "timeline": [
+  {
+   "at": 1796310052431,
+   "rows": []
+  },
+  {
+   "at": 1796310058375,
+   "rows": [
+    [
+     "1",
+     "interim",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "at": 1796310058919,
+   "rows": [
+    [
+     "1",
+     "interim",
+     "",
+     "大家早上好"
+    ]
+   ]
+  },
+  {
+   "at": 1796310059054,
+   "rows": [
+    [
+     "1",
+     "finalizing",
+     "",
+     "大家早上好"
+    ]
+   ]
+  },
+  {
+   "at": 1796310060065,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ]
+   ]
+  },
+  {
+   "at": 1796310062426,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "interim",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "at": 1796310062810,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "interim",
+     "",
+     "第一"
+    ]
+   ]
+  },
+  {
+   "at": 1796310063343,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "interim",
+     "",
+     "第一个这"
+    ]
+   ]
+  },
+  {
+   "at": 1796310063799,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "interim",
+     "",
+     "首先是数据库"
+    ]
+   ]
+  },
+  {
+   "at": 1796310064673,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "interim",
+     "",
+     "第一是数据库迁移"
+    ]
+   ]
+  },
+  {
+   "at": 1796310065166,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "interim",
+     "",
+     "第一点，数据库迁移上周五已经完成"
+    ]
+   ]
+  },
+  {
+   "at": 1796310065626,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "interim",
+     "",
+     "首先，数据库迁移在上周五完成，没有"
+    ]
+   ]
+  },
+  {
+   "at": 1796310066071,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "interim",
+     "",
+     "第一，数据库迁移在上周五完成，但没有任何数据"
+    ]
+   ]
+  },
+  {
+   "at": 1796310066533,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "finalizing",
+     "",
+     "第一，数据库迁移在上周五完成，但没有任何数据"
+    ]
+   ]
+  },
+  {
+   "at": 1796310067103,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ]
+   ]
+  },
+  {
+   "at": 1796310070125,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "interim",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "at": 1796310071101,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "interim",
+     "",
+     "第二个这"
+    ]
+   ]
+  },
+  {
+   "at": 1796310071604,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "interim",
+     "",
+     "第二个是移动端版本发布"
+    ]
+   ]
+  },
+  {
+   "at": 1796310072063,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "interim",
+     "",
+     "其次移动端版本发布被延迟了由"
+    ]
+   ]
+  },
+  {
+   "at": 1796310073161,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "interim",
+     "",
+     "第二个是移动端版本的发布因为……被延迟了一周"
+    ]
+   ]
+  },
+  {
+   "at": 1796310073740,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "interim",
+     "",
+     "第二个是移动端版本因为一个登录漏洞被推迟了一周"
+    ]
+   ]
+  },
+  {
+   "at": 1796310073757,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "finalizing",
+     "",
+     "第二个是移动端版本因为一个登录漏洞被推迟了一周"
+    ]
+   ]
+  },
+  {
+   "at": 1796310074432,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ]
+   ]
+  },
+  {
+   "at": 1796310077106,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ],
+    [
+     "4",
+     "interim",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "at": 1796310077652,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ],
+    [
+     "4",
+     "interim",
+     "",
+     "第三"
+    ]
+   ]
+  },
+  {
+   "at": 1796310078304,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ],
+    [
+     "4",
+     "interim",
+     "",
+     "第三我们需要"
+    ]
+   ]
+  },
+  {
+   "at": 1796310078741,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ],
+    [
+     "4",
+     "interim",
+     "",
+     "第三个我们还需要两个"
+    ]
+   ]
+  },
+  {
+   "at": 1796310079691,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ],
+    [
+     "4",
+     "interim",
+     "",
+     "第三，我们还需要两名测试人员用于这项工作"
+    ]
+   ]
+  },
+  {
+   "at": 1796310080044,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ],
+    [
+     "4",
+     "finalizing",
+     "",
+     "第三，我们还需要两名测试人员用于这项工作"
+    ]
+   ]
+  },
+  {
+   "at": 1796310080558,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "第三，我们需要再安排两名测试人员负责支付模块。"
+    ]
+   ]
+  },
+  {
+   "at": 1796310083032,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "第三，我们需要再安排两名测试人员负责支付模块。"
+    ],
+    [
+     "5",
+     "interim",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "at": 1796310083575,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "第三，我们需要再安排两名测试人员负责支付模块。"
+    ],
+    [
+     "5",
+     "interim",
+     "",
+     "请"
+    ]
+   ]
+  },
+  {
+   "at": 1796310084063,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "第三，我们需要再安排两名测试人员负责支付模块。"
+    ],
+    [
+     "5",
+     "interim",
+     "",
+     "请发送你的"
+    ]
+   ]
+  },
+  {
+   "at": 1796310084504,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "第三，我们需要再安排两名测试人员负责支付模块。"
+    ],
+    [
+     "5",
+     "interim",
+     "",
+     "请发送你的预算"
+    ]
+   ]
+  },
+  {
+   "at": 1796310084967,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "第三，我们需要再安排两名测试人员负责支付模块。"
+    ],
+    [
+     "5",
+     "interim",
+     "",
+     "请发送你的预算估算"
+    ]
+   ]
+  },
+  {
+   "at": 1796310085908,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "第三，我们需要再安排两名测试人员负责支付模块。"
+    ],
+    [
+     "5",
+     "interim",
+     "",
+     "请将你的预算估算发送给财务部门"
+    ]
+   ]
+  },
+  {
+   "at": 1796310086360,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "第三，我们需要再安排两名测试人员负责支付模块。"
+    ],
+    [
+     "5",
+     "interim",
+     "",
+     "请在星期四之前将你的预算估算发送给财务部门"
+    ]
+   ]
+  },
+  {
+   "at": 1796310086453,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "第三，我们需要再安排两名测试人员负责支付模块。"
+    ],
+    [
+     "5",
+     "finalizing",
+     "",
+     "请在星期四之前将你的预算估算发送给财务部门"
+    ]
+   ]
+  },
+  {
+   "at": 1796310087003,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "第三，我们需要再安排两名测试人员负责支付模块。"
+    ],
+    [
+     "5",
+     "final",
+     "",
+     "请在星期四之前把你的预算估算发送给财务部。"
+    ]
+   ]
+  },
+  {
+   "at": 1796310089698,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "第三，我们需要再安排两名测试人员负责支付模块。"
+    ],
+    [
+     "5",
+     "final",
+     "",
+     "请在星期四之前把你的预算估算发送给财务部。"
+    ],
+    [
+     "6",
+     "interim",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "at": 1796310090136,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "第三，我们需要再安排两名测试人员负责支付模块。"
+    ],
+    [
+     "5",
+     "final",
+     "",
+     "请在星期四之前把你的预算估算发送给财务部。"
+    ],
+    [
+     "6",
+     "interim",
+     "",
+     "就这样"
+    ]
+   ]
+  },
+  {
+   "at": 1796310090788,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "第三，我们需要再安排两名测试人员负责支付模块。"
+    ],
+    [
+     "5",
+     "final",
+     "",
+     "请在星期四之前把你的预算估算发送给财务部。"
+    ],
+    [
+     "6",
+     "interim",
+     "",
+     "今天就到这里"
+    ]
+   ]
+  },
+  {
+   "at": 1796310091263,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "第三，我们需要再安排两名测试人员负责支付模块。"
+    ],
+    [
+     "5",
+     "final",
+     "",
+     "请在星期四之前把你的预算估算发送给财务部。"
+    ],
+    [
+     "6",
+     "interim",
+     "",
+     "今天就到这里，谢谢"
+    ]
+   ]
+  },
+  {
+   "at": 1796310092036,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "第三，我们需要再安排两名测试人员负责支付模块。"
+    ],
+    [
+     "5",
+     "final",
+     "",
+     "请在星期四之前把你的预算估算发送给财务部。"
+    ],
+    [
+     "6",
+     "finalizing",
+     "",
+     "今天就到这里，谢谢"
+    ]
+   ]
+  },
+  {
+   "at": 1796310092523,
+   "rows": [
+    [
+     "1",
+     "failed",
+     "",
+     "⚠ 这句没能翻译Good morning everyone. Let's start the weekly project meeting."
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "第一，数据库迁移已在上周五完成，没有任何数据丢失。"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "其次，移动端版本的发布由于一个登录漏洞被延迟了一周。"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "第三，我们需要再安排两名测试人员负责支付模块。"
+    ],
+    [
+     "5",
+     "final",
+     "",
+     "请在星期四之前把你的预算估算发送给财务部。"
+    ],
+    [
+     "6",
+     "final",
+     "",
+     "今天就到这里。感谢各位参加。"
+    ]
+   ]
+  }
+ ]
+}
