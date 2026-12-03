@@ -1,0 +1,1378 @@
+{
+ "name": "S6",
+ "inject": "none",
+ "t0": 1796313642995,
+ "rowsBeforeStop": [
+  {
+   "id": "1",
+   "status": "final",
+   "kind": "",
+   "hasText": true,
+   "label": false,
+   "source": false
+  },
+  {
+   "id": "2",
+   "status": "final",
+   "kind": "",
+   "hasText": true,
+   "label": false,
+   "source": false
+  },
+  {
+   "id": "3",
+   "status": "final",
+   "kind": "",
+   "hasText": true,
+   "label": false,
+   "source": false
+  },
+  {
+   "id": "4",
+   "status": "final",
+   "kind": "",
+   "hasText": true,
+   "label": false,
+   "source": false
+  },
+  {
+   "id": "5",
+   "status": "final",
+   "kind": "",
+   "hasText": true,
+   "label": false,
+   "source": false
+  },
+  {
+   "id": "6",
+   "status": "final",
+   "kind": "",
+   "hasText": true,
+   "label": false,
+   "source": false
+  }
+ ],
+ "rowsAfterStop": [
+  {
+   "id": "1",
+   "status": "final",
+   "kind": "",
+   "hasText": true
+  },
+  {
+   "id": "2",
+   "status": "final",
+   "kind": "",
+   "hasText": true
+  },
+  {
+   "id": "3",
+   "status": "final",
+   "kind": "",
+   "hasText": true
+  },
+  {
+   "id": "4",
+   "status": "final",
+   "kind": "",
+   "hasText": true
+  },
+  {
+   "id": "5",
+   "status": "final",
+   "kind": "",
+   "hasText": true
+  },
+  {
+   "id": "6",
+   "status": "final",
+   "kind": "",
+   "hasText": true
+  }
+ ],
+ "scrollW": [
+  390,
+  390
+ ],
+ "reqSummary": {
+  "total": 38,
+  "injected": 0,
+  "final": 6
+ },
+ "analysis": {
+  "snapshots": 48,
+  "snapshotsWithEmptyPending": 6,
+  "pendingBeforeStop": 0,
+  "emptyPendingBeforeStop": 0,
+  "failedBeforeStop": 0,
+  "finalBeforeStop": 6,
+  "notices": 0
+ },
+ "timeline": [
+  {
+   "ms": -2120,
+   "rows": []
+  },
+  {
+   "ms": 4622,
+   "rows": [
+    [
+     "1",
+     "interim",
+     "",
+     "empty"
+    ]
+   ]
+  },
+  {
+   "ms": 5114,
+   "rows": [
+    [
+     "1",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 5325,
+   "rows": [
+    [
+     "1",
+     "finalizing",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 5954,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 8663,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "interim",
+     "",
+     "empty"
+    ]
+   ]
+  },
+  {
+   "ms": 9165,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 9531,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 10068,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 10690,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 11086,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 11719,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 12169,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 12795,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 12831,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "finalizing",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 13379,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 16154,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "interim",
+     "",
+     "empty"
+    ]
+   ]
+  },
+  {
+   "ms": 16537,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 16988,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 17544,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 18031,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 19033,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 19714,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 20107,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "finalizing",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 21741,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 23442,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "interim",
+     "",
+     "empty"
+    ]
+   ]
+  },
+  {
+   "ms": 23819,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 24433,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 25657,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 26391,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "finalizing",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 27087,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 29750,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "5",
+     "interim",
+     "",
+     "empty"
+    ]
+   ]
+  },
+  {
+   "ms": 30077,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "5",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 30595,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "5",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 31366,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "5",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 31913,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "5",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 32684,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "5",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 32884,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "5",
+     "finalizing",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 33832,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "5",
+     "final",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 36231,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "5",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "6",
+     "interim",
+     "",
+     "empty"
+    ]
+   ]
+  },
+  {
+   "ms": 36580,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "5",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "6",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 37146,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "5",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "6",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 37688,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "5",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "6",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 38146,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "5",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "6",
+     "interim",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 38567,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "5",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "6",
+     "finalizing",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 39342,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "5",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "6",
+     "final",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 58499,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "5",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "6",
+     "final",
+     "",
+     "text"
+    ]
+   ]
+  },
+  {
+   "ms": 73608,
+   "rows": [
+    [
+     "1",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "2",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "3",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "4",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "5",
+     "final",
+     "",
+     "text"
+    ],
+    [
+     "6",
+     "final",
+     "",
+     "text"
+    ]
+   ]
+  }
+ ]
+}
