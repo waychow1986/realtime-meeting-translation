@@ -1,0 +1,2600 @@
+{
+ "name": "r3-S11",
+ "t0": 1796316869702,
+ "injectKeywordsCount": 1,
+ "reqLog": [
+  {
+   "at": 4611,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 5110,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 5600,
+   "kind": "final",
+   "injected": true
+  },
+  {
+   "at": 6604,
+   "kind": "final",
+   "injected": true
+  },
+  {
+   "at": 8669,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 9168,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 9832,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 10407,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 12214,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 12820,
+   "kind": "final",
+   "injected": false
+  },
+  {
+   "at": 16444,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 17145,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 17670,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 18171,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 18737,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 19375,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 20111,
+   "kind": "final",
+   "injected": false
+  },
+  {
+   "at": 23440,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 24062,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 24562,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 25062,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 26089,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 26411,
+   "kind": "final",
+   "injected": false
+  },
+  {
+   "at": 29748,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 30250,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 30779,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 31329,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 31850,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 32451,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 32913,
+   "kind": "final",
+   "injected": false
+  },
+  {
+   "at": 36275,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 36775,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 37275,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 37797,
+   "kind": "partial",
+   "injected": false
+  },
+  {
+   "at": 38574,
+   "kind": "final",
+   "injected": false
+  }
+ ],
+ "before": [
+  {
+   "id": "1",
+   "s": "failed",
+   "k": "",
+   "hasText": true,
+   "label": "⚠ 这句没能翻译",
+   "src": true,
+   "hangul": false,
+   "kana": false,
+   "latin3": true,
+   "han": 6
+  },
+  {
+   "id": "2",
+   "s": "final",
+   "k": "",
+   "hasText": true,
+   "label": null,
+   "src": false,
+   "hangul": false,
+   "kana": false,
+   "latin3": false,
+   "han": 22
+  },
+  {
+   "id": "3",
+   "s": "final",
+   "k": "",
+   "hasText": true,
+   "label": null,
+   "src": false,
+   "hangul": false,
+   "kana": false,
+   "latin3": false,
+   "han": 24
+  },
+  {
+   "id": "4",
+   "s": "final",
+   "k": "",
+   "hasText": true,
+   "label": null,
+   "src": false,
+   "hangul": false,
+   "kana": false,
+   "latin3": false,
+   "han": 21
+  },
+  {
+   "id": "5",
+   "s": "final",
+   "k": "",
+   "hasText": true,
+   "label": null,
+   "src": false,
+   "hangul": false,
+   "kana": false,
+   "latin3": false,
+   "han": 21
+  },
+  {
+   "id": "6",
+   "s": "final",
+   "k": "",
+   "hasText": true,
+   "label": null,
+   "src": false,
+   "hangul": false,
+   "kana": false,
+   "latin3": false,
+   "han": 13
+  }
+ ],
+ "after": [
+  {
+   "id": "1",
+   "s": "failed",
+   "k": "",
+   "hasText": true,
+   "label": "⚠ 这句没能翻译",
+   "src": true,
+   "hangul": false,
+   "kana": false,
+   "latin3": true,
+   "han": 6
+  },
+  {
+   "id": "2",
+   "s": "final",
+   "k": "",
+   "hasText": true,
+   "label": null,
+   "src": false,
+   "hangul": false,
+   "kana": false,
+   "latin3": false,
+   "han": 22
+  },
+  {
+   "id": "3",
+   "s": "final",
+   "k": "",
+   "hasText": true,
+   "label": null,
+   "src": false,
+   "hangul": false,
+   "kana": false,
+   "latin3": false,
+   "han": 24
+  },
+  {
+   "id": "4",
+   "s": "final",
+   "k": "",
+   "hasText": true,
+   "label": null,
+   "src": false,
+   "hangul": false,
+   "kana": false,
+   "latin3": false,
+   "han": 21
+  },
+  {
+   "id": "5",
+   "s": "final",
+   "k": "",
+   "hasText": true,
+   "label": null,
+   "src": false,
+   "hangul": false,
+   "kana": false,
+   "latin3": false,
+   "han": 21
+  },
+  {
+   "id": "6",
+   "s": "final",
+   "k": "",
+   "hasText": true,
+   "label": null,
+   "src": false,
+   "hangul": false,
+   "kana": false,
+   "latin3": false,
+   "han": 13
+  }
+ ],
+ "exportLines": [
+  {
+   "failedLine": false,
+   "han": 4,
+   "len": 15
+  },
+  {
+   "failedLine": true,
+   "han": 8,
+   "len": 82
+  },
+  {
+   "failedLine": false,
+   "han": 22,
+   "len": 34
+  },
+  {
+   "failedLine": false,
+   "han": 24,
+   "len": 35
+  },
+  {
+   "failedLine": false,
+   "han": 21,
+   "len": 32
+  },
+  {
+   "failedLine": false,
+   "han": 21,
+   "len": 31
+  },
+  {
+   "failedLine": false,
+   "han": 13,
+   "len": 24
+  }
+ ],
+ "sw": {
+  "scrollWidth": 390,
+  "vw": 390
+ },
+ "pipSamples": 0,
+ "pipMismatch": [],
+ "consoleErr": [],
+ "timeline": [
+  {
+   "at": 4609,
+   "rows": [
+    {
+     "id": "1",
+     "s": "interim",
+     "k": "",
+     "hasText": false,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 0
+    }
+   ]
+  },
+  {
+   "at": 4996,
+   "rows": [
+    {
+     "id": "1",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 3
+    }
+   ]
+  },
+  {
+   "at": 5599,
+   "rows": [
+    {
+     "id": "1",
+     "s": "finalizing",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 3
+    }
+   ]
+  },
+  {
+   "at": 6610,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    }
+   ]
+  },
+  {
+   "at": 8668,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "interim",
+     "k": "",
+     "hasText": false,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 0
+    }
+   ]
+  },
+  {
+   "at": 9166,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 2
+    }
+   ]
+  },
+  {
+   "at": 9831,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 4
+    }
+   ]
+  },
+  {
+   "at": 10405,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 6
+    }
+   ]
+  },
+  {
+   "at": 12213,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 10
+    }
+   ]
+  },
+  {
+   "at": 12819,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "finalizing",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 10
+    }
+   ]
+  },
+  {
+   "at": 13385,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    }
+   ]
+  },
+  {
+   "at": 16442,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "interim",
+     "k": "",
+     "hasText": false,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 0
+    }
+   ]
+  },
+  {
+   "at": 16907,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 4
+    }
+   ]
+  },
+  {
+   "at": 17669,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 6
+    }
+   ]
+  },
+  {
+   "at": 18049,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 10
+    }
+   ]
+  },
+  {
+   "at": 18736,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 16
+    }
+   ]
+  },
+  {
+   "at": 19374,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 17
+    }
+   ]
+  },
+  {
+   "at": 19984,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    }
+   ]
+  },
+  {
+   "at": 20107,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "finalizing",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    }
+   ]
+  },
+  {
+   "at": 20662,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    }
+   ]
+  },
+  {
+   "at": 23439,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "interim",
+     "k": "",
+     "hasText": false,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 0
+    }
+   ]
+  },
+  {
+   "at": 24062,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 2
+    }
+   ]
+  },
+  {
+   "at": 24496,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 6
+    }
+   ]
+  },
+  {
+   "at": 25052,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 12
+    }
+   ]
+  },
+  {
+   "at": 26088,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 17
+    }
+   ]
+  },
+  {
+   "at": 26410,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "finalizing",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 17
+    }
+   ]
+  },
+  {
+   "at": 27081,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    }
+   ]
+  },
+  {
+   "at": 29747,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "5",
+     "s": "interim",
+     "k": "",
+     "hasText": false,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 0
+    }
+   ]
+  },
+  {
+   "at": 30249,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "5",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 3
+    }
+   ]
+  },
+  {
+   "at": 30778,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "5",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 5
+    }
+   ]
+  },
+  {
+   "at": 31328,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "5",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 10
+    }
+   ]
+  },
+  {
+   "at": 31849,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "5",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 12
+    }
+   ]
+  },
+  {
+   "at": 32450,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "5",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 16
+    }
+   ]
+  },
+  {
+   "at": 32912,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "5",
+     "s": "finalizing",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 16
+    }
+   ]
+  },
+  {
+   "at": 33786,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "5",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    }
+   ]
+  },
+  {
+   "at": 36274,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "5",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "6",
+     "s": "interim",
+     "k": "",
+     "hasText": false,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 0
+    }
+   ]
+  },
+  {
+   "at": 36713,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "5",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "6",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 3
+    }
+   ]
+  },
+  {
+   "at": 37265,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "5",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "6",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 6
+    }
+   ]
+  },
+  {
+   "at": 37797,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "5",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "6",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 8
+    }
+   ]
+  },
+  {
+   "at": 38343,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "5",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "6",
+     "s": "interim",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 12
+    }
+   ]
+  },
+  {
+   "at": 38573,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "5",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "6",
+     "s": "finalizing",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 12
+    }
+   ]
+  },
+  {
+   "at": 39186,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "5",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "6",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 13
+    }
+   ]
+  },
+  {
+   "at": 58476,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "5",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "6",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 13
+    }
+   ]
+  },
+  {
+   "at": 73583,
+   "rows": [
+    {
+     "id": "1",
+     "s": "failed",
+     "k": "",
+     "hasText": true,
+     "label": "⚠ 这句没能翻译",
+     "src": true,
+     "hangul": false,
+     "kana": false,
+     "latin3": true,
+     "han": 6
+    },
+    {
+     "id": "2",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 22
+    },
+    {
+     "id": "3",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 24
+    },
+    {
+     "id": "4",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "5",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 21
+    },
+    {
+     "id": "6",
+     "s": "final",
+     "k": "",
+     "hasText": true,
+     "label": null,
+     "src": false,
+     "hangul": false,
+     "kana": false,
+     "latin3": false,
+     "han": 13
+    }
+   ]
+  }
+ ]
+}

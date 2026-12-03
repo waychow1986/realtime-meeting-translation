@@ -1,0 +1,254 @@
+{
+ "r3-S8-one-failed-en-pip": {
+  "settledCount": 6,
+  "finalCount": 5,
+  "failedPositions": [
+   3
+  ],
+  "noticeCount": 0,
+  "ids": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "pendingAtReadBefore": 0,
+  "pendingAfterStop": 0,
+  "unlabelledRowsWithSourceTraces": 0,
+  "emptyInterimSnapshots": 6,
+  "failedDetail": {
+   "3": {
+    "firstFailedAtSec": 21.09,
+    "sentenceEndSec": 19.85,
+    "secondsAfterSentenceEnd": 1.24,
+    "statusSequence": [
+     "absent",
+     "interim",
+     "finalizing",
+     "failed"
+    ],
+    "changesAfterFailed": 0,
+    "hasLabel": true,
+    "hasSource": true
+   }
+  },
+  "requests": {
+   "total": 39,
+   "final": 7,
+   "injected": 2
+  },
+  "export": {
+   "lines": 7,
+   "failedLinePositions": [
+    4
+   ]
+  },
+  "pip": {
+   "samples": 38,
+   "mismatches": 0
+  },
+  "scroll390": {
+   "scrollWidth": 390,
+   "vw": 390
+  },
+  "pageErrors": [],
+  "beforeStatuses": [
+   "final",
+   "final",
+   "failed",
+   "final",
+   "final",
+   "final"
+  ]
+ },
+ "r3-S9-no-failure-ko-pip": {
+  "settledCount": 6,
+  "finalCount": 6,
+  "failedPositions": [],
+  "noticeCount": 0,
+  "ids": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "pendingAtReadBefore": 0,
+  "pendingAfterStop": 0,
+  "unlabelledRowsWithSourceTraces": 0,
+  "emptyInterimSnapshots": 8,
+  "failedDetail": {},
+  "requests": {
+   "total": 29,
+   "final": 6,
+   "injected": 0
+  },
+  "export": {
+   "lines": 7,
+   "failedLinePositions": []
+  },
+  "pip": {
+   "samples": 38,
+   "mismatches": 0
+  },
+  "scroll390": {
+   "scrollWidth": 390,
+   "vw": 390
+  },
+  "pageErrors": [],
+  "beforeStatuses": [
+   "final",
+   "final",
+   "final",
+   "final",
+   "final",
+   "final"
+  ]
+ },
+ "r3-S10-two-failed-en": {
+  "settledCount": 6,
+  "finalCount": 4,
+  "failedPositions": [
+   3,
+   5
+  ],
+  "noticeCount": 0,
+  "ids": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "pendingAtReadBefore": 0,
+  "pendingAfterStop": 0,
+  "unlabelledRowsWithSourceTraces": 0,
+  "emptyInterimSnapshots": 6,
+  "failedDetail": {
+   "3": {
+    "firstFailedAtSec": 21.11,
+    "sentenceEndSec": 19.85,
+    "secondsAfterSentenceEnd": 1.25,
+    "statusSequence": [
+     "absent",
+     "interim",
+     "finalizing",
+     "failed"
+    ],
+    "changesAfterFailed": 0,
+    "hasLabel": true,
+    "hasSource": true
+   },
+   "5": {
+    "firstFailedAtSec": 33.86,
+    "sentenceEndSec": 32.65,
+    "secondsAfterSentenceEnd": 1.21,
+    "statusSequence": [
+     "absent",
+     "interim",
+     "finalizing",
+     "failed"
+    ],
+    "changesAfterFailed": 0,
+    "hasLabel": true,
+    "hasSource": true
+   }
+  },
+  "requests": {
+   "total": 41,
+   "final": 8,
+   "injected": 4
+  },
+  "export": {
+   "lines": 7,
+   "failedLinePositions": [
+    4,
+    6
+   ]
+  },
+  "pip": {
+   "samples": 0,
+   "mismatches": 0
+  },
+  "scroll390": {
+   "scrollWidth": 390,
+   "vw": 390
+  },
+  "pageErrors": [],
+  "beforeStatuses": [
+   "final",
+   "final",
+   "failed",
+   "final",
+   "failed",
+   "final"
+  ]
+ },
+ "r3-S11-first-failed-en": {
+  "settledCount": 6,
+  "finalCount": 5,
+  "failedPositions": [
+   1
+  ],
+  "noticeCount": 0,
+  "ids": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "pendingAtReadBefore": 0,
+  "pendingAfterStop": 0,
+  "unlabelledRowsWithSourceTraces": 0,
+  "emptyInterimSnapshots": 6,
+  "failedDetail": {
+   "1": {
+    "firstFailedAtSec": 6.61,
+    "sentenceEndSec": 5.04,
+    "secondsAfterSentenceEnd": 1.57,
+    "statusSequence": [
+     "interim",
+     "finalizing",
+     "failed"
+    ],
+    "changesAfterFailed": 0,
+    "hasLabel": true,
+    "hasSource": true
+   }
+  },
+  "requests": {
+   "total": 35,
+   "final": 7,
+   "injected": 2
+  },
+  "export": {
+   "lines": 7,
+   "failedLinePositions": [
+    2
+   ]
+  },
+  "pip": {
+   "samples": 0,
+   "mismatches": 0
+  },
+  "scroll390": {
+   "scrollWidth": 390,
+   "vw": 390
+  },
+  "pageErrors": [],
+  "beforeStatuses": [
+   "failed",
+   "final",
+   "final",
+   "final",
+   "final",
+   "final"
+  ]
+ }
+}
