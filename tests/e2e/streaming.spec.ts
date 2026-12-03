@@ -95,7 +95,7 @@ async function runMeeting(harness: Harness, rules: OverrideRule[]): Promise<Meet
 
   // IQA-005 (AC-05): exactly one settled entry per sentence (Chinese final, or the one marked failed sentence), in
   // order, nothing left half-way; the failed sentence turned failed within 30 s and never changed afterwards.
-  expect(pending.filter((text) => text.trim()).length, 'interim captions left').toBe(0);
+  expect(pending.length, 'interim captions left').toBe(0);
   const slots = settledSlots(rows);
   const violations = judgeCaptions({
     sentenceCount: sentences.length,

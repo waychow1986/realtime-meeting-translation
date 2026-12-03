@@ -131,7 +131,7 @@ async function runRetranslate(
   expect(isChineseTranslation(last.text)).toBe(true);
 
   // Nothing pending.
-  expect(pending.filter((text) => text.trim()).length, 'interim captions left').toBe(0);
+  expect(pending.length, 'interim captions left').toBe(0);
   return { violations, rows, calls };
 }
 

@@ -8,6 +8,7 @@
   - 第 1 次会话：步骤 1～8 全部完成（复现、`captionVerdict.ts` 与单元测试、`captionRows.ts`、4 个文件改造与 TOL-1～TOL-6、README），见下方运行记录。
   - 第 2 次会话（测试环境退回）：分析退回原因，当时依据本机压测推断“测试环境 `chat-model` 被压到限流”，以 `replan` 交回。该推断已被第 3 版计划否定（见“测试环境退回的判断”末尾的更正）。
   - 第 3 次会话（编码计划第 3 版）：确认 `docs/deployment.json` 与本 Feature 的 `runtime/deployment.json` 已还原为第 1 版内容，与提交 `3f758eb` 时相同（`git diff 3f758eb HEAD` 对两文件为空）；更正本报告的结论；lint / typecheck / build、单元测试（含 `tests/unit/e2eCommands.test.ts`）、集成测试全部通过（见“第 3 次会话运行记录”）。
+  - 第 4 次会话（ai-review 退回）：streaming `runMeeting` 与 non-chinese `runRetranslate` 的“interim captions left”断言恢复为对全部临时 / 待定条目计数（见“ai-review 退回的修复（第 4 次会话）”）。
 - 正在做：无。
 - 剩余：无代码工作。验证交给测试环境按第 1 版编排重跑第 8 步（计划 H3）。
 - 关键决定：按第 3 版计划保持第 1 版编排（全量 4 条、`functionalTests` TOL-1～TOL-6）；不放宽断言、不加重跑。
@@ -83,3 +84,29 @@
 ## 实现中自定的事项（第 3 次会话）
 
 无（本次没有改代码、用例与声明）。
+
+## ai-review 退回的修复（第 4 次会话）
+
+**问题**：`tests/e2e/streaming.spec.ts` 的 `runMeeting`（IQA-002/004/005、TOL-3、TOL-4）和 `tests/e2e/non-chinese.spec.ts` 的 `runRetranslate`（IQA-303/304、TOL-6）中，“interim captions left”断言在改动前是 `expect(pending).toEqual([])`，改动后变成只数有文字的临时 / 待定条目。没有文字的临时条目（产品在一句开头先插入、等第一条临时译文到达才有文字）因此被忽略，放宽了没有失败句的运行的判定（违反 FR-005 / AC-9），计划 TD-1313 也没有这样要求。
+
+**根因**：第 1 次会话把文字数组断言改成计数断言（TD-1313）时，照搬了 `chinese-only.spec.ts` 中原来就有的 `filter((text) => text.trim())`。这个过滤只在 chinese-only 中是原有判定，另外两个文件原来没有。
+
+**修改**：两处改为 `expect(pending.length, 'interim captions left').toBe(0)`，对全部临时与待定条目计数，判定与改动前相同，失败信息仍只有计数。`chinese-only.spec.ts` 原来就过滤空文字，保持不变。
+
+**复现测试**：没有补。症状要求读取的那一刻页面上正好留着一个没有文字的临时条目，在真实语音与翻译服务下时机无法控制，确定地复现不了；而用 DOM 注入或 mock 造出这种状态，又会改动被测用例或违反宪章（不用 mock 代替功能验收）。按修改前的 `toEqual([])` 对照，这个修复就是把判定原样恢复。修改前后都在本机跑了相关用例（无失败句），全部通过，但这只说明修复没有破坏这些用例，不能证明复现了缺陷。
+
+### 第 4 次会话运行记录（本机，本地模式，连接真实 dev `speech` 与 `chat-model`）
+
+| 命令 | 结果 | 用时 |
+| --- | --- | --- |
+| `npm ci` | 通过 | 约 5 秒 |
+| `npm run lint`、`npm run typecheck`、`npm run build` | 通过 | 约 6 秒 |
+| `npm test` | 29 个文件、453 个用例全部通过 | 约 6 秒 |
+| `npm run test:integration` | 9 个文件、33 个用例全部通过 | 1.6 分钟 |
+| streaming + non-chinese `-g "IQA-002\|IQA-303\|IQA-304\|TOL-3\|TOL-4\|TOL-6"` | 6 个通过 | 4.1 分钟 |
+
+未运行：`functionalTests` 命令本身（远程模式，需要已部署的地址）、其他既有端到端用例（按会话规则）。没有在测试环境验证。
+
+## 实现中自定的事项（第 4 次会话）
+
+无（只把判定恢复为改动前的样子）。
