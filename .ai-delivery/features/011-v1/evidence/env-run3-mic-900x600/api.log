@@ -1,0 +1,9 @@
+{"at":"2026-12-02T23:47:54.918Z","path":"/api/speech-token","status":200,"result":null}
+{"at":"2026-12-02T23:47:54.923Z","path":"/api/glossary","status":200,"result":null}
+{"at":"2026-12-02T23:48:14.444Z","path":"/api/translations","status":200,"result":"upstream_unavailable"}
+{"at":"2026-12-02T23:48:22.438Z","path":"/api/translations","status":200,"result":"upstream_unavailable"}
+{"at":"2026-12-02T23:48:25.935Z","path":"/api/translations","status":200,"result":"upstream_unavailable"}
+{"at":"2026-12-02T23:48:30.436Z","path":"/api/translations","status":200,"result":"upstream_unavailable"}
+{"at":"2026-12-02T23:48:33.934Z","path":"/api/translations","status":200,"result":"upstream_unavailable"}
+{"at":"2026-12-02T23:48:38.927Z","path":"/api/translations","status":200,"result":"upstream_unavailable"}
+{"at":"2026-12-02T23:48:41.929Z","path":"/api/translations","status":200,"result":"upstream_unavailable"}

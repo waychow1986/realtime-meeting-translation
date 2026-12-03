@@ -1,0 +1,8 @@
+[2026-12-03T00:32:09.734Z] click 开始
+[2026-12-03T00:32:10.005Z] running 正在听
+[2026-12-03T00:32:52.735Z] phaseA {"fin":5,"overflow":119,"late":false}
+[2026-12-03T00:32:57.989Z] phaseB {"topAfterWheel":0,"topAfterNew":0,"jumpVisible":true,"newChanges":4,"itemsBefore":5,"itemsAfter":6,"afterJump":{"scrollTop":181,"atBottom":0,"jumpVisible":false},"afterJumpLatestVisible":true,"jumpAt":1796257977957}
+[2026-12-03T00:33:33.039Z] phaseC {"body":"running","items":[{"id":"1","status":"final","kind":null,"text":"大家早上好。感谢大家参加今天的季度规划会议。我们有很多内容要讨论，所以现在就马上开始吧。"},{"id":"2","status":"final","kind":null,"text":"新的入职流程上周已上线，早期数据对销售团队来说非常令人鼓舞。"},{"id":"3","status":"final","kind":null,"text":"不过，我们仍然需要在本月底之前修复支付服务中的延迟问题。"},{"id":"4","status":"final","kind":"notice","text":"（此句未能翻译成中文）"},{"id":"5","status":"final","kind":null,"text":"请在星期五之前把你们对设计方案的反馈发给我，以便我们最终敲定计划。"},{"id":"6","status":"final","kind":null,"text":"如果没有其他问题，我们就结束这次会议，下周继续讨论。"}],"overflow":229,"docScrollW":900,"innerW":900}
+[2026-12-03T00:33:33.789Z] phaseD running {"seen":["3","4","5","6","1","2"],"scrollTop":0,"firstFullyVisible":true}
+[2026-12-03T00:33:35.354Z] phaseD stopped {"seen":["3","4","5","6","1","2"],"scrollTop":0,"firstFullyVisible":true}
+[2026-12-03T00:33:35.427Z] done

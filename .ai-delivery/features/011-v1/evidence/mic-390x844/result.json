@@ -1,0 +1,608 @@
+{
+ "name": "m390",
+ "src": "mic",
+ "W": "390",
+ "H": "844",
+ "size": "xl",
+ "t0": 1796257376920,
+ "meta": {
+  "durationMs": 53200,
+  "timings": [
+   {
+    "i": 1,
+    "text": "Good morning everyone, thank you for joining the quarterly planning meeting today, we have a lot to cover so let's get started right away.",
+    "startMs": 1500,
+    "endMs": 8800
+   },
+   {
+    "i": 2,
+    "text": "The new onboarding flow went live last week and the early numbers look very encouraging for the sales team.",
+    "startMs": 11300,
+    "endMs": 17275
+   },
+   {
+    "i": 3,
+    "text": "However, we still need to fix the delay in the payment service before the end of this month.",
+    "startMs": 19775,
+    "endMs": 25112
+   },
+   {
+    "i": 4,
+    "text": "Maria will share the updated budget forecast with the finance department on Thursday afternoon.",
+    "startMs": 27612,
+    "endMs": 33350
+   },
+   {
+    "i": 5,
+    "text": "Please send me your feedback on the design proposal by Friday so that we can finalize the plan.",
+    "startMs": 35850,
+    "endMs": 41488
+   },
+   {
+    "i": 6,
+    "text": "If there are no other questions, let's wrap up the meeting and continue the discussion next week.",
+    "startMs": 43988,
+    "endMs": 49700
+   }
+  ]
+ },
+ "A": {
+  "fin": 2,
+  "overflow": 737
+ },
+ "B": {
+  "topAfterWheel": 0,
+  "topAfterNew": 0,
+  "jumpVisible": true,
+  "newChanges": 3,
+  "itemsBefore": 2,
+  "itemsAfter": 3,
+  "afterJump": {
+   "scrollTop": 1219,
+   "atBottom": 0,
+   "jumpVisible": false
+  },
+  "afterJumpLatestVisible": true,
+  "jumpAt": 1796257405130
+ },
+ "C": {
+  "body": "running",
+  "items": [
+   {
+    "id": "1",
+    "status": "final",
+    "kind": null,
+    "text": "大家早上好。感谢各位参加今天的季度规划会议。我们有很多内容需要讨论，所以现在就马上开始吧。"
+   },
+   {
+    "id": "2",
+    "status": "final",
+    "kind": null,
+    "text": "新的入职流程上周已经上线，早期数据对销售团队来说非常令人鼓舞。"
+   },
+   {
+    "id": "3",
+    "status": "final",
+    "kind": null,
+    "text": "不过，我们还是需要在本月底之前修复支付服务中的延迟问题。"
+   },
+   {
+    "id": "4",
+    "status": "final",
+    "kind": null,
+    "text": "玛丽亚将于周四下午与财务部分享更新后的预算预测。"
+   },
+   {
+    "id": "5",
+    "status": "final",
+    "kind": null,
+    "text": "请在周五前把你对设计方案的反馈发给我，以便我们最终确定这个计划。"
+   },
+   {
+    "id": "6",
+    "status": "final",
+    "kind": null,
+    "text": "如果没有其他问题，我们就结束会议，下周继续讨论。"
+   }
+  ],
+  "scrollTop": 2587,
+  "scrollHeight": 3230,
+  "clientHeight": 643,
+  "pageScrollH": 844,
+  "innerH": 844,
+  "innerW": 390,
+  "docScrollW": 390,
+  "jumpVisible": false
+ },
+ "firstSeen": {
+  "1": {
+   "interim": 1796257381624,
+   "finalizing": 1796257386040,
+   "final": 1796257393873
+  },
+  "2": {
+   "interim": 1796257389257,
+   "finalizing": 1796257394539,
+   "final": 1796257395173
+  },
+  "3": {
+   "interim": 1796257397840,
+   "finalizing": 1796257402340,
+   "final": 1796257402840
+  },
+  "4": {
+   "interim": 1796257405589,
+   "finalizing": 1796257410622,
+   "final": 1796257411189
+  },
+  "5": {
+   "interim": 1796257413855,
+   "finalizing": 1796257418705,
+   "final": 1796257435538
+  },
+  "6": {
+   "interim": 1796257421955,
+   "finalizing": 1796257426938,
+   "final": 1796257436071
+  }
+ },
+ "D1": {
+  "seen": [
+   "5",
+   "6",
+   "4",
+   "3",
+   "2",
+   "1"
+  ],
+  "scrollTop": 0,
+  "firstFullyVisible": false
+ },
+ "D2": {
+  "seen": [
+   "5",
+   "6",
+   "4",
+   "3",
+   "2",
+   "1"
+  ],
+  "scrollTop": 0,
+  "firstFullyVisible": false
+ },
+ "pipItems": null,
+ "pipLog": null,
+ "exportText": "导出日期：2026-12-03\n\n00:23:13 大家早上好。感谢各位参加今天的季度规划会议。我们有很多内容需要讨论，所以现在就马上开始吧。\n00:23:15 新的入职流程上周已经上线，早期数据对销售团队来说非常令人鼓舞。\n00:23:22 不过，我们还是需要在本月底之前修复支付服务中的延迟问题。\n00:23:31 玛丽亚将于周四下午与财务部分享更新后的预算预测。\n00:23:55 请在周五前把你对设计方案的反馈发给我，以便我们最终确定这个计划。\n00:23:56 如果没有其他问题，我们就结束会议，下周继续讨论。\n",
+ "finalState": {
+  "body": "stopped",
+  "items": [
+   {
+    "id": "1",
+    "status": "final",
+    "kind": null,
+    "text": "大家早上好。感谢各位参加今天的季度规划会议。我们有很多内容需要讨论，所以现在就马上开始吧。"
+   },
+   {
+    "id": "2",
+    "status": "final",
+    "kind": null,
+    "text": "新的入职流程上周已经上线，早期数据对销售团队来说非常令人鼓舞。"
+   },
+   {
+    "id": "3",
+    "status": "final",
+    "kind": null,
+    "text": "不过，我们还是需要在本月底之前修复支付服务中的延迟问题。"
+   },
+   {
+    "id": "4",
+    "status": "final",
+    "kind": null,
+    "text": "玛丽亚将于周四下午与财务部分享更新后的预算预测。"
+   },
+   {
+    "id": "5",
+    "status": "final",
+    "kind": null,
+    "text": "请在周五前把你对设计方案的反馈发给我，以便我们最终确定这个计划。"
+   },
+   {
+    "id": "6",
+    "status": "final",
+    "kind": null,
+    "text": "如果没有其他问题，我们就结束会议，下周继续讨论。"
+   }
+  ],
+  "scrollTop": 0,
+  "scrollHeight": 3230,
+  "clientHeight": 643,
+  "pageScrollH": 844,
+  "innerH": 844,
+  "innerW": 390,
+  "docScrollW": 390,
+  "jumpVisible": false
+ },
+ "followLog": [
+  {
+   "at": 1796257381624,
+   "n": 1,
+   "latestVisible": null,
+   "overflow": 0,
+   "scrollTop": 0,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257382140,
+   "n": 1,
+   "lastId": "1",
+   "lastStatus": "interim",
+   "lastText": "大家早上好",
+   "latestVisible": true,
+   "overflow": 0,
+   "scrollTop": 0,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257382606,
+   "n": 1,
+   "lastId": "1",
+   "lastStatus": "interim",
+   "lastText": "大家早上好，感谢各位参加季度规划会议",
+   "latestVisible": true,
+   "overflow": 0,
+   "scrollTop": 0,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257383407,
+   "n": 1,
+   "lastId": "1",
+   "lastStatus": "interim",
+   "lastText": "大家早上好，感谢各位参加今天的季度规划会议",
+   "latestVisible": true,
+   "overflow": 0,
+   "scrollTop": 0,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257383856,
+   "n": 1,
+   "lastId": "1",
+   "lastStatus": "interim",
+   "lastText": "大家早上好，感谢大家参加季度规划会议，今天我们有很多",
+   "latestVisible": true,
+   "overflow": 0,
+   "scrollTop": 0,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257384390,
+   "n": 1,
+   "lastId": "1",
+   "lastStatus": "interim",
+   "lastText": "大家早上好，感谢各位参加今天的季度规划会议，我们有很多内容需",
+   "latestVisible": true,
+   "overflow": 0,
+   "scrollTop": 0,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257386040,
+   "n": 1,
+   "lastId": "1",
+   "lastStatus": "finalizing",
+   "lastText": "大家早上好，感谢各位参加今天的季度规划会议，我们有很多内容需",
+   "latestVisible": true,
+   "overflow": 0,
+   "scrollTop": 0,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257389257,
+   "n": 2,
+   "lastId": "1",
+   "lastStatus": "finalizing",
+   "lastText": "大家早上好，感谢各位参加今天的季度规划会议，我们有很多内容需",
+   "latestVisible": true,
+   "overflow": 0,
+   "scrollTop": 0,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257389656,
+   "n": 2,
+   "lastId": "2",
+   "lastStatus": "interim",
+   "lastText": "这",
+   "latestVisible": true,
+   "overflow": 80,
+   "scrollTop": 80,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257390157,
+   "n": 2,
+   "lastId": "2",
+   "lastStatus": "interim",
+   "lastText": "新的入职员工",
+   "latestVisible": true,
+   "overflow": 158,
+   "scrollTop": 158,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257393873,
+   "n": 2,
+   "lastId": "2",
+   "lastStatus": "interim",
+   "lastText": "新的入职员工",
+   "latestVisible": true,
+   "overflow": 347,
+   "scrollTop": 347,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257394539,
+   "n": 2,
+   "lastId": "2",
+   "lastStatus": "finalizing",
+   "lastText": "新的入职员工",
+   "latestVisible": true,
+   "overflow": 347,
+   "scrollTop": 347,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257395173,
+   "n": 2,
+   "lastId": "2",
+   "lastStatus": "final",
+   "lastText": "新的入职流程上周已经上线，早期数据对销售团队来说非常令人鼓舞",
+   "latestVisible": true,
+   "overflow": 737,
+   "scrollTop": 737,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257397840,
+   "n": 3,
+   "lastId": "2",
+   "lastStatus": "final",
+   "lastText": "新的入职流程上周已经上线，早期数据对销售团队来说非常令人鼓舞",
+   "latestVisible": false,
+   "overflow": 737,
+   "scrollTop": 0,
+   "pageOverflow": 0,
+   "jumpVisible": true
+  },
+  {
+   "at": 1796257402340,
+   "n": 3,
+   "lastId": "2",
+   "lastStatus": "final",
+   "lastText": "新的入职流程上周已经上线，早期数据对销售团队来说非常令人鼓舞",
+   "latestVisible": false,
+   "overflow": 737,
+   "scrollTop": 0,
+   "pageOverflow": 0,
+   "jumpVisible": true
+  },
+  {
+   "at": 1796257402840,
+   "n": 3,
+   "lastId": "3",
+   "lastStatus": "final",
+   "lastText": "不过，我们还是需要在本月底之前修复支付服务中的延迟问题。",
+   "latestVisible": false,
+   "overflow": 1219,
+   "scrollTop": 0,
+   "pageOverflow": 0,
+   "jumpVisible": true
+  },
+  {
+   "at": 1796257405130,
+   "n": 3,
+   "lastId": "3",
+   "lastStatus": "final",
+   "lastText": "不过，我们还是需要在本月底之前修复支付服务中的延迟问题。",
+   "latestVisible": true,
+   "overflow": 1219,
+   "scrollTop": 1219,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257405589,
+   "n": 4,
+   "lastId": "3",
+   "lastStatus": "final",
+   "lastText": "不过，我们还是需要在本月底之前修复支付服务中的延迟问题。",
+   "latestVisible": true,
+   "overflow": 1219,
+   "scrollTop": 1219,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257409055,
+   "n": 4,
+   "lastId": "4",
+   "lastStatus": "interim",
+   "lastText": "玛丽亚",
+   "latestVisible": true,
+   "overflow": 1311,
+   "scrollTop": 1311,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257409606,
+   "n": 4,
+   "lastId": "4",
+   "lastStatus": "interim",
+   "lastText": "玛丽亚会把更新后的预算预测分享给财务部门",
+   "latestVisible": true,
+   "overflow": 1623,
+   "scrollTop": 1623,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257410622,
+   "n": 4,
+   "lastId": "4",
+   "lastStatus": "finalizing",
+   "lastText": "玛丽亚会把更新后的预算预测分享给财务部门",
+   "latestVisible": true,
+   "overflow": 1623,
+   "scrollTop": 1623,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257411189,
+   "n": 4,
+   "lastId": "4",
+   "lastStatus": "final",
+   "lastText": "玛丽亚将于周四下午与财务部分享更新后的预算预测。",
+   "latestVisible": true,
+   "overflow": 1623,
+   "scrollTop": 1623,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257413855,
+   "n": 5,
+   "lastId": "4",
+   "lastStatus": "final",
+   "lastText": "玛丽亚将于周四下午与财务部分享更新后的预算预测。",
+   "latestVisible": true,
+   "overflow": 1623,
+   "scrollTop": 1623,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257415339,
+   "n": 5,
+   "lastId": "5",
+   "lastStatus": "interim",
+   "lastText": "请发送给我",
+   "latestVisible": true,
+   "overflow": 1793,
+   "scrollTop": 1793,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257417955,
+   "n": 5,
+   "lastId": "5",
+   "lastStatus": "interim",
+   "lastText": "请把你的反馈发给我关于这件事",
+   "latestVisible": true,
+   "overflow": 1871,
+   "scrollTop": 1871,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257418705,
+   "n": 5,
+   "lastId": "5",
+   "lastStatus": "finalizing",
+   "lastText": "请把你的反馈发给我关于这件事",
+   "latestVisible": true,
+   "overflow": 1871,
+   "scrollTop": 1871,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257421955,
+   "n": 6,
+   "lastId": "5",
+   "lastStatus": "finalizing",
+   "lastText": "请把你的反馈发给我关于这件事",
+   "latestVisible": true,
+   "overflow": 1871,
+   "scrollTop": 1871,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257426938,
+   "n": 6,
+   "lastId": "5",
+   "lastStatus": "finalizing",
+   "lastText": "请把你的反馈发给我关于这件事",
+   "latestVisible": true,
+   "overflow": 1871,
+   "scrollTop": 1871,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257435538,
+   "n": 6,
+   "lastId": "5",
+   "lastStatus": "final",
+   "lastText": "请在周五前把你对设计方案的反馈发给我，以便我们最终确定这个计",
+   "latestVisible": true,
+   "overflow": 2183,
+   "scrollTop": 2183,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257436071,
+   "n": 6,
+   "lastId": "6",
+   "lastStatus": "final",
+   "lastText": "如果没有其他问题，我们就结束会议，下周继续讨论。",
+   "latestVisible": true,
+   "overflow": 2587,
+   "scrollTop": 2587,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257446854,
+   "n": 6,
+   "lastId": "6",
+   "lastStatus": "final",
+   "lastText": "如果没有其他问题，我们就结束会议，下周继续讨论。",
+   "latestVisible": true,
+   "overflow": 2587,
+   "scrollTop": 2587,
+   "pageOverflow": 0,
+   "jumpVisible": false
+  },
+  {
+   "at": 1796257461937,
+   "n": 6,
+   "lastId": "6",
+   "lastStatus": "final",
+   "lastText": "如果没有其他问题，我们就结束会议，下周继续讨论。",
+   "latestVisible": false,
+   "overflow": 2587,
+   "scrollTop": 987,
+   "pageOverflow": 0,
+   "jumpVisible": true
+  }
+ ]
+}
