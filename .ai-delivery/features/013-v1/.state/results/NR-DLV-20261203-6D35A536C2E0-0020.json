@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "replan",
+  "summary": "判断测试环境退回原因：不是产品错，也不是用例错，而是同时运行的端到端命令把测试环境的 chat-model 压到限流（计划 H3 不成立）。本次没有改代码和用例，只更新了实现报告。实际运行：npm ci、build；本地模式 GL-08/GL-08b 2 条通过（12 秒），IQA-002/004/005、TOL-3、TOL-4、IQA-303、TOL-6 5 条通过（3.5 分钟）；远程模式 5 条并发压测约 3 分钟，131 次 upstream_throttled（每分钟约 320 次请求时开始限流），3 条运行的 TOL-3/TOL-4 因多句没能翻译而失败，复现了退回现象。未运行：lint/typecheck/单元/集成测试（无代码改动）、其他端到端用例。没有在测试环境验证。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/013-v1/reports/implementation.md"
+  ],
+  "replan": {
+    "reason": "计划假设 H3（E2E-2、E2E-3 加入 TOL 后，4 条全量命令、functionalTests 与冒烟同时运行不会触发 chat-model 限流）在测试环境不成立。测试环境最多 6 个页面同时翻译，约每分钟 390 次请求；本机压测在约每分钟 320 次请求时就出现 upstream_throttled，被限流的句子在重试后被标为没能翻译，连本次没改的 stall、export、glossary 用例和 SMK-006 也失败了。计划写的后备做法（把 TOL 挪进 E2E-4）不减少并发，解决不了；只改用例又无法降低请求速率，放宽断言或加重跑也违反 FR-009、FR-012。要修就得改部署声明或依赖配额，这属于实质变化，而且平台按计划批准时的快照部署。",
+    "parts": [
+      "§5.3 docs/deployment.json 的 fullEndToEndCommands：重新编排，减少同时翻译的命令数（建议同时持续翻译的命令不超过 3 条，加上冒烟后峰值约每分钟 260 次请求以内），并按每条命令的时限估算各条用时",
+      "§5.3 本 Feature runtime/deployment.json 的 functionalTests：现在与 E2E-2、E2E-3 中的 TOL 完全重复，建议缩减为 1 条代表用例（如 TOL-1），或者与全量命令错开，以减少一路并发",
+      "§9.1 H3：改写假设、验证方式（本机远程模式按新编排的并发数压测，0 次 upstream_throttled）与后备做法；或者作为备选，由技术负责人决定提高 chat-model 测试实例的 TPM/RPM 配额（依赖声明 / 依赖任务）",
+      "§9.2 风险：补充“测试环境的 chat-model 配额由全量命令、functionalTests 与冒烟共用”及其对 TOL 判定（AC-4 上限）的影响"
+    ]
+  }
+}

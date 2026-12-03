@@ -5,18 +5,12 @@
 ## 进度
 
 - 已完成：
-  - 复现（plan §7.3 末段）：在旧判定上运行 TOL-1、TOL-3 的雏形（只加失败注入，判定不变）。TOL-1：等待“第 6 条中文定稿”120 秒超时（只有 5 条），用时 2.0 分钟；TOL-3：等待期间循环播放的第 1 句被当成第 6 条定稿，锚点检查报“第 1 句出现在第 1、6 条”，用时 51 秒。两条都判不通过，即误报得到复现。
-  - 步骤 1～2：`tests/unit/captionVerdict.test.ts`（U-1～U-15，26 个用例）先写，模块不存在时运行失败；`tests/e2e/captionVerdict.ts` 实现后全部通过。
-  - 步骤 3：`tests/e2e/captionRows.ts`（`mainRows`、`pipRows`、`failedSourceTexts`、`waitForSettledCaptions`，另加 `failSentence`、`overriddenSentences`、`failedSentences`）；`fixtures.ts` 时间线事件加 `id`。
-  - 步骤 4：chinese-only（`runDrama`）+ TOL-1、TOL-2，真实服务通过。
-  - 步骤 5：streaming（`runMeeting`）+ TOL-3、TOL-4，真实服务通过；IQA-002/004/005 通过。
-  - 步骤 6：captionFlow（`runFlow` 加 `rules`、返回行与导出）+ TOL-5，真实服务通过。
-  - 步骤 7：non-chinese（`onlyChinese`、`runRetranslate`）+ TOL-6。
-  - 步骤 8：README 补充说明。
+  - 第 1 次会话：步骤 1～8 全部完成（复现、`captionVerdict.ts` 与单元测试、`captionRows.ts`、4 个文件改造与 TOL-1～TOL-6、README），见下方运行记录。
+  - 第 2 次会话（测试环境退回）：判断退回原因，结论是**测试环境 `chat-model` 被同时运行的端到端命令压到限流**，不是产品错，也不是用例判定错（见“测试环境退回的判断”）。本次没有改代码和用例。
 - 正在做：无。
-- 剩余：无代码工作。
-- 关键决定：见“实现中自定的事项”。
-- 下一步：无。平台准备测试环境时执行 `functionalTests` 与全量端到端命令。
+- 剩余：降低端到端命令同时运行时对 `chat-model` 的总请求速率。要改 `docs/deployment.json` 的 `fullEndToEndCommands` 编排，或者改依赖（测试实例配额），都属于部署 / 依赖声明的变化，已以 `replan` 交回计划修订（计划 H3 的后备做法同样以 `replan` 处理）。
+- 关键决定：不放宽断言，也不给用例加重跑；限流下句子被标为“没能翻译”是产品的正确行为，句数超过 1 时判不通过符合 AC-4。
+- 下一步：计划修订批准后，按新的命令编排更新 `docs/deployment.json` 与本 Feature 的 `runtime/deployment.json`，再在本机按新编排的并发数做一次远程模式压测，确认 0 次 `upstream_throttled`。
 
 ## 测试运行记录（本机，本地模式：自起服务，连接真实 dev `speech` 与 `chat-model`）
 
@@ -45,3 +39,22 @@
 - 失败句时限：从句末到首次出现已标明失败状态 ≤ 30 000 毫秒（与中文定稿相同的 30 秒，FR-014）；只在 captionFlow 与 streaming 中检查（TD-1310）。
 - captionFlow 中“没有字幕在素材结束后开始”的断言改为只报条数，导出格式断言的失败信息改为行号（TD-1313）；证据附件中失败句事件不写原文，写 `failed: true` 与原文字符数（TD-1314）。
 - 冒烟用例更新：无需更新。SMK-007（`captionFlow.spec.ts -g "FIN-1"`）的标题与命令不变，新用例标题不含“FIN-”。可选候选：TOL-1（`bash scripts/e2e-run.sh 191 tests/e2e/chinese-only.spec.ts -g "TOL-1 "`，约 3.5 分钟含安装）。
+
+## 测试环境退回的判断（第 2 次会话）
+
+**退回内容**：准备测试环境时，4 条 `fullEndToEndCommands`、`functionalTests[0]`、SMK-006、SMK-007 重跑一次后仍失败。其中 E2E-3（`131`）有 14 个用例失败：除本次改过的 streaming / non-chinese 用例外，还有本次没动的 `exportCaptions`（EXP-2、EXP-3）和 `glossary.translate`（GL-08、GL-08b、GL-09）；E2E-1（`111`，`stall.spec.ts`，本次没动）有 4 个用例失败；SMK-006（GL-08，只调用公开翻译接口）也失败了。失败的表现是翻译迟迟不来或句子没能翻译，例如 streaming 第 1 句在句末前没有出现临时译文，等了 120 秒只落定 3 / 6 条。
+
+**判断：环境问题（`chat-model` 被同时运行的命令压到限流），不是产品错，也不是用例错。**
+
+1. 本次没有改 `src/**`，与上一版已通过的产品相同；退回中有多个本次没动的用例失败（stall、export、glossary、SMK-006），这些与本次的判定改动无关。
+2. 本机单独运行（本地模式，连接真实 dev 服务）失败的用例全部通过：GL-08、GL-08b（12 秒）；IQA-002/004/005、TOL-3、TOL-4、IQA-303、TOL-6（5 个通过，3.5 分钟）。单个页面约每分钟 65 次翻译请求（227 次 / 3.5 分钟），没有出现 `upstream_error`。
+3. **并发压测复现**：在本机起一个服务（远程模式，与平台相同：`scripts/e2e-run.sh` 指向同一地址），每隔 20 秒启动一条，共 5 条同时运行（每条跑 IQA-002、TOL-3、TOL-4、IQA-303、GL-08、GL-08b）。服务日志按分钟统计的翻译完成数 / 上游限流数：13:44 为 164 / 0，13:45 为 320 / 0，13:46 为 239 / **120**，13:47 为 125 / 11；共 131 次 `upstream_throttled`。5 条中有 3 条失败，都是 TOL-3 或 TOL-4 中“标明失败的句子”不止注入的那 1 句（限流使其他句子也重试失败），也就是 AC-4 规定的“2 句以上不通过”。用时约 3 分钟。
+4. 测试环境同时运行的是 4 条全量命令、`functionalTests` 与整组冒烟（冒烟中 SMK-007 FIN-1、SMK-008 FAIL-1、SMK-009 PIPN-1 都要持续翻译），最多 6 个页面同时翻译，约每分钟 390 次请求，超过上面实测的约每分钟 300 次上限（与 50K TPM 部署的 RPM 配额相符）。012 测试环境通过时，冒烟里还没有 SMK-008、SMK-009（是 012 之后才登记的），同时翻译的页面少一个；本次又在 E2E-2、E2E-3 中加入 TOL，延长了高并发的时间。计划 H3（“同时执行不触发 `chat-model` 限流”）不成立。
+
+**为什么不在本次修**：只改用例无法降低请求速率，放宽断言或加重跑又违反规格（FR-009、FR-012）和编码规则；真正的修法是减少同时翻译的命令数（修改 `docs/deployment.json` 的 `fullEndToEndCommands` 编排，以及 `functionalTests` 与全量命令的重复部分），或者提高测试实例的配额（依赖决定）。两者都属于部署 / 依赖声明的实质变化，而且平台按计划批准时的快照部署，所以以 `replan` 交回。计划 H3 原本写的后备做法（把 TOL 挪进 E2E-4）不减少并发，解决不了这个问题。
+
+**本次实际运行的测试**：`npm ci`、`npm run build`；本地模式 GL-08 两条（通过，12 秒）；本地模式 streaming + non-chinese 5 条（通过，3.5 分钟）；远程模式 5 条并发压测（2 条全部通过，3 条有 1～2 个用例失败，用时约 3 分钟，131 次上游限流）。没有运行：lint / typecheck / 单元 / 集成测试（本次没改代码）、其他端到端用例。没有在测试环境验证。
+
+## 实现中自定的事项（第 2 次会话）
+
+无（本次没有改代码和用例）。
