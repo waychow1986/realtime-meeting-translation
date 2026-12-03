@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "system-current",
+  "result": "done",
+  "summary": "按分支代码更新系统现状：定稿翻译失败的句子以 failed 状态保留并显示识别原文与“这句没能翻译”、小窗同步、导出新增“【这句没能翻译】原文：”行与说明文案、TranscriptEntry 增加 kind、样式、全量端到端改为 4 条命令及新增 failedCaption / pipNarrow 用例，各条均注明出处。",
+  "asks": [],
+  "outputs": [".ai-delivery/system-current.md"]
+}
