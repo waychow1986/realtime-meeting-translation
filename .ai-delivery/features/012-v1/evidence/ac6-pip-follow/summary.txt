@@ -1,0 +1,25 @@
+initialHint {'hidden': False, 'visible': True, 'text': '还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。', 'disabled': True}
+firstFail {'finals': 2, 'failed': 1, 'hintHidden': True, 'hintVisible': False, 'disabled': False}
+state {'state': 'running', 'status': '正在听', 'notice': {'hidden': True, 'text': ''}}
+ M 1 final  大家早上好。感谢大家参加每周的项目会议。 None
+ M 2 final  今天我们将回顾移动应用的发布计划。 None
+ M 3 failed  ⚠ 这句没能翻译The design team finished the new login screen last Friday. en-US
+ M 4 final  我们还需要再增加两名工程师来完成支付模块。 None
+ M 5 final  请在星期三之前将你的测试结果发送给质量团队。 None
+ M 6 final  客户要求我们把发布日期推迟到三月底。 None
+ M 7 final  我们下周一上午10点再见面确认计划。 None
+ M 8 final  谢谢大家，祝你们这周工作顺利。 None
+pip==main at end: True  pipAfterStop==afterStop main: True
+afterStop stopped / 已停止  main unchanged by stop: True  scrollBackSeen True
+styles {"failed": {"fontSize": "24px", "color": "rgb(208, 215, 222)", "borderLeft": "double 4px rgb(227, 179, 65)", "rects": 1}, "failedLabel": {"fontSize": "16px", "color": "rgb(227, 179, 65)", "borderLeft": "solid 1px rgba(227, 179, 65, 0.55)", "rects": 1}, "failedLabelBg": "rgba(210, 153, 34, 0.18)", "failedSource": {"fontSize": "24px", "color": "rgb(208, 215, 222)", "borderLeft": "none 0px rgb(208, 215, 222)", "rects": 1}, "final": {"fontSize": "32px", "color": "rgb(255, 255, 255)", "borderLeft": "solid 4px rgba(0, 0, 0, 0)", "rects": 1}, "notice": null, "scroll": {"sw": 1400, "cw": 1400, "sh": 769, "ch": 769}, "docOverflowX": 0, "bodyText": null}
+pipStyles {'failed': {'fontSize': '24px', 'color': 'rgb(208, 215, 222)', 'border': 'double rgb(227, 179, 65)'}, 'label': 'rgb(227, 179, 65)', 'scroll': {'sw': 545, 'cw': 545}, 'exportCtl': False}
+hintAtEnd {'hidden': True, 'visible': False, 'text': '还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。', 'disabled': False}
+ R 1 False None 1796283213032 microphone Good morning everyone. Thank you for joining the weekly project meetin
+ R 2 False None 1796283219621 microphone Today we will review the release schedule for the mobile application.
+ R 3 False retryfail 1796283226141 microphone The design team finished the new login screen last Friday.
+ R 3 False retryfail 1796283227141 microphone The design team finished the new login screen last Friday.
+ R 4 False None 1796283232635 microphone We still need two more engineers to complete the payment module.
+ R 5 False None 1796283239286 microphone Please send your test results to the Quality team before Wednesday.
+ R 6 False None 1796283246025 microphone The customer asked us to move the launch date to the end of March.
+ R 7 False None 1796283253037 microphone Let us meet again next Monday at 10:00 to confirm the plan.
+ R 8 False None 1796283258806 microphone Thank you all and have a productive week.

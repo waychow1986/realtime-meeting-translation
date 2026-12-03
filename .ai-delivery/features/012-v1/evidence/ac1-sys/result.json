@@ -1,0 +1,486 @@
+{
+ "initialHint": {
+  "hidden": false,
+  "visible": true,
+  "text": "还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。",
+  "disabled": true
+ },
+ "firstFail": {
+  "finals": 2,
+  "failed": 1,
+  "hintHidden": true,
+  "hintVisible": false,
+  "disabled": false
+ },
+ "cfg": {
+  "out": "/tmp/vt/out/ac1-sys",
+  "source": "system",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  },
+  "rules": {
+   "3": "retryfail"
+  },
+  "pip": "before",
+  "exportDuringRun": true,
+  "audioSeconds": 58
+ },
+ "state1": {
+  "state": "running",
+  "status": "正在听",
+  "notice": {
+   "hidden": true,
+   "text": ""
+  }
+ },
+ "styles": {
+  "failed": {
+   "fontSize": "24px",
+   "color": "rgb(208, 215, 222)",
+   "borderLeft": "double 4px rgb(227, 179, 65)",
+   "rects": 1
+  },
+  "failedLabel": {
+   "fontSize": "16px",
+   "color": "rgb(227, 179, 65)",
+   "borderLeft": "solid 1px rgba(227, 179, 65, 0.55)",
+   "rects": 1
+  },
+  "failedLabelBg": "rgba(210, 153, 34, 0.18)",
+  "failedSource": {
+   "fontSize": "24px",
+   "color": "rgb(208, 215, 222)",
+   "borderLeft": "none 0px rgb(208, 215, 222)",
+   "rects": 1
+  },
+  "final": {
+   "fontSize": "32px",
+   "color": "rgb(255, 255, 255)",
+   "borderLeft": "solid 4px rgba(0, 0, 0, 0)",
+   "rects": 1
+  },
+  "notice": null,
+  "scroll": {
+   "sw": 1400,
+   "cw": 1400,
+   "sh": 712,
+   "ch": 712
+  },
+  "docOverflowX": 0,
+  "bodyText": null
+ },
+ "main": [
+  {
+   "id": "1",
+   "status": "final",
+   "kind": "",
+   "text": "大家早上好。感谢大家参加每周的项目会议。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "2",
+   "status": "final",
+   "kind": "",
+   "text": "今天我们将回顾移动应用的发布计划。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "3",
+   "status": "failed",
+   "kind": "",
+   "text": "⚠ 这句没能翻译The design team finished the new login screen last Friday.",
+   "label": "⚠ 这句没能翻译",
+   "source": "The design team finished the new login screen last Friday.",
+   "lang": "en-US"
+  },
+  {
+   "id": "4",
+   "status": "final",
+   "kind": "",
+   "text": "我们还需要再增加两名工程师才能完成支付模块。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "5",
+   "status": "final",
+   "kind": "",
+   "text": "请在星期三之前将你的测试结果发送给质量团队。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "6",
+   "status": "final",
+   "kind": "",
+   "text": "客户要求我们把发布日期移到三月底。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "7",
+   "status": "final",
+   "kind": "",
+   "text": "让我们下周一上午10点再见面，确认计划。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "8",
+   "status": "final",
+   "kind": "",
+   "text": "感谢大家，祝你们本周工作高效。",
+   "label": null,
+   "source": null,
+   "lang": null
+  }
+ ],
+ "pip": [
+  {
+   "id": "1",
+   "status": "final",
+   "kind": "",
+   "text": "大家早上好。感谢大家参加每周的项目会议。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "2",
+   "status": "final",
+   "kind": "",
+   "text": "今天我们将回顾移动应用的发布计划。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "3",
+   "status": "failed",
+   "kind": "",
+   "text": "⚠ 这句没能翻译The design team finished the new login screen last Friday.",
+   "label": "⚠ 这句没能翻译",
+   "source": "The design team finished the new login screen last Friday.",
+   "lang": "en-US"
+  },
+  {
+   "id": "4",
+   "status": "final",
+   "kind": "",
+   "text": "我们还需要再增加两名工程师才能完成支付模块。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "5",
+   "status": "final",
+   "kind": "",
+   "text": "请在星期三之前将你的测试结果发送给质量团队。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "6",
+   "status": "final",
+   "kind": "",
+   "text": "客户要求我们把发布日期移到三月底。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "7",
+   "status": "final",
+   "kind": "",
+   "text": "让我们下周一上午10点再见面，确认计划。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "8",
+   "status": "final",
+   "kind": "",
+   "text": "感谢大家，祝你们本周工作高效。",
+   "label": null,
+   "source": null,
+   "lang": null
+  }
+ ],
+ "pipStyles": {
+  "failed": {
+   "fontSize": "24px",
+   "color": "rgb(208, 215, 222)",
+   "border": "double rgb(227, 179, 65)"
+  },
+  "label": "rgb(227, 179, 65)",
+  "scroll": {
+   "sw": 545,
+   "cw": 545
+  },
+  "exportCtl": false,
+  "text": "●\n正在听\n大家早上好。感谢大家参加每周的项目会议。\n今天我们将回顾移动应用的发布计划。\n⚠ 这句没能翻译The design team finished the new login screen last Friday.\n我们还需要再增加两名工程师才能完成支付模块。\n请在星期三之前将你的测试结果发送给质量团队。\n客户要求我们把发布日期移到三月底。\n让我们下周一上午10点再见面，确认计划。\n感谢大家，祝你们本周工作高效。"
+ },
+ "exportRunning": {
+  "file": "/tmp/vt/out/ac1-sys/export-running.txt",
+  "name": "字幕-20261203-072854.txt",
+  "text": "导出日期：2026-12-03\n\n07:27:32 大家早上好。感谢大家参加每周的项目会议。\n07:27:39 今天我们将回顾移动应用的发布计划。\n07:27:46 【这句没能翻译】原文：The design team finished the new login screen last Friday.\n07:27:52 我们还需要再增加两名工程师才能完成支付模块。\n07:27:58 请在星期三之前将你的测试结果发送给质量团队。\n07:28:05 客户要求我们把发布日期移到三月底。\n07:28:12 让我们下周一上午10点再见面，确认计划。\n07:28:18 感谢大家，祝你们本周工作高效。\n"
+ },
+ "afterStop": {
+  "state": "stopped / 已停止",
+  "main": [
+   {
+    "id": "1",
+    "status": "final",
+    "kind": "",
+    "text": "大家早上好。感谢大家参加每周的项目会议。",
+    "label": null,
+    "source": null,
+    "lang": null
+   },
+   {
+    "id": "2",
+    "status": "final",
+    "kind": "",
+    "text": "今天我们将回顾移动应用的发布计划。",
+    "label": null,
+    "source": null,
+    "lang": null
+   },
+   {
+    "id": "3",
+    "status": "failed",
+    "kind": "",
+    "text": "⚠ 这句没能翻译The design team finished the new login screen last Friday.",
+    "label": "⚠ 这句没能翻译",
+    "source": "The design team finished the new login screen last Friday.",
+    "lang": "en-US"
+   },
+   {
+    "id": "4",
+    "status": "final",
+    "kind": "",
+    "text": "我们还需要再增加两名工程师才能完成支付模块。",
+    "label": null,
+    "source": null,
+    "lang": null
+   },
+   {
+    "id": "5",
+    "status": "final",
+    "kind": "",
+    "text": "请在星期三之前将你的测试结果发送给质量团队。",
+    "label": null,
+    "source": null,
+    "lang": null
+   },
+   {
+    "id": "6",
+    "status": "final",
+    "kind": "",
+    "text": "客户要求我们把发布日期移到三月底。",
+    "label": null,
+    "source": null,
+    "lang": null
+   },
+   {
+    "id": "7",
+    "status": "final",
+    "kind": "",
+    "text": "让我们下周一上午10点再见面，确认计划。",
+    "label": null,
+    "source": null,
+    "lang": null
+   },
+   {
+    "id": "8",
+    "status": "final",
+    "kind": "",
+    "text": "感谢大家，祝你们本周工作高效。",
+    "label": null,
+    "source": null,
+    "lang": null
+   }
+  ]
+ },
+ "scrollBackSeen": true,
+ "exportAfter": {
+  "file": "/tmp/vt/out/ac1-sys/export-after-stop.txt",
+  "name": "字幕-20261203-072854.txt",
+  "text": "导出日期：2026-12-03\n\n07:27:32 大家早上好。感谢大家参加每周的项目会议。\n07:27:39 今天我们将回顾移动应用的发布计划。\n07:27:46 【这句没能翻译】原文：The design team finished the new login screen last Friday.\n07:27:52 我们还需要再增加两名工程师才能完成支付模块。\n07:27:58 请在星期三之前将你的测试结果发送给质量团队。\n07:28:05 客户要求我们把发布日期移到三月底。\n07:28:12 让我们下周一上午10点再见面，确认计划。\n07:28:18 感谢大家，祝你们本周工作高效。\n"
+ },
+ "pipAfterStop": [
+  {
+   "id": "1",
+   "status": "final",
+   "kind": "",
+   "text": "大家早上好。感谢大家参加每周的项目会议。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "2",
+   "status": "final",
+   "kind": "",
+   "text": "今天我们将回顾移动应用的发布计划。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "3",
+   "status": "failed",
+   "kind": "",
+   "text": "⚠ 这句没能翻译The design team finished the new login screen last Friday.",
+   "label": "⚠ 这句没能翻译",
+   "source": "The design team finished the new login screen last Friday.",
+   "lang": "en-US"
+  },
+  {
+   "id": "4",
+   "status": "final",
+   "kind": "",
+   "text": "我们还需要再增加两名工程师才能完成支付模块。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "5",
+   "status": "final",
+   "kind": "",
+   "text": "请在星期三之前将你的测试结果发送给质量团队。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "6",
+   "status": "final",
+   "kind": "",
+   "text": "客户要求我们把发布日期移到三月底。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "7",
+   "status": "final",
+   "kind": "",
+   "text": "让我们下周一上午10点再见面，确认计划。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "8",
+   "status": "final",
+   "kind": "",
+   "text": "感谢大家，祝你们本周工作高效。",
+   "label": null,
+   "source": null,
+   "lang": null
+  }
+ ],
+ "hintAtEnd": {
+  "hidden": true,
+  "visible": false,
+  "text": "还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。",
+  "disabled": false
+ },
+ "requests": [
+  {
+   "n": 1,
+   "text": "Good morning everyone. Thank you for joining the weekly project meeting.",
+   "sourceLanguage": "en-US",
+   "inputSource": "system",
+   "retranslate": false,
+   "at": 1796282851925,
+   "action": null
+  },
+  {
+   "n": 2,
+   "text": "Today we will review the release schedule for the mobile application.",
+   "sourceLanguage": "en-US",
+   "inputSource": "system",
+   "retranslate": false,
+   "at": 1796282858649,
+   "action": null
+  },
+  {
+   "n": 3,
+   "text": "The design team finished the new login screen last Friday.",
+   "sourceLanguage": "en-US",
+   "inputSource": "system",
+   "retranslate": false,
+   "at": 1796282865117,
+   "action": "retryfail"
+  },
+  {
+   "n": 3,
+   "text": "The design team finished the new login screen last Friday.",
+   "sourceLanguage": "en-US",
+   "inputSource": "system",
+   "retranslate": false,
+   "at": 1796282866118,
+   "action": "retryfail"
+  },
+  {
+   "n": 4,
+   "text": "We still need two more engineers to complete the payment module.",
+   "sourceLanguage": "en-US",
+   "inputSource": "system",
+   "retranslate": false,
+   "at": 1796282871674,
+   "action": null
+  },
+  {
+   "n": 5,
+   "text": "Please send your test results to the Quality team before Wednesday.",
+   "sourceLanguage": "en-US",
+   "inputSource": "system",
+   "retranslate": false,
+   "at": 1796282878311,
+   "action": null
+  },
+  {
+   "n": 6,
+   "text": "The customer asked us to move the launch date to the end of March.",
+   "sourceLanguage": "en-US",
+   "inputSource": "system",
+   "retranslate": false,
+   "at": 1796282885045,
+   "action": null
+  },
+  {
+   "n": 7,
+   "text": "Let us meet again next Monday at 10:00 to confirm the plan.",
+   "sourceLanguage": "en-US",
+   "inputSource": "system",
+   "retranslate": false,
+   "at": 1796282892019,
+   "action": null
+  },
+  {
+   "n": 8,
+   "text": "Thank you all and have a productive week.",
+   "sourceLanguage": "en-US",
+   "inputSource": "system",
+   "retranslate": false,
+   "at": 1796282897724,
+   "action": null
+  }
+ ]
+}

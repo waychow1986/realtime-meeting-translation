@@ -1,0 +1,303 @@
+{
+ "initialHint": {
+  "hidden": false,
+  "visible": true,
+  "text": "还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。",
+  "disabled": true
+ },
+ "firstFail": {
+  "finals": 1,
+  "failed": 1,
+  "hintHidden": true,
+  "hintVisible": false,
+  "disabled": false
+ },
+ "cfg": {
+  "out": "/tmp/vt/out/ac4-restart",
+  "source": "mic",
+  "audio": "/tmp/vt/short.wav",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  },
+  "rules": {
+   "2": "retryfail"
+  },
+  "restart": true,
+  "audioSeconds": 30
+ },
+ "state1": {
+  "state": "running",
+  "status": "正在听",
+  "notice": {
+   "hidden": true,
+   "text": ""
+  }
+ },
+ "styles": {
+  "failed": {
+   "fontSize": "24px",
+   "color": "rgb(208, 215, 222)",
+   "borderLeft": "double 4px rgb(227, 179, 65)",
+   "rects": 1
+  },
+  "failedLabel": {
+   "fontSize": "16px",
+   "color": "rgb(227, 179, 65)",
+   "borderLeft": "solid 1px rgba(227, 179, 65, 0.55)",
+   "rects": 1
+  },
+  "failedLabelBg": "rgba(210, 153, 34, 0.18)",
+  "failedSource": {
+   "fontSize": "24px",
+   "color": "rgb(208, 215, 222)",
+   "borderLeft": "none 0px rgb(208, 215, 222)",
+   "rects": 1
+  },
+  "final": {
+   "fontSize": "32px",
+   "color": "rgb(255, 255, 255)",
+   "borderLeft": "solid 4px rgba(0, 0, 0, 0)",
+   "rects": 1
+  },
+  "notice": null,
+  "scroll": {
+   "sw": 1400,
+   "cw": 1400,
+   "sh": 769,
+   "ch": 769
+  },
+  "docOverflowX": 0,
+  "bodyText": null
+ },
+ "main": [
+  {
+   "id": "1",
+   "status": "final",
+   "kind": "",
+   "text": "大家早上好。感谢各位参加每周的项目会议。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "2",
+   "status": "failed",
+   "kind": "",
+   "text": "⚠ 这句没能翻译Today we will review the release schedule for the mobile application.",
+   "label": "⚠ 这句没能翻译",
+   "source": "Today we will review the release schedule for the mobile application.",
+   "lang": "en-US"
+  },
+  {
+   "id": "3",
+   "status": "final",
+   "kind": "",
+   "text": "设计团队在上周五完成了新的登录界面。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "4",
+   "status": "final",
+   "kind": "",
+   "text": "我们还需要再招两名工程师来完成支付模块。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "5",
+   "status": "final",
+   "kind": "",
+   "text": "请把你的测试结果发送给那边。",
+   "label": null,
+   "source": null,
+   "lang": null
+  }
+ ],
+ "afterStop": {
+  "state": "stopped / 已停止",
+  "main": [
+   {
+    "id": "1",
+    "status": "final",
+    "kind": "",
+    "text": "大家早上好。感谢各位参加每周的项目会议。",
+    "label": null,
+    "source": null,
+    "lang": null
+   },
+   {
+    "id": "2",
+    "status": "failed",
+    "kind": "",
+    "text": "⚠ 这句没能翻译Today we will review the release schedule for the mobile application.",
+    "label": "⚠ 这句没能翻译",
+    "source": "Today we will review the release schedule for the mobile application.",
+    "lang": "en-US"
+   },
+   {
+    "id": "3",
+    "status": "final",
+    "kind": "",
+    "text": "设计团队在上周五完成了新的登录界面。",
+    "label": null,
+    "source": null,
+    "lang": null
+   },
+   {
+    "id": "4",
+    "status": "final",
+    "kind": "",
+    "text": "我们还需要再招两名工程师来完成支付模块。",
+    "label": null,
+    "source": null,
+    "lang": null
+   },
+   {
+    "id": "5",
+    "status": "final",
+    "kind": "",
+    "text": "请把你的测试结果发送给那边。",
+    "label": null,
+    "source": null,
+    "lang": null
+   }
+  ]
+ },
+ "scrollBackSeen": true,
+ "exportAfter": {
+  "file": "/tmp/vt/out/ac4-restart/export-after-stop.txt",
+  "name": "字幕-20261203-073206.txt",
+  "text": "导出日期：2026-12-03\n\n07:31:11 大家早上好。感谢各位参加每周的项目会议。\n07:31:18 【这句没能翻译】原文：Today we will review the release schedule for the mobile application.\n07:31:24 设计团队在上周五完成了新的登录界面。\n07:31:30 我们还需要再招两名工程师来完成支付模块。\n07:31:36 请把你的测试结果发送给那边。\n"
+ },
+ "hintAtEnd": {
+  "hidden": true,
+  "visible": false,
+  "text": "还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。",
+  "disabled": false
+ },
+ "afterRestart": [
+  {
+   "id": "1",
+   "status": "final",
+   "kind": "",
+   "text": "大家早上好。感谢各位参加每周的项目会议。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "2",
+   "status": "failed",
+   "kind": "",
+   "text": "⚠ 这句没能翻译Today we will review the release schedule for the mobile application.",
+   "label": "⚠ 这句没能翻译",
+   "source": "Today we will review the release schedule for the mobile application.",
+   "lang": "en-US"
+  },
+  {
+   "id": "3",
+   "status": "final",
+   "kind": "",
+   "text": "设计团队在上周五完成了新的登录界面。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "4",
+   "status": "final",
+   "kind": "",
+   "text": "我们还需要再招两名工程师来完成支付模块。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "5",
+   "status": "final",
+   "kind": "",
+   "text": "请把你的测试结果发送给那边。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "7",
+   "status": "final",
+   "kind": "",
+   "text": "大家早上好。感谢大家参加每周的项目会议。",
+   "label": null,
+   "source": null,
+   "lang": null
+  }
+ ],
+ "requests": [
+  {
+   "n": 1,
+   "text": "Good morning everyone. Thank you for joining the weekly project meeting.",
+   "sourceLanguage": "en-US",
+   "inputSource": "microphone",
+   "retranslate": false,
+   "at": 1796283070763,
+   "action": null
+  },
+  {
+   "n": 2,
+   "text": "Today we will review the release schedule for the mobile application.",
+   "sourceLanguage": "en-US",
+   "inputSource": "microphone",
+   "retranslate": false,
+   "at": 1796283077437,
+   "action": "retryfail"
+  },
+  {
+   "n": 2,
+   "text": "Today we will review the release schedule for the mobile application.",
+   "sourceLanguage": "en-US",
+   "inputSource": "microphone",
+   "retranslate": false,
+   "at": 1796283078437,
+   "action": "retryfail"
+  },
+  {
+   "n": 3,
+   "text": "The design team finished the new login screen last Friday.",
+   "sourceLanguage": "en-US",
+   "inputSource": "microphone",
+   "retranslate": false,
+   "at": 1796283083965,
+   "action": null
+  },
+  {
+   "n": 4,
+   "text": "We still need two more engineers to complete the payment module.",
+   "sourceLanguage": "en-US",
+   "inputSource": "microphone",
+   "retranslate": false,
+   "at": 1796283090459,
+   "action": null
+  },
+  {
+   "n": 5,
+   "text": "Please send your test results to the.",
+   "sourceLanguage": "en-US",
+   "inputSource": "microphone",
+   "retranslate": false,
+   "at": 1796283095713,
+   "action": null
+  },
+  {
+   "n": 1,
+   "text": "Good morning everyone. Thank you for joining the weekly project meeting.",
+   "sourceLanguage": "en-US",
+   "inputSource": "microphone",
+   "retranslate": false,
+   "at": 1796283132591,
+   "action": null
+  }
+ ]
+}

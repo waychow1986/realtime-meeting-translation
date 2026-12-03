@@ -1,0 +1,443 @@
+{
+ "initialHint": {
+  "hidden": false,
+  "visible": true,
+  "text": "还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。",
+  "disabled": true
+ },
+ "cfg": {
+  "out": "/tmp/vt/out/ac8-normal",
+  "source": "mic",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  },
+  "rules": {},
+  "pip": "before",
+  "audioSeconds": 58
+ },
+ "state1": {
+  "state": "running",
+  "status": "正在听",
+  "notice": {
+   "hidden": true,
+   "text": ""
+  }
+ },
+ "styles": {
+  "failed": null,
+  "failedLabel": null,
+  "failedLabelBg": null,
+  "failedSource": null,
+  "final": {
+   "fontSize": "32px",
+   "color": "rgb(255, 255, 255)",
+   "borderLeft": "solid 4px rgba(0, 0, 0, 0)",
+   "rects": 1
+  },
+  "notice": null,
+  "scroll": {
+   "sw": 1400,
+   "cw": 1400,
+   "sh": 769,
+   "ch": 769
+  },
+  "docOverflowX": 0,
+  "bodyText": null
+ },
+ "main": [
+  {
+   "id": "1",
+   "status": "final",
+   "kind": "",
+   "text": "大家早上好。感谢各位参加每周的项目会议。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "2",
+   "status": "final",
+   "kind": "",
+   "text": "今天我们将回顾这款移动应用的发布计划。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "3",
+   "status": "final",
+   "kind": "",
+   "text": "设计团队上周五完成了新的登录界面。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "4",
+   "status": "final",
+   "kind": "",
+   "text": "我们还需要再增加两名工程师才能完成支付模块。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "5",
+   "status": "final",
+   "kind": "",
+   "text": "请在星期三之前将你的测试结果发送给质量团队。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "6",
+   "status": "final",
+   "kind": "",
+   "text": "客户要求我们把发布日期改到三月底。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "7",
+   "status": "final",
+   "kind": "",
+   "text": "我们下周一上午10点再见面确认计划。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "8",
+   "status": "final",
+   "kind": "",
+   "text": "谢谢大家，祝你们本周工作顺利、高效。",
+   "label": null,
+   "source": null,
+   "lang": null
+  }
+ ],
+ "pip": [
+  {
+   "id": "1",
+   "status": "final",
+   "kind": "",
+   "text": "大家早上好。感谢各位参加每周的项目会议。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "2",
+   "status": "final",
+   "kind": "",
+   "text": "今天我们将回顾这款移动应用的发布计划。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "3",
+   "status": "final",
+   "kind": "",
+   "text": "设计团队上周五完成了新的登录界面。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "4",
+   "status": "final",
+   "kind": "",
+   "text": "我们还需要再增加两名工程师才能完成支付模块。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "5",
+   "status": "final",
+   "kind": "",
+   "text": "请在星期三之前将你的测试结果发送给质量团队。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "6",
+   "status": "final",
+   "kind": "",
+   "text": "客户要求我们把发布日期改到三月底。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "7",
+   "status": "final",
+   "kind": "",
+   "text": "我们下周一上午10点再见面确认计划。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "8",
+   "status": "final",
+   "kind": "",
+   "text": "谢谢大家，祝你们本周工作顺利、高效。",
+   "label": null,
+   "source": null,
+   "lang": null
+  }
+ ],
+ "pipStyles": {
+  "failed": null,
+  "label": null,
+  "scroll": {
+   "sw": 545,
+   "cw": 545
+  },
+  "exportCtl": false,
+  "text": "●\n正在听\n大家早上好。感谢各位参加每周的项目会议。\n今天我们将回顾这款移动应用的发布计划。\n设计团队上周五完成了新的登录界面。\n我们还需要再增加两名工程师才能完成支付模块。\n请在星期三之前将你的测试结果发送给质量团队。\n客户要求我们把发布日期改到三月底。\n我们下周一上午10点再见面确认计划。\n谢谢大家，祝你们本周工作顺利、高效。"
+ },
+ "afterStop": {
+  "state": "stopped / 已停止",
+  "main": [
+   {
+    "id": "1",
+    "status": "final",
+    "kind": "",
+    "text": "大家早上好。感谢各位参加每周的项目会议。",
+    "label": null,
+    "source": null,
+    "lang": null
+   },
+   {
+    "id": "2",
+    "status": "final",
+    "kind": "",
+    "text": "今天我们将回顾这款移动应用的发布计划。",
+    "label": null,
+    "source": null,
+    "lang": null
+   },
+   {
+    "id": "3",
+    "status": "final",
+    "kind": "",
+    "text": "设计团队上周五完成了新的登录界面。",
+    "label": null,
+    "source": null,
+    "lang": null
+   },
+   {
+    "id": "4",
+    "status": "final",
+    "kind": "",
+    "text": "我们还需要再增加两名工程师才能完成支付模块。",
+    "label": null,
+    "source": null,
+    "lang": null
+   },
+   {
+    "id": "5",
+    "status": "final",
+    "kind": "",
+    "text": "请在星期三之前将你的测试结果发送给质量团队。",
+    "label": null,
+    "source": null,
+    "lang": null
+   },
+   {
+    "id": "6",
+    "status": "final",
+    "kind": "",
+    "text": "客户要求我们把发布日期改到三月底。",
+    "label": null,
+    "source": null,
+    "lang": null
+   },
+   {
+    "id": "7",
+    "status": "final",
+    "kind": "",
+    "text": "我们下周一上午10点再见面确认计划。",
+    "label": null,
+    "source": null,
+    "lang": null
+   },
+   {
+    "id": "8",
+    "status": "final",
+    "kind": "",
+    "text": "谢谢大家，祝你们本周工作顺利、高效。",
+    "label": null,
+    "source": null,
+    "lang": null
+   }
+  ]
+ },
+ "scrollBackSeen": false,
+ "exportAfter": {
+  "file": "/tmp/vt/out/ac8-normal/export-after-stop.txt",
+  "name": "字幕-20261203-073241.txt",
+  "text": "导出日期：2026-12-03\n\n07:31:08 大家早上好。感谢各位参加每周的项目会议。\n07:31:15 今天我们将回顾这款移动应用的发布计划。\n07:31:22 设计团队上周五完成了新的登录界面。\n07:31:28 我们还需要再增加两名工程师才能完成支付模块。\n07:31:35 请在星期三之前将你的测试结果发送给质量团队。\n07:31:41 客户要求我们把发布日期改到三月底。\n07:31:48 我们下周一上午10点再见面确认计划。\n07:31:54 谢谢大家，祝你们本周工作顺利、高效。\n"
+ },
+ "pipAfterStop": [
+  {
+   "id": "1",
+   "status": "final",
+   "kind": "",
+   "text": "大家早上好。感谢各位参加每周的项目会议。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "2",
+   "status": "final",
+   "kind": "",
+   "text": "今天我们将回顾这款移动应用的发布计划。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "3",
+   "status": "final",
+   "kind": "",
+   "text": "设计团队上周五完成了新的登录界面。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "4",
+   "status": "final",
+   "kind": "",
+   "text": "我们还需要再增加两名工程师才能完成支付模块。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "5",
+   "status": "final",
+   "kind": "",
+   "text": "请在星期三之前将你的测试结果发送给质量团队。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "6",
+   "status": "final",
+   "kind": "",
+   "text": "客户要求我们把发布日期改到三月底。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "7",
+   "status": "final",
+   "kind": "",
+   "text": "我们下周一上午10点再见面确认计划。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "8",
+   "status": "final",
+   "kind": "",
+   "text": "谢谢大家，祝你们本周工作顺利、高效。",
+   "label": null,
+   "source": null,
+   "lang": null
+  }
+ ],
+ "hintAtEnd": {
+  "hidden": true,
+  "visible": false,
+  "text": "还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。",
+  "disabled": false
+ },
+ "requests": [
+  {
+   "n": 1,
+   "text": "Good morning everyone. Thank you for joining the weekly project meeting.",
+   "sourceLanguage": "en-US",
+   "inputSource": "microphone",
+   "retranslate": false,
+   "at": 1796283068292,
+   "action": null
+  },
+  {
+   "n": 2,
+   "text": "Today we will review the release schedule for the mobile application.",
+   "sourceLanguage": "en-US",
+   "inputSource": "microphone",
+   "retranslate": false,
+   "at": 1796283074972,
+   "action": null
+  },
+  {
+   "n": 3,
+   "text": "The design team finished the new login screen last Friday.",
+   "sourceLanguage": "en-US",
+   "inputSource": "microphone",
+   "retranslate": false,
+   "at": 1796283081486,
+   "action": null
+  },
+  {
+   "n": 4,
+   "text": "We still need two more engineers to complete the payment module.",
+   "sourceLanguage": "en-US",
+   "inputSource": "microphone",
+   "retranslate": false,
+   "at": 1796283087991,
+   "action": null
+  },
+  {
+   "n": 5,
+   "text": "Please send your test results to the Quality team before Wednesday.",
+   "sourceLanguage": "en-US",
+   "inputSource": "microphone",
+   "retranslate": false,
+   "at": 1796283094677,
+   "action": null
+  },
+  {
+   "n": 6,
+   "text": "The customer asked us to move the launch date to the end of March.",
+   "sourceLanguage": "en-US",
+   "inputSource": "microphone",
+   "retranslate": false,
+   "at": 1796283101377,
+   "action": null
+  },
+  {
+   "n": 7,
+   "text": "Let us meet again next Monday at 10:00 to confirm the plan.",
+   "sourceLanguage": "en-US",
+   "inputSource": "microphone",
+   "retranslate": false,
+   "at": 1796283108386,
+   "action": null
+  },
+  {
+   "n": 8,
+   "text": "Thank you all and have a productive week.",
+   "sourceLanguage": "en-US",
+   "inputSource": "microphone",
+   "retranslate": false,
+   "at": 1796283113965,
+   "action": null
+  }
+ ]
+}

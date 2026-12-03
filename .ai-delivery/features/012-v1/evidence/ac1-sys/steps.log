@@ -1,0 +1,21 @@
+[2026-12-03T07:27:23.720Z] console.error Failed to load resource: the server responded with a status of 404 ()
+[2026-12-03T07:27:23.817Z] screenshot 00-initial
+[2026-12-03T07:27:23.820Z] initial export hint {"hidden":false,"visible":true,"text":"还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。","disabled":true}
+[2026-12-03T07:27:24.383Z] pip opened {"w":560,"h":260,"narrow":true}
+[2026-12-03T07:27:25.590Z] running
+[2026-12-03T07:27:25.594Z] player started
+[2026-12-03T07:27:46.458Z] first failed caption appeared
+[2026-12-03T07:27:46.502Z] screenshot 01-first-failed
+[2026-12-03T07:27:46.504Z] at first failed {"finals":2,"failed":1,"hintHidden":true,"hintVisible":false,"disabled":false}
+[2026-12-03T07:28:54.098Z] state {"state":"running","status":"正在听","notice":{"hidden":true,"text":""}}
+[2026-12-03T07:28:54.125Z] screenshot 02-pip-end
+[2026-12-03T07:28:54.175Z] screenshot 03-main-end
+[2026-12-03T07:28:54.220Z] exported export-running 字幕-20261203-072854.txt
+[2026-12-03T07:28:54.278Z] stopped
+[2026-12-03T07:28:54.361Z] screenshot 04-after-stop
+[2026-12-03T07:28:54.370Z] scrolled back, failed caption fully visible = true
+[2026-12-03T07:28:54.442Z] screenshot 05-scrolled-back
+[2026-12-03T07:28:54.480Z] exported export-after-stop 字幕-20261203-072854.txt
+[2026-12-03T07:28:54.509Z] screenshot 06-pip-after-stop
+[2026-12-03T07:28:54.825Z] screenshot 07-pip-failed-scrolled
+[2026-12-03T07:28:54.845Z] done

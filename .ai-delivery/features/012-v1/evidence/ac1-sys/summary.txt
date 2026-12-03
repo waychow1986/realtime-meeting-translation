@@ -1,0 +1,49 @@
+initialHint {'hidden': False, 'visible': True, 'text': '还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。', 'disabled': True}
+firstFail {'finals': 2, 'failed': 1, 'hintHidden': True, 'hintVisible': False, 'disabled': False}
+state {'state': 'running', 'status': '正在听', 'notice': {'hidden': True, 'text': ''}}
+ M 1 final  大家早上好。感谢大家参加每周的项目会议。 None
+ M 2 final  今天我们将回顾移动应用的发布计划。 None
+ M 3 failed  ⚠ 这句没能翻译The design team finished the new login screen last Friday. en-US
+ M 4 final  我们还需要再增加两名工程师才能完成支付模块。 None
+ M 5 final  请在星期三之前将你的测试结果发送给质量团队。 None
+ M 6 final  客户要求我们把发布日期移到三月底。 None
+ M 7 final  让我们下周一上午10点再见面，确认计划。 None
+ M 8 final  感谢大家，祝你们本周工作高效。 None
+pip==main at end: True  pipAfterStop==afterStop main: True
+afterStop stopped / 已停止  main unchanged by stop: True  scrollBackSeen True
+styles {"failed": {"fontSize": "24px", "color": "rgb(208, 215, 222)", "borderLeft": "double 4px rgb(227, 179, 65)", "rects": 1}, "failedLabel": {"fontSize": "16px", "color": "rgb(227, 179, 65)", "borderLeft": "solid 1px rgba(227, 179, 65, 0.55)", "rects": 1}, "failedLabelBg": "rgba(210, 153, 34, 0.18)", "failedSource": {"fontSize": "24px", "color": "rgb(208, 215, 222)", "borderLeft": "none 0px rgb(208, 215, 222)", "rects": 1}, "final": {"fontSize": "32px", "color": "rgb(255, 255, 255)", "borderLeft": "solid 4px rgba(0, 0, 0, 0)", "rects": 1}, "notice": null, "scroll": {"sw": 1400, "cw": 1400, "sh": 712, "ch": 712}, "docOverflowX": 0, "bodyText": null}
+pipStyles {'failed': {'fontSize': '24px', 'color': 'rgb(208, 215, 222)', 'border': 'double rgb(227, 179, 65)'}, 'label': 'rgb(227, 179, 65)', 'scroll': {'sw': 545, 'cw': 545}, 'exportCtl': False}
+hintAtEnd {'hidden': True, 'visible': False, 'text': '还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。', 'disabled': False}
+ R 1 False None 1796282851925 system Good morning everyone. Thank you for joining the weekly project meetin
+ R 2 False None 1796282858649 system Today we will review the release schedule for the mobile application.
+ R 3 False retryfail 1796282865117 system The design team finished the new login screen last Friday.
+ R 3 False retryfail 1796282866118 system The design team finished the new login screen last Friday.
+ R 4 False None 1796282871674 system We still need two more engineers to complete the payment module.
+ R 5 False None 1796282878311 system Please send your test results to the Quality team before Wednesday.
+ R 6 False None 1796282885045 system The customer asked us to move the launch date to the end of March.
+ R 7 False None 1796282892019 system Let us meet again next Monday at 10:00 to confirm the plan.
+ R 8 False None 1796282897724 system Thank you all and have a productive week.
+== exportRunning 字幕-20261203-072854.txt
+导出日期：2026-12-03
+
+07:27:32 大家早上好。感谢大家参加每周的项目会议。
+07:27:39 今天我们将回顾移动应用的发布计划。
+07:27:46 【这句没能翻译】原文：The design team finished the new login screen last Friday.
+07:27:52 我们还需要再增加两名工程师才能完成支付模块。
+07:27:58 请在星期三之前将你的测试结果发送给质量团队。
+07:28:05 客户要求我们把发布日期移到三月底。
+07:28:12 让我们下周一上午10点再见面，确认计划。
+07:28:18 感谢大家，祝你们本周工作高效。
+
+== exportAfter 字幕-20261203-072854.txt
+导出日期：2026-12-03
+
+07:27:32 大家早上好。感谢大家参加每周的项目会议。
+07:27:39 今天我们将回顾移动应用的发布计划。
+07:27:46 【这句没能翻译】原文：The design team finished the new login screen last Friday.
+07:27:52 我们还需要再增加两名工程师才能完成支付模块。
+07:27:58 请在星期三之前将你的测试结果发送给质量团队。
+07:28:05 客户要求我们把发布日期移到三月底。
+07:28:12 让我们下周一上午10点再见面，确认计划。
+07:28:18 感谢大家，祝你们本周工作高效。
+

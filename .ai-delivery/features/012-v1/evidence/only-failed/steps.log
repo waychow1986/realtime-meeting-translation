@@ -1,0 +1,16 @@
+[2026-12-03T07:29:12.482Z] console.error Failed to load resource: the server responded with a status of 404 ()
+[2026-12-03T07:29:12.562Z] screenshot 00-initial
+[2026-12-03T07:29:12.566Z] initial export hint {"hidden":false,"visible":true,"text":"还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。","disabled":true}
+[2026-12-03T07:29:12.719Z] running
+[2026-12-03T07:29:19.028Z] first failed caption appeared
+[2026-12-03T07:29:19.062Z] screenshot 01-first-failed
+[2026-12-03T07:29:19.064Z] at first failed {"finals":0,"failed":1,"hintHidden":true,"hintVisible":false,"disabled":false}
+[2026-12-03T07:29:19.127Z] exported at first fail 字幕-20261203-072919.txt
+[2026-12-03T07:30:42.762Z] state {"state":"running","status":"正在听","notice":{"hidden":true,"text":""}}
+[2026-12-03T07:30:42.823Z] screenshot 03-main-end
+[2026-12-03T07:30:42.855Z] stopped
+[2026-12-03T07:30:42.907Z] screenshot 04-after-stop
+[2026-12-03T07:30:42.915Z] scrolled back, failed caption fully visible = true
+[2026-12-03T07:30:42.970Z] screenshot 05-scrolled-back
+[2026-12-03T07:30:43.008Z] exported export-after-stop 字幕-20261203-073042.txt
+[2026-12-03T07:30:43.042Z] done

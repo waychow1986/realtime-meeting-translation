@@ -1,0 +1,320 @@
+{
+ "initialHint": {
+  "hidden": false,
+  "visible": true,
+  "text": "还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。",
+  "disabled": true
+ },
+ "firstFail": {
+  "finals": 1,
+  "failed": 1,
+  "hintHidden": true,
+  "hintVisible": false,
+  "disabled": false
+ },
+ "cfg": {
+  "out": "/tmp/vt/out/ac5-three",
+  "source": "mic",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  },
+  "rules": {
+   "2": "retryfail",
+   "3": "retryfail",
+   "4": "retryfail"
+  },
+  "pip": "before",
+  "audioSeconds": 58
+ },
+ "state1": {
+  "state": "error",
+  "status": "出错",
+  "notice": {
+   "hidden": false,
+   "text": "翻译已中断，请稍后重新开始。"
+  }
+ },
+ "styles": {
+  "failed": {
+   "fontSize": "24px",
+   "color": "rgb(208, 215, 222)",
+   "borderLeft": "double 4px rgb(227, 179, 65)",
+   "rects": 1
+  },
+  "failedLabel": {
+   "fontSize": "16px",
+   "color": "rgb(227, 179, 65)",
+   "borderLeft": "solid 1px rgba(227, 179, 65, 0.55)",
+   "rects": 1
+  },
+  "failedLabelBg": "rgba(210, 153, 34, 0.18)",
+  "failedSource": {
+   "fontSize": "24px",
+   "color": "rgb(208, 215, 222)",
+   "borderLeft": "none 0px rgb(208, 215, 222)",
+   "rects": 1
+  },
+  "final": {
+   "fontSize": "32px",
+   "color": "rgb(255, 255, 255)",
+   "borderLeft": "solid 4px rgba(0, 0, 0, 0)",
+   "rects": 1
+  },
+  "notice": null,
+  "scroll": {
+   "sw": 1400,
+   "cw": 1400,
+   "sh": 716,
+   "ch": 716
+  },
+  "docOverflowX": 0,
+  "bodyText": null
+ },
+ "main": [
+  {
+   "id": "1",
+   "status": "final",
+   "kind": "",
+   "text": "大家早上好。感谢各位参加每周的项目会议。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "2",
+   "status": "failed",
+   "kind": "",
+   "text": "⚠ 这句没能翻译Today we will review the release schedule for the mobile application.",
+   "label": "⚠ 这句没能翻译",
+   "source": "Today we will review the release schedule for the mobile application.",
+   "lang": "en-US"
+  },
+  {
+   "id": "3",
+   "status": "failed",
+   "kind": "",
+   "text": "⚠ 这句没能翻译The design team finished the new login screen last Friday.",
+   "label": "⚠ 这句没能翻译",
+   "source": "The design team finished the new login screen last Friday.",
+   "lang": "en-US"
+  },
+  {
+   "id": "4",
+   "status": "failed",
+   "kind": "",
+   "text": "⚠ 这句没能翻译We still need two more engineers to complete the payment module.",
+   "label": "⚠ 这句没能翻译",
+   "source": "We still need two more engineers to complete the payment module.",
+   "lang": "en-US"
+  }
+ ],
+ "pip": [
+  {
+   "id": "1",
+   "status": "final",
+   "kind": "",
+   "text": "大家早上好。感谢各位参加每周的项目会议。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "2",
+   "status": "failed",
+   "kind": "",
+   "text": "⚠ 这句没能翻译Today we will review the release schedule for the mobile application.",
+   "label": "⚠ 这句没能翻译",
+   "source": "Today we will review the release schedule for the mobile application.",
+   "lang": "en-US"
+  },
+  {
+   "id": "3",
+   "status": "failed",
+   "kind": "",
+   "text": "⚠ 这句没能翻译The design team finished the new login screen last Friday.",
+   "label": "⚠ 这句没能翻译",
+   "source": "The design team finished the new login screen last Friday.",
+   "lang": "en-US"
+  },
+  {
+   "id": "4",
+   "status": "failed",
+   "kind": "",
+   "text": "⚠ 这句没能翻译We still need two more engineers to complete the payment module.",
+   "label": "⚠ 这句没能翻译",
+   "source": "We still need two more engineers to complete the payment module.",
+   "lang": "en-US"
+  }
+ ],
+ "pipStyles": {
+  "failed": {
+   "fontSize": "24px",
+   "color": "rgb(208, 215, 222)",
+   "border": "double rgb(227, 179, 65)"
+  },
+  "label": "rgb(227, 179, 65)",
+  "scroll": {
+   "sw": 545,
+   "cw": 545
+  },
+  "exportCtl": false,
+  "text": "⚠\n出错\n大家早上好。感谢各位参加每周的项目会议。\n⚠ 这句没能翻译Today we will review the release schedule for the mobile application.\n⚠ 这句没能翻译The design team finished the new login screen last Friday.\n⚠ 这句没能翻译We still need two more engineers to complete the payment module."
+ },
+ "afterStop": {
+  "state": "error / 出错",
+  "main": [
+   {
+    "id": "1",
+    "status": "final",
+    "kind": "",
+    "text": "大家早上好。感谢各位参加每周的项目会议。",
+    "label": null,
+    "source": null,
+    "lang": null
+   },
+   {
+    "id": "2",
+    "status": "failed",
+    "kind": "",
+    "text": "⚠ 这句没能翻译Today we will review the release schedule for the mobile application.",
+    "label": "⚠ 这句没能翻译",
+    "source": "Today we will review the release schedule for the mobile application.",
+    "lang": "en-US"
+   },
+   {
+    "id": "3",
+    "status": "failed",
+    "kind": "",
+    "text": "⚠ 这句没能翻译The design team finished the new login screen last Friday.",
+    "label": "⚠ 这句没能翻译",
+    "source": "The design team finished the new login screen last Friday.",
+    "lang": "en-US"
+   },
+   {
+    "id": "4",
+    "status": "failed",
+    "kind": "",
+    "text": "⚠ 这句没能翻译We still need two more engineers to complete the payment module.",
+    "label": "⚠ 这句没能翻译",
+    "source": "We still need two more engineers to complete the payment module.",
+    "lang": "en-US"
+   }
+  ]
+ },
+ "scrollBackSeen": true,
+ "exportAfter": {
+  "file": "/tmp/vt/out/ac5-three/export-after-stop.txt",
+  "name": "字幕-20261203-072939.txt",
+  "text": "导出日期：2026-12-03\n\n07:29:17 大家早上好。感谢各位参加每周的项目会议。\n07:29:24 【这句没能翻译】原文：Today we will review the release schedule for the mobile application.\n07:29:30 【这句没能翻译】原文：The design team finished the new login screen last Friday.\n07:29:37 【这句没能翻译】原文：We still need two more engineers to complete the payment module.\n"
+ },
+ "pipAfterStop": [
+  {
+   "id": "1",
+   "status": "final",
+   "kind": "",
+   "text": "大家早上好。感谢各位参加每周的项目会议。",
+   "label": null,
+   "source": null,
+   "lang": null
+  },
+  {
+   "id": "2",
+   "status": "failed",
+   "kind": "",
+   "text": "⚠ 这句没能翻译Today we will review the release schedule for the mobile application.",
+   "label": "⚠ 这句没能翻译",
+   "source": "Today we will review the release schedule for the mobile application.",
+   "lang": "en-US"
+  },
+  {
+   "id": "3",
+   "status": "failed",
+   "kind": "",
+   "text": "⚠ 这句没能翻译The design team finished the new login screen last Friday.",
+   "label": "⚠ 这句没能翻译",
+   "source": "The design team finished the new login screen last Friday.",
+   "lang": "en-US"
+  },
+  {
+   "id": "4",
+   "status": "failed",
+   "kind": "",
+   "text": "⚠ 这句没能翻译We still need two more engineers to complete the payment module.",
+   "label": "⚠ 这句没能翻译",
+   "source": "We still need two more engineers to complete the payment module.",
+   "lang": "en-US"
+  }
+ ],
+ "hintAtEnd": {
+  "hidden": true,
+  "visible": false,
+  "text": "还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。",
+  "disabled": false
+ },
+ "requests": [
+  {
+   "n": 1,
+   "text": "Good morning everyone. Thank you for joining the weekly project meeting.",
+   "sourceLanguage": "en-US",
+   "inputSource": "microphone",
+   "retranslate": false,
+   "at": 1796282956508,
+   "action": null
+  },
+  {
+   "n": 2,
+   "text": "Today we will review the release schedule for the mobile application.",
+   "sourceLanguage": "en-US",
+   "inputSource": "microphone",
+   "retranslate": false,
+   "at": 1796282963111,
+   "action": "retryfail"
+  },
+  {
+   "n": 2,
+   "text": "Today we will review the release schedule for the mobile application.",
+   "sourceLanguage": "en-US",
+   "inputSource": "microphone",
+   "retranslate": false,
+   "at": 1796282964112,
+   "action": "retryfail"
+  },
+  {
+   "n": 3,
+   "text": "The design team finished the new login screen last Friday.",
+   "sourceLanguage": "en-US",
+   "inputSource": "microphone",
+   "retranslate": false,
+   "at": 1796282969616,
+   "action": "retryfail"
+  },
+  {
+   "n": 3,
+   "text": "The design team finished the new login screen last Friday.",
+   "sourceLanguage": "en-US",
+   "inputSource": "microphone",
+   "retranslate": false,
+   "at": 1796282970617,
+   "action": "retryfail"
+  },
+  {
+   "n": 4,
+   "text": "We still need two more engineers to complete the payment module.",
+   "sourceLanguage": "en-US",
+   "inputSource": "microphone",
+   "retranslate": false,
+   "at": 1796282976150,
+   "action": "retryfail"
+  },
+  {
+   "n": 4,
+   "text": "We still need two more engineers to complete the payment module.",
+   "sourceLanguage": "en-US",
+   "inputSource": "microphone",
+   "retranslate": false,
+   "at": 1796282977151,
+   "action": "retryfail"
+  }
+ ]
+}
