@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "system-current",
+  "result": "done",
+  "summary": "按分支代码更新系统现状：字幕区 .caption-scroll 与小窗 .pip-scroll 的 contain: size 修复、全量端到端命令 fullEndToEndCommands 与 scripts/e2e-run.sh、新增 captionFlow 端到端用例（FIN-1～FIN-4）与 e2eCommands 单元测试、IQA-119 远程模式不再跳过，均注明出处。",
+  "asks": [],
+  "outputs": [".ai-delivery/system-current.md"]
+}

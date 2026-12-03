@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>原型 · 会议实时中文字幕 · 多句连续发言都能定稿（缺陷修复）</title>
+    <link rel="stylesheet" href="proto.css" />
+    <script src="data.js" defer></script>
+    <script src="proto.js" defer></script>
+  </head>
+  <body data-state="idle" data-source="microphone" class="ctl-open">
+    <header class="topbar">
+      <h1>会议实时中文字幕</h1>
+      <div class="controls">
+        <fieldset id="input-source" class="segmented">
+          <legend>输入方式</legend>
+          <span class="opts">
+            <label><input type="radio" name="input-source" value="microphone" checked />麦克风</label>
+            <label><input type="radio" name="input-source" value="system" />系统声音</label>
+          </span>
+        </fieldset>
+        <button id="start" type="button" class="primary">开始</button>
+        <button id="stop" type="button" disabled>停止</button>
+        <span class="status-box"><span id="status-icon" aria-hidden="true">○</span><span class="cap">当前状态</span><strong id="status" role="status">未开始</strong></span>
+        <button type="button" disabled title="现有功能，原型中不演示">字幕显示 ▾</button>
+        <a href="pip.html" id="pip-link"><button type="button" tabindex="-1">弹出字幕小窗</button></a>
+        <button type="button" disabled title="现有功能，原型中不演示">术语表</button>
+        <button type="button" disabled title="现有功能，原型中不演示">? 使用引导</button>
+      </div>
+    </header>
+    <p id="notice" class="notice" role="status" hidden></p>
+
+    <main class="workspace">
+      <section class="caption-panel" aria-label="中文字幕">
+        <div class="caption-toolbar">
+          <a id="export-link" href="export-sample.html"><button id="export" type="button" tabindex="-1" disabled>导出字幕</button></a>
+          <p id="export-hint" class="hint-text">还没有可导出的字幕。出现中文定稿字幕后即可导出。</p>
+        </div>
+        <div class="caption-scroll" id="caption-scroll">
+          <p class="bug-banner" id="bug-banner" hidden>原型对照：现在是“修复前”的现象——第 2 句停在临时字幕“新的…”，之后不再定稿，字幕区也不再往下走。修复后不会这样。</p>
+          <p class="hint" id="caption-hint">选择输入方式后点击“开始”，发言内容会自动识别并以中文字幕显示在这里。</p>
+          <ol class="captions" id="captions" aria-live="polite"></ol>
+        </div>
+        <button id="jump-latest" type="button" class="jump-latest" hidden>回到最新字幕 ↓</button>
+      </section>
+
+      <aside id="system-panel" class="system-panel" hidden>
+        <details id="system-details" open>
+          <summary>系统声音：操作步骤与支持的浏览器</summary>
+          <ol>
+            <li>先在其它标签页或软件中准备好要翻译的视频或会议。</li>
+            <li>点击“开始”，浏览器会弹出共享选择窗口。</li>
+            <li>选择正在播放的标签页或整个屏幕，并打开“同时分享音频”。</li>
+            <li>点击“分享”，状态变为“正在听”后即开始出字幕。</li>
+            <li>结束：点击本页“停止”，或点击浏览器提示条上的“停止共享”。</li>
+          </ol>
+          <p style="color:var(--muted)">（现有说明栏，原型中简写；本次不改。）</p>
+        </details>
+      </aside>
+    </main>
+
+    <details class="proto-ctl" id="proto-ctl" open>
+      <summary>原型控制（不是产品界面）</summary>
+      <div class="inner">
+        <p class="note">本次是缺陷修复，<b>画面不变</b>。点顶栏“开始”即模拟播放 meeting 素材（6 句英语，句间停顿 2 秒），展示修复后的字幕过程。数据写死在页面里，刷新页面恢复。</p>
+        <fieldset>
+          <legend>播放速度</legend>
+          <label><input type="radio" name="p-speed" value="1" />实际速度（约 50 秒）</label>
+          <label><input type="radio" name="p-speed" value="3" checked />3 倍速（约 17 秒）</label>
+        </fieldset>
+        <fieldset>
+          <legend>情形（开始前选）</legend>
+          <label><input type="radio" name="p-case" value="fixed" checked />修复后：翻译服务正常（AC1–AC4）</label>
+          <label><input type="radio" name="p-case" value="notice" />修复后：第 4 句未能翻译成中文（现有提示，AC2）</label>
+          <label><input type="radio" name="p-case" value="bug" />对照：修复前的现象（报告中的问题）</label>
+        </fieldset>
+        <fieldset>
+          <legend>数据很多</legend>
+          <button type="button" id="p-many">先放入 120 条已定稿字幕（约 1 小时会议）</button>
+          <span class="note">放入后再点“开始”，往上翻可一直看到第 1 条（AC4“不管多少句”）。</span>
+        </fieldset>
+        <fieldset>
+          <legend>每句的进度（原型读数，产品中没有）</legend>
+          <div id="p-summary" class="summary-line">尚未开始</div>
+          <table class="progress" id="p-progress">
+            <thead><tr><th>句</th><th>说完</th><th>状态</th><th>说完到定稿</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <label><input type="checkbox" id="p-tags" checked />在字幕前显示素材句号标注</label>
+        </fieldset>
+        <fieldset>
+          <legend>其他画面</legend>
+          <a href="pip.html">字幕小窗（与主页面定稿字幕一致，AC7）</a>
+          <a href="export-sample.html">导出的字幕文件（与主页面定稿字幕一致，AC7）</a>
+          <a href="ROUNDS.md">本原型的修改说明与规则清单（ROUNDS.md）</a>
+        </fieldset>
+      </div>
+    </details>
+  </body>
+</html>

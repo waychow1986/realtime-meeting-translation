@@ -1,0 +1,7 @@
+attempt 1: items [('1', 'final'), ('3', 'final'), ('4', 'final'), ('5', 'final'), ('6', 'final')] upstreamErrors 4
+attempt 2: items [('1', 'final'), ('3', 'final'), ('4', 'final'), ('5', 'final'), ('6', 'final')] upstreamErrors 4
+attempt 3: items [('1', 'final'), ('2', 'final'), ('3', 'final'), ('4', 'final'), ('5', 'final')] upstreamErrors 5
+attempt 4: items [('2', 'final'), ('3', 'final'), ('4', 'final'), ('5', 'final'), ('6', 'final')] upstreamErrors 4
+attempt 5: items [('1', 'final'), ('3', 'final'), ('5', 'final'), ('6', 'final')] upstreamErrors 5
+attempt 6: items [('1', 'final'), ('2', 'final'), ('3', 'final'), ('6', 'final')] upstreamErrors 6
+attempt 7: items [('1', 'final'), ('2', 'final'), ('3', 'final'), ('5', 'final'), ('6', 'final')] upstreamErrors 2

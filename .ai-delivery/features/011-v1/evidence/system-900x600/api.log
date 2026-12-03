@@ -1,0 +1,17 @@
+{"at":"2026-12-03T00:20:53.645Z","path":"/api/speech-token","status":200,"result":null}
+{"at":"2026-12-03T00:20:53.652Z","path":"/api/glossary","status":200,"result":null}
+{"at":"2026-12-03T00:20:58.671Z","path":"/api/translations","status":200,"result":"done"}
+{"at":"2026-12-03T00:21:00.321Z","path":"/api/translations","status":200,"result":"done"}
+{"at":"2026-12-03T00:21:00.911Z","path":"/api/translations","status":200,"result":"done"}
+{"at":"2026-12-03T00:21:10.795Z","path":"/api/translations","status":200,"result":"done"}
+{"at":"2026-12-03T00:21:15.102Z","path":"/api/translations","status":200,"result":"done"}
+{"at":"2026-12-03T00:21:15.300Z","path":"/api/translations","status":200,"result":"done"}
+{"at":"2026-12-03T00:21:16.571Z","path":"/api/translations","status":200,"result":"done"}
+{"at":"2026-12-03T00:21:17.023Z","path":"/api/translations","status":200,"result":"done"}
+{"at":"2026-12-03T00:21:17.584Z","path":"/api/translations","status":200,"result":"done"}
+{"at":"2026-12-03T00:21:23.787Z","path":"/api/translations","status":200,"result":"done"}
+{"at":"2026-12-03T00:21:28.081Z","path":"/api/translations","status":200,"result":"done"}
+{"at":"2026-12-03T00:21:29.283Z","path":"/api/translations","status":200,"result":"upstream_unavailable"}
+{"at":"2026-12-03T00:21:30.768Z","path":"/api/translations","status":200,"result":"done"}
+{"at":"2026-12-03T00:21:37.302Z","path":"/api/translations","status":200,"result":"done"}
+{"at":"2026-12-03T00:21:44.300Z","path":"/api/translations","status":200,"result":"done"}

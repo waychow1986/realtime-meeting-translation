@@ -1,0 +1,26 @@
+body running n 6
+1 1 final None 大家早上好。感谢各位参加今天的季度规划会议。我们有很多内容需要讨论，所以现在就马上开始吧。
+2 2 final None 新的入职流程上周已经上线，早期数据对销售团队来说非常令人鼓舞。
+3 3 final None 不过，我们仍然需要在本月底之前修复支付服务中的延迟问题。
+4 4 final None Maria将在星期四下午与财务部门分享更新后的预算预测。
+5 5 final None 请在星期五之前把你对设计方案的反馈发给我，这样我们就能敲定计划。
+6 6 final None 如果没有其他问题，我们就结束会议，下周继续讨论。
+-- lag (first final - (t0+endMs)) s
+1 1 8.3 interimSeen True
+2 2 4.3 interimSeen True
+3 3 11.9 interimSeen True
+4 4 1.0 interimSeen True
+5 5 2.1 interimSeen True
+6 6 0.9 interimSeen True
+A {'fin': 2, 'overflow': 274} followlog entries 28
+latestVisible false entries: 4 [(22840, '3', 'interim', True), (23289, '3', 'interim', True), (23856, '3', 'interim', True), (25422, '3', 'finalizing', True)]
+pageOverflow max 0 overflow max 940
+B {"topAfterWheel": 0, "topAfterNew": 0, "jumpVisible": true, "newChanges": 2, "itemsBefore": 3, "itemsAfter": 3, "afterJump": {"scrollTop": 352, "atBottom": 0, "jumpVisible": false}, "afterJumpLatestVisible": true, "jumpAt": 1796257281953}
+after jump entries 12 all visible True
+D1 {'seen': ['5', '6', '4', '3', '2', '1'], 'scrollTop': 0, 'firstFullyVisible': True}
+D2 {'seen': ['5', '6', '4', '3', '2', '1'], 'scrollTop': 0, 'firstFullyVisible': True}
+pip equal True 6
+pip log 27 allVisible True size 900 600 pipoverflow max 0
+export head ['导出日期：2026-12-03', '']
+export equal True 6
+final state stopped docScrollW 885 innerW 900

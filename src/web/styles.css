@@ -520,9 +520,15 @@ body[data-source='system'] .workspace:has(#system-details:not([open])) {
   font-size: 14px;
 }
 
-/* Fills the second grid row with a zero minimum height, so caption content never grows the page: only this element scrolls. */
+/*
+ * Fills the second grid row with a zero minimum height, so caption content never grows the page: only this element scrolls.
+ * TD-1101: size containment keeps the captions out of the grid's row sizing. Without it, in the narrow layout (body height
+ * auto, panel min-height 55vh) the list grew the caption panel instead of scrolling here, so new captions were appended
+ * below the viewport and the follow / "回到最新字幕 ↓" logic had nothing to scroll.
+ */
 .caption-scroll {
   position: relative;
+  contain: size;
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
@@ -652,8 +658,10 @@ body.pip .pip-bar {
   font-size: 14px;
 }
 
+/* TD-1102: the 560 px caption window falls into the narrow-window media query too; contain the size so only this scrolls. */
 body.pip .pip-scroll {
   grid-row: 2;
+  contain: size;
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;

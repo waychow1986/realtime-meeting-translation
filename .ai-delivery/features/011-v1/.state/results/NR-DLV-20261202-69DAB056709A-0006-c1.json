@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "stepId": "prototype",
+  "result": "continue",
+  "reply": "第 1 轮原型已完成，入口是 prototype/index.html，在浏览器里直接打开即可。\n\n本次是缺陷修复，画面不新增、不改变。原型按现有主页面重画了顶栏和字幕区，用来演示修复后字幕应该怎样走：\n- 点“开始”，模拟播放 meeting 素材（6 句英语）。每句先显示浅灰临时字幕，说完约 1.5 秒后变为白色定稿。第 2 句先出现“新的…”，随后正常定稿，6 句依次定稿。停留在底部时，字幕区自动跟随最新一条（AC1–AC3）。\n- 往上翻时，新字幕不会把视图拉回底部，并出现“回到最新字幕 ↓”，点它回到最新一条。可以先放入 120 条已定稿字幕，模拟约 1 小时的会议，验证能一直翻回到第 1 条（AC4）。\n- 可选“第 4 句未能翻译成中文”的情形，按现有规则显示提示“（此句未能翻译成中文）”，不会停在临时状态（AC2）。\n- 可切换“麦克风”和“系统声音”，两种方式下字幕过程相同（AC5）。\n- 可选“对照：修复前的现象”，重现报告中的问题（第 2 句停在“新的…”，之后再没有字幕），供对比。\n- 右侧“原型控制”逐句显示说完到定稿的时间，并标出是否在 30 秒内（假设 A1），这部分产品中没有。\n- 字幕小窗和导出文件两页对照显示，它们的定稿字幕与主页面一致（AC7）。\n- AC6（补复现测试）和 AC8（去掉 IQA-119 的跳过标记）是测试方面的要求，在界面上没有对应画面。\n\n原型里没有出现意图之外的新规则，所有行为都沿用现有规则，本轮没有需要你决定的问题。请看过后批准，或提出修改意见。",
+  "summary": "第 1 轮原型：沿用现有字幕区画面，模拟 meeting 素材 6 句依次定稿、自动跟随与往回翻看，含未能翻译、数据很多、两种输入方式与修复前对照；无新增规则。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/011-v1/prototype/index.html",
+    ".ai-delivery/features/011-v1/prototype/proto.css",
+    ".ai-delivery/features/011-v1/prototype/proto.js",
+    ".ai-delivery/features/011-v1/prototype/data.js",
+    ".ai-delivery/features/011-v1/prototype/shared.js",
+    ".ai-delivery/features/011-v1/prototype/pip.html",
+    ".ai-delivery/features/011-v1/prototype/export-sample.html",
+    ".ai-delivery/features/011-v1/prototype/ROUNDS.md"
+  ],
+  "prototype": {
+    "entry": "prototype/index.html",
+    "round": 1,
+    "commitSha": null,
+    "newRules": []
+  }
+}

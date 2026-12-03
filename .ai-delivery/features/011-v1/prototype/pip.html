@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>原型 · 字幕小窗</title>
+    <link rel="stylesheet" href="proto.css" />
+    <script src="data.js"></script>
+    <script src="shared.js"></script>
+  </head>
+  <body class="sample-page">
+    <a class="back" href="index.html">← 返回主页面</a>
+    <h1>字幕小窗（现有功能，本次不改）</h1>
+    <p class="desc">小窗与主页面是同一份字幕：主页面每一句定稿，小窗里同一句也定稿，条数、顺序和文字一致（AC7）。小窗始终跟随最新字幕，没有“回到最新字幕 ↓”。下面左侧为小窗样子（560 × 260），右侧为主页面字幕区里的定稿字幕，用来对照。</p>
+    <p class="desc" id="src-note"></p>
+    <div class="compare">
+      <div>
+        <h2>字幕小窗</h2>
+        <div class="pip-frame">
+          <div class="bar" id="pip-bar">● 正在听</div>
+          <ol class="captions" id="pip-list"></ol>
+        </div>
+      </div>
+      <div>
+        <h2>主页面字幕区中的定稿字幕</h2>
+        <ol id="main-list" style="margin:0;padding-left:20px;max-width:420px;"></ol>
+      </div>
+    </div>
+    <script>
+      const { items, fromMain } = window.protoCaptions();
+      document.getElementById('src-note').textContent = fromMain
+        ? '数据来自你刚才在主页面原型中的操作。'
+        : '主页面原型还没有字幕，这里显示修复后 6 句全部定稿的示例。';
+      const pip = document.getElementById('pip-list');
+      for (const c of items) {
+        const li = document.createElement('li');
+        li.className = `caption ${c.status}`;
+        li.textContent = c.text;
+        pip.append(li);
+      }
+      pip.scrollTop = pip.scrollHeight;
+      const main = document.getElementById('main-list');
+      for (const c of items.filter((x) => x.status === 'final')) {
+        const li = document.createElement('li');
+        li.textContent = c.text;
+        main.append(li);
+      }
+    </script>
+  </body>
+</html>

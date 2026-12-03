@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "spec",
+  "result": "done",
+  "summary": "写出缺陷修复规格：13 条功能需求覆盖 AC1–AC8（多句连续发言每句 30 秒内定稿、字幕区跟随与往回翻看、两种输入方式、小窗与导出一致、复现测试与 IQA-119 去掉远程跳过），6 条观感检查点，无待决问题。",
+  "asks": [],
+  "outputs": [".ai-delivery/features/011-v1/spec.md"]
+}

@@ -1,0 +1,25 @@
+[2026-12-02T23:47:54.824Z] click 开始
+[2026-12-02T23:47:55.029Z] running 正在听
+[2026-12-02T23:47:56.099Z] pip opened true
+[2026-12-02T23:49:06.450Z] phaseA TIMEOUT
+[2026-12-02T23:49:18.520Z] phaseC {"body":"error","items":[{"id":"4","status":"finalizing","kind":null,"text":""},{"id":"5","status":"finalizing","kind":null,"text":""},{"id":"6","status":"interim","kind":null,"text":""}],"overflow":0,"docScrollW":900,"innerW":900}
+[2026-12-02T23:49:18.869Z] phaseD running {"seen":[],"scrollTop":0,"firstFullyVisible":false}
+[2026-12-02T23:49:48.873Z] ERROR locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: '停止' })
+    - locator resolved to <button disabled type="button" id="stop-button" class="secondary">停止</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is not enabled
+     - retrying click action
+       - waiting 500ms
+
+    at /tmp/vt/run.js:104:47

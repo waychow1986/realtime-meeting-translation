@@ -1,0 +1,41 @@
+{
+ "durationMs": 53200,
+ "timings": [
+  {
+   "i": 1,
+   "text": "Good morning everyone, thank you for joining the quarterly planning meeting today, we have a lot to cover so let's get started right away.",
+   "startMs": 1500,
+   "endMs": 8800
+  },
+  {
+   "i": 2,
+   "text": "The new onboarding flow went live last week and the early numbers look very encouraging for the sales team.",
+   "startMs": 11300,
+   "endMs": 17275
+  },
+  {
+   "i": 3,
+   "text": "However, we still need to fix the delay in the payment service before the end of this month.",
+   "startMs": 19775,
+   "endMs": 25112
+  },
+  {
+   "i": 4,
+   "text": "Maria will share the updated budget forecast with the finance department on Thursday afternoon.",
+   "startMs": 27612,
+   "endMs": 33350
+  },
+  {
+   "i": 5,
+   "text": "Please send me your feedback on the design proposal by Friday so that we can finalize the plan.",
+   "startMs": 35850,
+   "endMs": 41488
+  },
+  {
+   "i": 6,
+   "text": "If there are no other questions, let's wrap up the meeting and continue the discussion next week.",
+   "startMs": 43988,
+   "endMs": 49700
+  }
+ ]
+}

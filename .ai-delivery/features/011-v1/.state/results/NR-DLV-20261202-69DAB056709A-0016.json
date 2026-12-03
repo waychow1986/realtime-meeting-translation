@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "根因为窄窗口（≤1099.98px）下字幕列表撑高字幕区、滚动区从不滚动（DOM 中 6 句其实都已定稿），已给 .caption-scroll 与小窗 .pip-scroll 加 contain: size 修复，并去掉 IQA-119 的远程跳过、新增 e2e-run.sh 与全量命令覆盖检查。实际运行：复现用例 FIN-1～FIN-4 在修复前 FIN-1/FIN-2 失败（字幕区可滚动余量始终为 0），修复后 4 条通过（每条 1.2～1.6 分钟）；IQA-119 本地与模拟远程模式均通过（约 23 秒）；经 e2e-run.sh 并行运行 functionalTests（5 通过，361 秒）与 FIN-1 冒烟命令（1 通过，88 秒），0 次限流；lint、typecheck、build 通过；npm test 406 条通过；npm run test:integration 33 条通过（约 2 分钟）。未运行：既有端到端用例与 3 条全量命令（按平台规定留给测试环境，H6/H7 待测试环境验证）；未在测试环境验证。",
+  "asks": [],
+  "outputs": [
+    "src/web/styles.css",
+    "tests/e2e/captionFlow.spec.ts",
+    "tests/e2e/ui.spec.ts",
+    "tests/unit/e2eCommands.test.ts",
+    "scripts/e2e-run.sh",
+    "README.md",
+    ".ai-delivery/features/011-v1/plan.md",
+    ".ai-delivery/features/011-v1/reports/implementation.md",
+    ".ai-delivery/features/011-v1/reports/screenshots/LF-002.png",
+    ".ai-delivery/features/011-v1/reports/screenshots/LF-003.png",
+    ".ai-delivery/features/011-v1/reports/screenshots/LF-004.png"
+  ]
+}
