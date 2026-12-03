@@ -3,14 +3,23 @@ import { isChineseTranslation } from '../shared/chineseText.js';
 import { UNTRANSLATED_NOTICE } from './messages.js';
 import type { TranslateFailureReason, TranslateFn, TranslateOutcome } from './translateClient.js';
 
-export type SegmentStatus = 'interim' | 'finalizing' | 'final' | 'interrupted' | 'dropped';
+export type SegmentStatus = 'interim' | 'finalizing' | 'final' | 'interrupted' | 'dropped' | 'failed';
 
-/** Rendering port. Implementations must only ever render the translated (Chinese) text. */
+/**
+ * Rendering port. Implementations must only ever render the translated (Chinese) text; the single exception is
+ * setFailed, which shows the recognized text of a sentence whose final translation failed (012 TD-1202).
+ */
 export interface CaptionView {
   append(id: number): void;
   setText(id: number, text: string): void;
   /** Replaces the caption with a Chinese notice entry (TD-309). */
   setNotice(id: number, text: string): void;
+  /**
+   * Turns the caption into a sentence that could not be translated (012 TD-1202, TD-1205): the label "这句没能翻译"
+   * plus the recognized text. sourceLanguage has already been checked against LANGUAGE_CODE_PATTERN. Plain text only.
+   * The pipeline calls setStatus(id, 'failed') right after.
+   */
+  setFailed(id: number, sourceText: string, sourceLanguage?: string): void;
   setStatus(id: number, status: SegmentStatus): void;
   remove(id: number): void;
 }
@@ -18,7 +27,7 @@ export interface CaptionView {
 interface CaptionSegment {
   id: number;
   runEpoch: number;
-  /** Latest recognized text; kept in memory only to request translations, never rendered. */
+  /** Latest recognized text; kept in memory to request translations, rendered only if the final translation fails. */
   sourceText: string;
   sourceLanguage?: string;
   status: SegmentStatus;
@@ -197,6 +206,15 @@ export class CaptionPipeline {
     this.deps.view.setText(seg.id, text);
   }
 
+  /** 012 FR-001: a failed sentence stays in place and shows its recognized text, marked as not translated. */
+  private markFailed(seg: CaptionSegment): void {
+    this.stopPartials(seg);
+    seg.status = 'failed';
+    this.deps.view.setFailed(seg.id, seg.sourceText, seg.sourceLanguage);
+    this.deps.view.setStatus(seg.id, 'failed');
+    this.release(seg);
+  }
+
   private dropSegment(seg: CaptionSegment): void {
     seg.status = 'dropped';
     seg.inflight?.abort();
@@ -341,7 +359,8 @@ export class CaptionPipeline {
     }
     if (outcome.reason === 'aborted') return;
 
-    this.dropSegment(seg);
+    // 012 TD-1203/TD-1204: kept even when this very failure already ended the run (third network failure on a retry).
+    this.markFailed(seg);
     if (!NOT_COUNTED.has(outcome.reason)) this.failedSegments += 1;
     this.checkAvailability();
   }

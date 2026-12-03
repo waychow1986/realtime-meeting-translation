@@ -77,13 +77,18 @@ npm run test:functional             # 只运行术语表端到端用例（glossa
 
 逐句定稿与字幕区跟随（Feature 011）在 `tests/e2e/captionFlow.spec.ts`（FIN-1～FIN-4，麦克风 / 系统声音 × 窄窗口 900×600 / 宽窗口 1280×600，`meeting` 素材、特大字号，走真实服务）：6 句都在说完后 30 秒内定稿、结束 30 秒后没有临时字幕；停在底部时每次字幕变化后最新一条都在“字幕区 ∩ 视口”内完整可见；用滚轮往上翻不被拉回并出现“回到最新字幕 ↓”；运行中和停止后都能翻看到第一句；字幕小窗（FIN-1、FIN-2）与导出文件的定稿字幕与主页面一致。麦克风用例让假麦克风只播放一遍素材（`--use-file-for-fake-audio-capture=<WAV>%noloop`）。单独运行：`npm run build && xvfb-run -a --server-args="-screen 0 1920x1080x24" npx playwright test tests/e2e/captionFlow.spec.ts`（约 6 分钟）。
 
-测试环境中的全量端到端（`docs/deployment.json` 的 `fullEndToEndCommands`）分 3 条命令，由平台同时执行，都经 `scripts/e2e-run.sh <虚拟屏幕起始编号> <Playwright 参数…>` 运行（只对 `AIDH_SERVICE_WEB_URL` 指定的已部署环境运行；脚本在自己的临时副本中 `npm ci`、使用自己的 `TMPDIR` 与虚拟屏幕，结果复制回 `test-results/e2e-run-<编号>/`，因此多条命令可以同时运行）：
+翻译失败的句子留在字幕区（Feature 012）在 `tests/e2e/failedCaption.spec.ts`（FAIL-1～FAIL-5，`meeting` 素材，走真实服务）：`tests/e2e/translationOverride.ts` 的规则 `{ kind: 'final', sentence: N, attempt: 'all', action: 'error', code }` 只让第 N 句的每个定稿请求（含重试、重译）返回 NDJSON `error` 行，其余请求都走真实服务；`upstream_unavailable` 造“首次失败、自动重试也失败”，`upstream_rejected` 造“直接拒绝”。FAIL-1（麦克风，900×600、特大字号）：失败句在前后两条中文定稿之间，显示“⚠ 这句没能翻译”与该句识别原文、无中文，状态一直“正在听”，非中文句仍为“（此句未能翻译成中文）”；小窗（失败后打开）与主页面一致；观感（0.75 倍字号、左侧双线、原文颜色、标签不折行、无横向滚动）；停止后往回翻能看到；导出含 `HH:MM:SS 【这句没能翻译】原文：…` 一行、不含提示条目。FAIL-2 系统声音（小窗先打开、正在听时导出），FAIL-3 直接拒绝，FAIL-4 连续 3 句失败进入“出错”，FAIL-5 只有失败句时也能导出。单独运行：`npm run build && xvfb-run -a --server-args="-screen 0 1920x1080x24" npx playwright test tests/e2e/failedCaption.spec.ts`（约 7 分钟）。
+
+字幕小窗窄窗口跟随（Feature 012，TD-1102 的回归保护）在 `tests/e2e/pipNarrow.spec.ts`（PIPN-1）：Playwright 会把浏览器上下文的视口模拟套到小窗页面上（小窗因此与主窗口同尺寸、走宽布局），用例在开始前对小窗页面 `setViewportSize(560×260)`，恢复应用请求的默认尺寸并断言命中窄窗口媒体查询；默认字号“中”播放 6 句，每次小窗字幕变化后检查最新一条在“`.pip-scroll` ∩ 小窗视口”内完整可见；最后在小窗中注入 `contain: none` 确认同一检查能发现回退（只检验检查手段）。单独运行：`npm run build && xvfb-run -a --server-args="-screen 0 1920x1080x24" npx playwright test tests/e2e/pipNarrow.spec.ts`（约 1.5 分钟）。
+
+测试环境中的全量端到端（`docs/deployment.json` 的 `fullEndToEndCommands`）分 4 条命令，由平台同时执行，都经 `scripts/e2e-run.sh <虚拟屏幕起始编号> <Playwright 参数…>` 运行（只对 `AIDH_SERVICE_WEB_URL` 指定的已部署环境运行；脚本在自己的临时副本中 `npm ci`、使用自己的 `TMPDIR` 与虚拟屏幕，结果复制回 `test-results/e2e-run-<编号>/`，因此多条命令可以同时运行）：
 
 | 编号 | 覆盖的文件 | 大致用时 |
 | --- | --- | --- |
 | E2E-1（111） | `stall` | 约 20 分钟 |
 | E2E-2（121） | `captionFlow`、`system`、`chinese-only`、`pip`、`stop`、`microphone`、`isolation` | 约 16 分钟（估计） |
 | E2E-3（131） | `glossary.panel`、`glossary.sync`、`glossary.translate`、`captionSpacing`、`exportCaptions`、`non-chinese`、`ui`、`captions`、`streaming`、`topbar` | 约 16 分钟（估计） |
+| E2E-4（141） | `failedCaption`、`pipNarrow` | 约 10 分钟（估计） |
 
 新增端到端用例文件时，要把它写进其中一条命令（三个 `glossary.*` 文件改同一份共享术语表，须留在同一条命令中）；`tests/unit/e2eCommands.test.ts`（`npm test`）检查每个 `tests/e2e/*.spec.ts` 恰好出现在一条命令中、命令不带 `-g` 等筛选参数。本机模拟：`npm run build && PORT=8099 npm start` 后，`AIDH_SERVICE_WEB_URL=http://localhost:8099 bash scripts/e2e-run.sh 151 tests/e2e/captionFlow.spec.ts`。
 

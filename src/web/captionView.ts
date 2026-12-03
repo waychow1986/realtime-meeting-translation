@@ -1,4 +1,5 @@
 import type { CaptionView, SegmentStatus } from './captionPipeline.js';
+import { FAILED_CAPTION_LABEL } from './messages.js';
 import { isNearBottom } from './uiState.js';
 
 /**
@@ -52,6 +53,26 @@ export class DomCaptionView implements CaptionView {
     this.update(() => {
       item.textContent = text;
       item.dataset.kind = 'notice';
+    });
+  }
+
+  /** 012 TD-1205: label "⚠ 这句没能翻译" (the sign hidden from screen readers) plus the recognized text, plain text only. */
+  setFailed(id: number, sourceText: string, sourceLanguage?: string): void {
+    const item = this.nodes.get(id);
+    if (!item) return;
+    const doc = item.ownerDocument;
+    const label = doc.createElement('span');
+    label.className = 'caption-failed-label';
+    const sign = doc.createElement('span');
+    sign.setAttribute('aria-hidden', 'true');
+    sign.textContent = '⚠ ';
+    label.append(sign, FAILED_CAPTION_LABEL);
+    const source = doc.createElement('span');
+    source.className = 'caption-failed-source';
+    if (sourceLanguage) source.lang = sourceLanguage;
+    source.textContent = sourceText;
+    this.update(() => {
+      item.replaceChildren(label, source);
     });
   }
 

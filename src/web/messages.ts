@@ -35,6 +35,10 @@ export const MESSAGES = {
 
 /** Final caption shown when a sentence's translation is still not Chinese after one retranslation (FR-307, TD-309). */
 export const UNTRANSLATED_NOTICE = '（此句未能翻译成中文）';
+/** 012 TD-1209: label of a sentence whose final translation failed; its recognized text follows. */
+export const FAILED_CAPTION_LABEL = '这句没能翻译';
+/** 012 TD-1207: export line prefix of a failed sentence, followed by its recognized text. */
+export const EXPORT_FAILED_PREFIX = '【这句没能翻译】原文：';
 
 const SHARE_NO_AUDIO_PREFIX = '所选的共享内容没有包含声音，无法翻译。';
 const SHARE_NO_AUDIO_RETRY = '然后再次点击“开始”。';

@@ -18,6 +18,9 @@ class RecordingView implements CaptionView {
   setNotice(id: number, text: string): void {
     this.calls.push([this.name, 'setNotice', id, text]);
   }
+  setFailed(id: number, sourceText: string, sourceLanguage?: string): void {
+    this.calls.push([this.name, 'setFailed', id, sourceText, sourceLanguage]);
+  }
   setStatus(id: number, status: SegmentStatus): void {
     this.calls.push([this.name, 'setStatus', id, status]);
   }
@@ -99,6 +102,7 @@ describe('MirroredCaptionView', () => {
       },
       setText: () => undefined,
       setNotice: () => undefined,
+      setFailed: () => undefined,
       setStatus: () => undefined,
       remove: () => undefined,
     });
@@ -107,6 +111,36 @@ describe('MirroredCaptionView', () => {
     expect(calls).toEqual([
       ['main', 'append', 3],
       ['main', 'setText', 3, '仍然更新'],
+    ]);
+  });
+
+  it('writes a failed caption to the main view first, then to the caption window (012 FR-013)', () => {
+    const calls: Call[] = [];
+    const view = new MirroredCaptionView(new RecordingView('main', calls));
+    view.attach(new RecordingView('pip', calls));
+    view.setFailed(4, 'Hello there.', 'en-US');
+    view.setStatus(4, 'failed');
+    expect(calls).toEqual([
+      ['main', 'setFailed', 4, 'Hello there.', 'en-US'],
+      ['pip', 'setFailed', 4, 'Hello there.', 'en-US'],
+      ['main', 'setStatus', 4, 'failed'],
+      ['pip', 'setStatus', 4, 'failed'],
+    ]);
+  });
+
+  it('drops the caption window when writing a failed caption to it throws; the main view keeps updating', () => {
+    const calls: Call[] = [];
+    const view = new MirroredCaptionView(new RecordingView('main', calls));
+    const pip = new RecordingView('pip', calls);
+    pip.setFailed = () => {
+      throw new Error('window closed');
+    };
+    view.attach(pip);
+    expect(() => view.setFailed(5, 'Lost.')).not.toThrow();
+    view.setStatus(5, 'failed');
+    expect(calls).toEqual([
+      ['main', 'setFailed', 5, 'Lost.', undefined],
+      ['main', 'setStatus', 5, 'failed'],
     ]);
   });
 });

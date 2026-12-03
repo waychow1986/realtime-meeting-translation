@@ -9,6 +9,8 @@ class FakeView implements CaptionView {
   readonly text = new Map<number, string>();
   readonly status = new Map<number, SegmentStatus>();
   readonly notices = new Map<number, string>();
+  readonly failed = new Map<number, { source: string; language: string | undefined }>();
+  failedWrites = 0;
   writesAfterFinal = 0;
 
   append(id: number): void {
@@ -24,6 +26,12 @@ class FakeView implements CaptionView {
     if (this.status.get(id) === 'final') this.writesAfterFinal += 1;
     this.notices.set(id, text);
     this.text.set(id, text);
+  }
+  setFailed(id: number, sourceText: string, sourceLanguage?: string): void {
+    if (this.status.get(id) === 'final') this.writesAfterFinal += 1;
+    this.failedWrites += 1;
+    this.failed.set(id, { source: sourceText, language: sourceLanguage });
+    this.text.set(id, sourceText);
   }
   setStatus(id: number, status: SegmentStatus): void {
     this.status.set(id, status);
@@ -189,7 +197,7 @@ describe('CaptionPipeline', () => {
     expect(t.calls).toHaveLength(2);
   });
 
-  it('drops a segment when the retry also fails and drops rejected content without retry', async () => {
+  it('keeps a segment as a failed caption when the retry also fails, and rejected content without retry', async () => {
     const { view, pipeline, t } = setup();
     const epoch = pipeline.beginRun();
     pipeline.handleRecognized(epoch, 'One.', 'en-US');
@@ -197,14 +205,18 @@ describe('CaptionPipeline', () => {
     await flush();
     t.calls[1]?.resolve({ ok: false, reason: 'timeout' });
     await flush();
-    expect(view.order).toEqual([]);
+    expect(view.order).toEqual([1]);
+    expect(view.status.get(1)).toBe('failed');
+    expect(view.failed.get(1)).toEqual({ source: 'One.', language: 'en-US' });
 
     pipeline.handleRecognized(epoch, 'Two.', 'en-US');
     t.calls[2]?.onDelta('不当');
     t.calls[2]?.resolve({ ok: false, reason: 'upstream_rejected' });
     await flush();
     expect(t.calls).toHaveLength(3);
-    expect(view.order).toEqual([]);
+    expect(view.order).toEqual([1, 2]);
+    expect(view.status.get(2)).toBe('failed');
+    expect(view.failed.get(2)).toEqual({ source: 'Two.', language: 'en-US' });
   });
 
   it('reports the translation service unavailable after three consecutive failed segments', async () => {
@@ -455,7 +467,7 @@ describe('CaptionPipeline interim translation (TD-006)', () => {
     expect(view.status.get(1)).toBe('final');
   });
 
-  it('removes a displayed interim caption when its final translation fails', async () => {
+  it('keeps a displayed interim caption as a failed caption when its final translation fails', async () => {
     const { view, pipeline, partials, finals } = setup();
     const epoch = pipeline.beginRun();
     pipeline.handleRecognizing(epoch, 'Hello', 'en-US');
@@ -466,7 +478,9 @@ describe('CaptionPipeline interim translation (TD-006)', () => {
     pipeline.handleRecognized(epoch, 'Hello.', 'en-US');
     finals()[0]?.resolve({ ok: false, reason: 'upstream_rejected' });
     await flush();
-    expect(view.order).toEqual([]);
+    expect(view.order).toEqual([1]);
+    expect(view.status.get(1)).toBe('failed');
+    expect(view.visible()).toEqual(['Hello.']);
   });
 
   it('starts throttling afresh for the next segment and stops all partial timers on endRun', async () => {
@@ -661,7 +675,7 @@ describe('CaptionPipeline Chinese-only captions', () => {
     expect(unavailable()).toBe(1);
   });
 
-  it('handles a failed retranslation request like any failed request: retry once, then remove and count', async () => {
+  it('handles a failed retranslation request like any failed request: retry once, then keep it as a failed caption and count', async () => {
     const { view, pipeline, finals, sleeps, epoch } = startWithInterim();
     await flush();
     pipeline.handleRecognized(epoch, '안녕하세요.', 'ko-KR');
@@ -673,7 +687,9 @@ describe('CaptionPipeline Chinese-only captions', () => {
     expect(finals()[2]?.req.retranslate).toBe(true);
     finals()[2]?.resolve({ ok: false, reason: 'upstream_unavailable' });
     await flush();
-    expect(view.order).toEqual([]);
+    expect(view.order).toEqual([1]);
+    expect(view.status.get(1)).toBe('failed');
+    expect(view.failed.get(1)).toEqual({ source: '안녕하세요.', language: 'ko-KR' });
     expect(finals()).toHaveLength(3);
     expect(view.notices.size).toBe(0);
   });
@@ -735,5 +751,191 @@ describe('CaptionPipeline Chinese-only captions', () => {
     expect(finals()).toHaveLength(2);
     await finalOk(finals()[1], '好的！');
     expect(view.visible()).toEqual(['好的！']);
+  });
+});
+
+/** 012: a sentence whose final translation fails stays in place, showing its recognized text (FR-001～FR-012). */
+describe('CaptionPipeline keeps failed sentences as failed captions', () => {
+  async function finalOk(call: Call | undefined, text: string): Promise<void> {
+    call?.onDelta(text);
+    call?.resolve({ ok: true });
+    await flush();
+  }
+
+  async function failTwice(call: () => Call | undefined, reason: TranslateOutcome & { ok: false }): Promise<void> {
+    call()?.resolve(reason);
+    await flush();
+    call()?.resolve(reason);
+    await flush();
+  }
+
+  it('U1: keeps the interim caption during the retry wait, then shows the source text in place once the retry fails too', async () => {
+    const { view, pipeline, finals, partials } = setup();
+    const epoch = pipeline.beginRun();
+    pipeline.handleRecognized(epoch, 'First sentence.', 'en-US');
+    await finalOk(finals()[0], '第一句。');
+    pipeline.handleRecognizing(epoch, 'Second', 'en-US');
+    partials()[0]?.onDelta('第二');
+    partials()[0]?.resolve({ ok: true });
+    await flush();
+    pipeline.handleRecognized(epoch, 'Second sentence.', 'en-US');
+    finals()[1]?.resolve({ ok: false, reason: 'timeout' });
+    await flush();
+    expect(finals()).toHaveLength(3);
+    expect(view.status.get(2)).toBe('finalizing');
+    expect(view.visible()).toEqual(['第一句。', '第二']);
+    expect(view.failedWrites).toBe(0);
+    finals()[2]?.resolve({ ok: false, reason: 'timeout' });
+    await flush();
+    expect(view.failedWrites).toBe(1);
+    expect(view.failed.get(2)).toEqual({ source: 'Second sentence.', language: 'en-US' });
+    expect(view.status.get(2)).toBe('failed');
+
+    pipeline.handleRecognized(epoch, 'Third sentence.', 'en-US');
+    await finalOk(finals()[3], '第三句。');
+    expect(view.order).toEqual([1, 2, 3]);
+    expect(view.visible()).toEqual(['第一句。', 'Second sentence.', '第三句。']);
+    expect(view.status.get(3)).toBe('final');
+    expect(view.writesAfterFinal).toBe(0);
+  });
+
+  it('U1: omits the language when recognition gave none', async () => {
+    const { view, pipeline, finals } = setup();
+    const epoch = pipeline.beginRun();
+    pipeline.handleRecognized(epoch, 'Hello.', 'Unknown');
+    await failTwice(() => finals().at(-1), { ok: false, reason: 'upstream_unavailable' });
+    expect(view.failed.get(1)).toEqual({ source: 'Hello.', language: undefined });
+  });
+
+  it('U2: keeps rejected content at once, without retry, and three rejected sentences do not end the run', async () => {
+    const { view, pipeline, finals, unavailable } = setup();
+    const epoch = pipeline.beginRun();
+    for (let i = 1; i <= 3; i += 1) {
+      pipeline.handleRecognized(epoch, `Rejected ${i}.`, 'en-US');
+      finals().at(-1)?.resolve({ ok: false, reason: 'upstream_rejected' });
+      await flush();
+      expect(finals()).toHaveLength(i);
+      expect(view.status.get(i)).toBe('failed');
+    }
+    expect(unavailable()).toBe(0);
+    expect(view.visible()).toEqual(['Rejected 1.', 'Rejected 2.', 'Rejected 3.']);
+  });
+
+  it('U3: keeps forbidden and invalid requests without retry; forbidden still counts towards unavailability', async () => {
+    const { view, pipeline, finals, unavailable } = setup();
+    const epoch = pipeline.beginRun();
+    pipeline.handleRecognized(epoch, 'Too long.', 'en-US');
+    finals()[0]?.resolve({ ok: false, reason: 'invalid_request' });
+    await flush();
+    expect(finals()).toHaveLength(1);
+    expect(view.status.get(1)).toBe('failed');
+    for (let i = 0; i < 3; i += 1) {
+      pipeline.handleRecognized(epoch, `Forbidden ${i}.`, 'en-US');
+      finals().at(-1)?.resolve({ ok: false, reason: 'forbidden' });
+      await flush();
+    }
+    expect(finals()).toHaveLength(4);
+    expect([2, 3, 4].map((id) => view.status.get(id))).toEqual(['failed', 'failed', 'failed']);
+    expect(unavailable()).toBe(1);
+  });
+
+  it('U4: a non-Chinese result whose retranslation fails twice becomes a failed caption (no notice) and counts', async () => {
+    const { view, pipeline, finals, unavailable } = setup();
+    const epoch = pipeline.beginRun();
+    for (let i = 1; i <= 3; i += 1) {
+      pipeline.handleRecognized(epoch, `안녕 ${i}.`, 'ko-KR');
+      await finalOk(finals().at(-1), '안녕하세요');
+      await failTwice(() => finals().at(-1), { ok: false, reason: 'upstream_unavailable' });
+      expect(view.failed.get(i)).toEqual({ source: `안녕 ${i}.`, language: 'ko-KR' });
+    }
+    expect(view.notices.size).toBe(0);
+    expect(unavailable()).toBe(1);
+  });
+
+  it('U5: three consecutive failed sentences end the run once and all three stay with their own text', async () => {
+    const { view, pipeline, finals, unavailable } = setup();
+    const epoch = pipeline.beginRun();
+    pipeline.handleRecognized(epoch, 'Okay.', 'en-US');
+    await finalOk(finals()[0], '好的。');
+    for (let i = 1; i <= 3; i += 1) {
+      pipeline.handleRecognized(epoch, `Lost ${i}.`, 'en-US');
+      await failTwice(() => finals().at(-1), { ok: false, reason: 'upstream_unavailable' });
+    }
+    expect(unavailable()).toBe(1);
+    expect(view.visible()).toEqual(['好的。', 'Lost 1.', 'Lost 2.', 'Lost 3.']);
+    expect([2, 3, 4].map((id) => view.status.get(id))).toEqual(['failed', 'failed', 'failed']);
+  });
+
+  it('U6: the third network failure on a retry ends the run and that sentence stays as a failed caption', async () => {
+    const { view, pipeline, finals, unavailable } = setup();
+    const epoch = pipeline.beginRun();
+    pipeline.handleRecognized(epoch, 'A.', 'en-US');
+    finals()[0]?.resolve({ ok: false, reason: 'network' });
+    await flush();
+    finals()[1]?.resolve({ ok: false, reason: 'timeout' });
+    await flush();
+    pipeline.handleRecognized(epoch, 'B.', 'en-US');
+    await failTwice(() => finals().at(-1), { ok: false, reason: 'network' });
+    expect(unavailable()).toBe(1);
+    expect(view.status.get(2)).toBe('failed');
+    expect(view.failed.get(2)?.source).toBe('B.');
+  });
+
+  it('U6: the third network failure on a first request ends the run and that sentence keeps its interim state', async () => {
+    const { view, pipeline, finals, unavailable } = setup();
+    const epoch = pipeline.beginRun();
+    pipeline.handleRecognized(epoch, 'A.', 'en-US');
+    await failTwice(() => finals().at(-1), { ok: false, reason: 'network' });
+    expect(view.status.get(1)).toBe('failed');
+    pipeline.handleRecognized(epoch, 'B.', 'en-US');
+    finals().at(-1)?.resolve({ ok: false, reason: 'network' });
+    await flush();
+    await flush();
+    expect(unavailable()).toBe(1);
+    expect(view.status.get(2)).toBe('finalizing');
+    expect(view.failed.has(2)).toBe(false);
+    expect(finals()).toHaveLength(3);
+  });
+
+  it('U7: stopping while the retry is pending keeps the sentence as it was (no failed caption)', async () => {
+    const { view, pipeline, finals } = setup();
+    const epoch = pipeline.beginRun();
+    pipeline.handleRecognized(epoch, 'Hello.', 'en-US');
+    finals()[0]?.resolve({ ok: false, reason: 'upstream_unavailable' });
+    await flush();
+    expect(finals()).toHaveLength(2);
+    pipeline.endRun();
+    await flush();
+    expect(view.failedWrites).toBe(0);
+    expect(view.status.get(1)).toBe('finalizing');
+  });
+
+  it('U8: a failed caption survives the next run unchanged (not interrupted, not removed)', async () => {
+    const { view, pipeline, finals } = setup();
+    const first = pipeline.beginRun();
+    pipeline.handleRecognized(first, 'Hello.', 'en-US');
+    finals()[0]?.resolve({ ok: false, reason: 'upstream_rejected' });
+    await flush();
+    pipeline.endRun();
+    const second = pipeline.beginRun();
+    pipeline.handleRecognized(second, 'Again.', 'en-US');
+    await finalOk(finals().at(-1), '再来。');
+    expect(view.order).toEqual([1, 2]);
+    expect(view.status.get(1)).toBe('failed');
+    expect(view.visible()).toEqual(['Hello.', '再来。']);
+  });
+
+  it('U9: a later non-Chinese sentence still gets the Chinese notice, never its source text', async () => {
+    const { view, pipeline, finals } = setup();
+    const epoch = pipeline.beginRun();
+    pipeline.handleRecognized(epoch, 'Hello.', 'en-US');
+    finals()[0]?.resolve({ ok: false, reason: 'upstream_rejected' });
+    await flush();
+    pipeline.handleRecognized(epoch, '네.', 'ko-KR');
+    await finalOk(finals().at(-1), '네');
+    await finalOk(finals().at(-1), '네');
+    expect(view.failed.has(2)).toBe(false);
+    expect(view.notices.get(2)).toBe(UNTRANSLATED_NOTICE);
+    expect(view.visible()).toEqual(['Hello.', UNTRANSLATED_NOTICE]);
   });
 });

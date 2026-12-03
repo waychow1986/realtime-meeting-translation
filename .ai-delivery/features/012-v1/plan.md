@@ -353,6 +353,7 @@ HH:MM:SS 【这句没能翻译】原文：<识别原文>   ← kind = failed（�
 4. 点“开始”，等到素材结束后 30 秒。
 5. 断言：小窗至少有 4 条中文定稿；结束时 `.pip-scroll` 的 `scrollHeight - clientHeight ≥ 100`（字幕超出小窗高度）；记录不少于小窗中字幕条数；每条记录的 `lastHeight ≤ scrollerHeight`（前置条件，TD-1212）；**每条记录的 `latestVisible` 都为 true**。保存小窗截图与记录作为附件。
 6. 灵敏度自检（TD-1213）：在小窗中注入 `body.pip .pip-scroll { contain: none; }`，立即按同一判定测量，断言 `latestVisible === false`；然后停止。
+   > 实现注（非实质偏离）：应用的 CSP 为 `style-src 'self'`，注入的 `<style>` 元素不生效；改为对 `.pip-scroll` 元素做 CSSOM 写入 `style.setProperty('contain', 'none')`（效果同撤掉 TD-1102），并断言其计算值为 `none`。第 5 步“超出小窗高度 ≥ 100 px”的前置条件取 `.pip-scroll` 滚动余量与小窗文档溢出中的较大者，使撤掉 TD-1102 时用例失败在“最新一条完整可见”这条断言上；另加断言当前代码下 `.pip-scroll` 自身滚动余量 ≥ 100 px。
 
 AC-6 的“撤掉修复时失败、当前代码通过”由 §4 步骤 6 的三次运行证明；AC-7 由 E2E-4（§5.2）与 `tests/unit/e2eCommands.test.ts` 证明。
 
