@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "编码计划第 3 版：按技术负责人提供的测试环境事实（upstream_throttled、429 均为 0 次，第 8 步两次失败是出网 SNAT 端口用满，平台已扩容），恢复第 1 版编排（fullEndToEndCommands 原 4 条、docs/deployment.json 还原、functionalTests 为 TOL-1～TOL-6），删去 TD-1315、TD-1316、步骤 9、H4 与限流推断；H3 改为出网扩容后在测试环境重跑第 8 步验证，真出现 upstream_throttled 时再以 replan 提出降低并发或提高配额；§9.2 保留一句共用配额风险。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/013-v1/plan.md",
+    ".ai-delivery/features/013-v1/runtime/deployment.json",
+    "docs/deployment.json"
+  ],
+  "narrowings": [
+    "FR-011 / AC-10（断言信息只含计数与位置）只用于本次涉及的检查；这 4 个文件里与“只显示中文”和句数无关的既有断言（如 IQA-303/304 的临时译文保持、IQA-305/307 的提示文字、IQA-312 的停止时译文）失败时仍会打印中文译文或固定提示，按意图“不做的事”第 5 条不改（plan.md §9.3 第 1 条）。"
+  ]
+}

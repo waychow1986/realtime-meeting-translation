@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "spec",
+  "result": "done",
+  "summary": "按 spec.accept 退回意见修订规格：新增 FR-014，失败句那一句同样须在讲完后 30 秒内进入失败状态、之后不再变化，按句时限与稳定检查不再跳过失败句，并同步更新假设、行为模型、不变量、成功标准与验收覆盖。",
+  "asks": [],
+  "outputs": [".ai-delivery/features/013-v1/spec.md"]
+}

@@ -1,6 +1,6 @@
 # 系统现状：realtime-meeting-translation（会议实时中文字幕）
 
-> 本文件只记录仓库代码中已有的事实，每条注明出处（仓库相对路径）。对应代码版本：交付 DLV-20261203-6570BA2A98AB（第 12 号 Feature“翻译两次都失败时句子静默消失”）分支发布后的状态。
+> 本文件只记录仓库代码中已有的事实，每条注明出处（仓库相对路径）。对应代码版本：交付 DLV-20261203-6D35A536C2E0（第 13 号 Feature“‘只显示中文’类测试检查遇到没能翻译的句子”）分支发布后的状态；该交付只改了测试与 `README.md`，产品代码与第 12 号 Feature 发布后相同（出处：本交付相对基线的改动只涉及 `tests/e2e/`、`tests/unit/captionVerdict.test.ts`、`README.md`）。
 
 ## 1. 系统概览
 
@@ -311,12 +311,21 @@
 
 | 层次 | 位置 | 说明 | 出处 |
 | --- | --- | --- | --- |
-| 单元 | `tests/unit/` | 覆盖 `app`、`captionPipeline`、`captionTranscript`、`chineseText`、`clientAbort`、`config`、`displayAudio`、`download`、`e2eCommands`（全量端到端命令覆盖检查）、`exportText`、`glossaryApi`、`glossaryClient`、`glossaryMatcher`、`glossaryModel`、`glossaryRules`、`glossaryService`、`logger`、`mirroredCaptionView`、`preferences`（含行距的默认值、无效值、存储异常）、`rateLimit`、`recognition`、`sdkTimers`、`stallWatchdog`、`support`、`tokenService`、`translateClient`、`translator`、`uiState` | `tests/unit/*.test.ts` |
+| 单元 | `tests/unit/` | 覆盖 `app`、`captionPipeline`、`captionTranscript`、`chineseText`、`clientAbort`、`config`、`displayAudio`、`captionVerdict`（“只显示中文”类检查的统一判定，见下文）、`download`、`e2eCommands`（全量端到端命令覆盖检查）、`exportText`、`glossaryApi`、`glossaryClient`、`glossaryMatcher`、`glossaryModel`、`glossaryRules`、`glossaryService`、`logger`、`mirroredCaptionView`、`preferences`（含行距的默认值、无效值、存储异常）、`rateLimit`、`recognition`、`sdkTimers`、`stallWatchdog`、`support`、`tokenService`、`translateClient`、`translator`、`uiState` | `tests/unit/*.test.ts` |
 | 集成 | `tests/integration/` | 真实依赖实例：语音令牌、流式识别、识别短语列表（`speechPhraseList`）、翻译、翻译中止、中文判定、翻译失败、按术语翻译（`translationGlossary`）、术语表存储（`glossaryStore`：空文档、重启后保留、两实例并发不丢写、条件读取、过期 ETag 写入被拒） | `tests/integration/*.int.test.ts` |
 | 端到端 | `tests/e2e/` | Playwright + headed Chromium，假麦克风播放 TTS 合成 WAV，服务端为构建产物，走真实依赖实例；用例文件：`captionFlow`、`captions`、`captionSpacing`、`chinese-only`、`exportCaptions`、`failedCaption`、`glossary.panel`、`glossary.sync`、`glossary.translate`、`isolation`、`microphone`、`non-chinese`、`pip`、`pipNarrow`、`stall`、`stop`、`streaming`、`system`、`topbar`、`ui` | `tests/e2e/*.spec.ts`、`playwright.config.ts`、`tests/e2e/fixtures.ts` |
 
 - 行距端到端用例 `tests/e2e/captionSpacing.spec.ts`：三档与默认、实测行距与相邻字幕间距的大小关系、运行中切换、保存与恢复、无效保存值、存储不可用 / 只读、字幕小窗同步（出处：`tests/e2e/captionSpacing.spec.ts` 各 `test(...)` 标题）。
-- 逐句定稿与字幕区跟随用例 `tests/e2e/captionFlow.spec.ts`（`FIN-1`～`FIN-4`：麦克风 / 系统声音 × 窄窗口 900×600 / 宽窗口 1280×600，`meeting` 素材 6 句、特大字号、走真实服务；麦克风用例让假麦克风只播放一遍素材 `%noloop`）：6 句都在说完后 30 秒内定稿、结束 30 秒后没有临时字幕；停在底部时每次字幕变化后最新一条在“字幕区 ∩ 视口”内完整可见；往上翻不被拉回并出现“回到最新字幕 ↓”；运行中与停止后都能翻看到第一句；字幕小窗（FIN-1、FIN-2）与导出文件的定稿字幕与主页面一致（出处：`tests/e2e/captionFlow.spec.ts`、`README.md`）。
+- 逐句定稿与字幕区跟随用例 `tests/e2e/captionFlow.spec.ts`（`FIN-1`～`FIN-4`：麦克风 / 系统声音 × 窄窗口 900×600 / 宽窗口 1280×600，`meeting` 素材 6 句、特大字号、走真实服务；麦克风用例让假麦克风只播放一遍素材 `%noloop`）：6 句都在说完后 30 秒内落定（中文定稿，或进入“没能翻译”状态且之后不再变化）、结束 30 秒后没有临时字幕；停在底部时每次字幕变化后最新一条在“字幕区 ∩ 视口”内完整可见；往上翻不被拉回并出现“回到最新字幕 ↓”；运行中与停止后都能翻看到第一句；字幕小窗（FIN-1、FIN-2）与导出文件与主页面一致（导出按页面比对，失败句为 `【这句没能翻译】原文：…` 一行）；另有 TOL-5（麦克风·窄窗口·小窗，第 3 句定稿请求注入失败）（出处：`tests/e2e/captionFlow.spec.ts`、`README.md`）。
+- “只显示中文”类检查的统一判定（Feature 013）：`chinese-only`（IQA-301/302）、`non-chinese`（IQA-303～307、312）、`streaming`（IQA-002/004/005）、`captionFlow`（FIN-1～FIN-4）中“字幕区只显示中文 / 不出现原文”与句数、顺序、含义检查改由 `tests/e2e/captionVerdict.ts` 的纯函数判定（`judgeCaptions`、`judgeOrder`、`judgeMeaning`、`judgePip`、`judgeExport`、`unexplainedSourceWindows`），由 `tests/unit/captionVerdict.test.ts` 单元测试覆盖（出处：`tests/e2e/captionVerdict.ts`、`tests/unit/captionVerdict.test.ts`、`README.md`）：
+  - 标明的失败句：`data-status="failed"` 且带标签“⚠ 这句没能翻译”（DOM 行看 `.caption-failed-label` 文本，时间线与小窗样本看文字是否以标签开头）；其显示的原文不算违规（`isMarkedFailed`）（出处：`tests/e2e/captionVerdict.ts`）。
+  - 句数与顺序：落定条目（中文定稿、提示条目、标明的失败句，按页面顺序）合计须等于句数；顺序锚点只在本句的中文定稿中出现，本句为失败句时锚点不得出现；含义与要点只检查中文定稿（出处：`tests/e2e/captionVerdict.ts` `settledSlots`、`judgeOrder`、`judgeMeaning`）。
+  - 限制：一次运行中标明的失败句超过 1 句报 `failed-limit`；用例专门在考的句子（`examined`：IQA-303/304 第 2 句、IQA-305/307 第 2～4 句、IQA-306 唯一一句、IQA-312 第 1 句、streaming 第 1 句）成为失败句报 `examined-failed`；captionFlow 与 streaming 还要求失败句在讲完后 30 秒内进入失败状态（`failed-late` / `failed-untimed`）且之后不再变化（`failed-changed`）（出处：`tests/e2e/captionVerdict.ts` `judgeCaptions`、`README.md`）。
+  - 照旧检查：失败句之前的临时译文、未标明的原文（`source-trace`）、中文定稿须为中文（`non-chinese-final`）、提示条目规则；小窗每个样本须与主页面一致，小窗中未标明的原文同样违规（`judgePip`）；streaming 的原文检查按“页面中出现次数多于失败句原文中出现次数的原句词窗”计数（`unexplainedSourceWindows`）（出处：`tests/e2e/captionVerdict.ts`）。
+  - 违规记录 `Violation` 只含规则名、计数与位置（条目序号、状态、句序号），不含字幕、原文或导出文字，断言写成 `expect(violations).toEqual([])`（出处：`tests/e2e/captionVerdict.ts` 文件注释与 `Violation` 类型）。
+- 端到端辅助 `tests/e2e/captionRows.ts`：`mainRows` / `pipRows` 读取主页面 / 小窗字幕行（`id`、`status`、`kind`、`text`、`label`、`source`）；`waitForSettledCaptions` 等待落定条目（有文字的定稿或标明的失败句）达到句数，取代只等中文定稿；`failSentence(n)` 生成只让第 n 句全部定稿请求返回 `upstream_unavailable` 的覆盖规则；`failedSourceTexts`、`overriddenSentences`、`failedSentences` 供核验使用（出处：`tests/e2e/captionRows.ts`）。
+- `tests/e2e/fixtures.ts` 的字幕时间线事件 `CaptionEvent` 增加 `id`（`data-segment-id`），即 `{ at, index, id, status, kind, text }`（出处：`tests/e2e/fixtures.ts` `INSTRUMENTATION`、`CaptionEvent`）。
+- 核验用例 TOL-1～TOL-6（只让指定句的定稿请求失败，其余走真实服务）：TOL-1 韩语第 3 句（小窗打开）、TOL-2 日语第 2、5 句（恰好报出失败句过多），在 `chinese-only.spec.ts`；TOL-3 会议第 4 句、TOL-4 会议第 1 句（恰好报出在考的句子没能翻译），在 `streaming.spec.ts`；TOL-5 在 `captionFlow.spec.ts`；TOL-6 IQA-303 流程加第 4 句没能翻译，在 `non-chinese.spec.ts`；随所在文件包含在全量端到端命令中（出处：各文件 `test(...)` 标题、`README.md`、`docs/deployment.json`）。
 - 界面用例 `IQA-119`（`tests/e2e/ui.spec.ts`）在远程模式下不再跳过，本地与远程都运行（出处：`tests/e2e/ui.spec.ts`）。
 - 导出端到端用例 `tests/e2e/exportCaptions.spec.ts`（`EXP-1`～`EXP-5`）：刚打开页面不可用且点击不下载并显示原因、只在主页面工具条；正在听与已停止时导出的内容、顺序、时刻与页面一致，不发请求、不写存储，刷新后清空且不可用；第 1 句晚于第 2 句定稿时的时间写法；未能翻译的提示与识别原文不导出；“出错”状态下仍可导出，导出内容与页面一致且含触发“出错”的 3 条“【这句没能翻译】原文：…”行（出处：`tests/e2e/exportCaptions.spec.ts` 各 `test(...)` 标题与 EXP-5 断言）。
 - 翻译失败句端到端用例 `tests/e2e/failedCaption.spec.ts`（`FAIL-1`～`FAIL-5`，`meeting` 素材、走真实服务，只对指定句的定稿请求注入失败）：FAIL-1 麦克风·重试也失败（失败句在前后两句之间、显示原文与“这句没能翻译”、小窗一致、停止后可翻看、导出含该句）；FAIL-2 系统声音（小窗先打开、正在听时导出）；FAIL-3 直接拒绝不重试；FAIL-4 连续 3 句失败照旧“出错”且 3 句都保留并导出；FAIL-5 只有失败句时也能导出（出处：`tests/e2e/failedCaption.spec.ts` 各 `test(...)` 标题、`README.md`）。

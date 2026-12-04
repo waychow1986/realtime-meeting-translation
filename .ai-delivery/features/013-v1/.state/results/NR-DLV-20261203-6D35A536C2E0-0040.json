@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "system-current",
+  "result": "done",
+  "summary": "按分支代码更新系统现状：本交付只改测试，补记 captionVerdict 统一判定、captionRows 辅助、时间线 id 字段、TOL-1～TOL-6 核验用例及 captionFlow 落定规则，产品部分保持原样。",
+  "asks": [],
+  "outputs": [".ai-delivery/system-current.md"]
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "验收退回（自定事项 2，TD-1310）已修复。根因：captionVerdict.ts 的失败句时限检查在缺少已标明失败事件或句末时刻时用 continue 静默跳过。现改为各报一条 failed-untimed 违规（只含句序号和原因），并新增单元用例 U-12b（两个反例）。修改前 U-12b 失败（26/27），修改后 27/27 通过。本次运行的测试：lint/typecheck/build 通过；npm test 454/454 通过（5.4 秒）；npm run test:integration 33/33 通过（1.7 分钟）；本地模式连真实 dev 服务跑 streaming+captionFlow 的 TOL-3/4/5，3 个通过（2.6 分钟）。未运行：functionalTests 远程命令（需已部署地址）、其他既有端到端用例。没有在测试环境验证。",
+  "asks": [],
+  "outputs": [
+    "tests/e2e/captionVerdict.ts",
+    "tests/unit/captionVerdict.test.ts",
+    ".ai-delivery/features/013-v1/plan.md",
+    ".ai-delivery/features/013-v1/reports/implementation.md"
+  ]
+}

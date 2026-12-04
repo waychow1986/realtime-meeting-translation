@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "按 ai-review 意见修复：streaming.spec.ts 的 runMeeting 与 non-chinese.spec.ts 的 runRetranslate 中“interim captions left”断言恢复为对全部临时/待定条目计数（expect(pending.length).toBe(0)），判定与改动前的 toEqual([]) 相同，失败信息只含计数。根因：第 1 次会话按 TD-1313 改计数断言时照搬了 chinese-only 原有的空文字过滤。没有补复现测试：要读到无文字临时条目，在真实服务下时机不可控，用注入或 mock 又会违反宪章，这一点已在报告中写明。本机实际运行：lint/typecheck/build 通过（约 6 秒）；npm test 453 个全部通过（约 6 秒）；npm run test:integration 33 个全部通过（1.6 分钟）；本地模式连接真实 dev 服务运行 IQA-002/004/005、TOL-3、TOL-4、IQA-303、IQA-304、TOL-6，6 个全部通过（4.1 分钟）。未运行：远程模式的 functionalTests 命令与其他既有端到端用例；没有在测试环境验证。",
+  "asks": [],
+  "outputs": [
+    "tests/e2e/streaming.spec.ts",
+    "tests/e2e/non-chinese.spec.ts",
+    ".ai-delivery/features/013-v1/reports/implementation.md"
+  ]
+}

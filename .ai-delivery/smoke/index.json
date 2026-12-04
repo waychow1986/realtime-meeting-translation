@@ -7,7 +7,7 @@
     "source" : {
       "deliveryId" : "DLV-20261201-7880493464A6"
     },
-    "lastSeconds" : 12
+    "lastSeconds" : 14
   }, {
     "id" : "SMK-006",
     "title" : "GL-08 公开翻译接口按术语表翻译（Apollo 多次与小写、Helixa 不匹配、Kubernetes 保留、删除后恢复、中文句不变）",
@@ -15,7 +15,7 @@
     "source" : {
       "deliveryId" : "DLV-20261201-7880493464A6"
     },
-    "lastSeconds" : 11
+    "lastSeconds" : 10
   }, {
     "id" : "SMK-007",
     "title" : "FIN-1 麦克风·窄窗口：会议 6 句逐句定稿，字幕区跟随到最新、可往回翻看，小窗与导出一致",
@@ -23,7 +23,7 @@
     "source" : {
       "deliveryId" : "DLV-20261202-69DAB056709A"
     },
-    "lastSeconds" : 85
+    "lastSeconds" : 87
   }, {
     "id" : "SMK-008",
     "title" : "FAIL-1 麦克风·定稿首次失败且重试也失败：失败句在主页面、小窗、停止后与导出中都在",
@@ -31,13 +31,21 @@
     "source" : {
       "deliveryId" : "DLV-20261203-6570BA2A98AB"
     },
-    "lastSeconds" : null
+    "lastSeconds" : 81
   }, {
     "id" : "SMK-009",
     "title" : "PIPN-1 字幕小窗默认尺寸 560×260（窄窗口布局）下每次字幕变化后最新一条完整可见",
     "command" : "bash scripts/e2e-run.sh 181 tests/e2e/pipNarrow.spec.ts",
     "source" : {
       "deliveryId" : "DLV-20261203-6570BA2A98AB"
+    },
+    "lastSeconds" : 82
+  }, {
+    "id" : "SMK-010",
+    "title" : "TOL-1 韩语·系统声音·小窗开，第 3 句没能翻译时“只显示中文”与小窗比对都通过",
+    "command" : "bash scripts/e2e-run.sh 191 tests/e2e/chinese-only.spec.ts -g \"TOL-1 \"",
+    "source" : {
+      "deliveryId" : "DLV-20261203-6D35A536C2E0"
     },
     "lastSeconds" : null
   } ]

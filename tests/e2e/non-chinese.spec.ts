@@ -1,6 +1,8 @@
 import type { Page } from '@playwright/test';
 import { isChineseTranslation } from '../../src/shared/chineseText.js';
 import { ensureSpeechAudio, sentencesOf, type SentenceSetName } from '../support/tts.js';
+import { failSentence, failedSentences, mainRows, overriddenSentences, waitForSettledCaptions } from './captionRows.js';
+import { isMarkedFailed, judgeCaptions, type ShownRow, type Violation } from './captionVerdict.js';
 import {
   RUNNING,
   STATUS_LOG,
@@ -17,7 +19,6 @@ import {
   statusText,
   stopButton,
   test,
-  waitForFinalCaptions,
   type CaptionEvent,
   type Harness,
 } from './fixtures.js';
@@ -27,6 +28,10 @@ import { overrideTranslations, translationCalls, type OverrideRule, type Transla
  * Controlled non-Chinese model output (TD-310): selected `/api/translations` responses are replaced in the page
  * by a Hangul stream, everything else uses the real dev services. IQA-303/304 (AC-4), IQA-305/307 (AC-5/AC-6),
  * IQA-306 (AC-12) and IQA-312 (stop during a retranslation).
+ *
+ * Feature 013: a sentence the page marks as “⚠ 这句没能翻译” (its final translation failed) is not a violation and
+ * counts as its sentence — at most one per run and never a sentence the case examines (captionVerdict.ts). TOL-6
+ * injects the failure of one more sentence's final translation into IQA-303's flow.
  */
 
 const HANGUL = /\p{Script=Hangul}/u;
@@ -49,10 +54,14 @@ async function waitForMaterialEnd(page: Page, zero: number, durationMs: number):
   if (remaining > 0) await page.waitForTimeout(remaining);
 }
 
-/** No caption ever showed Hangul or one of the spoken sentences (AC-4 / AC-12 core assertion). */
-function expectNeverNonChinese(timeline: CaptionEvent[], sentences: string[]): void {
-  const offending = timeline.filter((event) => HANGUL.test(event.text) || sentences.includes(event.text.trim()));
-  expect(offending.map((event) => ({ index: event.index, status: event.status, hangul: HANGUL.test(event.text) }))).toEqual([]);
+/**
+ * AC-4 / AC-12 core assertion through the shared verdict (013): no caption except the one marked failed sentence ever
+ * showed Hangul or one of the spoken sentences; settled entries = sentences, Chinese finals Chinese; at most one marked
+ * failed sentence, never one of `examined`. Violations hold positions and counts only.
+ */
+function onlyChinese(timeline: CaptionEvent[], rows: ShownRow[], sentences: string[], examined: number[]): Violation[] {
+  const isSourceTrace = (text: string) => HANGUL.test(text) || sentences.includes(text.trim());
+  return judgeCaptions({ sentenceCount: sentences.length, examined, timeline, rows, isSourceTrace });
 }
 
 function finalCalls(calls: TranslationCall[], sentence: number): TranslationCall[] {
@@ -66,55 +75,76 @@ for (const input of ['system', 'microphone'] as const) {
     test(`IQA-${input === 'system' ? '303' : '304'} 第 2 句首次定稿返回谚文：字幕从不出现谚文，句末到定稿保持临时译文，恰一次重译后中文定稿`, async ({
       harness,
     }) => {
-      test.setTimeout(180_000);
-      const { page, context } = harness;
-      const sentences = sentencesOf('ko-drama');
-      const audio = await ensureSpeechAudio('ko-drama');
-      await overrideTranslations(context, [{ kind: 'final', sentence: 2, attempt: 'first', action: 'hangul' }]);
-
-      const zero = await start(harness, input, 'ko-drama');
-      await waitForFinalCaptions(page, sentences.length, 120_000);
-      await waitForMaterialEnd(page, zero, audio.durationMs - 1_000);
-      const timeline = await captionTimeline(page);
-      const calls = await translationCalls(page);
-      const pending = [...(await captionTexts(page, 'interim')), ...(await captionTexts(page, 'finalizing'))];
-      await stopButton(page).click();
-
-      // The override really hit sentence 2's first final request.
-      const second = finalCalls(calls, 2);
-      expect(second[0]?.overridden).toBe('hangul');
-      expect(second[0]?.retranslate).toBe(false);
-
-      expectNeverNonChinese(timeline, sentences);
-
-      const entries = captionEntries(timeline);
-      expect(entries).toHaveLength(sentences.length);
-      const events = entries[1]!;
-      // From the end of the sentence until the final: the interim translation shown at the sentence end, unchanged.
-      const finalizingAt = events.findIndex((event) => event.status === 'finalizing');
-      const finalAt = events.findIndex((event) => event.status === 'final');
-      expect(finalizingAt).toBeGreaterThanOrEqual(0);
-      expect(finalAt).toBeGreaterThan(finalizingAt);
-      const held = events[finalizingAt]!.text;
-      expect(held.trim()).not.toBe('');
-      expect(isChineseTranslation(held)).toBe(true);
-      for (const event of events.slice(finalizingAt, finalAt)) expect(event.text).toBe(held);
-
-      // Exactly one retranslation, then a Chinese final without notice.
-      expect(second.filter((call) => call.retranslate)).toHaveLength(1);
-      const last = events[events.length - 1]!;
-      expect(last.status).toBe('final');
-      expect(last.kind).toBe('');
-      expect(isChineseTranslation(last.text)).toBe(true);
-
-      // Every other sentence: one first final request, no retranslation; all finals Chinese, nothing pending.
-      const finals = (await captionTexts(page, 'final')).filter((text) => text.trim());
-      expect(finals).toHaveLength(sentences.length);
-      for (const text of finals) expect(isChineseTranslation(text)).toBe(true);
-      expect(pending).toEqual([]);
+      const { violations } = await runRetranslate(harness, input, []);
+      expect(violations, 'only-Chinese checks').toEqual([]);
     });
   });
 }
+
+/** IQA-303/304 flow; `extraRules` (TOL-6) inject failures of other sentences. */
+async function runRetranslate(
+  harness: Harness,
+  input: Input,
+  extraRules: OverrideRule[],
+): Promise<{ violations: Violation[]; rows: ShownRow[]; calls: TranslationCall[] }> {
+  test.setTimeout(180_000);
+  const { page, context } = harness;
+  const sentences = sentencesOf('ko-drama');
+  const audio = await ensureSpeechAudio('ko-drama');
+  await overrideTranslations(context, [{ kind: 'final', sentence: 2, attempt: 'first', action: 'hangul' }, ...extraRules]);
+
+  const zero = await start(harness, input, 'ko-drama');
+  await waitForSettledCaptions(page, sentences.length, 120_000);
+  await waitForMaterialEnd(page, zero, audio.durationMs - 1_000);
+  const timeline = await captionTimeline(page);
+  const rows = await mainRows(page);
+  const calls = await translationCalls(page);
+  const pending = [...(await captionTexts(page, 'interim')), ...(await captionTexts(page, 'finalizing'))];
+  await stopButton(page).click();
+
+  // The override really hit sentence 2's first final request.
+  const second = finalCalls(calls, 2);
+  expect(second[0]?.overridden).toBe('hangul');
+  expect(second[0]?.retranslate).toBe(false);
+
+  // Sentence 2 is examined: it must not be the failed sentence. Settled entries = sentences, all finals Chinese.
+  const violations = onlyChinese(timeline, rows, sentences, [2]);
+
+  const entries = captionEntries(timeline);
+  expect(entries.length, 'caption entries with text').toBe(sentences.length);
+  const events = entries[1]!;
+  // From the end of the sentence until the final: the interim translation shown at the sentence end, unchanged.
+  const finalizingAt = events.findIndex((event) => event.status === 'finalizing');
+  const finalAt = events.findIndex((event) => event.status === 'final');
+  expect(finalizingAt).toBeGreaterThanOrEqual(0);
+  expect(finalAt).toBeGreaterThan(finalizingAt);
+  const held = events[finalizingAt]!.text;
+  expect(held.trim()).not.toBe('');
+  expect(isChineseTranslation(held)).toBe(true);
+  for (const event of events.slice(finalizingAt, finalAt)) expect(event.text).toBe(held);
+
+  // Exactly one retranslation, then a Chinese final without notice.
+  expect(second.filter((call) => call.retranslate)).toHaveLength(1);
+  const last = events[events.length - 1]!;
+  expect(last.status).toBe('final');
+  expect(last.kind).toBe('');
+  expect(isChineseTranslation(last.text)).toBe(true);
+
+  // Nothing pending.
+  expect(pending.length, 'interim captions left').toBe(0);
+  return { violations, rows, calls };
+}
+
+test.describe('只显示中文检查遇到没能翻译的句子（系统声音，真实服务，只让指定句的定稿翻译失败）', () => {
+  test.use({ audioSet: 'ko-drama' });
+
+  test('TOL-6 第 2 句首次定稿返回谚文、第 4 句没能翻译：第 2 句照旧恰一次重译后中文定稿，只显示中文检查通过', async ({ harness }) => {
+    const { violations, rows, calls } = await runRetranslate(harness, 'system', [failSentence(4)]);
+    expect(overriddenSentences(calls), 'injected failure hit sentence 4').toEqual([4]);
+    expect(failedSentences(rows), 'marked failed sentence').toEqual([4]);
+    expect(violations, 'only-Chinese checks').toEqual([]);
+  });
+});
 
 type PipRow = [string, string, string, string];
 interface PipSample {
@@ -236,9 +266,10 @@ test.describe('重译仍非中文 → 中文提示，翻译继续（麦克风，
       )
       .toBe(true);
 
-    await waitForFinalCaptions(page, sentences.length, 120_000);
+    await waitForSettledCaptions(page, sentences.length, 120_000);
     await waitForMaterialEnd(page, zero, audio.durationMs - 1_000);
     const timeline = await captionTimeline(page);
+    const rows = await mainRows(page);
     const calls = await translationCalls(page);
     const samples = await page.evaluate<PipSample[]>('window.__rtmt.pip.samples.slice()');
 
@@ -261,12 +292,15 @@ test.describe('重译仍非中文 → 中文提示，翻译继续（麦克风，
       expect(own.filter((call) => call.retranslate)).toHaveLength(1);
       expect(own.every((call) => call.overridden === 'hangul')).toBe(true);
     }
-    expectNeverNonChinese(timeline, sentences);
+    // Sentences 2～4 are examined (they must be the notices, never the failed sentence).
+    expect(onlyChinese(timeline, rows, sentences, [2, 3, 4]), 'only-Chinese checks').toEqual([]);
 
     const entries = captionEntries(timeline);
-    expect(entries).toHaveLength(sentences.length);
+    expect(entries.length, 'caption entries with text').toBe(sentences.length);
     entries.forEach((events, i) => {
       const last = events[events.length - 1]!;
+      // 013: one sentence other than 2～4 may be the marked failed sentence (limit and position judged above).
+      if (i !== 1 && i !== 2 && i !== 3 && isMarkedFailed(last)) return;
       expect(last.status).toBe('final');
       if (i >= 1 && i <= 3) {
         expect(last.kind).toBe('notice');
@@ -290,14 +324,21 @@ test.describe('重译仍非中文 → 中文提示，翻译继续（麦克风，
     // Caption window: every sample identical to the main page, including data-kind; it showed the notices too.
     const open = samples.filter((sample) => sample.at >= pipOpenedAt);
     expect(open.length).toBeGreaterThan(0);
-    for (const sample of open) expect(sample.pip).toEqual(sample.main);
+    expect(
+      open.filter((sample) => JSON.stringify(sample.pip) !== JSON.stringify(sample.main)).length,
+      'caption window samples differing from the main page',
+    ).toBe(0);
     const lastRows = open[open.length - 1]!.pip.filter((row) => row[2].trim());
     expect(lastRows.filter((row) => row[3] === 'notice').map((row) => row[2])).toEqual([
       UNTRANSLATED_NOTICE,
       UNTRANSLATED_NOTICE,
       UNTRANSLATED_NOTICE,
     ]);
-    for (const row of lastRows) expect(HANGUL.test(row[2])).toBe(false);
+    // Hangul only inside the marked failed sentence (013 FR-010); reported by row number.
+    lastRows.forEach((row, r) => {
+      if (isMarkedFailed({ status: row[1], text: row[2] })) return;
+      expect(HANGUL.test(row[2]), `caption window row ${r + 1} (${row[1]}) shows Hangul`).toBe(false);
+    });
   });
 });
 
@@ -313,9 +354,10 @@ for (const input of ['system', 'microphone'] as const) {
       await overrideTranslations(context, [{ kind: 'partial', nth: 3, action: 'hangul' }]);
 
       const zero = await start(harness, input, 'long');
-      await waitForFinalCaptions(page, sentences.length, 120_000);
+      await waitForSettledCaptions(page, sentences.length, 120_000);
       await waitForMaterialEnd(page, zero, audio.durationMs - 1_000);
       const timeline = await captionTimeline(page);
+      const rows = await mainRows(page);
       const calls = await translationCalls(page);
       await stopButton(page).click();
 
@@ -336,12 +378,10 @@ for (const input of ['system', 'microphone'] as const) {
       const until = next?.at ?? Number.POSITIVE_INFINITY;
       expect(timeline.filter((event) => event.at >= from! && event.at < until && event.status === 'interim')).toEqual([]);
 
-      expectNeverNonChinese(timeline, sentences);
+      // The only sentence is the examined one: it must be a Chinese final, never the failed sentence.
+      expect(onlyChinese(timeline, rows, sentences, [1]), 'only-Chinese checks').toEqual([]);
       expect(calls.filter((call) => call.retranslate)).toEqual([]);
-      expect(timeline.filter((event) => event.kind === 'notice')).toEqual([]);
-      const finals = (await captionTexts(page, 'final')).filter((text) => text.trim());
-      expect(finals).toHaveLength(sentences.length);
-      for (const text of finals) expect(isChineseTranslation(text)).toBe(true);
+      expect(timeline.filter((event) => event.kind === 'notice').length, 'notices').toBe(0);
     });
   });
 }
@@ -380,6 +420,12 @@ test.describe('停止发生在重译期间（系统声音）', () => {
     expect(last.text).toBe(held.text);
     expect(last.kind).toBe('');
     expect(entry.some((event) => event.status === 'final')).toBe(false);
-    expectNeverNonChinese(timeline, sentences);
+    // 013: the run stopped mid-material, so only the source-text, failed-limit and examined parts of the verdict apply;
+    // sentence 1 (examined, still finalizing when stopped) must never have become the failed sentence.
+    const violations = onlyChinese(timeline, await mainRows(page), sentences, []).filter(
+      (violation) => violation.rule !== 'count' && violation.rule !== 'non-chinese-final',
+    );
+    if (entry.some((event) => isMarkedFailed(event))) violations.push({ rule: 'examined-failed', sentence: 1 });
+    expect(violations, 'only-Chinese checks').toEqual([]);
   });
 });

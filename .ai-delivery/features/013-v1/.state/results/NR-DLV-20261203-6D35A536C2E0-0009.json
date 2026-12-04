@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "stepId": "spec",
+  "result": "done",
+  "summary": "按人的答案（PQ-001 选“调整”）修订规格：新增 FR-013，FIN-1～FIN-4 的导出比对按页面实际内容比（失败句以“【这句没能翻译】”行出现在同一位置，受专门在考不豁免、最多 1 句的限制，断言不含导出文字）；FR-001～FR-013 覆盖 AC-1～AC-10，无未决问题。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/013-v1/spec.md"
+  ]
+}

@@ -1,0 +1,381 @@
+{
+ "S1-one-failed-en-pip": {
+  "timelineEvents": 44,
+  "unmarkedRowsWithSourceScript": [],
+  "unmarkedCount": 0,
+  "failedRows": {
+   "3": {
+    "firstFailedAtMsSinceStart": 20985,
+    "position": 3,
+    "statusSequence": [
+     "interim",
+     "finalizing",
+     "failed"
+    ]
+   }
+  },
+  "changesAfterFailed": {},
+  "finalState": "stopped",
+  "finalRows": [
+   [
+    "final",
+    "",
+    false,
+    false
+   ],
+   [
+    "final",
+    "",
+    false,
+    false
+   ],
+   [
+    "failed",
+    "",
+    true,
+    true
+   ],
+   [
+    "final",
+    "",
+    false,
+    false
+   ],
+   [
+    "final",
+    "",
+    false,
+    false
+   ],
+   [
+    "final",
+    "",
+    false,
+    false
+   ]
+  ],
+  "pipRowsStatus": [
+   "final",
+   "final",
+   "failed",
+   "final",
+   "final",
+   "final"
+  ],
+  "pipSamples": 38,
+  "pipMismatch": 0,
+  "injectedRequests": [
+   [
+    "final",
+    false,
+    "mobile release"
+   ],
+   [
+    "final",
+    false,
+    "mobile release"
+   ]
+  ],
+  "translationRequests": 37
+ },
+ "S2-one-failed-ko-pip": {
+  "timelineEvents": 40,
+  "unmarkedRowsWithSourceScript": [],
+  "unmarkedCount": 0,
+  "failedRows": {
+   "3": {
+    "firstFailedAtMsSinceStart": 19173,
+    "position": 3,
+    "statusSequence": [
+     "interim",
+     "finalizing",
+     "failed"
+    ]
+   }
+  },
+  "changesAfterFailed": {},
+  "finalState": "stopped",
+  "finalRows": [
+   [
+    "final",
+    "",
+    false,
+    false
+   ],
+   [
+    "final",
+    "",
+    false,
+    false
+   ],
+   [
+    "failed",
+    "",
+    true,
+    true
+   ],
+   [
+    "final",
+    "",
+    false,
+    false
+   ],
+   [
+    "final",
+    "",
+    false,
+    false
+   ],
+   [
+    "final",
+    "",
+    false,
+    false
+   ]
+  ],
+  "pipRowsStatus": [
+   "final",
+   "final",
+   "failed",
+   "final",
+   "final",
+   "final"
+  ],
+  "pipSamples": 38,
+  "pipMismatch": 0,
+  "injectedRequests": [
+   [
+    "final",
+    false,
+    "디자인"
+   ],
+   [
+    "final",
+    false,
+    "디자인"
+   ]
+  ],
+  "translationRequests": 34
+ },
+ "S3-two-failed-en": {
+  "timelineEvents": 45,
+  "unmarkedRowsWithSourceScript": [],
+  "unmarkedCount": 0,
+  "failedRows": {
+   "3": {
+    "firstFailedAtMsSinceStart": 21016,
+    "position": 3,
+    "statusSequence": [
+     "interim",
+     "finalizing",
+     "failed"
+    ]
+   },
+   "5": {
+    "firstFailedAtMsSinceStart": 33685,
+    "position": 5,
+    "statusSequence": [
+     "interim",
+     "finalizing",
+     "failed"
+    ]
+   }
+  },
+  "changesAfterFailed": {},
+  "finalState": "stopped",
+  "finalRows": [
+   [
+    "final",
+    "",
+    false,
+    false
+   ],
+   [
+    "final",
+    "",
+    false,
+    false
+   ],
+   [
+    "failed",
+    "",
+    true,
+    true
+   ],
+   [
+    "final",
+    "",
+    false,
+    false
+   ],
+   [
+    "failed",
+    "",
+    true,
+    true
+   ],
+   [
+    "final",
+    "",
+    false,
+    false
+   ]
+  ],
+  "pipRowsStatus": [],
+  "pipSamples": 0,
+  "pipMismatch": 0,
+  "injectedRequests": [
+   [
+    "final",
+    false,
+    "mobile release"
+   ],
+   [
+    "final",
+    false,
+    "mobile release"
+   ],
+   [
+    "final",
+    false,
+    "budget"
+   ],
+   [
+    "final",
+    false,
+    "budget"
+   ]
+  ],
+  "translationRequests": 39
+ },
+ "S4-first-sentence-failed-en": {
+  "timelineEvents": 45,
+  "unmarkedRowsWithSourceScript": [],
+  "unmarkedCount": 0,
+  "failedRows": {
+   "1": {
+    "firstFailedAtMsSinceStart": 6292,
+    "position": 1,
+    "statusSequence": [
+     "interim",
+     "finalizing",
+     "failed"
+    ]
+   }
+  },
+  "changesAfterFailed": {},
+  "finalState": "stopped",
+  "finalRows": [
+   [
+    "failed",
+    "",
+    true,
+    true
+   ],
+   [
+    "final",
+    "",
+    false,
+    false
+   ],
+   [
+    "final",
+    "",
+    false,
+    false
+   ],
+   [
+    "final",
+    "",
+    false,
+    false
+   ],
+   [
+    "final",
+    "",
+    false,
+    false
+   ],
+   [
+    "final",
+    "",
+    false,
+    false
+   ]
+  ],
+  "pipRowsStatus": [],
+  "pipSamples": 0,
+  "pipMismatch": 0,
+  "injectedRequests": [
+   [
+    "final",
+    false,
+    "good morning"
+   ],
+   [
+    "final",
+    false,
+    "good morning"
+   ]
+  ],
+  "translationRequests": 37
+ },
+ "S5-no-failure-ko-pip": {
+  "timelineEvents": 35,
+  "unmarkedRowsWithSourceScript": [],
+  "unmarkedCount": 0,
+  "failedRows": {},
+  "changesAfterFailed": {},
+  "finalState": "stopped",
+  "finalRows": [
+   [
+    "final",
+    "",
+    false,
+    false
+   ],
+   [
+    "final",
+    "",
+    false,
+    false
+   ],
+   [
+    "final",
+    "",
+    false,
+    false
+   ],
+   [
+    "final",
+    "",
+    false,
+    false
+   ],
+   [
+    "final",
+    "",
+    false,
+    false
+   ],
+   [
+    "final",
+    "",
+    false,
+    false
+   ]
+  ],
+  "pipRowsStatus": [
+   "final",
+   "final",
+   "final",
+   "final",
+   "final",
+   "final"
+  ],
+  "pipSamples": 38,
+  "pipMismatch": 0,
+  "injectedRequests": [],
+  "translationRequests": 29
+ }
+}
