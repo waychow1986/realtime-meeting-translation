@@ -1,14 +1,11 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chatAuth, speechAuth } from './auth/azureAuth.js';
 import { handleUnhandledRejection } from './clientAbort.js';
 import { ConfigError, loadConfig, type AppConfig } from './config.js';
 import { buildApp } from './http/app.js';
 import { createLogger } from './logger.js';
-import { createGlossaryService } from './glossary/service.js';
-import { createBlobGlossaryStore } from './glossary/store.js';
-import { createSpeechTokenService } from './speech/tokenService.js';
-import { createTranslator } from './translation/translator.js';
+import { createServices } from './services.js';
+import { startConnectionReport } from './upstream/connectionReport.js';
 
 const SHUTDOWN_GRACE_MS = 10_000;
 
@@ -41,27 +38,27 @@ async function main(): Promise<void> {
   process.on('uncaughtException', fatal('uncaught exception'));
   process.on('unhandledRejection', handleUnhandledRejection(logger, (code) => process.exit(code)));
 
+  const services = createServices(config);
   const app = await buildApp({
     config,
     logger,
     webRoot: resolveWebRoot(),
-    tokenService: createSpeechTokenService({ stsBaseUrl: config.speech.stsBaseUrl, auth: speechAuth(config.speech.auth) }),
-    translator: createTranslator({
-      baseUrl: config.chat.baseUrl,
-      deployment: config.chat.deployment,
-      auth: chatAuth(config.chat.auth),
-    }),
-    glossary: createGlossaryService({ store: createBlobGlossaryStore(config.glossary) }),
+    tokenService: services.tokenService,
+    translator: services.translator,
+    glossary: services.glossary,
   });
 
   await app.listen({ host: '0.0.0.0', port: config.port });
   logger.info('server_started', 'server started', { authMode: config.chat.auth.mode });
+  // One line per external service every minute with its open connection count (014 FR-020).
+  const stopConnectionReport = startConnectionReport(logger, services.connections);
 
   let stopping = false;
   const shutdown = () => {
     if (stopping) return;
     stopping = true;
     logger.info('server_stopping', 'server stopping');
+    stopConnectionReport();
     const force = setTimeout(() => {
       logger.flush();
       process.exit(0);
@@ -69,6 +66,8 @@ async function main(): Promise<void> {
     force.unref();
     app
       .close()
+      .catch(() => undefined)
+      .then(() => services.connections.close())
       .catch(() => undefined)
       .finally(() => {
         clearTimeout(force);

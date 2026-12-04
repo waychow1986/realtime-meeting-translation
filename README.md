@@ -60,8 +60,11 @@ npm run build                       # 构建到 dist/
 npm test                            # 单元测试
 npm run test:integration            # 集成测试：真实 dev 依赖实例（需 AIDH_DEP_* 变量）
 npm run test:e2e                    # 构建后用 Playwright 运行端到端测试（需 AIDH_DEP_* 变量）
-npm run test:functional             # 只运行术语表端到端用例（glossary*.spec.ts）；设置 AIDH_SERVICE_WEB_URL 时对着该地址运行（不启动本地服务）
+npm run test:functional             # 运行全部端到端用例（tests/e2e/*.spec.ts，不构建）；设置 AIDH_SERVICE_WEB_URL 时对着该地址运行（不启动本地服务）
+npm run test:load                   # 构建后运行负载验收 ML-1（tests/e2e/*.load.ts，约 17 分钟，真实服务）
 ```
+
+对着已部署的环境运行端到端用例用 `scripts/e2e-run.sh`（自带独立的检出副本、`npm ci`、`TMPDIR` 与虚拟屏幕）：`AIDH_SERVICE_WEB_URL=<地址> bash scripts/e2e-run.sh <屏幕号> <playwright 参数…>`；可选环境变量 `E2E_CONFIG` 选择 Playwright 配置（默认 `playwright.functional.config.ts`，取值须为仓库根目录下存在的 `playwright[.<名称>].config.ts`，否则退出码 2），例如负载验收：`E2E_CONFIG=playwright.load.config.ts bash scripts/e2e-run.sh 211 tests/e2e/meetingLoad.load.ts`。
 
 术语表端到端用例与集成测试使用真实存储：集成测试只读写自己的 `it-<uuid>.json` 并在结束时删除；端到端用例只创建保留原文（`Apollo`、`Helix`、`Kubernetes`、`Zephyr`、`GLTEST-` 前缀）并在前后清理，GL-01（空表）先备份再恢复整份术语表，GL-04（500 条上限）只补足并删除自己补的条目。
 
@@ -106,11 +109,20 @@ npm run test:functional             # 只运行术语表端到端用例（glossa
 - 行为：仅系统声音模式。运行中由 `src/web/stallWatchdog.ts` 每秒检查一次（另在混音 AudioContext 状态变化时立即检查），出现以下任一情况即结束本次运行，页面与字幕小窗显示“出错”，提示“翻译已中断：语音识别已停止输出结果……”，已有字幕保留，可直接点击“开始”重新共享：识别会话意外结束；混音链路中断（AudioContext 不在运行，或送给识别器的混音输出轨道已结束，静音时同样检测）；混音有声音（RMS ≥ −50 dBFS）累计 30 秒仍没有任何识别结果（静音暂停计时、不清零）。停止、共享结束、翻译不可用等既有结束路径不变，结束后不会再出现停滞提示。麦克风模式不启用该检测。
 - 测试：单元测试见 `tests/unit/stallWatchdog.test.ts`、`tests/unit/displayAudio.test.ts`（`npm test`）。端到端测试见 `tests/e2e/stall.spec.ts`，走真实服务，故障在浏览器中注入，生产代码没有测试开关：`tests/e2e/speechStall.ts` 包装 `WebSocket`，按需截住语音服务（`AIDH_DEP_SPEECH_STT_HOST`）的下行消息来模拟识别器静默停止；同一文件记录页面创建的混音 AudioContext 及其输出轨道，`breakAudioChain` 用来挂起、关闭它或停止输出轨道（AC-2）；`tests/e2e/translationOverride.ts` 的 `TRANSLATION_FAILURE_SCRIPT` 在运行中让接下来若干句的定稿翻译返回 `upstream_rejected` 或 `upstream_unavailable`（AC-7）。单独运行：`npm run build && xvfb-run -a --server-args="-screen 0 1920x1080x24" npx playwright test tests/e2e/stall.spec.ts -g "AC-2"`（约 1.5 分钟；`-g "AC-7"` 约 4 分钟；整个文件约 18 分钟，含 5 分钟不误报用例）。
 
+## 对外部服务的连接（Feature 014）
+
+- 服务端到语音令牌服务（STS）、翻译服务、术语表存储与身份认证服务的连接由进程内唯一的 `src/server/upstream/connections.ts` 管理：STS 与翻译服务各用一个 undici `Pool`，术语表存储（`BlobServiceClient` 的 `agent`）与身份认证服务（`DefaultAzureCredential` 的 `agent`）各用一个 keep-alive `https.Agent`。每个外部服务每个实例最多 128 个连接（`MAX_CONNECTIONS_PER_UPSTREAM`），空闲连接保留供之后的请求复用；超过上限的请求在池内等待，等待时间计入该请求原有的时限（翻译临时 10 秒、定稿 20 秒，STS 单次 10 秒，术语表读取 5 秒），超时按原有规则处理。服务装配在 `src/server/services.ts`（`main.ts` 与集成测试共用）。
+- 浏览器中途中止翻译请求（例如一句话定稿时中止它的临时翻译）时，服务端照旧立即记一条 `client_aborted` 并停止写回，但不再中止上游响应，而是在后台读完丢弃（以原时限为界），连接回池；`[DONE]` 之后最多再读 500 ms 等响应结束，不立即取消。这样每句话不必新建 TCP+TLS 连接。
+- 每 60 秒按外部服务各写一行 `{"event":"upstream_connections","upstream":"<speech-sts|chat-model|glossary-store|identity>","connections":<当时已建立的连接数>}`（`identity` 只在有依赖使用 `platform-identity` 时出现）。部署声明的错误日志规则 `upstream-connections-over-cap` 在连接数超过 128 时报告。
+- 注意：生产镜像是 Node 22，全局 `fetch` 用 HTTP/1.1；Node 26 起全局 `fetch` 与 Azure 协商 HTTP/2，因此集成测试 IT-1（`tests/integration/connectionReuse.int.test.ts`）把测试进程的全局分发器设为与 Node 22 相同的 HTTP/1.1，以复现生产行为。
+
+点“开始”后的开始阶段（Feature 014）：从拿到麦克风或共享起最多 30 秒（`src/web/startPhase.ts`）。识别会话只有在语音 SDK 报告 `sessionStarted` 后才算建立。期间服务端回复失败（如取不到语音令牌的 502）、识别连接被明确报告失败时立即进入“出错”；没有响应或识别会话迟迟建立不起来时满 30 秒进入“出错”。两种情况都提示“连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。”；被按客户端限流拒绝（429）时提示“请求过于频繁，请稍候再点击“开始”。”。都会释放麦克风或共享，“开始”重新可用，不自动重试；超时后才到的结果不改变状态。“正在启动…”期间点“停止”仍回到“已停止”。会议进行中翻译连不上时的处理（“翻译已中断，请稍后重新开始。”）不变。
+
 ## 日志
 
 日志为 JSON 行（pino），只输出白名单字段，取值逐项校验，不合格的字段直接丢弃；从不记录识别原文、译文、令牌或密钥。
 
-字段：`event`、`reqId`、`method`、`route`、`status`、`durationMs`、`kind`、`textLength`、`deltaCount`、`ttfbMs`、`reasoningTokens`、`upstream`（含 `glossary-store`）、`upstreamStatus`、`errorCode`、`authMode`、`sourceLanguage`、`inputSource`（`microphone`/`system`）、`glossaryTerms`（本次翻译命中的术语条数）、`glossaryMissed`（定稿译文中未原样出现的命中译法条数），以及下述例外字段。术语的原文与译法从不写入日志。
+字段：`event`、`reqId`、`method`、`route`、`status`、`durationMs`、`kind`、`textLength`、`deltaCount`、`ttfbMs`、`reasoningTokens`、`upstream`（含 `glossary-store`）、`upstreamStatus`、`errorCode`、`authMode`、`sourceLanguage`、`inputSource`（`microphone`/`system`）、`glossaryTerms`（本次翻译命中的术语条数）、`glossaryMissed`（定稿译文中未原样出现的命中译法条数）、`connections`（`upstream_connections` 事件中的连接数，非负整数；`upstream` 在该事件中可为 `identity`），以及下述例外字段。术语的原文与译法从不写入日志。
 
 **白名单例外（相对设计 TD-009 新增，理由如下）：**
 

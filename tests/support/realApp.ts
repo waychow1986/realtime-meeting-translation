@@ -2,14 +2,13 @@ import { mkdtemp, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import type { FastifyInstance } from 'fastify';
-import { chatAuth, speechAuth } from '../../src/server/auth/azureAuth.js';
 import { loadConfig, type AppConfig } from '../../src/server/config.js';
 import { buildApp } from '../../src/server/http/app.js';
 import { createLogger } from '../../src/server/logger.js';
-import { createSpeechTokenService } from '../../src/server/speech/tokenService.js';
-import { createGlossaryService, type GlossaryService } from '../../src/server/glossary/service.js';
-import { createBlobGlossaryStore } from '../../src/server/glossary/store.js';
-import { createTranslator, type Translator } from '../../src/server/translation/translator.js';
+import type { GlossaryService } from '../../src/server/glossary/service.js';
+import { createServices } from '../../src/server/services.js';
+import type { Translator } from '../../src/server/translation/translator.js';
+import type { UpstreamConnections } from '../../src/server/upstream/connections.js';
 import { MemoryLogSink } from './memoryLogSink.js';
 
 export interface RealApp {
@@ -18,6 +17,8 @@ export interface RealApp {
   sink: MemoryLogSink;
   sameOriginHeaders: Record<string, string>;
   glossary: GlossaryService;
+  /** The production connections to the external services (014 TD-1415); closed with the app. */
+  connections: UpstreamConnections;
 }
 
 export interface RealAppOptions {
@@ -34,21 +35,18 @@ export async function buildRealApp(envOverrides: Record<string, string> = {}, op
   const logger = createLogger({ level: 'info', destination: sink });
   const webRoot = await mkdtemp(path.join(os.tmpdir(), 'rtmt-web-'));
   await writeFile(path.join(webRoot, 'index.html'), '<!doctype html><title>t</title>');
-  const translator = createTranslator({
-    baseUrl: config.chat.baseUrl,
-    deployment: config.chat.deployment,
-    auth: chatAuth(config.chat.auth),
-  });
-  const glossary = createGlossaryService({
-    store: createBlobGlossaryStore({ ...config.glossary, blobName: options.glossaryBlobName ?? `it-realapp-${process.pid}.json` }),
-  });
+  const services = createServices(config, { glossaryBlobName: options.glossaryBlobName ?? `it-realapp-${process.pid}.json` });
+  const { translator, glossary, connections } = services;
   const app = await buildApp({
     config,
     logger,
     webRoot,
-    tokenService: createSpeechTokenService({ stsBaseUrl: config.speech.stsBaseUrl, auth: speechAuth(config.speech.auth) }),
+    tokenService: services.tokenService,
     translator: options.wrapTranslator ? options.wrapTranslator(translator) : translator,
     glossary,
+  });
+  app.addHook('onClose', async () => {
+    await connections.close();
   });
   await app.ready();
   return {
@@ -57,5 +55,6 @@ export async function buildRealApp(envOverrides: Record<string, string> = {}, op
     sink,
     sameOriginHeaders: { origin: 'http://app.test', host: 'app.test', 'sec-fetch-site': 'same-origin' },
     glossary,
+    connections,
   };
 }

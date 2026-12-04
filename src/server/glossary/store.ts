@@ -1,3 +1,4 @@
+import type { Agent } from 'node:https';
 import { RestError, StorageSharedKeyCredential, BlobServiceClient, type BlockBlobClient } from '@azure/storage-blob';
 import type { TokenCredential } from '@azure/core-auth';
 import type { GlossaryTerm } from '../../shared/glossary.js';
@@ -85,6 +86,8 @@ export interface BlobGlossaryStoreOptions {
   blobName?: string;
   /** For tests: a credential to use in platform-identity mode instead of the shared DefaultAzureCredential. */
   tokenCredential?: TokenCredential;
+  /** Shared, capped keep-alive connections to the store (014 TD-1402); absent = the SDK's own agent. */
+  agent?: Agent;
 }
 
 export function createBlobGlossaryStore(options: BlobGlossaryStoreOptions): GlossaryStore {
@@ -97,7 +100,7 @@ export function createBlobGlossaryStore(options: BlobGlossaryStoreOptions): Glos
         options.auth.mode === 'credential'
           ? new StorageSharedKeyCredential(options.account, options.auth.key)
           : (options.tokenCredential ?? ((await sharedDefaultCredential()) as TokenCredential));
-      const service = new BlobServiceClient(url, credential, { retryOptions });
+      const service = new BlobServiceClient(url, credential, { retryOptions, ...(options.agent ? { agent: options.agent } : {}) });
       return service.getContainerClient(options.container).getBlockBlobClient(options.blobName ?? 'glossary.json');
     })();
     return blobPromise;

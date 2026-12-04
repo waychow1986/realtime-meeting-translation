@@ -1,3 +1,4 @@
+import type { Agent } from 'node:https';
 import type { AuthConfig } from '../config.js';
 
 export const COGNITIVE_SERVICES_SCOPE = 'https://cognitiveservices.azure.com/.default';
@@ -20,10 +21,21 @@ interface TokenCredentialLike {
 }
 
 let sharedCredential: Promise<TokenCredentialLike> | undefined;
+let identityAgent: Agent | undefined;
+
+/**
+ * The connection agent the shared credential uses to reach the identity service (014 TD-1402). Must be called before
+ * the first sharedDefaultCredential(); without it the credential keeps its own default connections (unit tests).
+ */
+export function configureIdentityAgent(agent: Agent): void {
+  identityAgent = agent;
+}
 
 /** The single DefaultAzureCredential of the process, also used by the glossary store's Blob client (TD-1002). */
 export async function sharedDefaultCredential(): Promise<TokenCredentialLike> {
-  sharedCredential ??= import('@azure/identity').then(({ DefaultAzureCredential }) => new DefaultAzureCredential());
+  sharedCredential ??= import('@azure/identity').then(
+    ({ DefaultAzureCredential }) => new DefaultAzureCredential(identityAgent ? { agent: identityAgent } : undefined),
+  );
   return sharedCredential;
 }
 

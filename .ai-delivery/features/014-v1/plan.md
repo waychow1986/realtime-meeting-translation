@@ -47,6 +47,8 @@
 | TD-1414 | 负载用例的文件名用 `.load.ts`，不用 `.spec.ts`，配一个单独的配置 `playwright.load.config.ts`。这样它不进入每次都跑的全量端到端命令（`tests/unit/e2eCommands.test.ts` 要求每个 `*.spec.ts` 恰好出现在一条全量命令中），只作为本交付的 `functionalTests` 运行。`scripts/e2e-run.sh` 新增可选环境变量 `E2E_CONFIG` 来选择配置，默认值不变 | AC-1～AC-3；控制以后每次交付的成本 |
 | TD-1415 | 服务装配从 `main.ts` 提取到 `src/server/services.ts` `createServices(config, options)`，`main.ts` 与测试辅助 `tests/support/realApp.ts` 共用，保证集成测试测到的就是生产装配 | AC-7 复现测试必须走生产路径 |
 
+实现中补充（非实质偏离，实现会话记录）：TD-1405 同一根因还有第三处——一句译文以 `[DONE]` 结束时，`sseData` 立即取消响应体；在 HTTP/1.1 上，响应的结尾（分块结束标记）往往还没读到，取消就会销毁连接（实测：10 句顺序定稿新建 12 条连接）。实现改为在 `[DONE]` 或 `content_filter` 提前结束读取后，再最多读 500 ms 等响应自然结束，读完连接回池；500 ms 内没结束才取消（原有单元测试“提前结束时取消响应体”不变）。修改后 10 句定稿加 5 个中止的临时请求只用 1 条连接。见实现报告。
+
 没有采用的做法（记录理由）：HTTP/2 多路复用（undici 的 `allowH2`）。它可以把连接数降到个位数，但在 undici 7 中还是实验特性，Azure 端是否协商 h2 也未经验证。TD-1405 已经能消除每句话新建连接，因此不需要它。
 
 ## 3. 接口契约与数据模型
@@ -232,7 +234,7 @@ export function classifyStartFailure(error: unknown): StartFailure;
 ### 步骤 6：端到端用例（AC-4、AC-5、AC-6、AC-7 的页面部分）
 
 - `tests/e2e/fixtures.ts`（只增不改）：
-  - 新增 worker 级选项 `serverEnv: Record<string, string>`，默认 `{}`，本机模式下合并进子进程环境。
+  - （实现时调整，非实质）Playwright 不允许在 `describe` 内使用 worker 级选项，改为新增 `launchLocalServer(name, port, env)`：SF-1 在本机模式下只为自己起一个带额外环境变量的服务端，用完即停。原计划为 worker 级选项 `serverEnv`。
   - `ServerHandle` 新增可选的 `pid`（只在本机模式下有）。
   - 新增初始化脚本常量 `SPEECH_SOCKET_FAULTS`：包装 `window.WebSocket`，对 STT 主机的连接按 `window.__rtmtTest.speechSocket = 'hang' | 'fail' | 'normal'` 处理。`hang` 时只建对象，不连接、不触发事件；`fail` 时下一轮事件循环依次触发 `error`、`close`（code 1006）。写法与现有的 `speechStall.ts` 一致。
 - `tests/e2e/startFailure.spec.ts`：补全 SF-1～SF-9（§7.3）。

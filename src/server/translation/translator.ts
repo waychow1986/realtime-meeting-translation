@@ -151,9 +151,30 @@ export async function* sseData(body: ReadableStream<Uint8Array>): AsyncGenerator
       .join('\n');
     if (tail) yield tail;
   } finally {
-    // The consumer may stop early ([DONE], content_filter, abort): release the upstream connection too.
-    if (!finished) await reader.cancel().catch(() => undefined);
+    // The consumer may stop early ([DONE], content_filter). The end of the HTTP response usually follows at once:
+    // read it for a short grace so the connection returns to the pool (014 FR-001); cancelling a response that has
+    // not ended would destroy its connection. Only if it does not end in time is the body cancelled.
+    if (!finished) {
+      const ended = await Promise.race([
+        readToEnd(reader).then(
+          () => true,
+          () => false,
+        ),
+        new Promise<false>((resolve) => setTimeout(resolve, EARLY_STOP_DRAIN_MS, false)),
+      ]);
+      if (!ended) await reader.cancel().catch(() => undefined);
+    }
     reader.releaseLock();
+  }
+}
+
+/** How long a stream left early is still read so its connection can be reused (014 FR-001). */
+const EARLY_STOP_DRAIN_MS = 500;
+
+async function readToEnd(reader: ReadableStreamDefaultReader<Uint8Array>): Promise<void> {
+  for (;;) {
+    const { done } = await reader.read();
+    if (done) return;
   }
 }
 
@@ -181,8 +202,10 @@ export function createTranslator(options: TranslatorOptions): Translator {
 
   return {
     async translate(request, { signal, onDelta, glossary = [] }) {
+      // Only the deadline aborts the upstream request (TD-1405): a client that leaves gets client_aborted at once,
+      // while the rest of the upstream response is read and discarded in the background so its connection goes
+      // back to the pool instead of being destroyed. The deadline still bounds that background read.
       const timeoutSignal = AbortSignal.timeout(request.kind === 'partial' ? timeouts.partialMs : timeouts.finalMs);
-      const combined = AbortSignal.any([signal, timeoutSignal]);
       const started = performance.now();
       let deltaCount = 0;
       let ttfbMs: number | undefined;
@@ -200,67 +223,87 @@ export function createTranslator(options: TranslatorOptions): Translator {
       });
       const abortCode = (): TranslateFailureCode => (signal.aborted ? 'client_aborted' : 'timeout');
 
-      let response: Response;
-      try {
-        const authHeaders = await options.auth.headers();
-        if (combined.aborted) return failure(abortCode());
-        response = await fetchImpl(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', ...authHeaders },
-          body: JSON.stringify(buildChatRequestBody(options.deployment, request, glossary)),
-          signal: combined,
-        });
-      } catch {
-        return failure(combined.aborted ? abortCode() : 'upstream_unavailable');
-      }
-
-      if (!response.ok || !response.body) {
-        const upstreamCode = await readUpstreamErrorCode(response);
-        return failure(mapHttpStatus(response.status, upstreamCode), {
-          upstreamStatus: response.status,
-          ...(upstreamCode === 'content_filter' ? { upstreamErrorCode: 'content_filter' as const } : {}),
-        });
-      }
-
-      let finished = false;
-      let reasoningTokens: number | undefined;
-      try {
-        for await (const data of sseData(response.body)) {
-          if (data === '[DONE]') {
-            finished = true;
-            break;
-          }
-          let parsed: ChatChunk;
-          try {
-            parsed = JSON.parse(data) as ChatChunk;
-          } catch {
-            continue;
-          }
-          if (typeof parsed.model === 'string' && parsed.model) model = parsed.model;
-          const tokens = parsed.usage?.completion_tokens_details?.reasoning_tokens;
-          if (typeof tokens === 'number') reasoningTokens = tokens;
-          for (const choice of parsed.choices ?? []) {
-            const content = choice.delta?.content;
-            if (typeof content === 'string' && content.length > 0) {
-              ttfbMs ??= Math.round(performance.now() - started);
-              deltaCount += 1;
-              if (checkGlossary) output += content;
-              onDelta(content);
-            }
-            if (choice.finish_reason === 'content_filter') {
-              return failure('upstream_rejected', { upstreamStatus: response.status, upstreamErrorCode: 'content_filter' });
-            }
-            if (choice.finish_reason) finished = true;
-          }
+      const upstream = async (): Promise<TranslateResult> => {
+        let response: Response;
+        try {
+          const authHeaders = await options.auth.headers();
+          if (signal.aborted || timeoutSignal.aborted) return failure(abortCode());
+          response = await fetchImpl(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', ...authHeaders },
+            body: JSON.stringify(buildChatRequestBody(options.deployment, request, glossary)),
+            signal: timeoutSignal,
+          });
+        } catch {
+          return failure(timeoutSignal.aborted ? 'timeout' : signal.aborted ? 'client_aborted' : 'upstream_unavailable');
         }
-      } catch {
-        return failure(combined.aborted ? abortCode() : 'upstream_unavailable');
-      }
 
-      if (!finished) return failure(combined.aborted ? abortCode() : 'upstream_unavailable');
-      const result: TranslateResult = { ok: true, deltaCount, ttfbMs, reasoningTokens, model };
-      if (checkGlossary) result.glossaryMissed = glossary.filter((t) => !output.includes(t.target)).length;
-      return result;
+        if (!response.ok || !response.body) {
+          const upstreamCode = await readUpstreamErrorCode(response);
+          return failure(mapHttpStatus(response.status, upstreamCode), {
+            upstreamStatus: response.status,
+            ...(upstreamCode === 'content_filter' ? { upstreamErrorCode: 'content_filter' as const } : {}),
+          });
+        }
+
+        let finished = false;
+        let reasoningTokens: number | undefined;
+        try {
+          for await (const data of sseData(response.body)) {
+            // Client gone: keep reading to the natural end of the response, discarding it (TD-1405).
+            if (signal.aborted) continue;
+            if (data === '[DONE]') {
+              finished = true;
+              break;
+            }
+            let parsed: ChatChunk;
+            try {
+              parsed = JSON.parse(data) as ChatChunk;
+            } catch {
+              continue;
+            }
+            if (typeof parsed.model === 'string' && parsed.model) model = parsed.model;
+            const tokens = parsed.usage?.completion_tokens_details?.reasoning_tokens;
+            if (typeof tokens === 'number') reasoningTokens = tokens;
+            for (const choice of parsed.choices ?? []) {
+              const content = choice.delta?.content;
+              if (typeof content === 'string' && content.length > 0) {
+                ttfbMs ??= Math.round(performance.now() - started);
+                deltaCount += 1;
+                if (checkGlossary) output += content;
+                onDelta(content);
+              }
+              if (choice.finish_reason === 'content_filter') {
+                return failure('upstream_rejected', { upstreamStatus: response.status, upstreamErrorCode: 'content_filter' });
+              }
+              if (choice.finish_reason) finished = true;
+            }
+          }
+        } catch {
+          return failure(timeoutSignal.aborted || signal.aborted ? abortCode() : 'upstream_unavailable');
+        }
+
+        if (signal.aborted) return failure('client_aborted');
+        if (!finished) return failure(timeoutSignal.aborted ? abortCode() : 'upstream_unavailable');
+        const result: TranslateResult = { ok: true, deltaCount, ttfbMs, reasoningTokens, model };
+        if (checkGlossary) result.glossaryMissed = glossary.filter((t) => !output.includes(t.target)).length;
+        return result;
+      };
+
+      if (signal.aborted) return failure('client_aborted');
+      let onClientAbort: (() => void) | undefined;
+      const clientAborted = new Promise<TranslateResult>((resolve) => {
+        onClientAbort = () => resolve(failure('client_aborted'));
+        signal.addEventListener('abort', onClientAbort, { once: true });
+      });
+      const work = upstream();
+      // The background read after a client abort must never surface as an unhandled rejection.
+      work.catch(() => undefined);
+      try {
+        return await Promise.race([work, clientAborted]);
+      } finally {
+        if (onClientAbort) signal.removeEventListener('abort', onClientAbort);
+      }
     },
   };
 }
