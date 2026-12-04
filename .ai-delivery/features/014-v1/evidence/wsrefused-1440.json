@@ -1,0 +1,152 @@
+[
+  {
+    "k": "console.error",
+    "v": "WebSocket connection to 'wss://eastus2.stt.speech.microsoft.com/speech/universal/v2?language=en-US&format=simple&lidEnabled=true&segmentationSilenceTimeoutMs=800&Authorization=Bearer%20[REDACTED]",
+    "at": "2026-12-04T12:16:38.700Z"
+  },
+  {
+    "k": "console.error",
+    "v": "WebSocket connection to 'wss://eastus2.stt.speech.microsoft.com/speech/universal/v2?language=en-US&format=simple&lidEnabled=true&segmentationSilenceTimeoutMs=800&Authorization=Bearer%20[REDACTED]",
+    "at": "2026-12-04T12:16:38.707Z"
+  },
+  {
+    "k": "console.error",
+    "v": "WebSocket connection to 'wss://eastus2.stt.speech.microsoft.com/speech/universal/v2?language=en-US&format=simple&lidEnabled=true&segmentationSilenceTimeoutMs=800&Authorization=Bearer%20[REDACTED]",
+    "at": "2026-12-04T12:16:38.717Z"
+  },
+  {
+    "k": "console.error",
+    "v": "WebSocket connection to 'wss://eastus2.stt.speech.microsoft.com/speech/universal/v2?language=en-US&format=simple&lidEnabled=true&segmentationSilenceTimeoutMs=800&Authorization=Bearer%20[REDACTED]",
+    "at": "2026-12-04T12:16:38.727Z"
+  },
+  {
+    "k": "console.error",
+    "v": "WebSocket connection to 'wss://eastus2.stt.speech.microsoft.com/speech/universal/v2?language=en-US&format=simple&lidEnabled=true&segmentationSilenceTimeoutMs=800&Authorization=Bearer%20[REDACTED]",
+    "at": "2026-12-04T12:16:38.738Z"
+  },
+  {
+    "k": "starting",
+    "v": {
+      "t": 1796386600149,
+      "state": "error",
+      "status": "出错",
+      "noticeHidden": false,
+      "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+      "noticeKind": "error",
+      "states": [
+        {
+          "s": "idle",
+          "t": 1796386597552,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386598642,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386598642,
+          "notice": null
+        },
+        {
+          "s": "error",
+          "t": 1796386598740,
+          "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。"
+        },
+        {
+          "s": "error",
+          "t": 1796386598741,
+          "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。"
+        }
+      ],
+      "tracks": [
+        "audio:ended"
+      ],
+      "gum": 1,
+      "gumAt": 1796386598677
+    },
+    "at": "2026-12-04T12:16:40.151Z"
+  },
+  {
+    "k": "controls.starting",
+    "v": {
+      "start": true,
+      "stop": false,
+      "mic": true,
+      "sys": true
+    },
+    "at": "2026-12-04T12:16:40.211Z"
+  },
+  {
+    "k": "result",
+    "v": {
+      "state": "error",
+      "status": "出错",
+      "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+      "noticeHidden": false,
+      "tracks": [
+        "audio:ended"
+      ],
+      "msFromClick": 184,
+      "msFromCapture": 63
+    },
+    "at": "2026-12-04T12:16:40.331Z"
+  },
+  {
+    "k": "controls",
+    "v": {
+      "start": true,
+      "stop": false,
+      "mic": true,
+      "sys": true
+    },
+    "at": "2026-12-04T12:16:40.340Z"
+  },
+  {
+    "k": "stateTimeline",
+    "v": [
+      {
+        "s": "idle",
+        "t": 1796386597552,
+        "notice": null,
+        "rel": -1004
+      },
+      {
+        "s": "starting",
+        "t": 1796386598642,
+        "notice": null,
+        "rel": 86
+      },
+      {
+        "s": "starting",
+        "t": 1796386598642,
+        "notice": null,
+        "rel": 86
+      },
+      {
+        "s": "error",
+        "t": 1796386598740,
+        "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+        "rel": 184
+      },
+      {
+        "s": "error",
+        "t": 1796386598741,
+        "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+        "rel": 185
+      }
+    ],
+    "at": "2026-12-04T12:16:40.340Z"
+  },
+  {
+    "k": "tokenResponses",
+    "v": [
+      {
+        "status": 200,
+        "rel": 130
+      }
+    ],
+    "at": "2026-12-04T12:16:40.386Z"
+  }
+]

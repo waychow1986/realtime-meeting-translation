@@ -1,0 +1,132 @@
+[
+  {
+    "k": "console.error",
+    "v": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "at": "2026-12-04T12:16:38.523Z"
+  },
+  {
+    "k": "starting",
+    "v": {
+      "t": 1796386599970,
+      "state": "error",
+      "status": "出错",
+      "noticeHidden": false,
+      "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+      "noticeKind": "error",
+      "states": [
+        {
+          "s": "idle",
+          "t": 1796386597410,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386598462,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386598462,
+          "notice": null
+        },
+        {
+          "s": "error",
+          "t": 1796386598523,
+          "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。"
+        },
+        {
+          "s": "error",
+          "t": 1796386598524,
+          "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。"
+        }
+      ],
+      "tracks": [
+        "audio:ended"
+      ],
+      "gum": 1,
+      "gumAt": 1796386598516
+    },
+    "at": "2026-12-04T12:16:39.972Z"
+  },
+  {
+    "k": "controls.starting",
+    "v": {
+      "start": true,
+      "stop": false,
+      "mic": true,
+      "sys": true
+    },
+    "at": "2026-12-04T12:16:39.984Z"
+  },
+  {
+    "k": "result",
+    "v": {
+      "state": "error",
+      "status": "出错",
+      "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+      "noticeHidden": false,
+      "tracks": [
+        "audio:ended"
+      ],
+      "msFromClick": 110,
+      "msFromCapture": 7
+    },
+    "at": "2026-12-04T12:16:40.063Z"
+  },
+  {
+    "k": "controls",
+    "v": {
+      "start": true,
+      "stop": false,
+      "mic": true,
+      "sys": true
+    },
+    "at": "2026-12-04T12:16:40.075Z"
+  },
+  {
+    "k": "stateTimeline",
+    "v": [
+      {
+        "s": "idle",
+        "t": 1796386597410,
+        "notice": null,
+        "rel": -1003
+      },
+      {
+        "s": "starting",
+        "t": 1796386598462,
+        "notice": null,
+        "rel": 49
+      },
+      {
+        "s": "starting",
+        "t": 1796386598462,
+        "notice": null,
+        "rel": 49
+      },
+      {
+        "s": "error",
+        "t": 1796386598523,
+        "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+        "rel": 110
+      },
+      {
+        "s": "error",
+        "t": 1796386598524,
+        "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+        "rel": 111
+      }
+    ],
+    "at": "2026-12-04T12:16:40.075Z"
+  },
+  {
+    "k": "tokenResponses",
+    "v": [
+      {
+        "status": 403,
+        "rel": 110
+      }
+    ],
+    "at": "2026-12-04T12:16:40.152Z"
+  }
+]

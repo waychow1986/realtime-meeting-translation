@@ -1,0 +1,132 @@
+[
+  {
+    "k": "console.error",
+    "v": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+    "at": "2026-12-04T12:17:35.094Z"
+  },
+  {
+    "k": "starting",
+    "v": {
+      "t": 1796386656570,
+      "state": "error",
+      "status": "出错",
+      "noticeHidden": false,
+      "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+      "noticeKind": "error",
+      "states": [
+        {
+          "s": "idle",
+          "t": 1796386653957,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386655060,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386655060,
+          "notice": null
+        },
+        {
+          "s": "error",
+          "t": 1796386655094,
+          "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。"
+        },
+        {
+          "s": "error",
+          "t": 1796386655095,
+          "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。"
+        }
+      ],
+      "tracks": [
+        "audio:ended"
+      ],
+      "gum": 1,
+      "gumAt": 1796386655089
+    },
+    "at": "2026-12-04T12:17:36.574Z"
+  },
+  {
+    "k": "controls.starting",
+    "v": {
+      "start": true,
+      "stop": false,
+      "mic": true,
+      "sys": true
+    },
+    "at": "2026-12-04T12:17:36.592Z"
+  },
+  {
+    "k": "result",
+    "v": {
+      "state": "error",
+      "status": "出错",
+      "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+      "noticeHidden": false,
+      "tracks": [
+        "audio:ended"
+      ],
+      "msFromClick": 133,
+      "msFromCapture": 5
+    },
+    "at": "2026-12-04T12:17:36.641Z"
+  },
+  {
+    "k": "controls",
+    "v": {
+      "start": true,
+      "stop": false,
+      "mic": true,
+      "sys": true
+    },
+    "at": "2026-12-04T12:17:36.650Z"
+  },
+  {
+    "k": "stateTimeline",
+    "v": [
+      {
+        "s": "idle",
+        "t": 1796386653957,
+        "notice": null,
+        "rel": -1004
+      },
+      {
+        "s": "starting",
+        "t": 1796386655060,
+        "notice": null,
+        "rel": 99
+      },
+      {
+        "s": "starting",
+        "t": 1796386655060,
+        "notice": null,
+        "rel": 99
+      },
+      {
+        "s": "error",
+        "t": 1796386655094,
+        "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+        "rel": 133
+      },
+      {
+        "s": "error",
+        "t": 1796386655095,
+        "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+        "rel": 134
+      }
+    ],
+    "at": "2026-12-04T12:17:36.650Z"
+  },
+  {
+    "k": "tokenResponses",
+    "v": [
+      {
+        "status": 502,
+        "rel": 133
+      }
+    ],
+    "at": "2026-12-04T12:17:36.678Z"
+  }
+]

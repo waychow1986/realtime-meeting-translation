@@ -1,0 +1,57 @@
+[
+  {
+    "k": "starting",
+    "v": {
+      "t": 1796386782708,
+      "state": "starting",
+      "status": "正在启动…",
+      "noticeHidden": true,
+      "notice": "",
+      "noticeKind": "error",
+      "states": [
+        {
+          "s": "idle",
+          "t": 1796386779613,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386780700,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386780700,
+          "notice": null
+        }
+      ],
+      "tracks": [
+        "audio:live",
+        "video:live"
+      ],
+      "gum": 1,
+      "gumAt": 1796386780713
+    }
+  },
+  {
+    "k": "result",
+    "v": {
+      "state": "error",
+      "status": "出错",
+      "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+      "tracks": [
+        "audio:ended",
+        "video:ended"
+      ],
+      "msFromClick": 30042,
+      "msFromCapture": 30003,
+      "controls": {
+        "start": true,
+        "stop": false,
+        "mic": true,
+        "sys": true
+      },
+      "captions": []
+    }
+  }
+]

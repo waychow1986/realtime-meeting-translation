@@ -1,0 +1,132 @@
+[
+  {
+    "k": "console.error",
+    "v": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+    "at": "2026-12-04T12:17:35.066Z"
+  },
+  {
+    "k": "starting",
+    "v": {
+      "t": 1796386656536,
+      "state": "error",
+      "status": "出错",
+      "noticeHidden": false,
+      "notice": "请求过于频繁，请稍候再点击“开始”。",
+      "noticeKind": "error",
+      "states": [
+        {
+          "s": "idle",
+          "t": 1796386653962,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386655026,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386655026,
+          "notice": null
+        },
+        {
+          "s": "error",
+          "t": 1796386655066,
+          "notice": "请求过于频繁，请稍候再点击“开始”。"
+        },
+        {
+          "s": "error",
+          "t": 1796386655067,
+          "notice": "请求过于频繁，请稍候再点击“开始”。"
+        }
+      ],
+      "tracks": [
+        "audio:ended"
+      ],
+      "gum": 1,
+      "gumAt": 1796386655059
+    },
+    "at": "2026-12-04T12:17:36.538Z"
+  },
+  {
+    "k": "controls.starting",
+    "v": {
+      "start": true,
+      "stop": false,
+      "mic": true,
+      "sys": true
+    },
+    "at": "2026-12-04T12:17:36.553Z"
+  },
+  {
+    "k": "result",
+    "v": {
+      "state": "error",
+      "status": "出错",
+      "notice": "请求过于频繁，请稍候再点击“开始”。",
+      "noticeHidden": false,
+      "tracks": [
+        "audio:ended"
+      ],
+      "msFromClick": 101,
+      "msFromCapture": 7
+    },
+    "at": "2026-12-04T12:17:36.617Z"
+  },
+  {
+    "k": "controls",
+    "v": {
+      "start": true,
+      "stop": false,
+      "mic": true,
+      "sys": true
+    },
+    "at": "2026-12-04T12:17:36.626Z"
+  },
+  {
+    "k": "stateTimeline",
+    "v": [
+      {
+        "s": "idle",
+        "t": 1796386653962,
+        "notice": null,
+        "rel": -1003
+      },
+      {
+        "s": "starting",
+        "t": 1796386655026,
+        "notice": null,
+        "rel": 61
+      },
+      {
+        "s": "starting",
+        "t": 1796386655026,
+        "notice": null,
+        "rel": 61
+      },
+      {
+        "s": "error",
+        "t": 1796386655066,
+        "notice": "请求过于频繁，请稍候再点击“开始”。",
+        "rel": 101
+      },
+      {
+        "s": "error",
+        "t": 1796386655067,
+        "notice": "请求过于频繁，请稍候再点击“开始”。",
+        "rel": 102
+      }
+    ],
+    "at": "2026-12-04T12:17:36.626Z"
+  },
+  {
+    "k": "tokenResponses",
+    "v": [
+      {
+        "status": 429,
+        "rel": 100
+      }
+    ],
+    "at": "2026-12-04T12:17:36.645Z"
+  }
+]
