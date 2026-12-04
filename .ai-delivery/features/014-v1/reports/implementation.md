@@ -5,7 +5,7 @@
 - 已完成：步骤 1～8 全部完成。
 - 正在做：无。
 - 剩余：无。
-- 关键决定：IT-1 以 Node 22 等价的 HTTP/1.1 全局分发器运行（见“复现记录”）；`[DONE]` 后不立即取消响应体，最多再读 500 ms（见“服务端实现记录”）。
+- 关键决定：IT-1 以 Node 22 等价的 HTTP/1.1 全局分发器运行（见“复现记录”）；`[DONE]` 后不立即取消响应体，最多再读 500 ms（见“服务端实现记录”）；测试环境准备退回的 FIN-3 判定为用例错，已修正用例（见“测试环境退回：FIN-3”）。
 - 下一步：无（交测试环境准备）。
 
 ## 复现记录（修改前，tdd）
@@ -83,3 +83,16 @@ H1（身份认证经传入的 agent）：基准阶段的日志中 `identity` 连
 - **负载模拟会议的客户端**：每场模拟会议用 Node 端 undici `fetch` 与各自独立的连接（计划写的是 Playwright `APIRequestContext`；后者不能流式读取并在第一个 `delta` 后中止临时请求），同源头与浏览器相同；语音令牌请求不带请求体（与页面一致）。
 - 读屏播报：两条新提示沿用提示区现有的 `role="alert"`，与其他出错提示相同。
 - 冒烟用例更新：无（现有冒烟用例不受影响；未改动老功能的可见行为）。
+
+## 测试环境退回：FIN-3（第 2 次实现会话）
+
+- 退回内容：`fullEndToEndCommands[1]` 中 `tests/e2e/captionFlow.spec.ts` 的 FIN-3（麦克风·宽窗口）断言“follows again after “回到最新字幕 ↓””失败，收到 1 条 `latestVisible: false` 的记录，其中 `scrollTop: 0`、`jumpVisible: true`，重跑一次后仍失败。
+- 判断：**用例错，不是产品错**。页面点“回到最新字幕 ↓”时在同一个点击处理里同步把 `scrollTop` 设到底并隐藏该按钮（`src/web/captionView.ts` `scrollToEnd`），所以点击之后的记录不可能是 `scrollTop: 0` 且按钮仍可见；这条记录是在点击之前（仍停在顶部翻看时）记下的。原因是用例先在 Node 端取 `jumpedAt = Date.now()`，然后才 `jump.click()`；Playwright 点击前要做可操作性检查（滚动到可见、等待稳定、命中检测），要花几十毫秒到几百毫秒，宽窗口下临时字幕更新很频繁，这段时间里的字幕变化被算成了“点击之后”。本次交付没有改动字幕区跟随与“回到最新字幕 ↓”的代码。
+- 修改（`tests/e2e/captionFlow.spec.ts`，断言没有放宽）：跟随记录脚本在 `document` 上加一个捕获阶段的点击监听（先于页面自己的处理执行），点中 `#jump-latest` 时记下当时的记录条数 `jumpIndex`；“点击后再次跟随”只检查从 `jumpIndex` 开始的记录，并断言点击确实被记录下来。删去 Node 端的 `jumpedAt`。点击之后的每一条记录仍须 `latestVisible`，这条断言本身没有改。
+- 本会话运行：`npm run lint`、`npm run typecheck`、`npm run build` 通过；`npm test` 全部通过；`npm run test:e2e -- tests/e2e/captionFlow.spec.ts`（本机模式，真实 dev 依赖）5/5 通过（FIN-1、TOL-5、FIN-3、FIN-2、FIN-4），用时 6.8 分钟。其他既有端到端用例没有运行（没有改动）；没有在测试环境验证过。
+
+## 实现中自定的事项（第 2 次实现会话）
+
+无。
+
+冒烟用例更新：无。
