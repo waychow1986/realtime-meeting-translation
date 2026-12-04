@@ -1,0 +1,117 @@
+[
+  {
+    "k": "starting",
+    "v": {
+      "t": 1796386600266,
+      "state": "starting",
+      "status": "正在启动…",
+      "noticeHidden": true,
+      "notice": "",
+      "noticeKind": "error",
+      "states": [
+        {
+          "s": "idle",
+          "t": 1796386597701,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386598758,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386598758,
+          "notice": null
+        }
+      ],
+      "tracks": [
+        "audio:live"
+      ],
+      "gum": 1,
+      "gumAt": 1796386598790
+    },
+    "at": "2026-12-04T12:16:40.268Z"
+  },
+  {
+    "k": "controls.starting",
+    "v": {
+      "start": false,
+      "stop": true,
+      "mic": false,
+      "sys": false
+    },
+    "at": "2026-12-04T12:16:40.322Z"
+  },
+  {
+    "k": "result",
+    "v": {
+      "state": "error",
+      "status": "出错",
+      "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+      "noticeHidden": false,
+      "tracks": [
+        "audio:ended"
+      ],
+      "msFromClick": 30088,
+      "msFromCapture": 30001
+    },
+    "at": "2026-12-04T12:17:08.804Z"
+  },
+  {
+    "k": "controls",
+    "v": {
+      "start": true,
+      "stop": false,
+      "mic": true,
+      "sys": true
+    },
+    "at": "2026-12-04T12:17:08.812Z"
+  },
+  {
+    "k": "stateTimeline",
+    "v": [
+      {
+        "s": "idle",
+        "t": 1796386597701,
+        "notice": null,
+        "rel": -1002
+      },
+      {
+        "s": "starting",
+        "t": 1796386598758,
+        "notice": null,
+        "rel": 55
+      },
+      {
+        "s": "starting",
+        "t": 1796386598758,
+        "notice": null,
+        "rel": 55
+      },
+      {
+        "s": "error",
+        "t": 1796386628791,
+        "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+        "rel": 30088
+      },
+      {
+        "s": "error",
+        "t": 1796386628793,
+        "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+        "rel": 30090
+      }
+    ],
+    "at": "2026-12-04T12:17:08.812Z"
+  },
+  {
+    "k": "tokenResponses",
+    "v": [
+      {
+        "status": 200,
+        "rel": 95
+      }
+    ],
+    "at": "2026-12-04T12:17:08.845Z"
+  }
+]

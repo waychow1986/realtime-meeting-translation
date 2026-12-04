@@ -1,0 +1,152 @@
+[
+  {
+    "k": "ws.blocked",
+    "v": "wss://eastus2.stt.speech.microsoft.com/speech/universal/v2",
+    "at": "2026-12-04T12:16:38.656Z"
+  },
+  {
+    "k": "ws.blocked",
+    "v": "wss://eastus2.stt.speech.microsoft.com/speech/universal/v2",
+    "at": "2026-12-04T12:16:38.661Z"
+  },
+  {
+    "k": "ws.blocked",
+    "v": "wss://eastus2.stt.speech.microsoft.com/speech/universal/v2",
+    "at": "2026-12-04T12:16:38.664Z"
+  },
+  {
+    "k": "ws.blocked",
+    "v": "wss://eastus2.stt.speech.microsoft.com/speech/universal/v2",
+    "at": "2026-12-04T12:16:38.666Z"
+  },
+  {
+    "k": "ws.blocked",
+    "v": "wss://eastus2.stt.speech.microsoft.com/speech/universal/v2",
+    "at": "2026-12-04T12:16:38.668Z"
+  },
+  {
+    "k": "starting",
+    "v": {
+      "t": 1796386600110,
+      "state": "error",
+      "status": "出错",
+      "noticeHidden": false,
+      "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+      "noticeKind": "error",
+      "states": [
+        {
+          "s": "idle",
+          "t": 1796386597512,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386598576,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386598576,
+          "notice": null
+        },
+        {
+          "s": "error",
+          "t": 1796386598677,
+          "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。"
+        },
+        {
+          "s": "error",
+          "t": 1796386598678,
+          "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。"
+        }
+      ],
+      "tracks": [
+        "audio:ended"
+      ],
+      "gum": 1,
+      "gumAt": 1796386598635
+    },
+    "at": "2026-12-04T12:16:40.112Z"
+  },
+  {
+    "k": "controls.starting",
+    "v": {
+      "start": true,
+      "stop": false,
+      "mic": true,
+      "sys": true
+    },
+    "at": "2026-12-04T12:16:40.127Z"
+  },
+  {
+    "k": "result",
+    "v": {
+      "state": "error",
+      "status": "出错",
+      "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+      "noticeHidden": false,
+      "tracks": [
+        "audio:ended"
+      ],
+      "msFromClick": 161,
+      "msFromCapture": 42
+    },
+    "at": "2026-12-04T12:16:40.266Z"
+  },
+  {
+    "k": "controls",
+    "v": {
+      "start": true,
+      "stop": false,
+      "mic": true,
+      "sys": true
+    },
+    "at": "2026-12-04T12:16:40.316Z"
+  },
+  {
+    "k": "stateTimeline",
+    "v": [
+      {
+        "s": "idle",
+        "t": 1796386597512,
+        "notice": null,
+        "rel": -1004
+      },
+      {
+        "s": "starting",
+        "t": 1796386598576,
+        "notice": null,
+        "rel": 60
+      },
+      {
+        "s": "starting",
+        "t": 1796386598576,
+        "notice": null,
+        "rel": 60
+      },
+      {
+        "s": "error",
+        "t": 1796386598677,
+        "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+        "rel": 161
+      },
+      {
+        "s": "error",
+        "t": 1796386598678,
+        "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+        "rel": 162
+      }
+    ],
+    "at": "2026-12-04T12:16:40.316Z"
+  },
+  {
+    "k": "tokenResponses",
+    "v": [
+      {
+        "status": 200,
+        "rel": 127
+      }
+    ],
+    "at": "2026-12-04T12:16:40.365Z"
+  }
+]

@@ -1,0 +1,114 @@
+[
+  {
+    "k": "starting",
+    "v": {
+      "t": 1796386590998,
+      "state": "running",
+      "status": "正在听",
+      "noticeHidden": true,
+      "notice": "",
+      "noticeKind": "error",
+      "states": [
+        {
+          "s": "idle",
+          "t": 1796386588441,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386589491,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386589491,
+          "notice": null
+        },
+        {
+          "s": "running",
+          "t": 1796386589683,
+          "notice": null
+        }
+      ],
+      "tracks": [
+        "audio:live"
+      ],
+      "gum": 1,
+      "gumAt": 1796386589524
+    },
+    "at": "2026-12-04T12:16:30.999Z"
+  },
+  {
+    "k": "controls.starting",
+    "v": {
+      "start": false,
+      "stop": true,
+      "mic": false,
+      "sys": false
+    },
+    "at": "2026-12-04T12:16:31.010Z"
+  },
+  {
+    "k": "result",
+    "v": {
+      "state": "running",
+      "status": "正在听",
+      "notice": "",
+      "noticeHidden": true,
+      "tracks": [
+        "audio:live"
+      ]
+    },
+    "at": "2026-12-04T12:16:31.065Z"
+  },
+  {
+    "k": "controls",
+    "v": {
+      "start": false,
+      "stop": true,
+      "mic": false,
+      "sys": false
+    },
+    "at": "2026-12-04T12:16:31.073Z"
+  },
+  {
+    "k": "stateTimeline",
+    "v": [
+      {
+        "s": "idle",
+        "t": 1796386588441,
+        "notice": null,
+        "rel": -1002
+      },
+      {
+        "s": "starting",
+        "t": 1796386589491,
+        "notice": null,
+        "rel": 48
+      },
+      {
+        "s": "starting",
+        "t": 1796386589491,
+        "notice": null,
+        "rel": 48
+      },
+      {
+        "s": "running",
+        "t": 1796386589683,
+        "notice": null,
+        "rel": 240
+      }
+    ],
+    "at": "2026-12-04T12:16:31.073Z"
+  },
+  {
+    "k": "tokenResponses",
+    "v": [
+      {
+        "status": 200,
+        "rel": 183
+      }
+    ],
+    "at": "2026-12-04T12:16:31.113Z"
+  }
+]

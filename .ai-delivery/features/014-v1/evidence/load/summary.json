@@ -1,0 +1,369 @@
+{
+ "window": {
+  "startedAt": "2026-12-04T12:22:52.701Z",
+  "baselineStartOffsetMs": 9,
+  "loadStartOffsetMs": 265050,
+  "loadEndOffsetMs": 947060
+ },
+ "baseline": {
+  "finals": 48,
+  "ok": 48,
+  "failedAfterRetry": 0,
+  "firstAttemptNotDone": 0,
+  "timeoutsFirstAttempt": 0,
+  "firstAttemptOutcomes": {
+   "done": 48
+  },
+  "ttfdMs": {
+   "median": 466.0,
+   "p95": 716,
+   "max": 785
+  },
+  "totalMs": {
+   "median": 664.5,
+   "p95": 1045,
+   "max": 1175
+  }
+ },
+ "load": {
+  "finals": 200,
+  "ok": 200,
+  "failedAfterRetry": 0,
+  "firstAttemptNotDone": 0,
+  "timeoutsFirstAttempt": 0,
+  "firstAttemptOutcomes": {
+   "done": 200
+  },
+  "ttfdMs": {
+   "median": 429.5,
+   "p95": 663,
+   "max": 5510
+  },
+  "totalMs": {
+   "median": 654.5,
+   "p95": 882,
+   "max": 5828
+  }
+ },
+ "loadFirstHalf": {
+  "finals": 100,
+  "ok": 100,
+  "failedAfterRetry": 0,
+  "firstAttemptNotDone": 0,
+  "timeoutsFirstAttempt": 0,
+  "firstAttemptOutcomes": {
+   "done": 100
+  },
+  "ttfdMs": {
+   "median": 408.0,
+   "p95": 663,
+   "max": 5510
+  },
+  "totalMs": {
+   "median": 657.5,
+   "p95": 893,
+   "max": 5828
+  }
+ },
+ "loadSecondHalf": {
+  "finals": 100,
+  "ok": 100,
+  "failedAfterRetry": 0,
+  "firstAttemptNotDone": 0,
+  "timeoutsFirstAttempt": 0,
+  "firstAttemptOutcomes": {
+   "done": 100
+  },
+  "ttfdMs": {
+   "median": 436.5,
+   "p95": 656,
+   "max": 906
+  },
+  "totalMs": {
+   "median": 650.0,
+   "p95": 882,
+   "max": 984
+  }
+ },
+ "fisherFailureP": 1.0,
+ "fisherTimeoutP": 1.0,
+ "okFinalsPerMeetingPer2minWindow": {
+  "0": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "1": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "2": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "3": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "4": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "5": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "6": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "7": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "8": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "9": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "10": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "11": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "12": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "13": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "14": [
+   2,
+   3,
+   1,
+   2,
+   2
+  ],
+  "15": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "16": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "17": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "18": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "19": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ "meetingsWithEveryWindowOk": 20,
+ "tokens": {
+  "loadFirst": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "refresh": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "responseKeys": [
+   "candidateLanguages,refreshAfterSeconds,segmentationSilenceMs,sttEndpoint,token"
+  ]
+ },
+ "partials": {
+  "n": 52,
+  "abortedAfterFirstDelta": 52,
+  "other": []
+ },
+ "healthz": {
+  "n": 96,
+  "allOk": true,
+  "maxMs": 74
+ },
+ "networkErrors": 0,
+ "browserMeetings": [
+  {
+   "label": "during",
+   "width": 1440,
+   "at": 505051,
+   "stateAfterStart": "running",
+   "msToRunning": 249,
+   "msToTwoFinals": 10763,
+   "state": "running",
+   "status": "正在听",
+   "noticeEverShown": false,
+   "queueWords": false,
+   "hScroll": false,
+   "afterStop": "stopped",
+   "tracks": [
+    "audio:ended"
+   ],
+   "end": 517453,
+   "chineseFinals": 2
+  },
+  {
+   "label": "during",
+   "width": 390,
+   "at": 655052,
+   "stateAfterStart": "running",
+   "msToRunning": 171,
+   "msToTwoFinals": 10820,
+   "state": "running",
+   "status": "正在听",
+   "noticeEverShown": false,
+   "queueWords": false,
+   "hScroll": false,
+   "afterStop": "stopped",
+   "tracks": [
+    "audio:ended"
+   ],
+   "end": 667461,
+   "chineseFinals": 2
+  },
+  {
+   "label": "after",
+   "width": 1440,
+   "at": 947060,
+   "stateAfterStart": "running",
+   "msToRunning": 165,
+   "msToTwoFinals": 10779,
+   "state": "running",
+   "status": "正在听",
+   "noticeEverShown": false,
+   "queueWords": false,
+   "hScroll": false,
+   "afterStop": "stopped",
+   "tracks": [
+    "audio:ended"
+   ],
+   "end": 959430,
+   "chineseFinals": 2
+  }
+ ]
+}

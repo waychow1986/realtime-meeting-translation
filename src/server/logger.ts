@@ -9,7 +9,8 @@ export type LogEvent =
   | 'upstream_error'
   | 'speech_token_failed'
   | 'config_invalid'
-  | 'unhandled_error';
+  | 'unhandled_error'
+  | 'upstream_connections';
 
 export const ERROR_CODES = [
   'invalid_request',
@@ -39,7 +40,7 @@ export interface LogFields {
   deltaCount?: number;
   ttfbMs?: number;
   reasoningTokens?: number;
-  upstream?: 'speech-sts' | 'chat-model' | 'glossary-store';
+  upstream?: 'speech-sts' | 'chat-model' | 'glossary-store' | 'identity';
   upstreamStatus?: number;
   errorCode?: LoggedErrorCode;
   authMode?: string;
@@ -57,6 +58,8 @@ export interface LogFields {
   glossaryTerms?: number;
   /** Final requests: matched targets missing from the output (TD-1010). */
   glossaryMissed?: number;
+  /** Open connections (in use plus idle) from this instance to `upstream` (014 FR-020, FR-021). */
+  connections?: number;
 }
 
 type Validator = (value: unknown) => boolean;
@@ -82,7 +85,7 @@ const VALIDATORS: Record<keyof LogFields, Validator> = {
   deltaCount: isFiniteNumber,
   ttfbMs: isFiniteNumber,
   reasoningTokens: isFiniteNumber,
-  upstream: oneOf(['speech-sts', 'chat-model', 'glossary-store']),
+  upstream: oneOf(['speech-sts', 'chat-model', 'glossary-store', 'identity']),
   upstreamStatus: isFiniteNumber,
   errorCode: oneOf(ERROR_CODES),
   authMode: oneOf(['credential', 'platform-identity']),
@@ -94,6 +97,7 @@ const VALIDATORS: Record<keyof LogFields, Validator> = {
   configKeys: matches(/^[A-Z0-9_]+(,[A-Z0-9_]+)*$/),
   glossaryTerms: isFiniteNumber,
   glossaryMissed: isFiniteNumber,
+  connections: (v) => typeof v === 'number' && Number.isInteger(v) && v >= 0,
 };
 
 export function sanitizeFields(fields: object): Record<string, unknown> {

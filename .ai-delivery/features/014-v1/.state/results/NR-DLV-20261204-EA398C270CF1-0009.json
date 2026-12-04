@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "spec",
+  "result": "done",
+  "summary": "写出 spec.md：服务端到四类外部服务的连接复用并定上限为每实例每服务 128 个、20 场规模内不拒绝不排队、超出时按 Q5 答案在现有时限内等待；开始阶段连不上时按原型第 2 轮 R1–R5 在授权后 30 秒内进入“出错”并显示明确提示，限流单独提示；AC-1～AC-7 均有覆盖，含 7 个观感检查点，无新的待决问题。",
+  "asks": [],
+  "outputs": [".ai-delivery/features/014-v1/spec.md"]
+}

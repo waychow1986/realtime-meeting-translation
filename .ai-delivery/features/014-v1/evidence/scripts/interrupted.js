@@ -1,0 +1,11 @@
+const L = require('./lib');
+(async () => { const b = await L.launch(); const { page } = await L.newPage(b); const out = [];
+  await page.route('**/api/translations', route => { const j = route.request().postDataJSON(); if (j.kind === 'final') { out.push('final-injected'); return route.fulfill({ status: 200, contentType: 'application/x-ndjson', body: '{"type":"error","code":"upstream_unavailable"}\n' }); } return route.continue(); });
+  await page.goto(L.URL); await page.waitForTimeout(800);
+  await page.getByRole('button', { name: '开始', exact: true }).click();
+  await page.waitForFunction(() => document.body.dataset.state === 'error', null, { timeout: 90000 }).catch(() => {});
+  const s = await L.snap(page);
+  const st = await page.evaluate(() => { const n = document.querySelector('#notice'); return { color: getComputedStyle(n).color, bg: getComputedStyle(n).backgroundColor, role: n.getAttribute('role'), kind: n.dataset.kind }; });
+  const res = { state: s.state, status: s.status, notice: s.notice, noticeStyle: st, tracks: s.tracks, injectedFinals: out.length, captions: await L.captions(page), controls: await L.controls(page) };
+  console.log(JSON.stringify(res, null, 1)); L.save('interrupted-1440.json', res);
+  await page.screenshot({ path: `${L.EV}/interrupted-1440.png` }); await b.close(); })();

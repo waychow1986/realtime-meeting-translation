@@ -1,0 +1,126 @@
+[
+  {
+    "k": "starting",
+    "v": {
+      "t": 1796386656530,
+      "state": "starting",
+      "status": "正在启动…",
+      "noticeHidden": true,
+      "notice": "",
+      "noticeKind": "error",
+      "states": [
+        {
+          "s": "idle",
+          "t": 1796386653939,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386655019,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386655019,
+          "notice": null
+        }
+      ],
+      "tracks": [
+        "audio:live"
+      ],
+      "gum": 1,
+      "gumAt": 1796386655046
+    },
+    "at": "2026-12-04T12:17:36.532Z"
+  },
+  {
+    "k": "controls.starting",
+    "v": {
+      "start": false,
+      "stop": true,
+      "mic": false,
+      "sys": false
+    },
+    "at": "2026-12-04T12:17:36.547Z"
+  },
+  {
+    "k": "result",
+    "v": {
+      "state": "error",
+      "status": "出错",
+      "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+      "noticeHidden": false,
+      "tracks": [
+        "audio:ended"
+      ],
+      "msFromClick": 30104,
+      "msFromCapture": 30001
+    },
+    "at": "2026-12-04T12:18:05.054Z"
+  },
+  {
+    "k": "controls",
+    "v": {
+      "start": true,
+      "stop": false,
+      "mic": true,
+      "sys": true
+    },
+    "at": "2026-12-04T12:18:05.065Z"
+  },
+  {
+    "k": "stateTimeline",
+    "v": [
+      {
+        "s": "idle",
+        "t": 1796386653939,
+        "notice": null,
+        "rel": -1004
+      },
+      {
+        "s": "starting",
+        "t": 1796386655019,
+        "notice": null,
+        "rel": 76
+      },
+      {
+        "s": "starting",
+        "t": 1796386655019,
+        "notice": null,
+        "rel": 76
+      },
+      {
+        "s": "error",
+        "t": 1796386685047,
+        "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+        "rel": 30104
+      },
+      {
+        "s": "error",
+        "t": 1796386685049,
+        "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+        "rel": 30106
+      }
+    ],
+    "at": "2026-12-04T12:18:05.065Z"
+  },
+  {
+    "k": "after-late-10s",
+    "v": {
+      "state": "error",
+      "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+      "gumBefore": 1,
+      "gumAfter": 1,
+      "tracks": [
+        "audio:ended"
+      ],
+      "tokenResponses": []
+    },
+    "at": "2026-12-04T12:18:15.122Z"
+  },
+  {
+    "k": "tokenResponses",
+    "v": [],
+    "at": "2026-12-04T12:18:15.157Z"
+  }
+]

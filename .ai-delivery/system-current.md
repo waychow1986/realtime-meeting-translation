@@ -1,10 +1,11 @@
 # 系统现状：realtime-meeting-translation（会议实时中文字幕）
 
-> 本文件只记录仓库代码中已有的事实，每条注明出处（仓库相对路径）。对应代码版本：交付 DLV-20261203-6D35A536C2E0（第 13 号 Feature“‘只显示中文’类测试检查遇到没能翻译的句子”）分支发布后的状态；该交付只改了测试与 `README.md`，产品代码与第 12 号 Feature 发布后相同（出处：本交付相对基线的改动只涉及 `tests/e2e/`、`tests/unit/captionVerdict.test.ts`、`README.md`）。
+> 本文件只记录仓库代码中已有的事实，每条注明出处（仓库相对路径）。对应代码版本：交付 DLV-20261204-EA398C270CF1（第 14 号 Feature“并发使用时对外部服务的连接没有复用”）分支发布后的状态；该交付改了服务端对外部服务的连接（进程内连接池，每个外部服务上限 128，每分钟记录连接数）、浏览器开始阶段（30 秒时限与“连不上服务”提示），以及相应的测试、脚本、部署声明与 `README.md`（出处：本交付相对基线的改动涉及 `src/server/`（新增 `services.ts`、`upstream/`）、`src/web/`（新增 `startPhase.ts`）、`package.json`、`docs/deployment.json`、`scripts/e2e-run.sh`、`playwright.load.config.ts`、`tests/`、`README.md`）。
 
 ## 1. 系统概览
 
 - 形态：单个 Web 服务 `web`，同时提供浏览器页面（静态文件）、两个 POST 接口（语音令牌、流式翻译）和术语表接口（`/api/glossary`）；浏览器经 Azure Speech SDK 直接连接语音服务做流式识别，服务端签发短时语音令牌、代理大模型流式翻译，并在 Azure Blob 存储中读写全团队共用的一份术语表（出处：`src/server/http/app.ts`、`src/server/http/glossaryRoutes.ts`、`src/server/glossary/store.ts`、`src/web/recognition.ts`、`docs/deployment.json`）。
+- 服务端到外部服务（语音令牌 STS、翻译模型、术语表存储、身份认证服务）的连接由进程内唯一的一组连接池复用，每个外部服务最多 128 个连接，每分钟按外部服务记录一次连接数（见 §5.3）（出处：`src/server/upstream/connections.ts`、`src/server/upstream/connectionReport.ts`、`src/server/services.ts`）。
 - 用户可见能力：选择输入方式（麦克风 / 系统声音）→“开始”→ 识别外语发言 → 显示临时与定稿中文字幕；“停止”立即释放采集；可调字号与行距；可弹出字幕小窗；定稿翻译失败（重试也失败或被直接拒绝）的句子留在原位置，显示识别原文并标明“这句没能翻译”；可把本页出现过的中文定稿字幕与没能翻译的句子（原文）导出为本地文本文件；首次打开显示使用引导；顶栏“术语表”打开侧面板，无需登录即可查看、查找、新增、修改、删除团队术语（原文 → 中文译法），翻译时按本句命中的术语译出，点“开始”时全部原文作为识别短语列表（出处：`src/web/index.html`、`src/web/main.ts`、`src/web/glossaryPanel.ts`、`src/server/http/app.ts`）。
 - 状态与存储：服务端没有数据库，唯一保存的业务数据是术语表——Blob 容器中的一个 JSON 文档 `glossary.json`（见 §7.3）；字幕只保存在当前页面内存（DOM 与导出用的 `CaptionTranscript` 记录）中，刷新即清空；导出文件在浏览器内生成，不经过服务端（见 §8.7）；浏览器本地只保存三项界面偏好（见 §7.2），术语表不在浏览器中缓存（出处：`src/web/glossaryClient.ts` 请求均带 `cache: 'no-store'`、`src/web/captionView.ts`、`src/web/preferences.ts`、`src/web/index.html` 引导说明“字幕只显示在当前页面，刷新或关闭页面后即清空”）。
 
@@ -16,8 +17,9 @@
 | 服务端运行时 | Node.js ≥ 22；容器基础镜像 `node:22-bookworm-slim` | `package.json` `engines`、`Dockerfile` |
 | Web 框架 | `fastify` ^5.12.8，静态文件 `@fastify/static` ^10.1.12 | `package.json`、`src/server/http/app.ts` |
 | 日志 | `pino` ^10.4.0（JSON 行，白名单字段） | `package.json`、`src/server/logger.ts` |
-| 云身份 | `@azure/identity` ^4.14.1（`DefaultAzureCredential`，按需动态导入；进程内只有一个实例 `sharedDefaultCredential`，翻译、令牌与术语表存储共用） | `package.json`、`src/server/auth/azureAuth.ts` |
-| 术语表存储客户端 | `@azure/storage-blob` ^12.34.0（锁定 12.34.0）：`BlobServiceClient`，`credential` 模式用 `StorageSharedKeyCredential`，`platform-identity` 模式用共享的 `DefaultAzureCredential`；SDK 重试 `maxTries: 2` | `package.json`、`package-lock.json`、`src/server/glossary/store.ts` |
+| 云身份 | `@azure/identity` ^4.14.1（`DefaultAzureCredential`，按需动态导入；进程内只有一个实例 `sharedDefaultCredential`，翻译、令牌与术语表存储共用；经 `configureIdentityAgent` 设置后以 `{ agent }` 选项使用共享的 keep-alive `https.Agent` 连接身份认证服务） | `package.json`、`src/server/auth/azureAuth.ts`、`src/server/services.ts` |
+| 服务端 HTTP 客户端 | `undici` ^7.30.3（锁定 7.30.3）：语音 STS 与翻译模型各一个 `Pool`，经 undici `fetch` 的 `dispatcher` 发请求 | `package.json`、`package-lock.json`、`src/server/upstream/connections.ts` |
+| 术语表存储客户端 | `@azure/storage-blob` ^12.34.0（锁定 12.34.0）：`BlobServiceClient`，`credential` 模式用 `StorageSharedKeyCredential`，`platform-identity` 模式用共享的 `DefaultAzureCredential`；SDK 重试 `maxTries: 2`；生产装配时传入共享的 keep-alive `https.Agent`（`agent` 选项） | `package.json`、`package-lock.json`、`src/server/glossary/store.ts`、`src/server/services.ts` |
 | 语音识别（浏览器） | `microsoft-cognitiveservices-speech-sdk` ^1.53.0 | `package.json`、`src/web/recognition.ts` |
 | 浏览器端 | 原生 DOM，无前端框架；esbuild 打包为 IIFE，目标 `chrome120`、`edge120` | `scripts/build.mjs` |
 | 构建 | `esbuild` ^0.28.2：服务端打包到 `dist/server/main.js`（`target: node22`，`packages: external`）；浏览器端 `dist/web/app.js`、`dist/web/sdk-timer-worker.js`，并复制 `index.html`、`styles.css` | `scripts/build.mjs` |
@@ -30,7 +32,10 @@
 
 | 模块 | 职责 | 出处 |
 | --- | --- | --- |
-| `main.ts` | 进程入口：加载配置（失败记 `config_invalid` 后退出码 1）、创建日志、组装令牌服务、翻译器与术语表服务（`createGlossaryService` + `createBlobGlossaryStore`）、监听 `0.0.0.0:PORT`；`SIGTERM`/`SIGINT` 优雅关闭，宽限 10 秒；`uncaughtException` 记 fatal 后退出；`unhandledRejection` 交给 `handleUnhandledRejection`；静态根目录默认 `dist/web`，可由 `WEB_ROOT` 覆盖 | `src/server/main.ts` |
+| `main.ts` | 进程入口：加载配置（失败记 `config_invalid` 后退出码 1）、创建日志、经 `createServices` 组装令牌服务、翻译器、术语表服务与外部连接、监听 `0.0.0.0:PORT`，启动后开始每分钟的连接数记录（`startConnectionReport`）；`SIGTERM`/`SIGINT` 优雅关闭（停止连接数记录，应用关闭后关闭全部连接池），宽限 10 秒；`uncaughtException` 记 fatal 后退出；`unhandledRejection` 交给 `handleUnhandledRejection`；静态根目录默认 `dist/web`，可由 `WEB_ROOT` 覆盖 | `src/server/main.ts` |
+| `services.ts` | `createServices(config, { glossaryBlobName? })`：生产装配，`main.ts` 与集成测试辅助 `tests/support/realApp.ts` 共用；创建 `createUpstreamConnections`（任一依赖为 `platform-identity` 时 `identityInUse`），`configureIdentityAgent` 设身份认证连接，令牌服务与翻译器的 `fetch` 取 `connections.fetchFor('speech-sts' / 'chat-model')`，术语表存储的 `agent` 取 `connections.agentFor('glossary-store')`；返回 `tokenService`、`translator`、`glossary`、`connections` | `src/server/services.ts`、`src/server/main.ts`、`tests/support/realApp.ts` |
+| `upstream/connections.ts` | `createUpstreamConnections`：进程内对外部服务的连接（见 §5.3）；`fetchFor` 返回绑定该服务 `Pool` 的 fetch（只接受该源的 URL，否则抛 `TypeError`），`agentFor` 返回 keep-alive `https.Agent`，`counts()` 返回各服务当前已建立的连接数（`identity` 只在 `identityInUse` 时列出），`close()` 销毁全部 Agent 与 Pool；常量 `MAX_CONNECTIONS_PER_UPSTREAM = 128` | `src/server/upstream/connections.ts` |
+| `upstream/connectionReport.ts` | `startConnectionReport(logger, connections, intervalMs = 60000)`：每隔 `intervalMs` 对每个外部服务记一条 info 日志 `upstream_connections`（字段按 `upstream`、`connections` 顺序传入，部署声明的告警规则依赖这一顺序），计时器 `unref`，返回停止函数 | `src/server/upstream/connectionReport.ts` |
 | `config.ts` | 读取并校验环境变量（见 §5.2），只在 `ConfigError.problems` 中列出变量名 | `src/server/config.ts` |
 | `http/app.ts` | Fastify 应用：安全响应头、同源校验（POST 用 `isSameOrigin`，GET 用 `isSameOriginRead`）、限流、`/healthz`、`/api/speech-token`、`/api/translations`（翻译前先取本句命中的术语）、注册术语表路由、静态文件、统一错误处理 | `src/server/http/app.ts` |
 | `http/glossaryRoutes.ts` | 术语表四个接口（见 §6）：同源守卫、读写分别限流、Schema 校验、业务结果到 HTTP 状态码的映射、存储失败记 `upstream_error` 并返回 502 | `src/server/http/glossaryRoutes.ts` |
@@ -38,9 +43,9 @@
 | `glossary/service.ts` | `createGlossaryService`：`list`、`create`、`update`、`remove`、`matchFor`；进程内写操作串行，ETag 冲突时重读重试，最多 3 次（随机退避 20～100 ms × 次数），仍冲突返回 `upstream_unavailable`；接口读写时限 5 秒；`matchFor` 在每次翻译前读最新术语表（时限 1.5 秒），按 ETag 缓存编译好的匹配器，中文发言不匹配 | `src/server/glossary/service.ts` |
 | `glossary/matcher.ts` | `compileMatcher`：按码点字典树做“最左最长”匹配，NFC 规范化并转小写比较；首/尾为空格分词文字的字母或数字时要求整词边界（汉字、假名、谚文相邻视为词界），首/尾为汉字、假名、谚文时按连续文字匹配；每条术语每句只返回一次，按首次出现顺序 | `src/server/glossary/matcher.ts` |
 | `http/rateLimit.ts` | 按客户端地址的令牌桶限流，键用进程内随机盐哈希，不保存原始地址 | `src/server/http/rateLimit.ts` |
-| `speech/tokenService.ts` | 向语音资源 STS `/sts/v1.0/issueToken` 换取令牌；缓存 240 秒、并发请求合并、失败重试 1 次（间隔 300 ms）、单次超时 10 秒 | `src/server/speech/tokenService.ts` |
-| `translation/translator.ts` | 调用 `/openai/v1/chat/completions` 流式翻译（SSE 解析）、构造提示词（有命中术语时追加术语说明与 `<glossary>` 块）、映射上游错误；定稿且有命中术语时统计输出中未原样出现的译法条数 `glossaryMissed`；`isChineseSource` 判定中文发言；超时：临时 10 秒、定稿 20 秒 | `src/server/translation/translator.ts` |
-| `auth/azureAuth.ts` | 上游鉴权头：`credential` 模式（语音 `Ocp-Apim-Subscription-Key`、模型 `api-key`）或 `platform-identity` 模式（`DefaultAzureCredential`，作用域 `https://cognitiveservices.azure.com/.default`，`Authorization: Bearer`） | `src/server/auth/azureAuth.ts` |
+| `speech/tokenService.ts` | 向语音资源 STS `/sts/v1.0/issueToken` 换取令牌；缓存 240 秒、并发请求合并、失败重试 1 次（间隔 300 ms）、单次超时 10 秒；生产装配时请求经 STS 连接池发出（`fetch` 选项） | `src/server/speech/tokenService.ts`、`src/server/services.ts` |
+| `translation/translator.ts` | 调用 `/openai/v1/chat/completions` 流式翻译（SSE 解析）、构造提示词（有命中术语时追加术语说明与 `<glossary>` 块）、映射上游错误；定稿且有命中术语时统计输出中未原样出现的译法条数 `glossaryMissed`；`isChineseSource` 判定中文发言；超时：临时 10 秒、定稿 20 秒（只有超时中止上游请求；客户端中止时立即返回 `client_aborted`，上游响应在后台读完丢弃，以超时为界）；`sseData` 在 `[DONE]` 等提前结束后最多再读 500 ms（`EARLY_STOP_DRAIN_MS`）等响应结束，仍未结束才取消响应体；生产装配时请求经翻译模型连接池发出（`fetch` 选项） | `src/server/translation/translator.ts`、`src/server/services.ts` |
+| `auth/azureAuth.ts` | 上游鉴权头：`credential` 模式（语音 `Ocp-Apim-Subscription-Key`、模型 `api-key`）或 `platform-identity` 模式（`DefaultAzureCredential`，作用域 `https://cognitiveservices.azure.com/.default`，`Authorization: Bearer`）；`configureIdentityAgent(agent)` 须在首次 `sharedDefaultCredential()` 之前调用，未调用时凭据使用自身默认连接 | `src/server/auth/azureAuth.ts` |
 | `clientAbort.ts` | 判定客户端中止类错误（`AbortError`、`ABORT_ERR`、`ERR_STREAM_PREMATURE_CLOSE`、`ERR_STREAM_DESTROYED`）；此类未处理拒绝记 warn 不退出，其余记 fatal 并退出 | `src/server/clientAbort.ts` |
 | `errors.ts` | `UpstreamError`：只带上游名与状态码，不带上游消息 | `src/server/errors.ts` |
 | `logger.ts` | pino 封装与字段白名单（见 §9.2） | `src/server/logger.ts` |
@@ -58,7 +63,7 @@
 | 模块 | 职责 | 出处 |
 | --- | --- | --- |
 | `index.html` | 页面结构：顶栏控制区、提示条、字幕区（含“导出字幕”工具条）、系统声音说明栏、术语表侧面板与其删除确认 / 放弃修改对话框和提示条（toast）、使用引导对话框 | `src/web/index.html` |
-| `main.ts` | 页面装配：状态切换、开始/停止流程、令牌刷新、字号与行距的应用和保存、“字幕显示”弹出面板定位、输入方式切换、“导出字幕”按钮的可用状态与点击导出；开始时与取语音令牌并行读取术语表原文作为识别短语；初始化术语表面板 | `src/web/main.ts` |
+| `main.ts` | 页面装配：状态切换、开始/停止流程、令牌刷新、字号与行距的应用和保存、“字幕显示”弹出面板定位、输入方式切换、“导出字幕”按钮的可用状态与点击导出；开始时与取语音令牌并行读取术语表原文作为识别短语；开始阶段 30 秒时限与开始失败的分类提示（见 §8.1）；初始化术语表面板 | `src/web/main.ts` |
 | `captionPipeline.ts` | 字幕状态机：临时/定稿翻译请求、节流、重试、中文判定与重译、提示条目；定稿翻译失败的句子经 `markFailed` 标为 `failed` 并保留（不再移除） | `src/web/captionPipeline.ts` |
 | `captionView.ts` | `DomCaptionView`：只用 `textContent` 写字幕；`setFailed` 把该条换成标签“⚠ 这句没能翻译”（`.caption-failed-label`，“⚠”对读屏隐藏）加识别原文（`.caption-failed-source`，有语言代码时设 `lang`）；停留在底部时自动跟随，否则显示“回到最新字幕 ↓” | `src/web/captionView.ts` |
 | `captionTranscript.ts` | `CaptionTranscript`：包装 `CaptionView`，每次调用先转发给内层视图再记录；只在内存中按段 id 顺序记下中文定稿字幕与没能翻译的句子（`id`、`kind`、`text`、`finalizedAt`），提示条目、被移除与被中断的字幕不记录；新增记录时通知监听者 | `src/web/captionTranscript.ts` |
@@ -67,7 +72,8 @@
 | `mirroredCaptionView.ts` | `MirroredCaptionView`：每次变更（含 `setFailed`）先写主页面、再写字幕小窗；小窗写入异常时断开小窗 | `src/web/mirroredCaptionView.ts` |
 | `pip.ts` | `CaptionWindow`：Document Picture-in-Picture 字幕小窗（560×260），同步状态、字号与行距 | `src/web/pip.ts` |
 | `preferences.ts` | 界面偏好读写（`localStorage`），存储异常时退回默认值 | `src/web/preferences.ts` |
-| `recognition.ts` | 打开麦克风、获取语音令牌、Speech SDK 连续识别会话（有短语时加 `PhraseListGrammar`） | `src/web/recognition.ts` |
+| `recognition.ts` | 打开麦克风、获取语音令牌（`SpeechTokenError.kind`：429 为 `throttled`，网络失败与其他非 2xx 为 `unreachable`）、Speech SDK 连续识别会话（有短语时加 `PhraseListGrammar`）；`session.start()` 只在 SDK 报告 `sessionStarted` 后完成，开始期间出现错误取消、会话停止、`startContinuousRecognitionAsync` 失败或会话被释放时以 `RecognitionStartError`（只带错误码）拒绝，这些事件不再转给 `onFailure` / `onSessionEnded`；连接挂起时不结束（由调用方的时限兜底） | `src/web/recognition.ts` |
+| `startPhase.ts` | 开始阶段时限 `START_DEADLINE_MS = 30000`；`classifyStartFailure`：`kind` 为 `throttled` 的 `SpeechTokenError` 为 `start-throttled`，其余错误为 `start-unreachable` | `src/web/startPhase.ts` |
 | `glossaryClient.ts` | 术语表接口调用（`fetchGlossary`、`createTerm`、`updateTerm`、`deleteTerm`，均 `credentials: 'same-origin'`、`cache: 'no-store'`），把响应映射为 `ok`/`invalid`/`duplicate`/`full`/`not-found`/`unavailable`；`phrasesForStart` 读取全部原文（3 秒超时，失败返回空数组） | `src/web/glossaryClient.ts` |
 | `glossaryModel.ts` | 术语表面板的纯逻辑：按原文排序（不区分大小写、数字按数值）、按原文或译法查找、条数文案、提交前的字段检查（空、超长、原文重复）、长度显示、保存 / 删除后的提示文案、未保存判定 | `src/web/glossaryModel.ts` |
 | `glossaryPanel.ts` | `GlossaryPanel` 侧面板：打开时读取最新术语表、列表 / 读取中 / 读取失败三种视图、行内新增与修改、删除确认、未保存时关闭先确认、提示条 5 秒；只用 `textContent` / `value` 渲染；不改变运行状态 | `src/web/glossaryPanel.ts` |
@@ -77,7 +83,7 @@
 | `translateClient.ts` | 调用 `/api/translations` 并解析 NDJSON；`withInputSource` 给请求附加输入方式 | `src/web/translateClient.ts` |
 | `support.ts`、`supportMatrix.ts` | 平台与能力识别（系统声音仅在提供 `getDisplayMedia`、User-Agent Client Hints 为非移动端且品牌为 Chromium / Google Chrome / Microsoft Edge 时判为支持；字幕小窗按是否存在 `documentPictureInPicture` 判断）；渲染系统声音支持列表 | `src/web/support.ts`、`src/web/supportMatrix.ts` |
 | `uiState.ts` | 各状态的按钮可用性、状态图标、“接近底部”判定（阈值 48 px） | `src/web/uiState.ts` |
-| `messages.ts` | 状态名与全部中文提示文案（术语表面板文案集中在 `GLOSSARY_MESSAGES`；失败句标签 `FAILED_CAPTION_LABEL`“这句没能翻译”、导出前缀 `EXPORT_FAILED_PREFIX`“【这句没能翻译】原文：”） | `src/web/messages.ts` |
+| `messages.ts` | 状态名与全部中文提示文案（术语表面板文案集中在 `GLOSSARY_MESSAGES`；失败句标签 `FAILED_CAPTION_LABEL`“这句没能翻译”、导出前缀 `EXPORT_FAILED_PREFIX`“【这句没能翻译】原文：”；开始失败提示 `startUnreachable`、`startThrottled`，见 §8.1） | `src/web/messages.ts` |
 | `guide.ts` | 首次使用引导：未看过时自动打开；以“知道了”或 Esc 关闭都记为已看过 | `src/web/guide.ts` |
 | `styles.css` | 全部样式，同时供主页面和字幕小窗使用 | `src/web/styles.css`、`src/web/pip.ts` |
 
@@ -88,9 +94,9 @@
 | `infra/speech/`、`infra/chat-model/` | 两个依赖的 Terraform（azurerm ≥ 4、< 5），只在平台注入的资源组中创建 `azurerm_cognitive_account`（模型另有 `azurerm_cognitive_deployment`） | `infra/speech/main.tf`、`infra/chat-model/main.tf` |
 | `infra/glossary-store/` | 术语表存储的 Terraform（azurerm ≥ 4.9.0、< 5.0.0，另用 `random`）：在平台注入的资源组中创建 `azurerm_storage_account`（名称 `rtmtgls<后缀><4 位随机>`，StorageV2、Standard LRS、TLS 1.2、仅 HTTPS、禁止公开 blob、保留账户密钥认证）与私有容器 `glossary`；输出 `resourceId`、`blobHost`（`<主机>:443`）、`accountName`、`containerName`、`key`（sensitive） | `infra/glossary-store/main.tf` |
 | `infra/probes/` | 依赖探测脚本 `speech.sh`、`chat-model.sh`、`glossary-store.sh`（后者写入、读回并删除临时 blob `aidh-probe-*.txt`，不碰 `glossary.json`） | `docs/dependencies.json`、`infra/probes/glossary-store.sh` |
-| `scripts/` | `build.mjs`（构建）、`e2e-run.sh`（在独立副本中对已部署环境运行端到端用例，见 §4） | `scripts/` |
+| `scripts/` | `build.mjs`（构建）、`e2e-run.sh`（在独立副本中对已部署环境运行端到端用例，可用 `E2E_CONFIG` 选择 Playwright 配置，见 §4） | `scripts/` |
 | `docs/` | `dependencies.json`（依赖声明）、`deployment.json`（部署声明，含全量端到端命令 `fullEndToEndCommands`）、`verification/`（历史验证记录） | `docs/` |
-| `tests/` | `unit/`、`integration/`、`e2e/`、`fixtures/`（英、日、韩测试句，含术语表用例的 `glossary`、`glossary-short` 句组）、`support/`（测试辅助，含内存术语表存储 `memoryGlossaryStore.ts`、测试 blob 辅助 `glossaryBlob.ts`） | 仓库目录、`tests/e2e/globalSetup.ts` |
+| `tests/` | `unit/`、`integration/`、`e2e/`、`fixtures/`（英、日、韩测试句，含术语表用例的 `glossary`、`glossary-short` 句组）、`support/`（测试辅助，含内存术语表存储 `memoryGlossaryStore.ts`、测试 blob 辅助 `glossaryBlob.ts`、按 `/proc` 统计进程连接数的 `socketCount.ts`、用 `createServices` 装配真实服务的 `realApp.ts`） | 仓库目录、`tests/e2e/globalSetup.ts` |
 
 ## 4. 命令
 
@@ -105,10 +111,10 @@
 | `npm run test:integration` | 集成测试：`tests/integration/**/*.test.ts`，针对真实依赖实例（需 `AIDH_DEP_*` 变量），文件串行，超时 120 秒 | `package.json`、`vitest.integration.config.ts` |
 | `npm run test:e2e` | 先构建，再在 `xvfb-run`（1920×1080×24）下运行 Playwright；`workers: 1`、不重试、单用例超时 150 秒、`locale: zh-CN` | `package.json`、`playwright.config.ts` |
 | `npm run test:functional` | 不构建，在 `xvfb-run` 下以 `playwright.functional.config.ts` 运行（继承 `playwright.config.ts`，`testMatch: '**/*.spec.ts'`，即 `tests/e2e` 下全部用例）；设置 `AIDH_SERVICE_WEB_URL` 时对着该地址运行、不启动本地服务、不读服务端日志 | `package.json`、`playwright.functional.config.ts`、`tests/e2e/fixtures.ts`、`tests/e2e/globalSetup.ts` |
-| `bash scripts/e2e-run.sh <虚拟屏幕编号> <Playwright 参数…>` | 只对 `AIDH_SERVICE_WEB_URL` 指定的已部署环境运行（未设置时退出码 2）：把仓库（不含 `node_modules`、`dist`、`test-results`、`playwright-report`、`.git`）复制到临时目录，在其中 `npm ci`，以自己的 `TMPDIR` 和 `xvfb-run -a -n <编号>`（1920×1080×24）运行 `npx playwright test -c playwright.functional.config.ts <参数…>`，结果复制回 `test-results/e2e-run-<编号>/`，退出码取 Playwright 的退出码；多条命令可同时运行 | `scripts/e2e-run.sh`、`README.md` |
+| `npm run test:load` | 先构建，再在 `xvfb-run`（1920×1080×24）下以 `playwright.load.config.ts` 运行（继承 `playwright.config.ts`，`testMatch: '**/*.load.ts'`，单用例超时 30 分钟），即负载验收 ML-1（`tests/e2e/meetingLoad.load.ts`，真实服务） | `package.json`、`playwright.load.config.ts`、`README.md` |
+| `bash scripts/e2e-run.sh <虚拟屏幕编号> <Playwright 参数…>` | 只对 `AIDH_SERVICE_WEB_URL` 指定的已部署环境运行（未设置时退出码 2）：把仓库（不含 `node_modules`、`dist`、`test-results`、`playwright-report`、`.git`）复制到临时目录，在其中 `npm ci`，以自己的 `TMPDIR` 和 `xvfb-run -a -n <编号>`（1920×1080×24）运行 `npx playwright test -c <配置> <参数…>`，结果复制回 `test-results/e2e-run-<编号>/`，退出码取 Playwright 的退出码；多条命令可同时运行；配置取环境变量 `E2E_CONFIG`，默认 `playwright.functional.config.ts`，取值须匹配 `playwright[.<小写字母>].config.ts` 且在仓库根目录存在，否则退出码 2（例：`E2E_CONFIG=playwright.load.config.ts bash scripts/e2e-run.sh 211 tests/e2e/meetingLoad.load.ts`） | `scripts/e2e-run.sh`、`README.md` |
 
-- 全量端到端（`docs/deployment.json` `fullEndToEndCommands`）分 4 条经 `scripts/e2e-run.sh` 运行、互不依赖的命令：`111`：`stall`；`121`：`captionFlow`、`system`、`chinese-only`、`pip`、`stop`、`microphone`、`isolation`；`131`：`glossary.panel`、`glossary.sync`、`glossary.translate`、`captionSpacing`、`exportCaptions`、`non-chinese`、`ui`、`captions`、`streaming`、`topbar`；`141`：`failedCaption`、`pipNarrow`（出处：`docs/deployment.json`、`README.md`）。`tests/unit/e2eCommands.test.ts` 检查每个 `tests/e2e/*.spec.ts` 恰好出现在一条命令中、不列不存在的文件、每条命令以 `bash scripts/e2e-run.sh <编号>` 开头且编号互不相同、命令数 1～10、不带 `-g`/`--grep`/`--grep-invert`/`--last-failed`/`--only-changed` 筛选参数（出处：`tests/unit/e2eCommands.test.ts`）。
-- `README.md` 把 `npm run test:functional` 写为“只运行术语表端到端用例（glossary*.spec.ts）”，与 `playwright.functional.config.ts` 的 `testMatch: '**/*.spec.ts'`（全部端到端用例）不一致；以配置文件为准（出处：`README.md`、`playwright.functional.config.ts`）。
+- 全量端到端（`docs/deployment.json` `fullEndToEndCommands`）分 4 条经 `scripts/e2e-run.sh` 运行、互不依赖的命令：`111`：`stall`；`121`：`captionFlow`、`system`、`chinese-only`、`pip`、`stop`、`microphone`、`isolation`；`131`：`glossary.panel`、`glossary.sync`、`glossary.translate`、`captionSpacing`、`exportCaptions`、`non-chinese`、`ui`、`captions`、`streaming`、`topbar`；`141`：`failedCaption`、`pipNarrow`、`startFailure`（出处：`docs/deployment.json`、`README.md`）。负载用例 `*.load.ts` 不在全量命令中（出处：`playwright.load.config.ts` 文件注释、`docs/deployment.json`）。`tests/unit/e2eCommands.test.ts` 检查每个 `tests/e2e/*.spec.ts` 恰好出现在一条命令中、不列不存在的文件、每条命令以 `bash scripts/e2e-run.sh <编号>` 开头且编号互不相同、命令数 1～10、不带 `-g`/`--grep`/`--grep-invert`/`--last-failed`/`--only-changed` 筛选参数（出处：`tests/unit/e2eCommands.test.ts`）。
 
 ## 5. 外部依赖和配置
 
@@ -147,6 +153,20 @@
 - 配置不合法时抛出 `ConfigError`，进程记 `config_invalid`（`configKeys` 只含变量名）并以退出码 1 结束（出处：`src/server/config.ts`、`src/server/main.ts`）。
 - 浏览器端没有运行时配置项，所需参数（识别端点、候选语言、断句静音、令牌刷新间隔）都来自 `/api/speech-token` 的响应，术语表与识别短语来自 `/api/glossary`（出处：`src/web/recognition.ts`、`src/web/main.ts`、`src/server/http/app.ts`）。
 
+### 5.3 服务端到外部服务的连接
+
+| 外部服务（日志 `upstream`） | 连接方式 | 出处 |
+| --- | --- | --- |
+| 语音令牌 STS（`speech-sts`） | undici `Pool`（源为 `config.speech.stsBaseUrl`），`connections: 128`、`keepAliveTimeout` 60 秒、`keepAliveMaxTimeout` 600 秒；令牌服务经 `fetchFor('speech-sts')` 发请求 | `src/server/upstream/connections.ts`、`src/server/services.ts` |
+| 翻译模型（`chat-model`） | undici `Pool`（源为 `config.chat.baseUrl`），参数同上；翻译器经 `fetchFor('chat-model')` 发请求 | `src/server/upstream/connections.ts`、`src/server/services.ts` |
+| 术语表存储（`glossary-store`） | keep-alive `https.Agent`（`keepAlive: true`，`maxSockets`、`maxTotalSockets`、`maxFreeSockets` 均为 128，`scheduling: 'lifo'`），作为 `BlobServiceClient` 的 `agent` | `src/server/upstream/connections.ts` `keepAliveAgentOptions`、`src/server/glossary/store.ts` |
+| 身份认证服务（`identity`） | 同上的 keep-alive `https.Agent`，作为 `DefaultAzureCredential` 的 `agent` | `src/server/upstream/connections.ts`、`src/server/auth/azureAuth.ts` |
+
+- 上限 `MAX_CONNECTIONS_PER_UPSTREAM = 128` 是每个服务实例、每个外部服务的连接数；空闲连接保留供后续请求复用；超过上限的请求在池 / Agent 内等待，没有单独的等待时限，等待时间计入各请求原有的时限（翻译临时 10 秒、定稿 20 秒，STS 单次 10 秒，术语表读取 5 秒）（出处：`src/server/upstream/connections.ts` 文件注释、`README.md`“对外部服务的连接（Feature 014）”）。
+- 连接数记录：`counts()` 对 Pool 取 `stats.connected`，对 Agent 取 `sockets` 与 `freeSockets` 合计（使用中加空闲）；每 60 秒每个外部服务记一条 `upstream_connections`（`identity` 只在有依赖使用 `platform-identity` 时出现）（出处：`src/server/upstream/connections.ts` `agentConnectionCount`、`src/server/upstream/connectionReport.ts`、`src/server/services.ts`）。
+- 连接没有新增的运行时配置项（上限、保活时间均为代码常量）（出处：`src/server/upstream/connections.ts`、`src/server/config.ts`）。
+- 浏览器到语音服务的识别连接不经过服务端，不在上述连接池内（出处：`src/web/recognition.ts`）。
+
 ## 6. 接口
 
 所有响应带安全头：CSP（`default-src 'self'`；`script-src 'self'`；`style-src 'self'`；`img-src 'self' data:`；`connect-src 'self' wss://<STT_HOST> https://<STT_HOST>`；`frame-ancestors 'none'`；`base-uri 'none'`；`form-action 'none'`）、`Permissions-Policy: microphone=(self), display-capture=(self)`、`Referrer-Policy: no-referrer`、`X-Content-Type-Options: nosniff`、`X-Frame-Options: DENY`（出处：`src/server/http/app.ts` `securityHeaders`）。
@@ -168,13 +188,13 @@
 - NDJSON 错误行 `code` 取值：`upstream_unavailable`、`upstream_throttled`（上游 429）、`upstream_rejected`（内容过滤）、`timeout`（出处：`src/shared/contracts.ts`、`src/server/translation/translator.ts`）。
 - 上游模型请求：`stream: true`、`stream_options.include_usage: true`、`reasoning_effort: "none"`、`max_completion_tokens: 512`；原文放在 `<source lang="…">` 中并转义 `& < >`；`partial` 追加“片段”说明，`retranslate: true` 追加重译说明；`sourceLanguage` 为 `zh*` 但文本不含汉字或含禁止文字时 `lang="auto"`；有命中术语时系统提示词追加术语说明（`<glossary>` 只是数据；原文出现 `<from>`（英文字母不区分大小写）时译文对应位置必须原样写出 `<to>`），用户消息在 `<source>` 前加 `<glossary><term><from>…</from><to>…</to></term>…</glossary>`，内容同样转义（出处：`src/server/translation/translator.ts` `GLOSSARY_NOTE`、`glossaryBlock`、`buildChatRequestBody`）。
 - 翻译前取术语：`matchFor` 对中文发言（`lang` 属性以 `zh` 开头）返回空；否则在 1.5 秒内（并随客户端中止）读取最新术语表，用匹配器找出本句出现的术语，只把这些术语写进提示词；临时与定稿请求都适用；读取失败时记 `upstream_error`（`upstream: glossary-store`，warn）并不带术语照常翻译（出处：`src/server/glossary/service.ts` `matchFor`、`src/server/http/app.ts`）。
-- 客户端中途断开：服务端中止上游请求，记一条 `translation_completed`（`errorCode: client_aborted`，info 级）（出处：`src/server/http/app.ts`）。
+- 客户端中途断开：服务端立即以 `client_aborted` 结束本次翻译并停止写回，记一条 `translation_completed`（`errorCode: client_aborted`，info 级）；上游请求不被中止，其余响应在后台读完丢弃（以临时 10 秒 / 定稿 20 秒时限为界），连接回池（出处：`src/server/translation/translator.ts` `translate`、`src/server/http/app.ts`）。
 
 ## 7. 数据模型
 
 ### 7.1 内存中的数据
 
-- 服务端内存中有语音令牌缓存（最长 240 秒）、限流桶（键为加盐哈希，空闲 10 分钟后清理）、术语表文档缓存（连同 ETag，每次读取都向存储条件重验证）及按 ETag 缓存的已编译匹配器；业务数据只有术语表，持久保存在 Blob 存储（见 §7.3）（出处：`src/server/speech/tokenService.ts`、`src/server/http/rateLimit.ts`、`src/server/glossary/store.ts`、`src/server/glossary/service.ts`）。
+- 服务端内存中有语音令牌缓存（最长 240 秒）、限流桶（键为加盐哈希，空闲 10 分钟后清理）、术语表文档缓存（连同 ETag，每次读取都向存储条件重验证）及按 ETag 缓存的已编译匹配器，以及对外部服务的连接池（见 §5.3）；业务数据只有术语表，持久保存在 Blob 存储（见 §7.3）（出处：`src/server/speech/tokenService.ts`、`src/server/http/rateLimit.ts`、`src/server/glossary/store.ts`、`src/server/glossary/service.ts`、`src/server/upstream/connections.ts`）。
 - 浏览器端字幕段 `CaptionSegment`：`id`、`runEpoch`、识别原文 `sourceText`（用于请求翻译；只在定稿翻译失败时经 `setFailed` 渲染；字幕段不再变化时释放）、`sourceLanguage`、`status`（`interim`/`finalizing`/`final`/`interrupted`/`dropped`/`failed`）、已显示译文等；识别结果为空的段仍为 `dropped` 并从页面移除（出处：`src/web/captionPipeline.ts` `handleRecognized`、`markFailed`、`dropSegment`）。
 - 字幕 DOM：`<ol id="captions">` 下每条为 `li.caption`，属性 `data-segment-id`、`data-status`，提示条目另有 `data-kind="notice"`；没能翻译的句子 `data-status="failed"`，内含 `span.caption-failed-label`（`<span aria-hidden="true">⚠ </span>这句没能翻译`）与 `span.caption-failed-source`（识别原文，可带 `lang`）（出处：`src/web/captionView.ts`、`src/web/styles.css`）。
 - 导出记录 `TranscriptEntry`：`id`（与字幕段 id / `data-segment-id` 相同，升序即页面顺序）、`kind`（`caption` 中文定稿字幕 / `failed` 没能翻译的句子）、`text`（写到页面上的同一字符串：中文字幕，或失败句的识别原文）、`finalizedAt`（该条在页面上成为定稿或被判定失败时的 `Date.now()` 毫秒）；由 `CaptionTranscript` 保存在内存数组中，只增不清，页面刷新或关闭即丢失；只记录状态变为 `final` 且非提示、文字非空的段，以及先经 `setFailed`、再变为 `failed` 的段（出处：`src/web/captionTranscript.ts`）。
@@ -206,8 +226,10 @@
 
 - 五种状态 `idle`/`starting`/`running`/`stopped`/`error`，文案依次为“未开始”“正在启动…”“正在听”“已停止”“出错”，图标 ○ ◔ ● ■ ⚠；`body[data-state]` 反映当前状态（出处：`src/web/messages.ts`、`src/web/uiState.ts`、`src/web/main.ts`）。
 - `starting`、`running` 时只有“停止”可用且输入方式不可切换；其他状态只有“开始”可用；选“系统声音”但浏览器不支持时“开始”不可用（出处：`src/web/uiState.ts` `controlsFor`、`src/web/main.ts`）。
-- 开始流程：在点击处理中同步发起采集（麦克风 `getUserMedia`，或系统声音 `getDisplayMedia`）→ 取语音令牌 → 创建识别会话 → `running`；令牌按 `refreshAfterSeconds` 刷新，失败 30 秒后重试（出处：`src/web/main.ts`）。
-- 结束原因 `user`/`share-ended`/`error`/`stalled`/`unload`：`error`、`stalled` 进入“出错”并显示对应提示，其余进入“已停止”；`share-ended` 显示信息级提示；页面 `pagehide` 时结束运行（出处：`src/web/main.ts` `stopRun`）。
+- 开始流程：在点击处理中同步发起采集（麦克风 `getUserMedia`，或系统声音 `getDisplayMedia`）→ 取语音令牌 → 创建识别会话 → 等到 SDK 报告 `sessionStarted` → `running`；令牌按 `refreshAfterSeconds` 刷新，失败 30 秒后重试（出处：`src/web/main.ts`、`src/web/recognition.ts`）。
+- 开始阶段时限：拿到麦克风或共享后启动 30 秒计时（`START_DEADLINE_MS`，浏览器权限 / 共享对话框的时间不计入），进入 `running` 时清除；到时仍未进入 `running`（服务端无响应、识别会话迟迟建立不起来）以 `start-unreachable` 结束运行（出处：`src/web/main.ts`、`src/web/startPhase.ts`）。
+- 开始失败：开始过程抛错时按 `classifyStartFailure` 分类——取语音令牌返回 429 为 `start-throttled`，其他（令牌接口网络失败或非 2xx 如 502、识别会话 `RecognitionStartError` 等）为 `start-unreachable`；`starting` 状态下识别器报告失败（`onFailure`）同样为 `start-unreachable`，进入 `running` 后仍为 `error`；超时或“停止”之后才完成的 `session.start()` 只释放该会话、不改变状态；不自动重试（出处：`src/web/main.ts`、`src/web/startPhase.ts`、`src/web/recognition.ts`）。
+- 结束原因 `user`/`share-ended`/`error`/`stalled`/`unload`/`start-unreachable`/`start-throttled`：`error`、`stalled`、`start-unreachable`、`start-throttled` 进入“出错”并显示对应提示——`error`“翻译已中断，请稍后重新开始。”，`start-unreachable`“连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。”，`start-throttled`“请求过于频繁，请稍候再点击“开始”。”，`stalled` 为停滞提示；其余进入“已停止”；`share-ended` 显示信息级提示；结束时释放采集、中止令牌请求、清除刷新计时与开始时限、释放识别会话；页面 `pagehide` 时结束运行（出处：`src/web/main.ts` `stopRun`、`src/web/messages.ts`）。
 
 ### 8.2 识别与翻译
 
@@ -295,26 +317,32 @@
 ### 9.2 日志
 
 - 格式：pino JSON 行写到标准输出，`level` 为文字（如 `info`），时间为 ISO 格式，消息字段 `msg`，每条带 `event`（出处：`src/server/logger.ts`）。
-- 事件：`server_started`、`server_stopping`、`request_completed`、`translation_completed`、`upstream_error`、`speech_token_failed`、`config_invalid`、`unhandled_error`（出处：`src/server/logger.ts` `LogEvent`）。
-- 字段白名单：`reqId`、`method`、`route`、`status`、`durationMs`、`kind`、`textLength`、`deltaCount`、`ttfbMs`、`reasoningTokens`、`upstream`（`speech-sts`/`chat-model`/`glossary-store`）、`upstreamStatus`、`errorCode`、`authMode`、`sourceLanguage`、`inputSource`、`retranslate`、`model`、`errorClass`、`configKeys`、`glossaryTerms`（本次翻译命中的术语条数）、`glossaryMissed`（定稿译文中未原样出现的命中译法条数）；每个字段按正则或枚举校验，不在白名单或校验不通过的字段被丢弃；不记录原文、译文、术语原文与译法、令牌或密钥（出处：`src/server/logger.ts` `VALIDATORS`、`sanitizeFields`、`LogFields`）。
+- 事件：`server_started`、`server_stopping`、`request_completed`、`translation_completed`、`upstream_error`、`speech_token_failed`、`config_invalid`、`unhandled_error`、`upstream_connections`（每 60 秒每个外部服务一条，info 级，见 §5.3）（出处：`src/server/logger.ts` `LogEvent`、`src/server/upstream/connectionReport.ts`）。
+- 字段白名单：`reqId`、`method`、`route`、`status`、`durationMs`、`kind`、`textLength`、`deltaCount`、`ttfbMs`、`reasoningTokens`、`upstream`（`speech-sts`/`chat-model`/`glossary-store`/`identity`）、`upstreamStatus`、`errorCode`、`authMode`、`sourceLanguage`、`inputSource`、`retranslate`、`model`、`errorClass`、`configKeys`、`glossaryTerms`（本次翻译命中的术语条数）、`glossaryMissed`（定稿译文中未原样出现的命中译法条数）、`connections`（`upstream_connections` 中的连接数，须为非负整数）；每个字段按正则或枚举校验，不在白名单或校验不通过的字段被丢弃；不记录原文、译文、术语原文与译法、令牌或密钥（出处：`src/server/logger.ts` `VALIDATORS`、`sanitizeFields`、`LogFields`）。
 - 术语表相关日志：存储失败记 `upstream_error`（warn，`upstream: glossary-store`、`upstreamStatus`、`errorCode`）；翻译成功的 `translation_completed` 带 `glossaryTerms`（读取术语表成功时）与 `glossaryMissed`（仅定稿且有命中术语时）（出处：`src/server/http/glossaryRoutes.ts`、`src/server/http/app.ts`）。
 - 浏览器端只有 `console.debug` 输出错误名或原因代码，不输出字幕内容（出处：`src/web/main.ts`、`src/web/pip.ts`）。
 
 ## 10. 部署
 
-- 部署声明（`docs/deployment.json`，schemaVersion 2）：一个服务 `web`，以仓库根目录和 `Dockerfile` 构建，端口 8080，健康检查 `/healthz`，对外暴露；服务描述包含“字号与字幕行距可调并保存在本机浏览器”“可把本次中文定稿字幕与没能翻译的句子（原文）导出为本地文本文件（在浏览器内生成，不经服务器）”与“全团队共用一份术语表（……保存在服务端 Blob 存储 glossary-store……）”，并列出术语表接口 `/api/glossary`（出处：`docs/deployment.json`）。
+- 部署声明（`docs/deployment.json`，schemaVersion 2）：一个服务 `web`，以仓库根目录和 `Dockerfile` 构建，端口 8080，健康检查 `/healthz`，对外暴露；服务描述包含“字号与字幕行距可调并保存在本机浏览器”“可把本次中文定稿字幕与没能翻译的句子（原文）导出为本地文本文件（在浏览器内生成，不经服务器）”与“全团队共用一份术语表（……保存在服务端 Blob 存储 glossary-store……）”，并列出术语表接口 `/api/glossary`；另写明“服务端到语音令牌服务、翻译服务、术语表存储与身份认证服务的连接复用，每个外部服务最多 128 个，并每分钟记录连接数；点“开始”后连不上时 30 秒内转为出错并提示”（出处：`docs/deployment.json`）。
 - 部署声明另有 `fullEndToEndCommands`：测试环境中全量端到端的 4 条命令（见 §4）（出处：`docs/deployment.json`）。
-- 错误日志规则：`app-error-or-fatal`（`level` 为 `error`/`fatal`，高）、`upstream-errors-burst`（`event=upstream_error` 5 分钟内 10 次，中）、`node-crash-output`（匹配 Node 崩溃输出，高）（出处：`docs/deployment.json` `operations.errorLogRules`）。
+- 错误日志规则：`app-error-or-fatal`（`level` 为 `error`/`fatal`，高）、`upstream-errors-burst`（`event=upstream_error` 5 分钟内 10 次，中）、`node-crash-output`（匹配 Node 崩溃输出，高）、`upstream-connections-over-cap`（匹配 `"event":"upstream_connections","upstream":"…","connections":N` 且 N ≥ 129，高）（出处：`docs/deployment.json` `operations.errorLogRules`）。
 - 镜像：两阶段构建，构建阶段 `npm ci` + `npm run build`，运行阶段 `npm ci --omit=dev`、只复制 `dist/`，`NODE_ENV=production`，`CMD ["node", "dist/server/main.js"]`；`.dockerignore` 排除 `tests`、`.ai-delivery`、`infra`、`docs` 等（出处：`Dockerfile`、`.dockerignore`）。
 
 ## 11. 测试
 
 | 层次 | 位置 | 说明 | 出处 |
 | --- | --- | --- | --- |
-| 单元 | `tests/unit/` | 覆盖 `app`、`captionPipeline`、`captionTranscript`、`chineseText`、`clientAbort`、`config`、`displayAudio`、`captionVerdict`（“只显示中文”类检查的统一判定，见下文）、`download`、`e2eCommands`（全量端到端命令覆盖检查）、`exportText`、`glossaryApi`、`glossaryClient`、`glossaryMatcher`、`glossaryModel`、`glossaryRules`、`glossaryService`、`logger`、`mirroredCaptionView`、`preferences`（含行距的默认值、无效值、存储异常）、`rateLimit`、`recognition`、`sdkTimers`、`stallWatchdog`、`support`、`tokenService`、`translateClient`、`translator`、`uiState` | `tests/unit/*.test.ts` |
-| 集成 | `tests/integration/` | 真实依赖实例：语音令牌、流式识别、识别短语列表（`speechPhraseList`）、翻译、翻译中止、中文判定、翻译失败、按术语翻译（`translationGlossary`）、术语表存储（`glossaryStore`：空文档、重启后保留、两实例并发不丢写、条件读取、过期 ETag 写入被拒） | `tests/integration/*.int.test.ts` |
-| 端到端 | `tests/e2e/` | Playwright + headed Chromium，假麦克风播放 TTS 合成 WAV，服务端为构建产物，走真实依赖实例；用例文件：`captionFlow`、`captions`、`captionSpacing`、`chinese-only`、`exportCaptions`、`failedCaption`、`glossary.panel`、`glossary.sync`、`glossary.translate`、`isolation`、`microphone`、`non-chinese`、`pip`、`pipNarrow`、`stall`、`stop`、`streaming`、`system`、`topbar`、`ui` | `tests/e2e/*.spec.ts`、`playwright.config.ts`、`tests/e2e/fixtures.ts` |
+| 单元 | `tests/unit/` | 覆盖 `app`、`captionPipeline`、`captionTranscript`、`chineseText`、`clientAbort`、`config`、`connectionReport`（连接数定时记录）、`displayAudio`、`captionVerdict`（“只显示中文”类检查的统一判定，见下文）、`download`、`e2eCommands`（全量端到端命令覆盖检查）、`exportText`、`glossaryApi`、`glossaryClient`、`glossaryMatcher`、`glossaryModel`、`glossaryRules`、`glossaryService`、`logger`、`meetingLoad`（负载验收的统计函数）、`mirroredCaptionView`、`preferences`（含行距的默认值、无效值、存储异常）、`rateLimit`、`recognition`、`sdkTimers`、`stallWatchdog`、`startPhase`、`support`、`tokenService`、`translateClient`、`translator`（含客户端中止后读完上游响应）、`uiState`、`upstreamConnections`（连接池上限、复用与计数） | `tests/unit/*.test.ts` |
+| 集成 | `tests/integration/` | 真实依赖实例：语音令牌、流式识别、识别短语列表（`speechPhraseList`）、翻译、翻译中止、中文判定、翻译失败、按术语翻译（`translationGlossary`）、术语表存储（`glossaryStore`：空文档、重启后保留、两实例并发不丢写、条件读取、过期 ETag 写入被拒）、连接复用（`connectionReuse`：IT-1 200 个并发翻译时到翻译服务的连接数按 `/proc` 统计不超过 128，测试进程全局分发器设为 HTTP/1.1 以与 Node 22 一致；IT-2 语音端点不可达时 `/api/speech-token` 5 秒内返回 502 `upstream_unavailable` 且日志不含地址或密钥） | `tests/integration/*.int.test.ts`、`README.md` |
+| 端到端 | `tests/e2e/` | Playwright + headed Chromium，假麦克风播放 TTS 合成 WAV，服务端为构建产物，走真实依赖实例；用例文件：`captionFlow`、`captions`、`captionSpacing`、`chinese-only`、`exportCaptions`、`failedCaption`、`glossary.panel`、`glossary.sync`、`glossary.translate`、`isolation`、`microphone`、`non-chinese`、`pip`、`pipNarrow`、`stall`、`startFailure`、`stop`、`streaming`、`system`、`topbar`、`ui` | `tests/e2e/*.spec.ts`、`playwright.config.ts`、`tests/e2e/fixtures.ts` |
+| 负载 | `tests/e2e/*.load.ts` | `meetingLoad.load.ts`（ML-1），由 `npm run test:load` 或 `E2E_CONFIG=playwright.load.config.ts` 运行，不在全量端到端命令中 | `playwright.load.config.ts`、`tests/e2e/meetingLoad.load.ts` |
 
+- 开始失败端到端用例 `tests/e2e/startFailure.spec.ts`（Feature 014）：SF-1 服务端取不到语音令牌（另起一个语音端点不可达的本地服务）不等满 30 秒转为出错并提示连不上服务；SF-2 服务端无响应、SF-3 识别会话迟迟建立不起来、SF-9 系统声音时服务端无响应，均 30 秒内转为出错；SF-4 识别会话建立时被明确报告失败不等满 30 秒；SF-5 开始请求被限流单独提示请求过于频繁；SF-6 “正在启动…”期间点“停止”回到已停止且之后不出错；SF-7 恢复后不刷新页面重新开始能进入正在听并出中文字幕；SF-8 超时后才到的结果不改写状态（出处：`tests/e2e/startFailure.spec.ts` 各 `test(...)` 标题）。
+- 负载验收 `tests/e2e/meetingLoad.load.ts`（ML-1）：先做单场基线，再由 `tests/e2e/meetingLoad.ts` 用纯 Node 模拟 20 场会议（每场独立连接、先取语音令牌，每分钟一句定稿翻译，每 4 句先发一条首个片段后即中止的临时翻译）持续 10 分钟，走真实服务；按 `/proc` 独立统计（`tests/support/socketCount.ts`）并读取 `upstream_connections` 日志，检查服务端进程到四个外部服务的连接数（`/proc` 最大值低于 128、日志最大值不超过 128）且后半段不高于前半段，翻译失败与超时比例与基线比较（单侧 Fisher 检验 p ≥ 0.05），没有网络失败；负载第 5 分钟与负载结束后各开一场浏览器会议，须进入“正在听”并出中文定稿字幕（出处：`tests/e2e/meetingLoad.load.ts`、`tests/e2e/meetingLoad.ts`、`tests/support/socketCount.ts`）。
+- `tests/e2e/fixtures.ts` 新增：本地服务的 `pid`（`ServerHandle.pid`，远程模式无）；`launchLocalServer(name, port, env)` 另起一个带额外环境变量的本地服务（仅本地模式，日志写到 `test-results/server-logs/<name>.log`）；`speechSocketFaults(sttHost)` 包装 `window.WebSocket`，按 `window.__rtmtTest.speechSocket` 让到语音识别主机的连接 `hang`（永不连接）或 `fail`（触发 `error` 与 `close` 1006），其他主机不受影响（出处：`tests/e2e/fixtures.ts`）。
+- 集成测试辅助 `tests/support/realApp.ts` 的 `buildRealApp` 改用 `createServices` 装配，返回值增加 `connections`，应用关闭时关闭连接（出处：`tests/support/realApp.ts`）。
+- `captionFlow.spec.ts` 的跟随记录在捕获阶段记下点击“回到最新字幕 ↓”时的位置 `jumpIndex`，以其后的记录检查重新跟随（出处：`tests/e2e/captionFlow.spec.ts` `FOLLOW_LOG`）。
 - 行距端到端用例 `tests/e2e/captionSpacing.spec.ts`：三档与默认、实测行距与相邻字幕间距的大小关系、运行中切换、保存与恢复、无效保存值、存储不可用 / 只读、字幕小窗同步（出处：`tests/e2e/captionSpacing.spec.ts` 各 `test(...)` 标题）。
 - 逐句定稿与字幕区跟随用例 `tests/e2e/captionFlow.spec.ts`（`FIN-1`～`FIN-4`：麦克风 / 系统声音 × 窄窗口 900×600 / 宽窗口 1280×600，`meeting` 素材 6 句、特大字号、走真实服务；麦克风用例让假麦克风只播放一遍素材 `%noloop`）：6 句都在说完后 30 秒内落定（中文定稿，或进入“没能翻译”状态且之后不再变化）、结束 30 秒后没有临时字幕；停在底部时每次字幕变化后最新一条在“字幕区 ∩ 视口”内完整可见；往上翻不被拉回并出现“回到最新字幕 ↓”；运行中与停止后都能翻看到第一句；字幕小窗（FIN-1、FIN-2）与导出文件与主页面一致（导出按页面比对，失败句为 `【这句没能翻译】原文：…` 一行）；另有 TOL-5（麦克风·窄窗口·小窗，第 3 句定稿请求注入失败）（出处：`tests/e2e/captionFlow.spec.ts`、`README.md`）。
 - “只显示中文”类检查的统一判定（Feature 013）：`chinese-only`（IQA-301/302）、`non-chinese`（IQA-303～307、312）、`streaming`（IQA-002/004/005）、`captionFlow`（FIN-1～FIN-4）中“字幕区只显示中文 / 不出现原文”与句数、顺序、含义检查改由 `tests/e2e/captionVerdict.ts` 的纯函数判定（`judgeCaptions`、`judgeOrder`、`judgeMeaning`、`judgePip`、`judgeExport`、`unexplainedSourceWindows`），由 `tests/unit/captionVerdict.test.ts` 单元测试覆盖（出处：`tests/e2e/captionVerdict.ts`、`tests/unit/captionVerdict.test.ts`、`README.md`）：
@@ -344,6 +372,7 @@
 - 界面偏好：新增偏好使用 `rtmt.` 前缀的 `localStorage` 键，通过 `createPreferences` 读写，取值先用类型守卫（如 `isCaptionSize`、`isCaptionSpacing`）校验，无效时回落默认值（出处：`src/web/preferences.ts`）。
 - 字幕显示选项：以字幕区 / 小窗 `body` 上的 `data-*` 属性切换 CSS 变量，样式只写在 `styles.css`，主页面与小窗共用同一份样式表（出处：`src/web/styles.css`、`src/web/main.ts`、`src/web/pip.ts`）。
 - 字幕写入：唯一的 `CaptionPipeline` 通过 `CaptionView` 接口写入；`CaptionView` 以包装方式串接（`CaptionTranscript` 包装 `MirroredCaptionView`），主页面与小窗经 `MirroredCaptionView` 同步；`CaptionView` 接口为 `append`、`setText`、`setNotice`、`setFailed`、`setStatus`、`remove`，实现只渲染中文译文，唯一例外是 `setFailed` 渲染失败句的识别原文（出处：`src/web/captionPipeline.ts`、`src/web/captionTranscript.ts`、`src/web/mirroredCaptionView.ts`、`src/web/main.ts`）。
+- 服务端对外部服务的请求一律经 `src/server/upstream/connections.ts` 的进程内连接（`fetchFor` / `agentFor`），在 `src/server/services.ts` 统一装配，`main.ts` 与集成测试共用；新增外部服务的连接沿用每服务上限 `MAX_CONNECTIONS_PER_UPSTREAM` 并纳入 `counts()`（出处：`src/server/upstream/connections.ts`、`src/server/services.ts`、`tests/support/realApp.ts`）。
 - 前后端共用的类型、常量与校验规则放在 `src/shared/`；术语表的空值 / 长度 / 原文重复规则由服务端与页面共用同一实现（出处：`src/shared/contracts.ts`、`src/shared/chineseText.ts`、`src/shared/glossary.ts`、`src/server/glossary/service.ts`、`src/web/glossaryModel.ts`）。
 - 服务端持久数据经 `GlossaryStore` 接口访问（Blob 实现在 `glossary/store.ts`，测试用内存实现 `tests/support/memoryGlossaryStore.ts`），写入一律带 ETag 条件（出处：`src/server/glossary/store.ts`、`tests/support/memoryGlossaryStore.ts`）。
 - 新依赖的接入变量沿用 `AIDH_DEP_<依赖>_<字段>` 与 `<依赖>_AUTH_MODE`（`credential` / `platform-identity`）约定，`platform-identity` 共用进程内的 `sharedDefaultCredential`（出处：`src/server/config.ts`、`src/server/auth/azureAuth.ts`）。

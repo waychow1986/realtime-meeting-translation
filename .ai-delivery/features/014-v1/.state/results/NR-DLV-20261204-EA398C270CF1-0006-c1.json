@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "stepId": "prototype",
+  "result": "continue",
+  "reply": "第 2 轮原型已按你的回答修改，入口仍为 .ai-delivery/features/014-v1/prototype/index.html。\n\n改了什么：\n- R4（按备选）：开始请求被按客户端限流拒绝时，仍进入“出错”，“开始”重新可用，麦克风或共享被释放。提示改为单独的一条“请求过于频繁，请稍候再点击“开始”。”，不再和“连不上服务”共用。限流额度和规则不变。在原型控制里选“开始请求被按客户端限流拒绝”，再点“开始”即可看到；“提示文字对照”里也加上了这条。\n- R1、R2、R3、R5（按推荐）：画面不变，只去掉了“待定”标注。\n\nprototype/ROUNDS.md 已追加“第 2 轮”，R1–R5 全部标为已定。本轮没有新的待定规则，也没有要你回答的问题。如果画面没有其他意见，可以批准原型。",
+  "summary": "第 2 轮原型：按回答把限流拒绝改为单独的“请求过于频繁”提示，R1–R5 全部已定，没有待定规则。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/014-v1/prototype/index.html",
+    ".ai-delivery/features/014-v1/prototype/proto.css",
+    ".ai-delivery/features/014-v1/prototype/proto.js",
+    ".ai-delivery/features/014-v1/prototype/ROUNDS.md"
+  ],
+  "prototype": {
+    "entry": "prototype/index.html",
+    "round": 2,
+    "commitSha": null,
+    "newRules": []
+  }
+}

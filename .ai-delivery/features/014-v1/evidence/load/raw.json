@@ -1,0 +1,6276 @@
+{
+  "startedAt": "2026-12-04T12:22:52.701Z",
+  "BASE_T": 9,
+  "LOAD_T": 265050,
+  "LOAD_END": 947060,
+  "recs": [
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 0,
+      "at": 50,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 491,
+        "ms": 816
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 491,
+        "ms": 816
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 1,
+      "at": 5050,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 606,
+        "ms": 648
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 606,
+        "ms": 648
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 2,
+      "at": 10051,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 410,
+        "ms": 771
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 410,
+        "ms": 771
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 3,
+      "at": 15445,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 662,
+        "ms": 779
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 662,
+        "ms": 779
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 4,
+      "at": 20053,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 631,
+        "ms": 674
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 631,
+        "ms": 674
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 5,
+      "at": 25051,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 648,
+        "ms": 745
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 648,
+        "ms": 745
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 6,
+      "at": 30050,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 422,
+        "ms": 627
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 422,
+        "ms": 627
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 7,
+      "at": 35616,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 585,
+        "ms": 687
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 585,
+        "ms": 687
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 8,
+      "at": 40052,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 444,
+        "ms": 714
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 444,
+        "ms": 714
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 9,
+      "at": 45051,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 690,
+        "ms": 738
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 690,
+        "ms": 738
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 10,
+      "at": 50050,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 784,
+        "ms": 1003
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 784,
+        "ms": 1003
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 11,
+      "at": 55376,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 382,
+        "ms": 536
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 382,
+        "ms": 536
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 12,
+      "at": 60051,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 405,
+        "ms": 1073
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 405,
+        "ms": 1073
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 13,
+      "at": 65051,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 551,
+        "ms": 652
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 551,
+        "ms": 652
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 14,
+      "at": 70050,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 377,
+        "ms": 585
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 377,
+        "ms": 585
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 15,
+      "at": 75470,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 408,
+        "ms": 662
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 408,
+        "ms": 662
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 16,
+      "at": 80052,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 570,
+        "ms": 618
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 570,
+        "ms": 618
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 17,
+      "at": 85050,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 395,
+        "ms": 598
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 395,
+        "ms": 598
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 18,
+      "at": 90050,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 716,
+        "ms": 756
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 716,
+        "ms": 756
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 19,
+      "at": 95532,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 448,
+        "ms": 550
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 448,
+        "ms": 550
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 20,
+      "at": 100054,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 449,
+        "ms": 672
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 449,
+        "ms": 672
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 21,
+      "at": 105051,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 548,
+        "ms": 1045
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 548,
+        "ms": 1045
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 22,
+      "at": 110055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 396,
+        "ms": 603
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 396,
+        "ms": 603
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 23,
+      "at": 115466,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 366,
+        "ms": 1175
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 366,
+        "ms": 1175
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 24,
+      "at": 120050,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 367,
+        "ms": 586
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 367,
+        "ms": 586
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 25,
+      "at": 125050,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 417,
+        "ms": 642
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 417,
+        "ms": 642
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 26,
+      "at": 130050,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 436,
+        "ms": 667
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 436,
+        "ms": 667
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 27,
+      "at": 135708,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 379,
+        "ms": 631
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 379,
+        "ms": 631
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 28,
+      "at": 140054,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 383,
+        "ms": 602
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 383,
+        "ms": 602
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 29,
+      "at": 145052,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 499,
+        "ms": 735
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 499,
+        "ms": 735
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 30,
+      "at": 150050,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 572,
+        "ms": 630
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 572,
+        "ms": 630
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 31,
+      "at": 156767,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 497,
+        "ms": 537
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 497,
+        "ms": 537
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 32,
+      "at": 160051,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 531,
+        "ms": 728
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 531,
+        "ms": 728
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 33,
+      "at": 165050,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 579,
+        "ms": 626
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 579,
+        "ms": 626
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 34,
+      "at": 170050,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 431,
+        "ms": 768
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 431,
+        "ms": 768
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 35,
+      "at": 175525,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 409,
+        "ms": 631
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 409,
+        "ms": 631
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 36,
+      "at": 180050,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 406,
+        "ms": 598
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 406,
+        "ms": 598
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 37,
+      "at": 185051,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 629,
+        "ms": 686
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 629,
+        "ms": 686
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 38,
+      "at": 190050,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 465,
+        "ms": 708
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 465,
+        "ms": 708
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 39,
+      "at": 195463,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 365,
+        "ms": 676
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 365,
+        "ms": 676
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 40,
+      "at": 200053,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 567,
+        "ms": 616
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 567,
+        "ms": 616
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 41,
+      "at": 205050,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 655,
+        "ms": 658
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 655,
+        "ms": 658
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 42,
+      "at": 210050,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 785,
+        "ms": 834
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 785,
+        "ms": 834
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 43,
+      "at": 215521,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 492,
+        "ms": 515
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 492,
+        "ms": 515
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 44,
+      "at": 220050,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 402,
+        "ms": 631
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 402,
+        "ms": 631
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 45,
+      "at": 225050,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 618,
+        "ms": 735
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 618,
+        "ms": 735
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 46,
+      "at": 230050,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 467,
+        "ms": 726
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 467,
+        "ms": 726
+      }
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "idx": 47,
+      "at": 235486,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 336,
+        "ms": 511
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 336,
+        "ms": 511
+      }
+    },
+    {
+      "meeting": 0,
+      "phase": "load",
+      "idx": 0,
+      "at": 265157,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 394,
+        "ms": 621
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 394,
+        "ms": 621
+      },
+      "sample": "我们需要在周四下午的董事会之前敲定下个季度的预算。"
+    },
+    {
+      "meeting": 1,
+      "phase": "load",
+      "idx": 0,
+      "at": 268057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 504,
+        "ms": 545
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 504,
+        "ms": 545
+      },
+      "sample": "工程团队已经完成了将支付服务迁移到新云平台的工作。"
+    },
+    {
+      "meeting": 2,
+      "phase": "load",
+      "idx": 0,
+      "at": 271055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 351,
+        "ms": 624
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 351,
+        "ms": 624
+      }
+    },
+    {
+      "meeting": 3,
+      "phase": "load",
+      "idx": 0,
+      "at": 274054,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 381,
+        "ms": 724
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 381,
+        "ms": 724
+      }
+    },
+    {
+      "meeting": 4,
+      "phase": "load",
+      "idx": 0,
+      "at": 277054,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 400,
+        "ms": 716
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 400,
+        "ms": 716
+      }
+    },
+    {
+      "meeting": 5,
+      "phase": "load",
+      "idx": 0,
+      "at": 280055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 489,
+        "ms": 683
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 489,
+        "ms": 683
+      }
+    },
+    {
+      "meeting": 6,
+      "phase": "load",
+      "idx": 0,
+      "at": 283056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 357,
+        "ms": 574
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 357,
+        "ms": 574
+      }
+    },
+    {
+      "meeting": 7,
+      "phase": "load",
+      "idx": 0,
+      "at": 286056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 366,
+        "ms": 722
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 366,
+        "ms": 722
+      }
+    },
+    {
+      "meeting": 8,
+      "phase": "load",
+      "idx": 0,
+      "at": 289055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 422,
+        "ms": 696
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 422,
+        "ms": 696
+      }
+    },
+    {
+      "meeting": 9,
+      "phase": "load",
+      "idx": 0,
+      "at": 292056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 362,
+        "ms": 685
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 362,
+        "ms": 685
+      }
+    },
+    {
+      "meeting": 10,
+      "phase": "load",
+      "idx": 0,
+      "at": 295055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 687,
+        "ms": 805
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 687,
+        "ms": 805
+      }
+    },
+    {
+      "meeting": 11,
+      "phase": "load",
+      "idx": 0,
+      "at": 298056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 390,
+        "ms": 544
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 390,
+        "ms": 544
+      }
+    },
+    {
+      "meeting": 12,
+      "phase": "load",
+      "idx": 0,
+      "at": 301055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 393,
+        "ms": 598
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 393,
+        "ms": 598
+      }
+    },
+    {
+      "meeting": 13,
+      "phase": "load",
+      "idx": 0,
+      "at": 304055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 508,
+        "ms": 548
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 508,
+        "ms": 548
+      }
+    },
+    {
+      "meeting": 14,
+      "phase": "load",
+      "idx": 0,
+      "at": 307056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 405,
+        "ms": 751
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 405,
+        "ms": 751
+      }
+    },
+    {
+      "meeting": 15,
+      "phase": "load",
+      "idx": 0,
+      "at": 310056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 480,
+        "ms": 658
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 480,
+        "ms": 658
+      }
+    },
+    {
+      "meeting": 16,
+      "phase": "load",
+      "idx": 0,
+      "at": 313055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 387,
+        "ms": 609
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 387,
+        "ms": 609
+      }
+    },
+    {
+      "meeting": 17,
+      "phase": "load",
+      "idx": 0,
+      "at": 316056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 365,
+        "ms": 604
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 365,
+        "ms": 604
+      }
+    },
+    {
+      "meeting": 18,
+      "phase": "load",
+      "idx": 0,
+      "at": 319056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 360,
+        "ms": 592
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 360,
+        "ms": 592
+      }
+    },
+    {
+      "meeting": 19,
+      "phase": "load",
+      "idx": 0,
+      "at": 322056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 387,
+        "ms": 697
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 387,
+        "ms": 697
+      }
+    },
+    {
+      "meeting": 0,
+      "phase": "load",
+      "idx": 1,
+      "at": 325157,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 386,
+        "ms": 574
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 386,
+        "ms": 574
+      },
+      "sample": "工程团队已经完成了将支付服务迁移到新云平台的工作。"
+    },
+    {
+      "meeting": 1,
+      "phase": "load",
+      "idx": 1,
+      "at": 328058,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 331,
+        "ms": 575
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 331,
+        "ms": 575
+      },
+      "sample": "上个月我们缩短了平均响应时间之后，客户满意度评分显著提升。"
+    },
+    {
+      "meeting": 2,
+      "phase": "load",
+      "idx": 1,
+      "at": 331057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 394,
+        "ms": 615
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 394,
+        "ms": 615
+      }
+    },
+    {
+      "meeting": 3,
+      "phase": "load",
+      "idx": 1,
+      "at": 334056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 371,
+        "ms": 669
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 371,
+        "ms": 669
+      }
+    },
+    {
+      "meeting": 4,
+      "phase": "load",
+      "idx": 1,
+      "at": 337055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 730,
+        "ms": 1227
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 730,
+        "ms": 1227
+      }
+    },
+    {
+      "meeting": 5,
+      "phase": "load",
+      "idx": 1,
+      "at": 340055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 589,
+        "ms": 893
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 589,
+        "ms": 893
+      }
+    },
+    {
+      "meeting": 6,
+      "phase": "load",
+      "idx": 1,
+      "at": 343056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 479,
+        "ms": 747
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 479,
+        "ms": 747
+      }
+    },
+    {
+      "meeting": 7,
+      "phase": "load",
+      "idx": 1,
+      "at": 346057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 424,
+        "ms": 709
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 424,
+        "ms": 709
+      }
+    },
+    {
+      "meeting": 8,
+      "phase": "load",
+      "idx": 1,
+      "at": 349056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 396,
+        "ms": 653
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 396,
+        "ms": 653
+      }
+    },
+    {
+      "meeting": 9,
+      "phase": "load",
+      "idx": 1,
+      "at": 352057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 412,
+        "ms": 574
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 412,
+        "ms": 574
+      }
+    },
+    {
+      "meeting": 10,
+      "phase": "load",
+      "idx": 1,
+      "at": 355055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 360,
+        "ms": 609
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 360,
+        "ms": 609
+      }
+    },
+    {
+      "meeting": 11,
+      "phase": "load",
+      "idx": 1,
+      "at": 358057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 382,
+        "ms": 560
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 382,
+        "ms": 560
+      }
+    },
+    {
+      "meeting": 12,
+      "phase": "load",
+      "idx": 1,
+      "at": 361056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 537,
+        "ms": 592
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 537,
+        "ms": 592
+      }
+    },
+    {
+      "meeting": 13,
+      "phase": "load",
+      "idx": 1,
+      "at": 364055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 376,
+        "ms": 611
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 376,
+        "ms": 611
+      }
+    },
+    {
+      "meeting": 14,
+      "phase": "load",
+      "idx": 1,
+      "at": 367058,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 549,
+        "ms": 697
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 549,
+        "ms": 697
+      }
+    },
+    {
+      "meeting": 15,
+      "phase": "load",
+      "idx": 1,
+      "at": 370057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 389,
+        "ms": 674
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 389,
+        "ms": 674
+      }
+    },
+    {
+      "meeting": 16,
+      "phase": "load",
+      "idx": 1,
+      "at": 373056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 532,
+        "ms": 572
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 532,
+        "ms": 572
+      }
+    },
+    {
+      "meeting": 17,
+      "phase": "load",
+      "idx": 1,
+      "at": 376056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 376,
+        "ms": 657
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 376,
+        "ms": 657
+      }
+    },
+    {
+      "meeting": 18,
+      "phase": "load",
+      "idx": 1,
+      "at": 379057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 385,
+        "ms": 797
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 385,
+        "ms": 797
+      }
+    },
+    {
+      "meeting": 19,
+      "phase": "load",
+      "idx": 1,
+      "at": 382057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 400,
+        "ms": 694
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 400,
+        "ms": 694
+      }
+    },
+    {
+      "meeting": 0,
+      "phase": "load",
+      "idx": 2,
+      "at": 385157,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 408,
+        "ms": 693
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 408,
+        "ms": 693
+      }
+    },
+    {
+      "meeting": 1,
+      "phase": "load",
+      "idx": 2,
+      "at": 388058,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 427,
+        "ms": 617
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 427,
+        "ms": 617
+      }
+    },
+    {
+      "meeting": 2,
+      "phase": "load",
+      "idx": 2,
+      "at": 391057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 402,
+        "ms": 667
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 402,
+        "ms": 667
+      }
+    },
+    {
+      "meeting": 3,
+      "phase": "load",
+      "idx": 2,
+      "at": 394055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 365,
+        "ms": 589
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 365,
+        "ms": 589
+      }
+    },
+    {
+      "meeting": 4,
+      "phase": "load",
+      "idx": 2,
+      "at": 397055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 347,
+        "ms": 566
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 347,
+        "ms": 566
+      }
+    },
+    {
+      "meeting": 5,
+      "phase": "load",
+      "idx": 2,
+      "at": 400056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 345,
+        "ms": 611
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 345,
+        "ms": 611
+      }
+    },
+    {
+      "meeting": 6,
+      "phase": "load",
+      "idx": 2,
+      "at": 403056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 369,
+        "ms": 631
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 369,
+        "ms": 631
+      }
+    },
+    {
+      "meeting": 7,
+      "phase": "load",
+      "idx": 2,
+      "at": 406057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 345,
+        "ms": 654
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 345,
+        "ms": 654
+      }
+    },
+    {
+      "meeting": 8,
+      "phase": "load",
+      "idx": 2,
+      "at": 409056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 349,
+        "ms": 659
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 349,
+        "ms": 659
+      }
+    },
+    {
+      "meeting": 9,
+      "phase": "load",
+      "idx": 2,
+      "at": 412056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 550,
+        "ms": 618
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 550,
+        "ms": 618
+      }
+    },
+    {
+      "meeting": 10,
+      "phase": "load",
+      "idx": 2,
+      "at": 415055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 393,
+        "ms": 614
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 393,
+        "ms": 614
+      }
+    },
+    {
+      "meeting": 11,
+      "phase": "load",
+      "idx": 2,
+      "at": 418059,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 350,
+        "ms": 648
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 350,
+        "ms": 648
+      }
+    },
+    {
+      "meeting": 12,
+      "phase": "load",
+      "idx": 2,
+      "at": 421057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 362,
+        "ms": 581
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 362,
+        "ms": 581
+      }
+    },
+    {
+      "meeting": 13,
+      "phase": "load",
+      "idx": 2,
+      "at": 424056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 510,
+        "ms": 751
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 510,
+        "ms": 751
+      }
+    },
+    {
+      "meeting": 14,
+      "phase": "load",
+      "idx": 2,
+      "at": 427056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 360,
+        "ms": 608
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 360,
+        "ms": 608
+      }
+    },
+    {
+      "meeting": 15,
+      "phase": "load",
+      "idx": 2,
+      "at": 430056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 526,
+        "ms": 576
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 526,
+        "ms": 576
+      }
+    },
+    {
+      "meeting": 16,
+      "phase": "load",
+      "idx": 2,
+      "at": 433057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 412,
+        "ms": 615
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 412,
+        "ms": 615
+      }
+    },
+    {
+      "meeting": 17,
+      "phase": "load",
+      "idx": 2,
+      "at": 436056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 480,
+        "ms": 703
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 480,
+        "ms": 703
+      }
+    },
+    {
+      "meeting": 18,
+      "phase": "load",
+      "idx": 2,
+      "at": 439058,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 651,
+        "ms": 838
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 651,
+        "ms": 838
+      }
+    },
+    {
+      "meeting": 19,
+      "phase": "load",
+      "idx": 2,
+      "at": 442058,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 407,
+        "ms": 572
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 407,
+        "ms": 572
+      }
+    },
+    {
+      "meeting": 0,
+      "phase": "load",
+      "idx": 3,
+      "at": 445521,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 402,
+        "ms": 796
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 402,
+        "ms": 796
+      }
+    },
+    {
+      "meeting": 1,
+      "phase": "load",
+      "idx": 3,
+      "at": 448405,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 376,
+        "ms": 768
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 376,
+        "ms": 768
+      }
+    },
+    {
+      "meeting": 2,
+      "phase": "load",
+      "idx": 3,
+      "at": 451426,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 431,
+        "ms": 706
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 431,
+        "ms": 706
+      }
+    },
+    {
+      "meeting": 3,
+      "phase": "load",
+      "idx": 3,
+      "at": 454479,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 352,
+        "ms": 644
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 352,
+        "ms": 644
+      }
+    },
+    {
+      "meeting": 4,
+      "phase": "load",
+      "idx": 3,
+      "at": 457439,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 586,
+        "ms": 849
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 586,
+        "ms": 849
+      }
+    },
+    {
+      "meeting": 5,
+      "phase": "load",
+      "idx": 3,
+      "at": 460567,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 691,
+        "ms": 770
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 691,
+        "ms": 770
+      }
+    },
+    {
+      "meeting": 7,
+      "phase": "load",
+      "idx": 3,
+      "at": 466574,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 628,
+        "ms": 668
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 628,
+        "ms": 668
+      }
+    },
+    {
+      "meeting": 6,
+      "phase": "load",
+      "idx": 3,
+      "at": 463435,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 5510,
+        "ms": 5828
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 5510,
+        "ms": 5828
+      }
+    },
+    {
+      "meeting": 8,
+      "phase": "load",
+      "idx": 3,
+      "at": 469551,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 622,
+        "ms": 662
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 622,
+        "ms": 662
+      }
+    },
+    {
+      "meeting": 9,
+      "phase": "load",
+      "idx": 3,
+      "at": 472480,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 415,
+        "ms": 609
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 415,
+        "ms": 609
+      }
+    },
+    {
+      "meeting": 10,
+      "phase": "load",
+      "idx": 3,
+      "at": 475534,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 408,
+        "ms": 645
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 408,
+        "ms": 645
+      }
+    },
+    {
+      "meeting": 11,
+      "phase": "load",
+      "idx": 3,
+      "at": 478468,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 439,
+        "ms": 650
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 439,
+        "ms": 650
+      }
+    },
+    {
+      "meeting": 12,
+      "phase": "load",
+      "idx": 3,
+      "at": 481477,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 405,
+        "ms": 576
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 405,
+        "ms": 576
+      }
+    },
+    {
+      "meeting": 13,
+      "phase": "load",
+      "idx": 3,
+      "at": 484502,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 426,
+        "ms": 656
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 426,
+        "ms": 656
+      }
+    },
+    {
+      "meeting": 14,
+      "phase": "load",
+      "idx": 3,
+      "at": 487673,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 434,
+        "ms": 714
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 434,
+        "ms": 714
+      }
+    },
+    {
+      "meeting": 15,
+      "phase": "load",
+      "idx": 3,
+      "at": 490527,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 574,
+        "ms": 774
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 574,
+        "ms": 774
+      }
+    },
+    {
+      "meeting": 16,
+      "phase": "load",
+      "idx": 3,
+      "at": 493356,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 430,
+        "ms": 681
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 430,
+        "ms": 681
+      }
+    },
+    {
+      "meeting": 17,
+      "phase": "load",
+      "idx": 3,
+      "at": 496538,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 447,
+        "ms": 908
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 447,
+        "ms": 908
+      }
+    },
+    {
+      "meeting": 18,
+      "phase": "load",
+      "idx": 3,
+      "at": 499484,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 403,
+        "ms": 606
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 403,
+        "ms": 606
+      }
+    },
+    {
+      "meeting": 19,
+      "phase": "load",
+      "idx": 3,
+      "at": 502588,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 490,
+        "ms": 776
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 490,
+        "ms": 776
+      }
+    },
+    {
+      "meeting": 0,
+      "phase": "load",
+      "idx": 4,
+      "at": 505157,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 340,
+        "ms": 605
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 340,
+        "ms": 605
+      }
+    },
+    {
+      "meeting": 1,
+      "phase": "load",
+      "idx": 4,
+      "at": 508058,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 604,
+        "ms": 663
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 604,
+        "ms": 663
+      }
+    },
+    {
+      "meeting": 2,
+      "phase": "load",
+      "idx": 4,
+      "at": 511056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 396,
+        "ms": 634
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 396,
+        "ms": 634
+      }
+    },
+    {
+      "meeting": 3,
+      "phase": "load",
+      "idx": 4,
+      "at": 514054,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 388,
+        "ms": 672
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 388,
+        "ms": 672
+      }
+    },
+    {
+      "meeting": 4,
+      "phase": "load",
+      "idx": 4,
+      "at": 517054,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 450,
+        "ms": 798
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 450,
+        "ms": 798
+      }
+    },
+    {
+      "meeting": 5,
+      "phase": "load",
+      "idx": 4,
+      "at": 520056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 504,
+        "ms": 846
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 504,
+        "ms": 846
+      }
+    },
+    {
+      "meeting": 6,
+      "phase": "load",
+      "idx": 4,
+      "at": 523057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 601,
+        "ms": 642
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 601,
+        "ms": 642
+      }
+    },
+    {
+      "meeting": 7,
+      "phase": "load",
+      "idx": 4,
+      "at": 526056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 640,
+        "ms": 800
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 640,
+        "ms": 800
+      }
+    },
+    {
+      "meeting": 8,
+      "phase": "load",
+      "idx": 4,
+      "at": 529056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 391,
+        "ms": 621
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 391,
+        "ms": 621
+      }
+    },
+    {
+      "meeting": 9,
+      "phase": "load",
+      "idx": 4,
+      "at": 532057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 663,
+        "ms": 766
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 663,
+        "ms": 766
+      }
+    },
+    {
+      "meeting": 10,
+      "phase": "load",
+      "idx": 4,
+      "at": 535055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 1051,
+        "ms": 1051
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 1051,
+        "ms": 1051
+      }
+    },
+    {
+      "meeting": 11,
+      "phase": "load",
+      "idx": 4,
+      "at": 538057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 369,
+        "ms": 531
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 369,
+        "ms": 531
+      }
+    },
+    {
+      "meeting": 12,
+      "phase": "load",
+      "idx": 4,
+      "at": 541055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 407,
+        "ms": 718
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 407,
+        "ms": 718
+      }
+    },
+    {
+      "meeting": 13,
+      "phase": "load",
+      "idx": 4,
+      "at": 544056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 458,
+        "ms": 787
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 458,
+        "ms": 787
+      }
+    },
+    {
+      "meeting": 14,
+      "phase": "load",
+      "idx": 4,
+      "at": 547055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 480,
+        "ms": 752
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 480,
+        "ms": 752
+      }
+    },
+    {
+      "meeting": 15,
+      "phase": "load",
+      "idx": 4,
+      "at": 550056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 442,
+        "ms": 654
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 442,
+        "ms": 654
+      }
+    },
+    {
+      "meeting": 16,
+      "phase": "load",
+      "idx": 4,
+      "at": 553055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 477,
+        "ms": 940
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 477,
+        "ms": 940
+      }
+    },
+    {
+      "meeting": 17,
+      "phase": "load",
+      "idx": 4,
+      "at": 556057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 433,
+        "ms": 672
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 433,
+        "ms": 672
+      }
+    },
+    {
+      "meeting": 18,
+      "phase": "load",
+      "idx": 4,
+      "at": 559057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 530,
+        "ms": 575
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 530,
+        "ms": 575
+      }
+    },
+    {
+      "meeting": 19,
+      "phase": "load",
+      "idx": 4,
+      "at": 562057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 578,
+        "ms": 618
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 578,
+        "ms": 618
+      }
+    },
+    {
+      "meeting": 0,
+      "phase": "load",
+      "idx": 5,
+      "at": 565157,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 656,
+        "ms": 698
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 656,
+        "ms": 698
+      }
+    },
+    {
+      "meeting": 1,
+      "phase": "load",
+      "idx": 5,
+      "at": 568058,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 337,
+        "ms": 643
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 337,
+        "ms": 643
+      }
+    },
+    {
+      "meeting": 2,
+      "phase": "load",
+      "idx": 5,
+      "at": 571055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 465,
+        "ms": 747
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 465,
+        "ms": 747
+      }
+    },
+    {
+      "meeting": 3,
+      "phase": "load",
+      "idx": 5,
+      "at": 574055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 501,
+        "ms": 771
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 501,
+        "ms": 771
+      }
+    },
+    {
+      "meeting": 4,
+      "phase": "load",
+      "idx": 5,
+      "at": 577054,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 412,
+        "ms": 703
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 412,
+        "ms": 703
+      }
+    },
+    {
+      "meeting": 5,
+      "phase": "load",
+      "idx": 5,
+      "at": 580055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 436,
+        "ms": 651
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 436,
+        "ms": 651
+      }
+    },
+    {
+      "meeting": 6,
+      "phase": "load",
+      "idx": 5,
+      "at": 583056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 481,
+        "ms": 522
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 481,
+        "ms": 522
+      }
+    },
+    {
+      "meeting": 7,
+      "phase": "load",
+      "idx": 5,
+      "at": 586057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 374,
+        "ms": 578
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 374,
+        "ms": 578
+      }
+    },
+    {
+      "meeting": 8,
+      "phase": "load",
+      "idx": 5,
+      "at": 589058,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 471,
+        "ms": 706
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 471,
+        "ms": 706
+      }
+    },
+    {
+      "meeting": 9,
+      "phase": "load",
+      "idx": 5,
+      "at": 592058,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 358,
+        "ms": 592
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 358,
+        "ms": 592
+      }
+    },
+    {
+      "meeting": 10,
+      "phase": "load",
+      "idx": 5,
+      "at": 595055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 351,
+        "ms": 509
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 351,
+        "ms": 509
+      }
+    },
+    {
+      "meeting": 11,
+      "phase": "load",
+      "idx": 5,
+      "at": 598058,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 456,
+        "ms": 811
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 456,
+        "ms": 811
+      }
+    },
+    {
+      "meeting": 12,
+      "phase": "load",
+      "idx": 5,
+      "at": 601055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 411,
+        "ms": 657
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 411,
+        "ms": 657
+      }
+    },
+    {
+      "meeting": 13,
+      "phase": "load",
+      "idx": 5,
+      "at": 604056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 337,
+        "ms": 602
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 337,
+        "ms": 602
+      }
+    },
+    {
+      "meeting": 14,
+      "phase": "load",
+      "idx": 5,
+      "at": 607058,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 431,
+        "ms": 710
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 431,
+        "ms": 710
+      }
+    },
+    {
+      "meeting": 15,
+      "phase": "load",
+      "idx": 5,
+      "at": 610057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 416,
+        "ms": 792
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 416,
+        "ms": 792
+      }
+    },
+    {
+      "meeting": 16,
+      "phase": "load",
+      "idx": 5,
+      "at": 613057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 726,
+        "ms": 984
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 726,
+        "ms": 984
+      }
+    },
+    {
+      "meeting": 17,
+      "phase": "load",
+      "idx": 5,
+      "at": 616057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 332,
+        "ms": 585
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 332,
+        "ms": 585
+      }
+    },
+    {
+      "meeting": 18,
+      "phase": "load",
+      "idx": 5,
+      "at": 619056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 490,
+        "ms": 526
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 490,
+        "ms": 526
+      }
+    },
+    {
+      "meeting": 19,
+      "phase": "load",
+      "idx": 5,
+      "at": 622057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 431,
+        "ms": 738
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 431,
+        "ms": 738
+      }
+    },
+    {
+      "meeting": 0,
+      "phase": "load",
+      "idx": 6,
+      "at": 625157,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 464,
+        "ms": 725
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 464,
+        "ms": 725
+      }
+    },
+    {
+      "meeting": 1,
+      "phase": "load",
+      "idx": 6,
+      "at": 628059,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 422,
+        "ms": 715
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 422,
+        "ms": 715
+      }
+    },
+    {
+      "meeting": 2,
+      "phase": "load",
+      "idx": 6,
+      "at": 631055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 638,
+        "ms": 776
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 638,
+        "ms": 776
+      }
+    },
+    {
+      "meeting": 3,
+      "phase": "load",
+      "idx": 6,
+      "at": 634056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 465,
+        "ms": 781
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 465,
+        "ms": 781
+      }
+    },
+    {
+      "meeting": 4,
+      "phase": "load",
+      "idx": 6,
+      "at": 637056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 358,
+        "ms": 685
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 358,
+        "ms": 685
+      }
+    },
+    {
+      "meeting": 5,
+      "phase": "load",
+      "idx": 6,
+      "at": 640057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 352,
+        "ms": 568
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 352,
+        "ms": 568
+      }
+    },
+    {
+      "meeting": 6,
+      "phase": "load",
+      "idx": 6,
+      "at": 643056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 411,
+        "ms": 605
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 411,
+        "ms": 605
+      }
+    },
+    {
+      "meeting": 7,
+      "phase": "load",
+      "idx": 6,
+      "at": 646057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 506,
+        "ms": 766
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 506,
+        "ms": 766
+      }
+    },
+    {
+      "meeting": 8,
+      "phase": "load",
+      "idx": 6,
+      "at": 649056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 522,
+        "ms": 724
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 522,
+        "ms": 724
+      }
+    },
+    {
+      "meeting": 9,
+      "phase": "load",
+      "idx": 6,
+      "at": 652057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 428,
+        "ms": 592
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 428,
+        "ms": 592
+      }
+    },
+    {
+      "meeting": 10,
+      "phase": "load",
+      "idx": 6,
+      "at": 655057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 295,
+        "ms": 561
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 295,
+        "ms": 561
+      }
+    },
+    {
+      "meeting": 11,
+      "phase": "load",
+      "idx": 6,
+      "at": 658056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 544,
+        "ms": 592
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 544,
+        "ms": 592
+      }
+    },
+    {
+      "meeting": 12,
+      "phase": "load",
+      "idx": 6,
+      "at": 661055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 434,
+        "ms": 693
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 434,
+        "ms": 693
+      }
+    },
+    {
+      "meeting": 13,
+      "phase": "load",
+      "idx": 6,
+      "at": 664055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 397,
+        "ms": 882
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 397,
+        "ms": 882
+      }
+    },
+    {
+      "meeting": 14,
+      "phase": "load",
+      "idx": 6,
+      "at": 667056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 503,
+        "ms": 685
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 503,
+        "ms": 685
+      }
+    },
+    {
+      "meeting": 15,
+      "phase": "load",
+      "idx": 6,
+      "at": 670058,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 493,
+        "ms": 798
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 493,
+        "ms": 798
+      }
+    },
+    {
+      "meeting": 16,
+      "phase": "load",
+      "idx": 6,
+      "at": 673056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 438,
+        "ms": 690
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 438,
+        "ms": 690
+      }
+    },
+    {
+      "meeting": 17,
+      "phase": "load",
+      "idx": 6,
+      "at": 676056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 467,
+        "ms": 575
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 467,
+        "ms": 575
+      }
+    },
+    {
+      "meeting": 18,
+      "phase": "load",
+      "idx": 6,
+      "at": 679056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 356,
+        "ms": 635
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 356,
+        "ms": 635
+      }
+    },
+    {
+      "meeting": 19,
+      "phase": "load",
+      "idx": 6,
+      "at": 682057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 361,
+        "ms": 517
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 361,
+        "ms": 517
+      }
+    },
+    {
+      "meeting": 0,
+      "phase": "load",
+      "idx": 7,
+      "at": 685493,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 446,
+        "ms": 650
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 446,
+        "ms": 650
+      }
+    },
+    {
+      "meeting": 1,
+      "phase": "load",
+      "idx": 7,
+      "at": 688568,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 650,
+        "ms": 688
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 650,
+        "ms": 688
+      }
+    },
+    {
+      "meeting": 2,
+      "phase": "load",
+      "idx": 7,
+      "at": 691469,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 561,
+        "ms": 660
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 561,
+        "ms": 660
+      }
+    },
+    {
+      "meeting": 3,
+      "phase": "load",
+      "idx": 7,
+      "at": 694454,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 496,
+        "ms": 545
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 496,
+        "ms": 545
+      }
+    },
+    {
+      "meeting": 4,
+      "phase": "load",
+      "idx": 7,
+      "at": 697529,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 508,
+        "ms": 562
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 508,
+        "ms": 562
+      }
+    },
+    {
+      "meeting": 5,
+      "phase": "load",
+      "idx": 7,
+      "at": 700390,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 298,
+        "ms": 480
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 298,
+        "ms": 480
+      }
+    },
+    {
+      "meeting": 6,
+      "phase": "load",
+      "idx": 7,
+      "at": 703552,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 488,
+        "ms": 532
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 488,
+        "ms": 532
+      }
+    },
+    {
+      "meeting": 7,
+      "phase": "load",
+      "idx": 7,
+      "at": 706413,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 358,
+        "ms": 717
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 358,
+        "ms": 717
+      }
+    },
+    {
+      "meeting": 8,
+      "phase": "load",
+      "idx": 7,
+      "at": 709501,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 437,
+        "ms": 614
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 437,
+        "ms": 614
+      }
+    },
+    {
+      "meeting": 9,
+      "phase": "load",
+      "idx": 7,
+      "at": 712451,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 452,
+        "ms": 686
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 452,
+        "ms": 686
+      }
+    },
+    {
+      "meeting": 10,
+      "phase": "load",
+      "idx": 7,
+      "at": 715606,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 383,
+        "ms": 615
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 383,
+        "ms": 615
+      }
+    },
+    {
+      "meeting": 11,
+      "phase": "load",
+      "idx": 7,
+      "at": 718417,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 429,
+        "ms": 633
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 429,
+        "ms": 633
+      }
+    },
+    {
+      "meeting": 12,
+      "phase": "load",
+      "idx": 7,
+      "at": 721413,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 336,
+        "ms": 526
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 336,
+        "ms": 526
+      }
+    },
+    {
+      "meeting": 13,
+      "phase": "load",
+      "idx": 7,
+      "at": 724614,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 873,
+        "ms": 916
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 873,
+        "ms": 916
+      }
+    },
+    {
+      "meeting": 14,
+      "phase": "load",
+      "idx": 7,
+      "at": 727511,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 428,
+        "ms": 674
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 428,
+        "ms": 674
+      }
+    },
+    {
+      "meeting": 15,
+      "phase": "load",
+      "idx": 7,
+      "at": 730817,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 421,
+        "ms": 563
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 421,
+        "ms": 563
+      }
+    },
+    {
+      "meeting": 16,
+      "phase": "load",
+      "idx": 7,
+      "at": 733555,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 434,
+        "ms": 676
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 434,
+        "ms": 676
+      }
+    },
+    {
+      "meeting": 17,
+      "phase": "load",
+      "idx": 7,
+      "at": 736496,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 435,
+        "ms": 657
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 435,
+        "ms": 657
+      }
+    },
+    {
+      "meeting": 18,
+      "phase": "load",
+      "idx": 7,
+      "at": 739528,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 544,
+        "ms": 584
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 544,
+        "ms": 584
+      }
+    },
+    {
+      "meeting": 19,
+      "phase": "load",
+      "idx": 7,
+      "at": 742462,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 316,
+        "ms": 629
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 316,
+        "ms": 629
+      }
+    },
+    {
+      "meeting": 0,
+      "phase": "load",
+      "idx": 8,
+      "at": 745158,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 578,
+        "ms": 666
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 578,
+        "ms": 666
+      }
+    },
+    {
+      "meeting": 1,
+      "phase": "load",
+      "idx": 8,
+      "at": 748058,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 594,
+        "ms": 839
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 594,
+        "ms": 839
+      }
+    },
+    {
+      "meeting": 2,
+      "phase": "load",
+      "idx": 8,
+      "at": 751056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 317,
+        "ms": 499
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 317,
+        "ms": 499
+      }
+    },
+    {
+      "meeting": 3,
+      "phase": "load",
+      "idx": 8,
+      "at": 754055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 344,
+        "ms": 500
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 344,
+        "ms": 500
+      }
+    },
+    {
+      "meeting": 4,
+      "phase": "load",
+      "idx": 8,
+      "at": 757055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 554,
+        "ms": 798
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 554,
+        "ms": 798
+      }
+    },
+    {
+      "meeting": 5,
+      "phase": "load",
+      "idx": 8,
+      "at": 760056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 587,
+        "ms": 635
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 587,
+        "ms": 635
+      }
+    },
+    {
+      "meeting": 6,
+      "phase": "load",
+      "idx": 8,
+      "at": 763057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 324,
+        "ms": 557
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 324,
+        "ms": 557
+      }
+    },
+    {
+      "meeting": 7,
+      "phase": "load",
+      "idx": 8,
+      "at": 766057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 498,
+        "ms": 882
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 498,
+        "ms": 882
+      }
+    },
+    {
+      "meeting": 8,
+      "phase": "load",
+      "idx": 8,
+      "at": 769058,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 906,
+        "ms": 907
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 906,
+        "ms": 907
+      }
+    },
+    {
+      "meeting": 9,
+      "phase": "load",
+      "idx": 8,
+      "at": 772057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 605,
+        "ms": 647
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 605,
+        "ms": 647
+      }
+    },
+    {
+      "meeting": 10,
+      "phase": "load",
+      "idx": 8,
+      "at": 775055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 418,
+        "ms": 616
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 418,
+        "ms": 616
+      }
+    },
+    {
+      "meeting": 11,
+      "phase": "load",
+      "idx": 8,
+      "at": 778057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 417,
+        "ms": 643
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 417,
+        "ms": 643
+      }
+    },
+    {
+      "meeting": 12,
+      "phase": "load",
+      "idx": 8,
+      "at": 781055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 417,
+        "ms": 915
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 417,
+        "ms": 915
+      }
+    },
+    {
+      "meeting": 13,
+      "phase": "load",
+      "idx": 8,
+      "at": 784055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 464,
+        "ms": 735
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 464,
+        "ms": 735
+      }
+    },
+    {
+      "meeting": 14,
+      "phase": "load",
+      "idx": 8,
+      "at": 787056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 505,
+        "ms": 544
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 505,
+        "ms": 544
+      }
+    },
+    {
+      "meeting": 15,
+      "phase": "load",
+      "idx": 8,
+      "at": 790057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 689,
+        "ms": 758
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 689,
+        "ms": 758
+      }
+    },
+    {
+      "meeting": 16,
+      "phase": "load",
+      "idx": 8,
+      "at": 793056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 439,
+        "ms": 742
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 439,
+        "ms": 742
+      }
+    },
+    {
+      "meeting": 17,
+      "phase": "load",
+      "idx": 8,
+      "at": 796057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 473,
+        "ms": 519
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 473,
+        "ms": 519
+      }
+    },
+    {
+      "meeting": 18,
+      "phase": "load",
+      "idx": 8,
+      "at": 799057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 441,
+        "ms": 650
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 441,
+        "ms": 650
+      }
+    },
+    {
+      "meeting": 19,
+      "phase": "load",
+      "idx": 8,
+      "at": 802058,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 365,
+        "ms": 469
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 365,
+        "ms": 469
+      }
+    },
+    {
+      "meeting": 0,
+      "phase": "load",
+      "idx": 9,
+      "at": 805157,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 397,
+        "ms": 628
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 397,
+        "ms": 628
+      }
+    },
+    {
+      "meeting": 1,
+      "phase": "load",
+      "idx": 9,
+      "at": 808058,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 434,
+        "ms": 658
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 434,
+        "ms": 658
+      }
+    },
+    {
+      "meeting": 2,
+      "phase": "load",
+      "idx": 9,
+      "at": 811056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 494,
+        "ms": 532
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 494,
+        "ms": 532
+      }
+    },
+    {
+      "meeting": 3,
+      "phase": "load",
+      "idx": 9,
+      "at": 814055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 408,
+        "ms": 598
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 408,
+        "ms": 598
+      }
+    },
+    {
+      "meeting": 4,
+      "phase": "load",
+      "idx": 9,
+      "at": 817056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 531,
+        "ms": 587
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 531,
+        "ms": 587
+      }
+    },
+    {
+      "meeting": 5,
+      "phase": "load",
+      "idx": 9,
+      "at": 820056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 433,
+        "ms": 681
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 433,
+        "ms": 681
+      }
+    },
+    {
+      "meeting": 6,
+      "phase": "load",
+      "idx": 9,
+      "at": 823057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 412,
+        "ms": 543
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 412,
+        "ms": 543
+      }
+    },
+    {
+      "meeting": 7,
+      "phase": "load",
+      "idx": 9,
+      "at": 826056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 447,
+        "ms": 698
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 447,
+        "ms": 698
+      }
+    },
+    {
+      "meeting": 8,
+      "phase": "load",
+      "idx": 9,
+      "at": 829056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 677,
+        "ms": 716
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 677,
+        "ms": 716
+      }
+    },
+    {
+      "meeting": 9,
+      "phase": "load",
+      "idx": 9,
+      "at": 832058,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 483,
+        "ms": 788
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 483,
+        "ms": 788
+      }
+    },
+    {
+      "meeting": 10,
+      "phase": "load",
+      "idx": 9,
+      "at": 835055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 418,
+        "ms": 606
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 418,
+        "ms": 606
+      }
+    },
+    {
+      "meeting": 11,
+      "phase": "load",
+      "idx": 9,
+      "at": 838056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 323,
+        "ms": 561
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 323,
+        "ms": 561
+      }
+    },
+    {
+      "meeting": 12,
+      "phase": "load",
+      "idx": 9,
+      "at": 841056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 388,
+        "ms": 612
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 388,
+        "ms": 612
+      }
+    },
+    {
+      "meeting": 13,
+      "phase": "load",
+      "idx": 9,
+      "at": 844056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 615,
+        "ms": 655
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 615,
+        "ms": 655
+      }
+    },
+    {
+      "meeting": 14,
+      "phase": "load",
+      "idx": 9,
+      "at": 847056,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 480,
+        "ms": 580
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 480,
+        "ms": 580
+      }
+    },
+    {
+      "meeting": 15,
+      "phase": "load",
+      "idx": 9,
+      "at": 850057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 403,
+        "ms": 595
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 403,
+        "ms": 595
+      }
+    },
+    {
+      "meeting": 16,
+      "phase": "load",
+      "idx": 9,
+      "at": 853055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 651,
+        "ms": 723
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 651,
+        "ms": 723
+      }
+    },
+    {
+      "meeting": 17,
+      "phase": "load",
+      "idx": 9,
+      "at": 856055,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 307,
+        "ms": 534
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 307,
+        "ms": 534
+      }
+    },
+    {
+      "meeting": 18,
+      "phase": "load",
+      "idx": 9,
+      "at": 859057,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 498,
+        "ms": 689
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 498,
+        "ms": 689
+      }
+    },
+    {
+      "meeting": 19,
+      "phase": "load",
+      "idx": 9,
+      "at": 862058,
+      "attempts": 1,
+      "ok": true,
+      "firstAttempt": {
+        "end": "done",
+        "ttfd": 360,
+        "ms": 530
+      },
+      "final": {
+        "end": "done",
+        "ttfd": 360,
+        "ms": 530
+      }
+    }
+  ],
+  "partials": [
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "aborted": true,
+      "ttfd": 393,
+      "ms": 394,
+      "at": 15445
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "aborted": true,
+      "ttfd": 565,
+      "ms": 566,
+      "at": 35616
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "aborted": true,
+      "ttfd": 325,
+      "ms": 325,
+      "at": 55376
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "aborted": true,
+      "ttfd": 419,
+      "ms": 420,
+      "at": 75470
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "aborted": true,
+      "ttfd": 482,
+      "ms": 482,
+      "at": 95532
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "aborted": true,
+      "ttfd": 415,
+      "ms": 416,
+      "at": 115466
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "aborted": true,
+      "ttfd": 657,
+      "ms": 657,
+      "at": 135708
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "aborted": true,
+      "ttfd": 1715,
+      "ms": 1716,
+      "at": 156767
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "aborted": true,
+      "ttfd": 475,
+      "ms": 475,
+      "at": 175525
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "aborted": true,
+      "ttfd": 412,
+      "ms": 413,
+      "at": 195463
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "aborted": true,
+      "ttfd": 470,
+      "ms": 471,
+      "at": 215521
+    },
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "aborted": true,
+      "ttfd": 435,
+      "ms": 435,
+      "at": 235486
+    },
+    {
+      "meeting": 0,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 363,
+      "ms": 364,
+      "at": 445521
+    },
+    {
+      "meeting": 1,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 347,
+      "ms": 347,
+      "at": 448405
+    },
+    {
+      "meeting": 2,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 370,
+      "ms": 370,
+      "at": 451426
+    },
+    {
+      "meeting": 3,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 423,
+      "ms": 424,
+      "at": 454479
+    },
+    {
+      "meeting": 4,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 384,
+      "ms": 384,
+      "at": 457439
+    },
+    {
+      "meeting": 5,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 511,
+      "ms": 511,
+      "at": 460567
+    },
+    {
+      "meeting": 6,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 378,
+      "ms": 378,
+      "at": 463435
+    },
+    {
+      "meeting": 7,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 516,
+      "ms": 516,
+      "at": 466574
+    },
+    {
+      "meeting": 8,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 496,
+      "ms": 496,
+      "at": 469551
+    },
+    {
+      "meeting": 9,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 422,
+      "ms": 422,
+      "at": 472480
+    },
+    {
+      "meeting": 10,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 478,
+      "ms": 478,
+      "at": 475534
+    },
+    {
+      "meeting": 11,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 410,
+      "ms": 411,
+      "at": 478468
+    },
+    {
+      "meeting": 12,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 420,
+      "ms": 420,
+      "at": 481477
+    },
+    {
+      "meeting": 13,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 447,
+      "ms": 447,
+      "at": 484502
+    },
+    {
+      "meeting": 14,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 616,
+      "ms": 616,
+      "at": 487673
+    },
+    {
+      "meeting": 15,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 470,
+      "ms": 470,
+      "at": 490527
+    },
+    {
+      "meeting": 16,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 301,
+      "ms": 301,
+      "at": 493356
+    },
+    {
+      "meeting": 17,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 481,
+      "ms": 482,
+      "at": 496538
+    },
+    {
+      "meeting": 18,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 428,
+      "ms": 428,
+      "at": 499484
+    },
+    {
+      "meeting": 19,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 531,
+      "ms": 532,
+      "at": 502588
+    },
+    {
+      "meeting": 0,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 335,
+      "ms": 335,
+      "at": 685493
+    },
+    {
+      "meeting": 1,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 509,
+      "ms": 509,
+      "at": 688568
+    },
+    {
+      "meeting": 2,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 413,
+      "ms": 414,
+      "at": 691469
+    },
+    {
+      "meeting": 3,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 400,
+      "ms": 400,
+      "at": 694454
+    },
+    {
+      "meeting": 4,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 474,
+      "ms": 474,
+      "at": 697529
+    },
+    {
+      "meeting": 5,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 334,
+      "ms": 334,
+      "at": 700390
+    },
+    {
+      "meeting": 6,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 495,
+      "ms": 496,
+      "at": 703552
+    },
+    {
+      "meeting": 7,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 356,
+      "ms": 357,
+      "at": 706413
+    },
+    {
+      "meeting": 8,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 445,
+      "ms": 445,
+      "at": 709501
+    },
+    {
+      "meeting": 9,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 394,
+      "ms": 394,
+      "at": 712451
+    },
+    {
+      "meeting": 10,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 551,
+      "ms": 551,
+      "at": 715606
+    },
+    {
+      "meeting": 11,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 360,
+      "ms": 361,
+      "at": 718417
+    },
+    {
+      "meeting": 12,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 358,
+      "ms": 358,
+      "at": 721413
+    },
+    {
+      "meeting": 13,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 558,
+      "ms": 559,
+      "at": 724614
+    },
+    {
+      "meeting": 14,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 454,
+      "ms": 454,
+      "at": 727511
+    },
+    {
+      "meeting": 15,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 761,
+      "ms": 761,
+      "at": 730817
+    },
+    {
+      "meeting": 16,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 499,
+      "ms": 500,
+      "at": 733555
+    },
+    {
+      "meeting": 17,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 440,
+      "ms": 440,
+      "at": 736496
+    },
+    {
+      "meeting": 18,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 472,
+      "ms": 472,
+      "at": 739528
+    },
+    {
+      "meeting": 19,
+      "phase": "load",
+      "aborted": true,
+      "ttfd": 406,
+      "ms": 406,
+      "at": 742462
+    }
+  ],
+  "tokens": [
+    {
+      "meeting": 100,
+      "phase": "baseline",
+      "status": 200,
+      "ms": 39,
+      "at": 50,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 0,
+      "phase": "load",
+      "status": 200,
+      "ms": 105,
+      "at": 265157,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 1,
+      "phase": "load",
+      "status": 200,
+      "ms": 4,
+      "at": 268057,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 2,
+      "phase": "load",
+      "status": 200,
+      "ms": 4,
+      "at": 271055,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 3,
+      "phase": "load",
+      "status": 200,
+      "ms": 3,
+      "at": 274054,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 4,
+      "phase": "load",
+      "status": 200,
+      "ms": 3,
+      "at": 277054,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 5,
+      "phase": "load",
+      "status": 200,
+      "ms": 3,
+      "at": 280055,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 6,
+      "phase": "load",
+      "status": 200,
+      "ms": 4,
+      "at": 283056,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 7,
+      "phase": "load",
+      "status": 200,
+      "ms": 4,
+      "at": 286056,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 8,
+      "phase": "load",
+      "status": 200,
+      "ms": 4,
+      "at": 289055,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 9,
+      "phase": "load",
+      "status": 200,
+      "ms": 4,
+      "at": 292056,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 10,
+      "phase": "load",
+      "status": 200,
+      "ms": 3,
+      "at": 295055,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 11,
+      "phase": "load",
+      "status": 200,
+      "ms": 4,
+      "at": 298056,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 12,
+      "phase": "load",
+      "status": 200,
+      "ms": 3,
+      "at": 301055,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 13,
+      "phase": "load",
+      "status": 200,
+      "ms": 4,
+      "at": 304055,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 14,
+      "phase": "load",
+      "status": 200,
+      "ms": 3,
+      "at": 307056,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 15,
+      "phase": "load",
+      "status": 200,
+      "ms": 4,
+      "at": 310056,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 16,
+      "phase": "load",
+      "status": 200,
+      "ms": 3,
+      "at": 313055,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 17,
+      "phase": "load",
+      "status": 200,
+      "ms": 4,
+      "at": 316056,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 18,
+      "phase": "load",
+      "status": 200,
+      "ms": 4,
+      "at": 319056,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 19,
+      "phase": "load",
+      "status": 200,
+      "ms": 4,
+      "at": 322056,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 1,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 12,
+      "at": 508070,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 2,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 511061,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 3,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 514059,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 4,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 517059,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 5,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 520060,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 6,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 5,
+      "at": 523062,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 7,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 526061,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 8,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 5,
+      "at": 529061,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 9,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 532062,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 11,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 538062,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 12,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 541060,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 13,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 544061,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 15,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 5,
+      "at": 550062,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 16,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 553060,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 17,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 556061,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 18,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 5,
+      "at": 559063,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 19,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 3,
+      "at": 562061,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 0,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 565161,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 10,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 595060,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 14,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 607063,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 1,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 85,
+      "at": 748144,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 3,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 754060,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 7,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 766062,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 8,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 769062,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 15,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 790062,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 16,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 793061,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 2,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 811060,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 4,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 817060,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 5,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 3,
+      "at": 820060,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 6,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 5,
+      "at": 823062,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 9,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 832062,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 11,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 838061,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 12,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 841060,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 13,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 844060,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 17,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 856060,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 18,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 5,
+      "at": 859063,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    },
+    {
+      "meeting": 19,
+      "phase": "load-refresh",
+      "status": 200,
+      "ms": 4,
+      "at": 862062,
+      "keys": [
+        "candidateLanguages",
+        "refreshAfterSeconds",
+        "segmentationSilenceMs",
+        "sttEndpoint",
+        "token"
+      ]
+    }
+  ],
+  "health": [
+    {
+      "at": 0,
+      "status": 200,
+      "ms": 46
+    },
+    {
+      "at": 10047,
+      "status": 200,
+      "ms": 51
+    },
+    {
+      "at": 20098,
+      "status": 200,
+      "ms": 5
+    },
+    {
+      "at": 30103,
+      "status": 200,
+      "ms": 2
+    },
+    {
+      "at": 40105,
+      "status": 200,
+      "ms": 4
+    },
+    {
+      "at": 50109,
+      "status": 200,
+      "ms": 7
+    },
+    {
+      "at": 60116,
+      "status": 200,
+      "ms": 2
+    },
+    {
+      "at": 70119,
+      "status": 200,
+      "ms": 13
+    },
+    {
+      "at": 80132,
+      "status": 200,
+      "ms": 25
+    },
+    {
+      "at": 90157,
+      "status": 200,
+      "ms": 6
+    },
+    {
+      "at": 100163,
+      "status": 200,
+      "ms": 10
+    },
+    {
+      "at": 110172,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 120175,
+      "status": 200,
+      "ms": 11
+    },
+    {
+      "at": 130186,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 140189,
+      "status": 200,
+      "ms": 12
+    },
+    {
+      "at": 150201,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 160205,
+      "status": 200,
+      "ms": 8
+    },
+    {
+      "at": 170213,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 180216,
+      "status": 200,
+      "ms": 5
+    },
+    {
+      "at": 190221,
+      "status": 200,
+      "ms": 4
+    },
+    {
+      "at": 200225,
+      "status": 200,
+      "ms": 10
+    },
+    {
+      "at": 210235,
+      "status": 200,
+      "ms": 4
+    },
+    {
+      "at": 220239,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 230242,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 240245,
+      "status": 200,
+      "ms": 51
+    },
+    {
+      "at": 250300,
+      "status": 200,
+      "ms": 48
+    },
+    {
+      "at": 260354,
+      "status": 200,
+      "ms": 74
+    },
+    {
+      "at": 270428,
+      "status": 200,
+      "ms": 5
+    },
+    {
+      "at": 280433,
+      "status": 200,
+      "ms": 9
+    },
+    {
+      "at": 290443,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 300447,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 310451,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 320455,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 330459,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 340463,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 350466,
+      "status": 200,
+      "ms": 4
+    },
+    {
+      "at": 360470,
+      "status": 200,
+      "ms": 4
+    },
+    {
+      "at": 370474,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 380478,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 390482,
+      "status": 200,
+      "ms": 4
+    },
+    {
+      "at": 400486,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 410489,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 420492,
+      "status": 200,
+      "ms": 4
+    },
+    {
+      "at": 430496,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 440499,
+      "status": 200,
+      "ms": 4
+    },
+    {
+      "at": 450503,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 460506,
+      "status": 200,
+      "ms": 8
+    },
+    {
+      "at": 470514,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 480517,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 490520,
+      "status": 200,
+      "ms": 8
+    },
+    {
+      "at": 500529,
+      "status": 200,
+      "ms": 4
+    },
+    {
+      "at": 510533,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 520536,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 530540,
+      "status": 200,
+      "ms": 4
+    },
+    {
+      "at": 540544,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 550547,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 560550,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 570553,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 580556,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 590560,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 600563,
+      "status": 200,
+      "ms": 2
+    },
+    {
+      "at": 610566,
+      "status": 200,
+      "ms": 4
+    },
+    {
+      "at": 620570,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 630574,
+      "status": 200,
+      "ms": 2
+    },
+    {
+      "at": 640577,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 650581,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 660584,
+      "status": 200,
+      "ms": 2
+    },
+    {
+      "at": 670586,
+      "status": 200,
+      "ms": 2
+    },
+    {
+      "at": 680589,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 690593,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 700597,
+      "status": 200,
+      "ms": 5
+    },
+    {
+      "at": 710602,
+      "status": 200,
+      "ms": 4
+    },
+    {
+      "at": 720606,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 730610,
+      "status": 200,
+      "ms": 6
+    },
+    {
+      "at": 740616,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 750619,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 760623,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 770627,
+      "status": 200,
+      "ms": 4
+    },
+    {
+      "at": 780631,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 790636,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 800638,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 810642,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 820645,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 830649,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 840652,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 850655,
+      "status": 200,
+      "ms": 2
+    },
+    {
+      "at": 860657,
+      "status": 200,
+      "ms": 3
+    },
+    {
+      "at": 870660,
+      "status": 200,
+      "ms": 28
+    },
+    {
+      "at": 880689,
+      "status": 200,
+      "ms": 32
+    },
+    {
+      "at": 890722,
+      "status": 200,
+      "ms": 43
+    },
+    {
+      "at": 900765,
+      "status": 200,
+      "ms": 50
+    },
+    {
+      "at": 910816,
+      "status": 200,
+      "ms": 44
+    },
+    {
+      "at": 920862,
+      "status": 200,
+      "ms": 41
+    },
+    {
+      "at": 930904,
+      "status": 200,
+      "ms": 52
+    },
+    {
+      "at": 940962,
+      "status": 200,
+      "ms": 39
+    },
+    {
+      "at": 951001,
+      "status": 200,
+      "ms": 49
+    }
+  ],
+  "browser": [
+    {
+      "label": "during",
+      "width": 1440,
+      "at": 505051,
+      "stateAfterStart": "running",
+      "msToRunning": 249,
+      "msToTwoFinals": 10763,
+      "state": "running",
+      "status": "正在听",
+      "noticeEverShown": false,
+      "captions": [
+        {
+          "status": "final",
+          "text": "大家早上好。让我们回顾一下本季度的销售报告。"
+        },
+        {
+          "status": "final",
+          "text": "我们的收入相比去年增长了12%。"
+        }
+      ],
+      "queueWords": false,
+      "hScroll": false,
+      "afterStop": "stopped",
+      "tracks": [
+        "audio:ended"
+      ],
+      "end": 517453
+    },
+    {
+      "label": "during",
+      "width": 390,
+      "at": 655052,
+      "stateAfterStart": "running",
+      "msToRunning": 171,
+      "msToTwoFinals": 10820,
+      "state": "running",
+      "status": "正在听",
+      "noticeEverShown": false,
+      "captions": [
+        {
+          "status": "final",
+          "text": "各位早上好。让我们来回顾一下本季度的销售报告。"
+        },
+        {
+          "status": "final",
+          "text": "我们的收入相比去年增长了12%。"
+        }
+      ],
+      "queueWords": false,
+      "hScroll": false,
+      "afterStop": "stopped",
+      "tracks": [
+        "audio:ended"
+      ],
+      "end": 667461
+    },
+    {
+      "label": "after",
+      "width": 1440,
+      "at": 947060,
+      "stateAfterStart": "running",
+      "msToRunning": 165,
+      "msToTwoFinals": 10779,
+      "state": "running",
+      "status": "正在听",
+      "noticeEverShown": false,
+      "captions": [
+        {
+          "status": "final",
+          "text": "各位早上好。让我们来回顾一下季度销售报告。"
+        },
+        {
+          "status": "final",
+          "text": "我们的收入相比去年增长了12%。"
+        }
+      ],
+      "queueWords": false,
+      "hScroll": false,
+      "afterStop": "stopped",
+      "tracks": [
+        "audio:ended"
+      ],
+      "end": 959430
+    }
+  ]
+}

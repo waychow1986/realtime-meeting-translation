@@ -109,3 +109,20 @@ describe('whitelist logger', () => {
   });
 });
 
+
+describe('upstream connection count fields (UT-11, FR-021)', () => {
+  it('writes the identity upstream and a non-negative integer connection count, drops anything else', () => {
+    const sink = new MemoryLogSink();
+    const log = createLogger({ level: 'info', destination: sink });
+    log.info('upstream_connections', 'upstream connections', { upstream: 'identity', connections: 3 });
+    log.info('upstream_connections', 'upstream connections', { upstream: 'chat-model', connections: 0 });
+    for (const bad of [-1, 1.5, '12', Number.NaN]) {
+      log.info('upstream_connections', 'upstream connections', { upstream: 'speech-sts', connections: bad as never });
+    }
+    const [identity, zero, ...bad] = sink.records();
+    expect(identity).toMatchObject({ event: 'upstream_connections', upstream: 'identity', connections: 3 });
+    expect(zero).toMatchObject({ upstream: 'chat-model', connections: 0 });
+    expect(bad).toHaveLength(4);
+    for (const line of bad) expect(line).not.toHaveProperty('connections');
+  });
+});

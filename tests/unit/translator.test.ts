@@ -305,3 +305,167 @@ describe('glossaryMissed (TD-1010)', () => {
     expect(body).toContain('<to>日神号</to>');
   });
 });
+
+describe('client aborts keep the upstream connection reusable (TD-1405, FR-001)', () => {
+  // Loopback SSE upstream behind the production connection pool: observes whether the connection survives.
+  interface SseUpstream {
+    origin: string;
+    accepted(): number;
+    closedSockets(): number;
+    finishedResponses(): number;
+    close(): Promise<void>;
+  }
+
+  async function sseUpstream(mode: 'slow-finish' | 'never-finish' | 'done-then-end'): Promise<SseUpstream> {
+    const { default: http } = await import('node:http');
+    const sockets = new Set<import('node:net').Socket>();
+    let accepted = 0;
+    let closed = 0;
+    let finished = 0;
+    const server = http.createServer((req, res) => {
+      req.resume();
+      res.writeHead(200, { 'content-type': 'text/event-stream' });
+      res.write(chunk('第一'));
+      res.on('finish', () => (finished += 1));
+      if (mode === 'never-finish') return;
+      if (mode === 'done-then-end') {
+        // [DONE] first, the end of the chunked response a moment later (as separate packets).
+        res.write(chunk(null, { choices: [{ index: 0, delta: {}, finish_reason: 'stop' }] }));
+        res.write('data: [DONE]\n\n');
+        setTimeout(() => res.end(), 30);
+        return;
+      }
+      setTimeout(() => {
+        res.write(chunk('第二'));
+        res.write(chunk(null, { choices: [{ index: 0, delta: {}, finish_reason: 'stop' }] }));
+        res.end('data: [DONE]\n\n');
+      }, 200);
+    });
+    server.on('connection', (socket) => {
+      accepted += 1;
+      sockets.add(socket);
+      socket.on('close', () => {
+        closed += 1;
+        sockets.delete(socket);
+      });
+    });
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+    const { port } = server.address() as import('node:net').AddressInfo;
+    return {
+      origin: `http://127.0.0.1:${port}`,
+      accepted: () => accepted,
+      closedSockets: () => closed,
+      finishedResponses: () => finished,
+      close: () =>
+        new Promise<void>((resolve) => {
+          for (const s of sockets) s.destroy();
+          server.close(() => resolve());
+        }),
+    };
+  }
+
+  async function pooledTranslator(origin: string, timeouts = { partialMs: 10_000, finalMs: 20_000 }) {
+    const { createUpstreamConnections } = await import('../../src/server/upstream/connections.js');
+    const connections = createUpstreamConnections({ speechStsOrigin: origin, chatModelOrigin: origin, identityInUse: false });
+    const translator = createTranslator({ baseUrl: origin, deployment: 'gpt-5.1', auth, fetch: connections.fetchFor('chat-model'), timeouts });
+    return { translator, connections };
+  }
+
+  const until = async (check: () => boolean, ms = 3_000) => {
+    const deadline = Date.now() + ms;
+    while (!check()) {
+      if (Date.now() > deadline) throw new Error('condition not reached');
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+  };
+
+  it('UT-9: returns client_aborted at once, stops onDelta, reads the rest in the background and reuses the connection', async () => {
+    const upstream = await sseUpstream('slow-finish');
+    const { translator, connections } = await pooledTranslator(upstream.origin);
+    try {
+      const controller = new AbortController();
+      const deltas: string[] = [];
+      const pending = translator.translate(
+        { kind: 'partial', text: 'x' },
+        {
+          signal: controller.signal,
+          onDelta: (text) => {
+            deltas.push(text);
+            controller.abort();
+          },
+        },
+      );
+      const started = Date.now();
+      expect(await pending).toMatchObject({ ok: false, code: 'client_aborted' });
+      expect(Date.now() - started).toBeLessThan(150);
+      await until(() => upstream.finishedResponses() === 1);
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      expect(deltas).toEqual(['第一']);
+      expect(upstream.closedSockets()).toBe(0);
+
+      const second = await translator.translate({ kind: 'final', text: 'y' }, { signal: new AbortController().signal, onDelta: () => undefined });
+      expect(second.ok).toBe(true);
+      expect(upstream.accepted()).toBe(1);
+    } finally {
+      await connections.close();
+      await upstream.close();
+    }
+  });
+
+  it('UT-10: when the upstream never finishes after a client abort, the deadline destroys it without unhandled rejections', async () => {
+    const upstream = await sseUpstream('never-finish');
+    const { translator, connections } = await pooledTranslator(upstream.origin, { partialMs: 300, finalMs: 600 });
+    const unhandled: unknown[] = [];
+    const onUnhandled = (reason: unknown) => unhandled.push(reason);
+    process.on('unhandledRejection', onUnhandled);
+    try {
+      const controller = new AbortController();
+      const result = await translator.translate(
+        { kind: 'partial', text: 'x' },
+        { signal: controller.signal, onDelta: () => controller.abort() },
+      );
+      expect(result).toMatchObject({ ok: false, code: 'client_aborted' });
+      await until(() => upstream.closedSockets() === 1, 2_000);
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      expect(unhandled).toEqual([]);
+    } finally {
+      process.off('unhandledRejection', onUnhandled);
+      await connections.close();
+      await upstream.close();
+    }
+  });
+
+  it('keeps the connection of a stream that ends just after [DONE] instead of cancelling it (FR-001)', async () => {
+    const upstream = await sseUpstream('done-then-end');
+    const { translator, connections } = await pooledTranslator(upstream.origin);
+    try {
+      for (let i = 0; i < 3; i += 1) {
+        const result = await translator.translate({ kind: 'final', text: 'x' }, { signal: new AbortController().signal, onDelta: () => undefined });
+        expect(result.ok).toBe(true);
+        await new Promise((resolve) => setTimeout(resolve, 10));
+      }
+      expect(upstream.accepted()).toBe(1);
+      expect(upstream.closedSockets()).toBe(0);
+    } finally {
+      await connections.close();
+      await upstream.close();
+    }
+  });
+
+  it('returns client_aborted at once when the client leaves before the response headers arrive', async () => {
+    let release: (() => void) | undefined;
+    const fetchImpl: FetchLike = async () => {
+      await new Promise<void>((resolve) => (release = resolve));
+      return sseResponse([chunk('你好'), 'data: [DONE]\n\n']);
+    };
+    const controller = new AbortController();
+    const deltas: string[] = [];
+    const pending = makeTranslator(fetchImpl).translate({ kind: 'final', text: 'x' }, { signal: controller.signal, onDelta: (t) => deltas.push(t) });
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    controller.abort();
+    expect(await pending).toMatchObject({ ok: false, code: 'client_aborted' });
+    release?.();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(deltas).toEqual([]);
+  });
+});
