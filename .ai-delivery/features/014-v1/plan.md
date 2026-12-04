@@ -1,6 +1,8 @@
 # 编码计划：并发使用时对外部服务的连接复用、连不上时给出明确错误（Feature 014-v1）
 
 > 依据：意图第 3 版（已确认，AC-1～AC-7，Q5 人的答案）、`spec.md`（FR-001～FR-022、LF-001～LF-007、假设 A-1～A-5）、已批准原型第 2 轮（R1～R5）、`.ai-delivery/system-current.md`（下称“现状”）、项目宪章与仓库现状。现状中已有的结构、约定、命令与接口一律沿用，本计划只写本次改什么。
+>
+> 第 2 版修订（按 coding-plan.approve 的退回意见，其余内容不变）：只改负载验收 ML-1。仍是 20 场会议同时进行，但把每场的发句频率降到每 60 秒 1 句，总负载约 25 RPM、实际约 1 万 TPM，明显低于测试 `chat-model` 实例的配额（50K TPM、约 300 RPM）。配额计算见 §7.4 的预算表。A2 的统计窗口随发句频率改为 2 分钟；基准相应改为 4 分钟。依赖容量不改；仍出现 429 时以 `asks` 提出，不放宽断言（§9 R2）。新增假设 H5（RPM 换算）。
 
 ## 0. 结论摘要
 
@@ -10,7 +12,7 @@
 - **服务端修复**：新增进程内唯一的“上游连接”模块。STS 与翻译服务各用一个 undici `Pool`，术语表存储与身份认证服务各用一个 keep-alive `https.Agent`。每个外部服务最多 128 个连接（FR-002），空闲连接保留 60 秒供复用（FR-001）。超过上限的请求在池内等待，等待时间计入该请求现有的时限（FR-005）。客户端中途断开时，服务端照旧立即记 `client_aborted` 并停止向浏览器写，但**不再中止上游流**：在后台把上游响应读完丢弃（以现有的 10 秒或 20 秒翻译时限为界），连接就能回池复用（FR-001）。每分钟按外部服务各记一条连接数日志（FR-020～FR-022）。
 - **浏览器修复**：从授权通过（拿到麦克风或共享）起计 30 秒的开始阶段时限（FR-010、FR-011）。只有收到 Speech SDK 的 `sessionStarted`，才算识别会话建立。开始阶段的失败分成两类：被限流拒绝（FR-012）与连不上服务（FR-008、FR-009，A-1），分别显示原型 R1、R4 定下的提示，统一释放采集、让“开始”可用。超时之后才到的结果一律丢弃（FR-014）。
 - **防止复发（AC-7）**：新增集成复现测试 `tests/integration/connectionReuse.int.test.ts`，用真实翻译服务突发 200 个并发请求，并从 `/proc` 数出本进程到翻译服务的连接。旧代码约 200 条，应失败；修复后不超过 128 条。新增端到端用例 `tests/e2e/startFailure.spec.ts`，其中“服务端无响应”一例在旧代码上一直停在“正在启动…”，应失败。按 tdd 技能，两者都要在修改前、后各跑一次并记录。
-- **负载验收（AC-1～AC-3）**：新增 `tests/e2e/meetingLoad.load.ts`，在 API 层模拟 20 场会议、持续 10 分钟，节奏与浏览器字幕管线相同，使用真实翻译服务；在负载期间和负载之后，各用真实浏览器开一场会议。
+- **负载验收（AC-1～AC-3）**：新增 `tests/e2e/meetingLoad.load.ts`，在 API 层模拟 20 场会议、持续 10 分钟，使用真实翻译服务；每场每 60 秒 1 句，总负载约 25 RPM、1 万 TPM，明显低于测试 `chat-model` 实例的配额（50K TPM，约 300 RPM），见 §7.4；在负载期间和负载之后，各用真实浏览器开一场会议。
 - **不改**：接口路径与响应体、限流额度、翻译时限与重试规则、依赖声明 `docs/dependencies.json`、IaC、探测脚本、`Dockerfile`。**改** `docs/deployment.json`：`fullEndToEndCommands` 第 4 条加入新的端到端文件；`operations.errorLogRules` 新增一条“连接数超上限”规则；服务描述补一句。新增运行时依赖 npm 包 `undici`，它不是外部服务。
 
 ## 1. 一次性实验（仓库外临时目录 `/tmp/exp014`、`/tmp/exp014s`，会话结束前已删除）
@@ -39,7 +41,7 @@
 | TD-1408 | 开始阶段时限 `START_DEADLINE_MS = 30_000`，从采集成功（`acquireMicrophone` / `requestDisplayAudio` 完成）开始计时，到进入“正在听”、出错或停止时清除。时限一到就中止令牌请求、释放采集、释放识别会话，提示连不上服务 | FR-010、FR-011、FR-013 |
 | TD-1409 | 开始阶段失败分两类：令牌接口返回 429 时为 `throttled`，提示 R4；其余情况一律为 `unreachable`，提示 R1。`unreachable` 包括网络错误、其他非 2xx 状态、响应体不合格、识别会话建立失败、30 秒超时、创建识别器时出错。开始阶段不自动重试 | FR-008、FR-009、FR-012、A-1、R3 |
 | TD-1410 | 收尾统一用 `stopRun`，新增两个结束原因 `start-unreachable`、`start-throttled`：进入“出错”，显示对应提示，释放采集与识别会话，中止令牌请求，清掉时限计时器。超时之后才到的结果不会改写状态，沿用现有的 `run !== current` 判断，并保证这时已经创建的识别会话也被释放 | FR-008③④、FR-014 |
-| TD-1411 | 负载验收在 API 层模拟 20 场会议。每场先 `POST /api/speech-token`（以此视为“进入正在听”），再按 `captionPipeline` 的节奏发临时请求与定稿请求。AC-3 另用真实浏览器各开一场会议，在负载期间和负载之后。浏览器到语音服务的识别连接不在本次范围内，20 个真实识别会话也会占用语音并发配额，所以不开 20 个浏览器 | AC-1～AC-3；意图“不做的事”1；见 §9 R3 |
+| TD-1411 | 负载验收在 API 层模拟 20 场会议。每场先 `POST /api/speech-token`（以此视为“进入正在听”），再按 §7.4 的低频节奏发定稿请求，并中途中止少量临时请求。目的是证明连接数不随会议数和时长增长，不追求高吞吐；节奏按配额计算（编码计划退回意见）。AC-3 另用真实浏览器各开一场会议，在负载期间和负载之后。浏览器到语音服务的识别连接不在本次范围内，20 个真实识别会话也会占用语音并发配额，所以不开 20 个浏览器 | AC-1～AC-3；意图“不做的事”1；见 §9 R3 |
 | TD-1412 | 连接数的独立度量，即不依赖产品自报的那一份：本机运行时从 `/proc` 数被测进程到各外部服务 IP:443 的已建立连接（`tests/support/socketCount.ts`）。产品自己的每分钟日志作为第二份依据 | AC-1、AC-7；E5 |
 | TD-1413 | 测试环境读不到服务端日志，所以在部署声明中加一条错误日志规则 `upstream-connections-over-cap`：日志里出现大于 128 的连接数时，由平台自动报告。这样测试环境里“不超过上限”也有证据 | AC-1、FR-020 |
 | TD-1414 | 负载用例的文件名用 `.load.ts`，不用 `.spec.ts`，配一个单独的配置 `playwright.load.config.ts`。这样它不进入每次都跑的全量端到端命令（`tests/unit/e2eCommands.test.ts` 要求每个 `*.spec.ts` 恰好出现在一条全量命令中），只作为本交付的 `functionalTests` 运行。`scripts/e2e-run.sh` 新增可选环境变量 `E2E_CONFIG` 来选择配置，默认值不变 | AC-1～AC-3；控制以后每次交付的成本 |
@@ -240,7 +242,7 @@ export function classifyStartFailure(error: unknown): StartFailure;
 
 ### 步骤 7：负载验收用例（AC-1、AC-2、AC-3）
 
-- `tests/e2e/meetingLoad.ts`（新增，纯 Node，不依赖页面）：模拟会议 `simulateMeeting(ctx, options)` 与统计 `summarize`、`fisherOneSidedP`（单侧 Fisher 精确检验）。
+- `tests/e2e/meetingLoad.ts`（新增，纯 Node，不依赖页面）：模拟会议 `simulateMeeting(ctx, options)`（`options` 含首句偏移、发句间隔、每几句发 1 个临时请求，按 §7.4 的配额预算取值） 与统计 `summarize`、`fisherOneSidedP`（单侧 Fisher 精确检验）。
 - `tests/e2e/meetingLoad.load.ts`（新增，ML-1，§7.4）。
 - `playwright.load.config.ts`（新增）：继承 `playwright.config.ts`；`testMatch: '**/*.load.ts'`；`timeout: 30 * 60_000`。
 - `scripts/e2e-run.sh`：新增可选环境变量 `E2E_CONFIG`，默认 `playwright.functional.config.ts`，取值必须匹配 `^playwright(\.[a-z]+)?\.config\.ts$` 且文件存在，否则退出码 2。其余不变。
@@ -292,7 +294,7 @@ export function classifyStartFailure(error: unknown): StartFailure;
 | `developerTests` | `npm test` | 约 1～2 分钟（新增用例使用本机回环的假上游和假计时器） |
 | `integrationTests` | `npm run test:integration` | 约 8～10 分钟（现有约 6～8 分钟，IT-1/IT-2 约 2 分钟） |
 | `functionalTests` | `bash scripts/e2e-run.sh 201 tests/e2e/startFailure.spec.ts` | 约 7 分钟（含 `npm ci`） |
-| `functionalTests` | `E2E_CONFIG=playwright.load.config.ts bash scripts/e2e-run.sh 211 tests/e2e/meetingLoad.load.ts` | 约 18 分钟（基准 3 分钟、负载 10 分钟、负载后 2 分钟，加上安装） |
+| `functionalTests` | `E2E_CONFIG=playwright.load.config.ts bash scripts/e2e-run.sh 211 tests/e2e/meetingLoad.load.ts` | 约 19 分钟（基准 4 分钟、负载 10 分钟、负载后 2 分钟，加上安装） |
 
 ## 6. 可测性约定
 
@@ -359,7 +361,7 @@ export function classifyStartFailure(error: unknown): StartFailure;
 | UT-14 | 同上 | `fetchSpeechToken`：429 时为 `kind = 'throttled'`；502、403、500、网络错误、不合格的响应体、信号中止时都为 `'unreachable'` | FR-009、FR-012、A-1 |
 | UT-15 | 同上 | 已有用例在补上 `sessionStarted` 的假识别器下全部照旧通过（不改断言） | 回归 |
 | UT-16 | `startPhase.test.ts` | `classifyStartFailure`：`SpeechTokenError('throttled')` 归为 `start-throttled`；`SpeechTokenError('unreachable')`、`RecognitionStartError`、普通 `Error`、非 Error 值都归为 `start-unreachable`；`START_DEADLINE_MS === 30_000` | FR-008～FR-012 |
-| UT-17 | `meetingLoad.test.ts` | `fisherOneSidedP` 与已知值相符（例如 0/40 对 0/2000 时 p=1，0/40 对 30/2000 时 p 大于 0.05，0/200 对 60/2000 时 p 小于 0.05）；`summarize` 按分钟统计每场会议的成功定稿数 | AC-2 的判定工具 |
+| UT-17 | `meetingLoad.test.ts` | `fisherOneSidedP` 与已知值相符（例如 0/48 对 0/200 时 p=1，0/48 对 13/200 时 p≈0.056、大于 0.05，0/48 对 14/200 时 p≈0.045、小于 0.05）；`summarize` 按每场会议自己的 2 分钟窗口统计成功定稿数，并按分钟统计请求数（临时、定稿分开）和 `upstream_throttled` 次数；`simulateMeeting` 的发句时刻表（第 i 场 `i × 3` 秒起、每 60 秒 1 句、每 4 句 1 个临时请求）按给定参数生成 | AC-2 的判定工具 |
 
 ### 7.2 集成测试（`npm run test:integration`，真实 dev 依赖）
 
@@ -392,17 +394,40 @@ export function classifyStartFailure(error: unknown): StartFailure;
 
 ### 7.4 负载验收 `tests/e2e/meetingLoad.load.ts`（ML-1，真实 `chat-model`、`speech`，可能还有 `glossary-store`）
 
+ML-1 要证明的是连接数不随会议数和时长增长（AC-1），以及 20 场同时进行时不拒绝、不排队（AC-2、AC-3），不需要高吞吐（编码计划退回意见）。所以保持 20 场同时进行，但把每场的发句频率降到总负载明显低于测试 `chat-model` 实例配额的程度。
+
+**配额与负载预算**（依据：`infra/chat-model/main.tf` 中 `deployment_sku = "GlobalStandard"`、`capacity = 50`；`docs/dependencies.json` 中 `chat-model` 的建议为沿用现有的 50K TPM 实例；本计划不改依赖容量）：
+
+| 项 | 数值 | 依据 |
+| --- | --- | --- |
+| 配额 TPM | 50,000 | `capacity = 50`（单位为千 TPM） |
+| 配额 RPM | 300 | Azure OpenAI 标准部署按每 1,000 TPM 配 6 RPM 换算（假设 H5） |
+| 每个请求实际消耗 | 按 400 token 估算 | 系统提示词约 300 token，`<source>` 一句原文约 40 token，中文译文约 40 token；与 `infra/chat-model/main.tf` 注释中“每次 150～300 token”相比取偏大的值 |
+| 每个请求的限流预估（最坏情况） | 按 850 token 估算 | Azure 在限流时可能按“提示词 token 加 `max_completion_tokens`（512）”预估；`max_completion_tokens` 沿用现值，不改 |
+
+模拟会议的节奏（下文“模拟会议”）是：每场每 60 秒 1 句，每句 1 个定稿请求；每 4 句中有 1 句先发 1 个临时请求，然后中途中止。平均每场每分钟 1.25 个请求。
+
+| 阶段 | RPM（占配额） | 实际 TPM（占配额） | 最坏限流预估 TPM（占配额） |
+| --- | --- | --- | --- |
+| 基准（1 场，每 5 秒 1 句，4 分钟） | 15（5%） | 6,000（12%） | 12,750（26%） |
+| 负载（20 场，10 分钟） | 25（8%） | 10,000（20%） | 21,250（43%） |
+| 负载期间再加步骤 3 的真实浏览器会议（最多 2 分钟） | 浏览器页面每秒 1～3 个请求，约 60～180；合计不超过 205（68%） | 一个页面约 25,000（`main.tf` 注释：1～2 个页面 30～50K TPM）；合计约 35,000（70%） | — |
+
+除了与步骤 3 重叠的最多 2 分钟以外，负载期间留出了 80% 的实际 TPM 和 92% 的 RPM，给测试环境中同时运行的其他用例（R6）。重叠的 2 分钟里还留有约 30%。浏览器会议的请求频率由现有字幕管线决定，不属于本次范围，不改。
+
 **模拟会议**（TD-1411）：每场用一个独立的 Playwright `APIRequestContext`，带同源头 `Origin`、`Sec-Fetch-Site: same-origin`。
 
 1. `POST /api/speech-token` 得到 200（视为进入“正在听”，AC-2 的“没有会议被拒绝开始”），每 240 秒按 `refreshAfterSeconds` 刷新一次。
-2. 循环取英、日、韩测试句库中的句子，以每秒约 2.5 个词的“说话速度”逐步增长原文。按 `captionPipeline` 的规则发临时请求：每段同时最多 1 个，两次之间至少 500 ms。整句说完时，如果有临时请求还在进行就中止它（与真实浏览器一样），然后发定稿请求；定稿失败时按现有规则重试一次（可重试错误等 1 秒或 `Retry-After`）。句间停 1.5 秒。
-3. 每个定稿记录：成功（以 `done` 结束且有 `delta`）、失败（`error` 行的 `code`，或 HTTP 非 200、网络错误），以及完成时刻。
+2. 句子节奏：第 i 场（i = 0～19）在负载开始后 `i × 3` 秒说第一句，之后每 60 秒说 1 句，使 20 场的请求在每分钟内均匀错开，不会同时到达。句子循环取英、日、韩测试句库，每句 15～25 个词。
+3. 每场的第 4、8、12……句（每 4 句 1 句）先发临时请求，原文取这句的前一半，收到第一个 `delta` 行后中止它，模拟整句说完时临时请求还在进行。服务端按 TD-1405 在后台读完上游响应，让连接回池（假设 H3 的验证路径）。10 分钟内共约 50 次，基准中约 12 次。
+4. 每句随后发定稿请求（全句原文）。定稿失败时按现有规则重试一次（可重试错误等 1 秒或 `Retry-After`）。
+5. 每个定稿记录：成功（以 `done` 结束且有 `delta`）、失败（`error` 行的 `code`，或 HTTP 非 200、网络错误），以及完成时刻。`upstream_throttled`（上游 429）单独计数。
 
 **流程**：
 
-1. 基准：1 场模拟会议跑 3 分钟，统计定稿失败数 / 定稿总数（意图假设 2）。
-2. 负载：20 场模拟会议在 10 秒内错开开始，持续 10 分钟。
-3. 负载开始后第 5 分钟：用 `harness` 浏览器（素材 `multi`、麦克风）点“开始”，状态到“正在听”，90 秒内出现中文定稿字幕，然后停止（AC-3“负载期间”）。
+1. 基准：1 场模拟会议，每 5 秒 1 句，跑 4 分钟（约 48 个定稿），统计定稿失败数 / 定稿总数（意图假设 2）。基准只有 1 场，所以加快发句来得到足够的样本，请求频率仍只有约 15 RPM。
+2. 负载：20 场模拟会议按上面的节奏错开开始，持续 10 分钟（约 200 个定稿）。
+3. 负载开始后第 5 分钟：用 `harness` 浏览器（素材 `multi`、麦克风）点“开始”，状态到“正在听”，90 秒内出现中文定稿字幕，然后立即停止（AC-3“负载期间”）。
 4. 负载结束后：同样再开一场（AC-3“结束后”）。
 5. 全程每 10 秒请求一次 `/healthz`，都要 200。
 
@@ -411,7 +436,7 @@ export function classifyStartFailure(error: unknown): StartFailure;
 | 断言 | 判定 | 指回 |
 | --- | --- | --- |
 | A1 没有会议被拒绝 | 20 场的首次令牌请求都是 200 | AC-2、FR-004 |
-| A2 持续出定稿字幕 | 每场会议在负载的每个整分钟内至少有 1 个成功定稿 | AC-2 |
+| A2 持续出定稿字幕 | 从每场的第一句起，把负载切成 5 个 2 分钟窗口（每个窗口 2 句）；每场在每个窗口内都至少有 1 个成功定稿。原来是“每分钟至少 1 个”，那时每分钟有约 10 句；现在每分钟只有 1 句，如果仍按每分钟判，一次偶发失败就会判 A2 不通过，而这类偶发失败本应由 A3 按比例判断。窗口内的句数（2 句）和“至少 1 个”的要求，对持续出字幕的判定强度与原来相当 | AC-2 |
 | A3 失败比例不增加 | 负载期间的定稿失败比例与基准比较，单侧 Fisher 精确检验 p 不小于 0.05（不能显著地认为负载时更高）；定稿超时（`timeout`）单独做同样的比较 | AC-2、意图假设 2；见 §9 R4 |
 | A4 不等连接（本机） | 每 1 秒采样被测服务端子进程（`server.pid`）到各外部服务 IP:443 的连接数，全程都**小于** 128。undici `Pool` 只在连接全部占用时才让请求排队，所以全程没到上限就说明没有请求等过连接 | AC-2“没有……因等待连接而排队”、FR-004 |
 | A5 不超过上限（本机） | 上述采样与服务端日志 `upstream_connections` 中各外部服务的值都小于等于 128 | AC-1、FR-002 |
@@ -419,9 +444,13 @@ export function classifyStartFailure(error: unknown): StartFailure;
 | A7 每分钟都有记录（本机） | 负载的 10 分钟内，日志中每个外部服务至少有 9 条 `upstream_connections`（首条在启动后 60 秒，允许边界少 1 条）；`identity` 只在使用托管身份时出现 | FR-020、A-5 |
 | A8 新开会议正常、机器连接没有被用光 | 步骤 3、4 都成功；所有模拟请求都得到了 HTTP 响应，没有连接错误；`/healthz` 全部 200 | AC-3、FR-006 |
 
+断言的判定标准与原计划相同，只有 A2 的窗口随发句频率调整（见上表）。负载降低后，A3 能检出的差异由基准的样本数（约 48 个定稿）决定：基准没有失败时，负载失败比例达到约 7% 就会判为“显著更高”。原计划的基准是 3 分钟、约每 9.5 秒 1 句，约 19 个定稿；新基准的样本更多，检出能力不低于原计划，没有放宽。
+
+**遇到 429**：如果 `upstream_throttled` 计数不为 0，用例照常判定（A3 中按失败计），不放宽任何断言。附件写明 429 出现的时刻和次数。实现会话或核验步骤按 §9 R2 以 `asks`（`decide`，`technical`）提出，附上这些证据。
+
 远程模式（测试环境）：A1～A3、A8 照常判定。A4～A7 需要服务端进程和日志，用例写入标注 `server-log-unavailable`，在报告中写明不判定，不算通过。测试环境中“连接数不超过上限”由 `upstream-connections-over-cap` 规则在平台侧自动发现（TD-1413）。“不随时长增长”与“不等连接”在测试环境只能由本机运行和日志证明，这一点写进 §9 R3。
 
-用例在 `test-results` 附件中输出一份统计 JSON：每分钟的成功和失败数、各个连接数，只有数字，不含原文或译文。
+用例在 `test-results` 附件中输出一份统计 JSON：每分钟的请求数（临时、定稿分开）、成功和失败数（按 `code` 分）、`upstream_throttled` 次数、各个连接数，只有数字，不含原文或译文。实现报告据此写出实测的 RPM，与上面的预算对照。
 
 ### 7.5 验收标准覆盖
 
@@ -458,18 +487,19 @@ export function classifyStartFailure(error: unknown): StartFailure;
 
 - **H1**：生产环境中 `DefaultAzureCredential` 的所有身份请求都走传入的 `agent`（E2 只在工作负载身份下验证过）。验证：实现时在 `platform-identity` 模式下跑 IT-1，看 `counts()` 中 `identity` 不为 0，`/proc` 中到身份端点的连接数与它一致。后备：如果有走不到 agent 的路径，那部分连接本来就只有个位数（令牌有缓存），在实现报告中写明，不另做处理。
 - **H2**：Azure 端在 60 秒内不会关闭空闲的 keep-alive 连接；即使提前关闭，undici 也会在下一个请求时换新连接，不报错。验证：IT-1 第 4 步、ML-1 A8。后备：把 `keepAliveTimeout` 降到对端 `Keep-Alive` 提示的值（undici 本身就取两者中较小的）。
-- **H3**：TD-1405 在后台读完被中止的临时请求，在 20 场会议下每句话多花的上游输出约 30～60 个 token，不会明显影响配额。验证：ML-1 的 A3 不因此变差。后备：只对还没收到响应头的请求保持原行为（直接中止），已在读流的照旧读完。
+- **H3**：TD-1405 在后台读完被中止的临时请求，每次多花的上游输出约 30～60 个 token，不会明显影响配额。验证：ML-1 负载中约 50 次中止的临时请求（§7.4 模拟会议第 3 点）之后 A3 不变差，在实现报告中写出实测结果。后备：只对还没收到响应头的请求保持原行为（直接中止），已在读流的照旧读完。
 - **H4**：真实浏览器中 Speech SDK 1.53 的 `sessionStarted` 在每次成功建立时都会触发（E4 是读源码得到的结论）。验证：现有的麦克风、系统声音端到端用例（`microphone`、`system`、`captionFlow` 等）全部通过。后备：再接受 `Connection.fromRecognizer(recognizer).connected` 事件作为“已建立”的信号。
+- **H5**：测试 `chat-model` 部署（GlobalStandard，`capacity = 50`）的 RPM 配额按 Azure 标准换算为 300（每 1,000 TPM 配 6 RPM）。本会话看不到实例的实际配额（没有注入 `AIDH_DEP_*`，也不执行云命令）。佐证：现有浏览器用例的单个页面每秒发 1～3 个请求（`infra/chat-model/main.tf` 注释），能在该实例上稳定通过，说明 RPM 配额远高于 60。如果实际只有 50 RPM（每 1,000 TPM 配 1 RPM 的换算），ML-1 负载期间的 25 RPM 仍只占一半，但与步骤 3 的浏览器会议重叠时会超出。验证：实现时看 ML-1 附件中的 `upstream_throttled` 计数。后备：按 R2 以 `asks` 提出，不改节奏和断言。
 
 ### 9.2 风险
 
 - **R1 新依赖**：`undici` 7 引入了第二套 HTTP 客户端。它的大版本不随 Node 自动升级，以后升级 Node 时需要留意它的 `engines`。
-- **R2 `chat-model` 容量**：按 §7.4 的节奏，20 场会议约每秒 25～30 个翻译请求，估计约 1,500～1,800 RPM、40～60 万 TPM（系统提示词约 300 token 加原文和译文）。dev 与 test 实例的配额本会话看不到（本会话没有注入 `AIDH_DEP_*`）。如果实例配额不够，A3 会因限流失败。这属于依赖容量问题：实现中一旦观察到 429，按依赖规则以 `asks`（`decide`，`technical`）提出，写明观察到的证据，由技术负责人决定是提高配额还是换实例。不为此降低负载规模或放宽断言（人的第 2 条消息 Q1：规模定为 20 场）。
+- **R2 `chat-model` 容量**：ML-1 按配额定节奏（§7.4 的预算表）：负载期间模拟会议约 25 RPM、实际约 1 万 TPM，分别占配额 300 RPM、50K TPM 的 8% 和 20%；按最坏限流预估约 21K TPM（43%）；与步骤 3 的真实浏览器会议重叠的最多 2 分钟里，合计约 35K TPM（70%）。依赖容量不改（编码计划退回意见）。如果仍出现 429（`upstream_throttled` 计数不为 0，例如测试环境中同时运行的其他用例占用了配额，见 R6），按依赖规则以 `asks`（`decide`，`technical`）提出，写明依赖名、环境、429 的时刻与次数、当时的请求频率，由技术负责人决定。不降低会议规模（20 场，人的第 2 条消息 Q1），也不放宽断言。
 - **R3 测试环境的证据**：测试环境的服务端日志与进程对核验会话不可见，所以 AC-1 的“不随时长增长”与 AC-2 的“不等连接”在测试环境只能间接证明（平台规则加本机运行）。第 9 步核验可能把这两部分判为 `unverifiable`（`test-gap`），由产品负责人在验收时决定是否接受。本计划不为此新增对外端点（spec 已把运维视图列为范围外）。
 - **R4 “不增加”的判定方式**：AC-2 说“比例不增加”，本计划判为“统计上不能认为负载时更高”（单侧 Fisher p 不小于 0.05）。如果严格按点估计比较，一次偶发失败就会误判。在 §7.4 写明，由技术负责人在批准时确认。
 - **R5 超出 20 场的情形（FR-005、LF-007）**：没有在真实服务上专门测。在 20 场以内不会触发；真实服务在 128 个以上的并发下多半先限流。机制由 UT-1、UT-3 证明（排队、在原时限内超时），超时后的显示沿用现有的 `failedCaption` 用例。
-- **R6 测试环境中的并发干扰**：ML-1 与全量端到端命令、冒烟会同时在测试环境运行（`runtime/candidate.md`）。20 场会议的负载会同时压在共用的 `chat-model` 上，可能让其他用例的翻译变慢；其他用例也会抬高 ML-1 的失败基准。基准与负载在同一次运行中、同一环境下测得，所以两者受到的干扰相近。如果测试环境因此不稳定，技术负责人可以在批准时决定把 ML-1 移出 `functionalTests`，只作为第 9 步的核验命令。
-- **R7 运行成本**：ML-1 每次约 18 分钟，只在本交付的 `functionalTests` 中运行，不进入以后每次都跑的全量命令（TD-1414）。
+- **R6 测试环境中的并发干扰**：ML-1 与全量端到端命令、冒烟会同时在测试环境运行（`runtime/candidate.md`）。ML-1 自身只占 `chat-model` 配额的约 20%（R2），但与其他用例的浏览器页面同时运行时，合计仍可能接近配额，让其他用例的翻译变慢或出现 429；其他用例也会抬高 ML-1 的失败基准。基准与负载在同一次运行中、同一环境下测得，所以两者受到的干扰相近。如果测试环境因此不稳定，技术负责人可以在批准时决定把 ML-1 移出 `functionalTests`，只作为第 9 步的核验命令。
+- **R7 运行成本**：ML-1 每次约 19 分钟，只在本交付的 `functionalTests` 中运行，不进入以后每次都跑的全量命令（TD-1414）。翻译调用总量约 15 × 4 + 25 × 10 + 浏览器两场，约 500 次，按 400 token 计约 20 万 token。
 
 ### 9.3 规格中需要技术负责人知悉的问题（不阻断，按下列做法实现）
 
