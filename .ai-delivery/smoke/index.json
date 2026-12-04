@@ -7,7 +7,7 @@
     "source" : {
       "deliveryId" : "DLV-20261201-7880493464A6"
     },
-    "lastSeconds" : 14
+    "lastSeconds" : 12
   }, {
     "id" : "SMK-006",
     "title" : "GL-08 公开翻译接口按术语表翻译（Apollo 多次与小写、Helixa 不匹配、Kubernetes 保留、删除后恢复、中文句不变）",
@@ -23,7 +23,7 @@
     "source" : {
       "deliveryId" : "DLV-20261202-69DAB056709A"
     },
-    "lastSeconds" : 87
+    "lastSeconds" : 86
   }, {
     "id" : "SMK-008",
     "title" : "FAIL-1 麦克风·定稿首次失败且重试也失败：失败句在主页面、小窗、停止后与导出中都在",
@@ -31,7 +31,7 @@
     "source" : {
       "deliveryId" : "DLV-20261203-6570BA2A98AB"
     },
-    "lastSeconds" : 81
+    "lastSeconds" : 82
   }, {
     "id" : "SMK-009",
     "title" : "PIPN-1 字幕小窗默认尺寸 560×260（窄窗口布局）下每次字幕变化后最新一条完整可见",
@@ -39,13 +39,29 @@
     "source" : {
       "deliveryId" : "DLV-20261203-6570BA2A98AB"
     },
-    "lastSeconds" : 82
+    "lastSeconds" : 80
   }, {
     "id" : "SMK-010",
     "title" : "TOL-1 韩语·系统声音·小窗开，第 3 句没能翻译时“只显示中文”与小窗比对都通过",
     "command" : "bash scripts/e2e-run.sh 191 tests/e2e/chinese-only.spec.ts -g \"TOL-1 \"",
     "source" : {
       "deliveryId" : "DLV-20261203-6D35A536C2E0"
+    },
+    "lastSeconds" : 54
+  }, {
+    "id" : "SMK-011",
+    "title" : "SF-1 服务端取不到语音令牌：立即“出错”并显示连不上服务提示、“开始”可用、采集释放",
+    "command" : "bash scripts/e2e-run.sh 201 tests/e2e/startFailure.spec.ts -g \"SF-1\"",
+    "source" : {
+      "deliveryId" : "DLV-20261204-EA398C270CF1"
+    },
+    "lastSeconds" : null
+  }, {
+    "id" : "SMK-012",
+    "title" : "SF-7 恢复后重新开始：开始无响应 30 秒“出错”后不刷新再点“开始”，进入“正在听”并出中文定稿",
+    "command" : "bash scripts/e2e-run.sh 201 tests/e2e/startFailure.spec.ts -g \"SF-7\"",
+    "source" : {
+      "deliveryId" : "DLV-20261204-EA398C270CF1"
     },
     "lastSeconds" : null
   } ]
