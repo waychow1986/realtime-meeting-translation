@@ -1,8 +1,10 @@
 // 原型脚本：静态页面，数据写死，不连后端。只演示点击“开始”后的状态与提示。
 'use strict';
 
-/** 本次新增的提示（待定 R1）。 */
+/** 本次新增的提示（R1 已定，第 2 轮）。 */
 const MSG_CONNECT = '连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。';
+/** 开始请求被按客户端限流拒绝时的提示（R4 已定，第 2 轮）：单独一条，不与“连不上服务”共用。 */
+const MSG_LIMITED = '请求过于频繁，请稍候再点击“开始”。';
 /** 现有提示，不变。 */
 const MSG_MIC_DENIED = '无法使用麦克风：权限被拒绝。请在浏览器中允许本页面使用麦克风后，再次点击“开始”。';
 const MSG_SHARE_CANCELLED = '未开始翻译：没有选择共享内容，或共享授权被拒绝。请再次点击“开始”，在弹窗中选择标签页或整个屏幕，打开共享音频后点击“分享”。';
@@ -134,7 +136,7 @@ function granted(current) {
       later(current, 2000, () => { log('服务端回复：连不上语音服务，取不到令牌'); failConnect(current); });
       break;
     case 'limited':
-      later(current, 300, () => { log('服务端回复：请求过于频繁（按客户端限流）'); failConnect(current); });
+      later(current, 300, () => { log('服务端回复：请求过于频繁（按客户端限流）'); failLimited(current); });
       break;
     case 'noresp':
       later(current, LIMIT_SECONDS * 1000, () => { log('等满 30 秒仍没有回复，放弃这次开始'); failConnect(current); });
@@ -158,6 +160,13 @@ function failConnect(current) {
   endRun();
   setState('error');
   showNotice(MSG_CONNECT);
+}
+
+function failLimited(current) {
+  log('状态变为“出错”，显示“请求过于频繁”的提示；麦克风 / 共享已释放；“开始”重新可用');
+  endRun();
+  setState('error');
+  showNotice(MSG_LIMITED);
 }
 
 function listening(current) {
@@ -220,4 +229,5 @@ for (const r of sourceRadios) r.addEventListener('change', () => {
   el.systemPanel.hidden = source() !== 'system';
 });
 $('p-msg-connect').textContent = MSG_CONNECT;
+$('p-msg-limited').textContent = MSG_LIMITED;
 setState('idle');
