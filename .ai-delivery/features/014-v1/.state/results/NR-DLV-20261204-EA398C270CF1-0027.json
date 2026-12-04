@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "system-current",
+  "result": "done",
+  "summary": "按本交付分支代码更新了系统现状：新增服务端外部连接池（每服务上限 128、每分钟记录连接数、客户端中止后读完上游响应）、浏览器开始阶段 30 秒时限与“连不上服务”/“请求过于频繁”提示、undici 依赖、test:load 与 E2E_CONFIG、部署声明新告警规则及相应测试，每条注明出处。",
+  "asks": [],
+  "outputs": [".ai-delivery/system-current.md"]
+}
