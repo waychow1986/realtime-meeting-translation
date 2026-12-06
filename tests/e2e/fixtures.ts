@@ -22,6 +22,8 @@ export interface ServerHandle {
    * lines of earlier tests (such as the Korean and Japanese material runs).
    */
   readTestLog(): Promise<string>;
+  /** Process id of the locally started server (absent in remote mode), e.g. to count its connections (014). */
+  pid?: number;
 }
 
 interface WorkerServer extends ServerHandle {
@@ -184,7 +186,6 @@ export const test = base.extend<Options & { harness: Harness; serverLogMark: voi
   guideSeen: [true, { option: true }],
   shareTabTitle: [undefined, { option: true }],
   extraBrowserArgs: [[], { option: true }],
-
   server: [
     // eslint-disable-next-line no-empty-pattern -- Playwright requires a destructuring pattern here
     async ({}, use, workerInfo) => {
@@ -217,6 +218,7 @@ export const test = base.extend<Options & { harness: Harness; serverLogMark: voi
         await use({
           baseURL,
           remote: false,
+          pid: child.pid,
           readLog: () => readFile(logFile, 'utf8'),
           readTestLog: async () => (await readFile(logFile)).subarray(testStart).toString('utf8'),
           markTestStart: async () => {
@@ -301,6 +303,42 @@ export const test = base.extend<Options & { harness: Harness; serverLogMark: voi
 });
 
 export { expect };
+
+/**
+ * Starts one more local server (built `dist/`) with extra environment, for a single test that needs a differently
+ * configured server, e.g. an unreachable speech endpoint (014 SF-1). Local mode only. Returns its address and a stop
+ * function; its log goes to test-results/server-logs/<name>.log.
+ */
+export async function launchLocalServer(
+  name: string,
+  port: number,
+  env: Record<string, string>,
+): Promise<{ baseURL: string; pid: number | undefined; stop(): Promise<void> }> {
+  await mkdir(LOG_DIR, { recursive: true });
+  const out = createWriteStream(path.join(LOG_DIR, `${name}.log`), { flags: 'w' });
+  const child = spawn(process.execPath, ['dist/server/main.js'], {
+    env: { ...process.env, PORT: String(port), LOG_LEVEL: 'debug', TRUSTED_PROXY_HOPS: '0', ...env },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  child.stdout?.pipe(out);
+  child.stderr?.pipe(out);
+  const stop = async () => {
+    if (child.exitCode === null) {
+      const exited = new Promise((resolve) => child.once('exit', resolve));
+      child.kill('SIGTERM');
+      await exited;
+    }
+    out.end();
+  };
+  const baseURL = `http://localhost:${port}`;
+  try {
+    await waitForServer(baseURL, child);
+  } catch (error) {
+    await stop();
+    throw error;
+  }
+  return { baseURL, pid: child.pid, stop };
+}
 
 export const RUNNING = /正在听/;
 export const NOT_RUNNING = /未开始|已停止/;
@@ -480,4 +518,58 @@ export const STATUS_LOG = `(() => {
 
 export function statusLog(page: Page): Promise<{ at: number; status: string; notice: string }[]> {
   return page.evaluate('window.__rtmtStatus.slice()');
+}
+
+/**
+ * Fault injection for the speech-to-text WebSocket (014 SF-3, SF-4). Wraps `window.WebSocket`; connections to
+ * `sttHost` follow `window.__rtmtTest.speechSocket`: 'hang' = the socket never connects and never fires an event,
+ * 'fail' = on the next turn of the event loop it fires `error` then `close` (code 1006), 'normal' (default) = the real
+ * WebSocket. Other hosts are never touched. Same approach as speechStall.ts.
+ */
+export function speechSocketFaults(sttHost: string): string {
+  const target = sttHost
+    .replace(/^[a-z]+:\/\//i, '')
+    .replace(/\/.*$/, '')
+    .replace(/:443$/, '')
+    .toLowerCase();
+  return `(() => {
+  const target = ${JSON.stringify(target)};
+  const test = (window.__rtmtTest = window.__rtmtTest || {});
+  test.speechSocket = test.speechSocket || 'normal';
+  test.speechSocketsFaulted = 0;
+  const Native = window.WebSocket;
+  function FaultyWebSocket(url, protocols) {
+    let host = '';
+    try { host = new URL(String(url)).host.replace(/:443$/, '').toLowerCase(); } catch {}
+    const mode = test.speechSocket;
+    if (host !== target || (mode !== 'hang' && mode !== 'fail')) {
+      return protocols === undefined ? new Native(url) : new Native(url, protocols);
+    }
+    test.speechSocketsFaulted += 1;
+    const fake = new EventTarget();
+    Object.assign(fake, {
+      url: String(url), readyState: 0, protocol: '', extensions: '', bufferedAmount: 0, binaryType: 'blob',
+      onopen: null, onerror: null, onclose: null, onmessage: null,
+      send() {},
+      close() { fake.readyState = 3; },
+    });
+    if (mode === 'fail') {
+      setTimeout(() => {
+        fake.readyState = 3;
+        const error = new Event('error');
+        fake.dispatchEvent(error);
+        if (typeof fake.onerror === 'function') fake.onerror(error);
+        const close = new CloseEvent('close', { code: 1006, reason: '', wasClean: false });
+        fake.dispatchEvent(close);
+        if (typeof fake.onclose === 'function') fake.onclose(close);
+      }, 0);
+    }
+    return fake;
+  }
+  FaultyWebSocket.prototype = Native.prototype;
+  for (const [name, value] of [['CONNECTING', 0], ['OPEN', 1], ['CLOSING', 2], ['CLOSED', 3]]) {
+    Object.defineProperty(FaultyWebSocket, name, { value });
+  }
+  window.WebSocket = FaultyWebSocket;
+})();`;
 }

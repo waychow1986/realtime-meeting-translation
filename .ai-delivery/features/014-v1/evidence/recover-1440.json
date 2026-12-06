@@ -1,0 +1,306 @@
+[
+  {
+    "k": "starting",
+    "v": {
+      "t": 1796386656413,
+      "state": "starting",
+      "status": "正在启动…",
+      "noticeHidden": true,
+      "notice": "",
+      "noticeKind": "error",
+      "states": [
+        {
+          "s": "idle",
+          "t": 1796386653853,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386654906,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386654906,
+          "notice": null
+        }
+      ],
+      "tracks": [
+        "audio:live"
+      ],
+      "gum": 1,
+      "gumAt": 1796386654940
+    },
+    "at": "2026-12-04T12:17:36.414Z"
+  },
+  {
+    "k": "controls.starting",
+    "v": {
+      "start": false,
+      "stop": true,
+      "mic": false,
+      "sys": false
+    },
+    "at": "2026-12-04T12:17:36.427Z"
+  },
+  {
+    "k": "result",
+    "v": {
+      "state": "error",
+      "status": "出错",
+      "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+      "noticeHidden": false,
+      "tracks": [
+        "audio:ended"
+      ],
+      "msFromClick": 30084,
+      "msFromCapture": 30001
+    },
+    "at": "2026-12-04T12:18:04.951Z"
+  },
+  {
+    "k": "controls",
+    "v": {
+      "start": true,
+      "stop": false,
+      "mic": true,
+      "sys": true
+    },
+    "at": "2026-12-04T12:18:04.960Z"
+  },
+  {
+    "k": "stateTimeline",
+    "v": [
+      {
+        "s": "idle",
+        "t": 1796386653853,
+        "notice": null,
+        "rel": -1004
+      },
+      {
+        "s": "starting",
+        "t": 1796386654906,
+        "notice": null,
+        "rel": 49
+      },
+      {
+        "s": "starting",
+        "t": 1796386654906,
+        "notice": null,
+        "rel": 49
+      },
+      {
+        "s": "error",
+        "t": 1796386684941,
+        "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+        "rel": 30084
+      },
+      {
+        "s": "error",
+        "t": 1796386684942,
+        "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+        "rel": 30085
+      }
+    ],
+    "at": "2026-12-04T12:18:04.960Z"
+  },
+  {
+    "k": "restart.snap",
+    "v": {
+      "t": 1796386685321,
+      "state": "running",
+      "status": "正在听",
+      "noticeHidden": true,
+      "notice": "",
+      "noticeKind": "error",
+      "states": [
+        {
+          "s": "idle",
+          "t": 1796386653853,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386654906,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386654906,
+          "notice": null
+        },
+        {
+          "s": "error",
+          "t": 1796386684941,
+          "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。"
+        },
+        {
+          "s": "error",
+          "t": 1796386684942,
+          "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。"
+        },
+        {
+          "s": "starting",
+          "t": 1796386685018,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386685018,
+          "notice": null
+        },
+        {
+          "s": "running",
+          "t": 1796386685142,
+          "notice": null
+        }
+      ],
+      "tracks": [
+        "audio:ended",
+        "audio:live"
+      ],
+      "gum": 2,
+      "gumAt": 1796386685034
+    },
+    "at": "2026-12-04T12:18:05.322Z"
+  },
+  {
+    "k": "restart.running",
+    "v": {
+      "ms": 331,
+      "t": 1796386685325,
+      "state": "running",
+      "status": "正在听",
+      "noticeHidden": true,
+      "notice": "",
+      "noticeKind": "error",
+      "states": [
+        {
+          "s": "idle",
+          "t": 1796386653853,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386654906,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386654906,
+          "notice": null
+        },
+        {
+          "s": "error",
+          "t": 1796386684941,
+          "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。"
+        },
+        {
+          "s": "error",
+          "t": 1796386684942,
+          "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。"
+        },
+        {
+          "s": "starting",
+          "t": 1796386685018,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386685018,
+          "notice": null
+        },
+        {
+          "s": "running",
+          "t": 1796386685142,
+          "notice": null
+        }
+      ],
+      "tracks": [
+        "audio:ended",
+        "audio:live"
+      ],
+      "gum": 2,
+      "gumAt": 1796386685034
+    },
+    "at": "2026-12-04T12:18:05.326Z"
+  },
+  {
+    "k": "restart.final",
+    "v": {
+      "ms": 5539
+    },
+    "at": "2026-12-04T12:18:10.532Z"
+  },
+  {
+    "k": "captions",
+    "v": [
+      {
+        "status": "final",
+        "text": "大家早上好。让我们来回顾一下季度销售报告。"
+      }
+    ],
+    "at": "2026-12-04T12:18:10.538Z"
+  },
+  {
+    "k": "restart.state",
+    "v": {
+      "state": "running",
+      "status": "正在听",
+      "noticeHidden": true,
+      "timeline": [
+        {
+          "s": "idle",
+          "rel": -31140,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "rel": -30087,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "rel": -30087,
+          "notice": null
+        },
+        {
+          "s": "error",
+          "rel": -52,
+          "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。"
+        },
+        {
+          "s": "error",
+          "rel": -51,
+          "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。"
+        },
+        {
+          "s": "starting",
+          "rel": 25,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "rel": 25,
+          "notice": null
+        },
+        {
+          "s": "running",
+          "rel": 149,
+          "notice": null
+        }
+      ]
+    },
+    "at": "2026-12-04T12:18:10.540Z"
+  },
+  {
+    "k": "tokenResponses",
+    "v": [
+      {
+        "status": 200,
+        "rel": 30184
+      }
+    ],
+    "at": "2026-12-04T12:18:10.605Z"
+  }
+]

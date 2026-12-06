@@ -1,0 +1,35 @@
+[
+  {
+    "k": "injected-timeout",
+    "kind": "final"
+  },
+  {
+    "k": "injected-timeout",
+    "kind": "final"
+  },
+  {
+    "k": "captions",
+    "v": [
+      {
+        "status": "final",
+        "text": "各位早上好。让我们来回顾一下季度销售报告。"
+      },
+      {
+        "status": "failed",
+        "text": "⚠ 这句没能翻译Our revenue grew by 12% compared with last year."
+      },
+      {
+        "status": "final",
+        "text": "市场团队将于下个月推出一项新活动。"
+      }
+    ]
+  },
+  {
+    "k": "failedHtml",
+    "v": "<span class=\"caption-failed-label\"><span aria-hidden=\"true\">⚠ </span>这句没能翻译</span><span class=\"caption-failed-source\" lang=\"en-US\">Our revenue grew by 12% compared with last year.</span>"
+  },
+  {
+    "k": "state",
+    "v": "running"
+  }
+]

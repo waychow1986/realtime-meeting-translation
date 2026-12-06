@@ -1,0 +1,39 @@
+[
+  {
+    "k": "drain",
+    "v": {
+      "200": 120,
+      "429": 10
+    }
+  },
+  {
+    "k": "result",
+    "v": {
+      "state": "error",
+      "status": "出错",
+      "notice": "请求过于频繁，请稍候再点击“开始”。",
+      "tracks": [
+        "audio:ended"
+      ],
+      "browserTokenResponses": [
+        {
+          "status": 429,
+          "retryAfter": "1"
+        }
+      ],
+      "controls": {
+        "start": true,
+        "stop": false,
+        "mic": true,
+        "sys": true
+      }
+    }
+  },
+  {
+    "k": "backgroundStatuses",
+    "v": {
+      "200": 2,
+      "429": 19
+    }
+  }
+]

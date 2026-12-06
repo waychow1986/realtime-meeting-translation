@@ -26,6 +26,7 @@ import {
   openMicrophone,
   type RecognitionSession,
 } from './recognition.js';
+import { START_DEADLINE_MS, classifyStartFailure, type StartFailure } from './startPhase.js';
 import { StallWatchdog } from './stallWatchdog.js';
 import { detectSupport } from './support.js';
 import { renderSupportMatrix } from './supportMatrix.js';
@@ -34,7 +35,7 @@ import { STATE_ICONS, controlsFor, isNearBottom } from './uiState.js';
 
 const TOKEN_RETRY_MS = 30_000;
 
-type StopReason = 'user' | 'share-ended' | 'error' | 'stalled' | 'unload';
+type StopReason = 'user' | 'share-ended' | 'error' | 'stalled' | 'unload' | StartFailure;
 
 interface Run {
   epoch: number;
@@ -44,6 +45,8 @@ interface Run {
   session?: RecognitionSession;
   refreshTimer?: ReturnType<typeof setTimeout>;
   tokenAbort: AbortController;
+  /** Start phase deadline from capture granted until “正在听” (014 TD-1408). */
+  startDeadline?: ReturnType<typeof setTimeout>;
   /** System audio only: detects that recognition silently stopped (IR-003, TD-702). */
   watchdog?: StallWatchdog;
 }
@@ -199,8 +202,12 @@ function init(): void {
     current.audio?.release();
     current.tokenAbort.abort();
     if (current.refreshTimer !== undefined) clearTimeout(current.refreshTimer);
-    setState(reason === 'error' || reason === 'stalled' ? 'error' : 'stopped');
+    if (current.startDeadline !== undefined) clearTimeout(current.startDeadline);
+    const failed = reason === 'error' || reason === 'stalled' || reason === 'start-unreachable' || reason === 'start-throttled';
+    setState(failed ? 'error' : 'stopped');
     if (reason === 'error') showNotice(MESSAGES.interrupted);
+    else if (reason === 'start-unreachable') showNotice(MESSAGES.startUnreachable);
+    else if (reason === 'start-throttled') showNotice(MESSAGES.startThrottled);
     else if (reason === 'stalled') showNotice(MESSAGES.stalled);
     else if (reason === 'share-ended') showNotice(MESSAGES.shareEnded, 'info');
     void current.session?.dispose();
@@ -277,6 +284,11 @@ function init(): void {
       return;
     }
     current.audio = audio;
+    // Clicking “开始” must not wait forever when the service cannot be reached (014 FR-010, FR-011): counted from
+    // capture granted, so time spent in the browser's permission or share dialog does not count (R2).
+    current.startDeadline = setTimeout(() => {
+      if (run === current) stopRun('start-unreachable');
+    }, START_DEADLINE_MS);
 
     try {
       // Glossary sources become recognition hints for this run; read in parallel so starting is not slower (TD-1011).
@@ -298,7 +310,8 @@ function init(): void {
         onFailure: (errorCode) => {
           if (run !== current) return;
           console.debug('speech recognition stopped', errorCode);
-          stopRun('error');
+          // Established but not yet listening: still the start phase (014 TD-1410).
+          stopRun(state === 'starting' ? 'start-unreachable' : 'error');
         },
         onSessionEnded: (cause) => {
           if (run !== current) return;
@@ -311,8 +324,15 @@ function init(): void {
           }
         },
       }, phrases);
-      await current.session.start();
-      if (run !== current) return;
+      const session = current.session;
+      await session.start();
+      if (run !== current) {
+        // A late result after the start phase ended (deadline or 停止) changes nothing (014 FR-014).
+        void session.dispose();
+        return;
+      }
+      if (current.startDeadline !== undefined) clearTimeout(current.startDeadline);
+      current.startDeadline = undefined;
       setState('running');
       if (current.source === 'system' && audio.monitor) {
         current.watchdog = new StallWatchdog({
@@ -329,7 +349,7 @@ function init(): void {
     } catch (error) {
       if (run !== current) return;
       console.debug('start failed', error instanceof Error ? error.name : 'unknown');
-      stopRun('error');
+      stopRun(classifyStartFailure(error));
     }
   };
 

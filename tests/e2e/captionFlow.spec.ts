@@ -44,8 +44,14 @@ import { overrideTranslations, translationCalls, type OverrideRule, type Transla
  */
 // Kept as browser source text: the test tsconfig has no DOM lib.
 const FOLLOW_LOG = `(() => {
-  const log = { main: [], pip: [], pipSize: null };
+  const log = { main: [], pip: [], pipSize: null, jumpIndex: null };
   Object.defineProperty(window, '__rtmtFollow', { value: log });
+  // Capture phase: runs before the page's own click handler, so every entry from this index on was recorded after
+  // the click on “回到最新字幕 ↓” (entries recorded while Playwright was still preparing the click come before it).
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (target && target.closest && target.closest('#jump-latest')) log.jumpIndex = log.main.length;
+  }, true);
   const probe = (win, scroller, list) => {
     const items = [...list.querySelectorAll('li.caption')].filter((li) => li.textContent.trim());
     const last = items[items.length - 1];
@@ -112,6 +118,8 @@ interface FollowLog {
   main: FollowEntry[];
   pip: { at: number; latestVisible: boolean; overflow: number }[];
   pipSize: { w: number; h: number } | null;
+  /** Index into `main` at the moment “回到最新字幕 ↓” was clicked (null until clicked). */
+  jumpIndex: number | null;
 }
 
 /** Current state of the main caption area, measured the same way as {@link FOLLOW_LOG}. */
@@ -392,7 +400,6 @@ async function runFlow(harness: Harness, testInfo: TestInfo, options: FlowOption
     expect(Math.abs((await scrollState(page)).scrollTop - scrolledTop), 'new captions do not pull the view down').toBeLessThanOrEqual(1);
     await expect(jump).toBeVisible();
     await page.screenshot({ path: testInfo.outputPath('stage-b-reading.png') });
-    const jumpedAt = Date.now();
     await jump.click();
     await expect(jump).toBeHidden();
     expect((await scrollState(page)).latestVisible, 'newest caption visible after “回到最新字幕 ↓”').toBe(true);
@@ -445,7 +452,9 @@ async function runFlow(harness: Harness, testInfo: TestInfo, options: FlowOption
     const lateStarts = captionEntries(timeline).filter((events) => events[0]!.at > t0 + audio.durationMs + 10_000);
     expect(lateStarts.length, 'no caption started after the material ended').toBe(0);
 
-    const followAfterJump = (await followLog(page)).main.filter((entry) => entry.at > jumpedAt);
+    const logAfterRun = await followLog(page);
+    expect(logAfterRun.jumpIndex, 'click on “回到最新字幕 ↓” recorded on the page').not.toBeNull();
+    const followAfterJump = logAfterRun.main.slice(logAfterRun.jumpIndex!);
     expect(followAfterJump.filter((entry) => !entry.latestVisible), 'follows again after “回到最新字幕 ↓”').toEqual([]);
 
     // Stage E, caption window (AC7, FR-009): same settled entries (013 FR-010), and it always showed the newest one.

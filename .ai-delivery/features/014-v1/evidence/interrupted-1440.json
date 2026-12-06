@@ -1,0 +1,35 @@
+{
+  "state": "error",
+  "status": "出错",
+  "notice": "翻译已中断，请稍后重新开始。",
+  "noticeStyle": {
+    "color": "rgb(164, 14, 38)",
+    "bg": "rgb(255, 235, 233)",
+    "role": "alert",
+    "kind": "error"
+  },
+  "tracks": [
+    "audio:ended"
+  ],
+  "injectedFinals": 6,
+  "captions": [
+    {
+      "status": "failed",
+      "text": "⚠ 这句没能翻译Good morning, everyone. Let us review the quarterly sales report."
+    },
+    {
+      "status": "failed",
+      "text": "⚠ 这句没能翻译Our revenue grew by 12% compared with last year."
+    },
+    {
+      "status": "failed",
+      "text": "⚠ 这句没能翻译The marketing team will launch a new campaign next month."
+    }
+  ],
+  "controls": {
+    "start": true,
+    "stop": false,
+    "mic": true,
+    "sys": true
+  }
+}

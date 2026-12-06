@@ -1,0 +1,340 @@
+[
+  {
+    "k": "ws.blocked",
+    "v": "wss://eastus2.stt.speech.microsoft.com/speech/universal/v2",
+    "at": "2026-12-04T12:17:34.952Z"
+  },
+  {
+    "k": "ws.blocked",
+    "v": "wss://eastus2.stt.speech.microsoft.com/speech/universal/v2",
+    "at": "2026-12-04T12:17:34.963Z"
+  },
+  {
+    "k": "ws.blocked",
+    "v": "wss://eastus2.stt.speech.microsoft.com/speech/universal/v2",
+    "at": "2026-12-04T12:17:34.967Z"
+  },
+  {
+    "k": "ws.blocked",
+    "v": "wss://eastus2.stt.speech.microsoft.com/speech/universal/v2",
+    "at": "2026-12-04T12:17:34.970Z"
+  },
+  {
+    "k": "ws.blocked",
+    "v": "wss://eastus2.stt.speech.microsoft.com/speech/universal/v2",
+    "at": "2026-12-04T12:17:34.974Z"
+  },
+  {
+    "k": "starting",
+    "v": {
+      "t": 1796386656395,
+      "state": "error",
+      "status": "出错",
+      "noticeHidden": false,
+      "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+      "noticeKind": "error",
+      "states": [
+        {
+          "s": "idle",
+          "t": 1796386653835,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386654889,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386654889,
+          "notice": null
+        },
+        {
+          "s": "error",
+          "t": 1796386654979,
+          "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。"
+        },
+        {
+          "s": "error",
+          "t": 1796386654981,
+          "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。"
+        }
+      ],
+      "tracks": [
+        "audio:ended"
+      ],
+      "gum": 1,
+      "gumAt": 1796386654923
+    },
+    "at": "2026-12-04T12:17:36.397Z"
+  },
+  {
+    "k": "controls.starting",
+    "v": {
+      "start": true,
+      "stop": false,
+      "mic": true,
+      "sys": true
+    },
+    "at": "2026-12-04T12:17:36.408Z"
+  },
+  {
+    "k": "result",
+    "v": {
+      "state": "error",
+      "status": "出错",
+      "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+      "noticeHidden": false,
+      "tracks": [
+        "audio:ended"
+      ],
+      "msFromClick": 134,
+      "msFromCapture": 56
+    },
+    "at": "2026-12-04T12:17:36.469Z"
+  },
+  {
+    "k": "controls",
+    "v": {
+      "start": true,
+      "stop": false,
+      "mic": true,
+      "sys": true
+    },
+    "at": "2026-12-04T12:17:36.476Z"
+  },
+  {
+    "k": "stateTimeline",
+    "v": [
+      {
+        "s": "idle",
+        "t": 1796386653835,
+        "notice": null,
+        "rel": -1010
+      },
+      {
+        "s": "starting",
+        "t": 1796386654889,
+        "notice": null,
+        "rel": 44
+      },
+      {
+        "s": "starting",
+        "t": 1796386654889,
+        "notice": null,
+        "rel": 44
+      },
+      {
+        "s": "error",
+        "t": 1796386654979,
+        "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+        "rel": 134
+      },
+      {
+        "s": "error",
+        "t": 1796386654981,
+        "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。",
+        "rel": 136
+      }
+    ],
+    "at": "2026-12-04T12:17:36.477Z"
+  },
+  {
+    "k": "restart.snap",
+    "v": {
+      "t": 1796386656845,
+      "state": "starting",
+      "status": "正在启动…",
+      "noticeHidden": true,
+      "notice": "",
+      "noticeKind": "error",
+      "states": [
+        {
+          "s": "idle",
+          "t": 1796386653835,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386654889,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386654889,
+          "notice": null
+        },
+        {
+          "s": "error",
+          "t": 1796386654979,
+          "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。"
+        },
+        {
+          "s": "error",
+          "t": 1796386654981,
+          "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。"
+        },
+        {
+          "s": "starting",
+          "t": 1796386656538,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386656538,
+          "notice": null
+        }
+      ],
+      "tracks": [
+        "audio:ended",
+        "audio:live"
+      ],
+      "gum": 2,
+      "gumAt": 1796386656553
+    },
+    "at": "2026-12-04T12:17:36.846Z"
+  },
+  {
+    "k": "restart.running",
+    "v": {
+      "ms": 1812,
+      "t": 1796386658323,
+      "state": "running",
+      "status": "正在听",
+      "noticeHidden": true,
+      "notice": "",
+      "noticeKind": "error",
+      "states": [
+        {
+          "s": "idle",
+          "t": 1796386653835,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386654889,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386654889,
+          "notice": null
+        },
+        {
+          "s": "error",
+          "t": 1796386654979,
+          "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。"
+        },
+        {
+          "s": "error",
+          "t": 1796386654981,
+          "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。"
+        },
+        {
+          "s": "starting",
+          "t": 1796386656538,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386656538,
+          "notice": null
+        },
+        {
+          "s": "running",
+          "t": 1796386658301,
+          "notice": null
+        }
+      ],
+      "tracks": [
+        "audio:ended",
+        "audio:live"
+      ],
+      "gum": 2,
+      "gumAt": 1796386656553
+    },
+    "at": "2026-12-04T12:17:38.324Z"
+  },
+  {
+    "k": "restart.final",
+    "v": {
+      "ms": 5608
+    },
+    "at": "2026-12-04T12:17:42.117Z"
+  },
+  {
+    "k": "captions",
+    "v": [
+      {
+        "status": "final",
+        "text": "大家早上好。让我们来回顾一下季度销售报告。"
+      }
+    ],
+    "at": "2026-12-04T12:17:42.123Z"
+  },
+  {
+    "k": "restart.state",
+    "v": {
+      "state": "running",
+      "status": "正在听",
+      "noticeHidden": true,
+      "timeline": [
+        {
+          "s": "idle",
+          "rel": -2674,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "rel": -1620,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "rel": -1620,
+          "notice": null
+        },
+        {
+          "s": "error",
+          "rel": -1530,
+          "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。"
+        },
+        {
+          "s": "error",
+          "rel": -1528,
+          "notice": "连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。"
+        },
+        {
+          "s": "starting",
+          "rel": 29,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "rel": 29,
+          "notice": null
+        },
+        {
+          "s": "running",
+          "rel": 1792,
+          "notice": null
+        }
+      ]
+    },
+    "at": "2026-12-04T12:17:42.125Z"
+  },
+  {
+    "k": "tokenResponses",
+    "v": [
+      {
+        "status": 200,
+        "rel": 87
+      },
+      {
+        "status": 200,
+        "rel": 1717
+      }
+    ],
+    "at": "2026-12-04T12:17:42.189Z"
+  }
+]

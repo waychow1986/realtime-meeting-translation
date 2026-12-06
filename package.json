@@ -15,7 +15,8 @@
     "test": "vitest run --config vitest.config.ts",
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "test:e2e": "npm run build && xvfb-run -a --server-args=\"-screen 0 1920x1080x24\" playwright test",
-    "test:functional": "xvfb-run -a --server-args=\"-screen 0 1920x1080x24\" playwright test -c playwright.functional.config.ts"
+    "test:functional": "xvfb-run -a --server-args=\"-screen 0 1920x1080x24\" playwright test -c playwright.functional.config.ts",
+    "test:load": "npm run build && xvfb-run -a --server-args=\"-screen 0 1920x1080x24\" playwright test -c playwright.load.config.ts"
   },
   "dependencies": {
     "@azure/identity": "^4.14.1",
@@ -23,7 +24,8 @@
     "@fastify/static": "^10.1.12",
     "fastify": "^5.12.8",
     "microsoft-cognitiveservices-speech-sdk": "^1.53.0",
-    "pino": "^10.4.0"
+    "pino": "^10.4.0",
+    "undici": "^7.30.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

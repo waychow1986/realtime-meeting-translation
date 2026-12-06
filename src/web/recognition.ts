@@ -20,10 +20,21 @@ export class MicrophoneError extends Error {
   }
 }
 
+/** 'throttled' = refused by the per-client rate limit (429); 'unreachable' = every other failure (014 A-1). */
+export type SpeechTokenFailure = 'throttled' | 'unreachable';
+
 export class SpeechTokenError extends Error {
-  constructor() {
+  constructor(readonly kind: SpeechTokenFailure = 'unreachable') {
     super('speech token unavailable');
     this.name = 'SpeechTokenError';
+  }
+}
+
+/** The recognition session could not be established (014 TD-1407); carries only the SDK's error code. */
+export class RecognitionStartError extends Error {
+  constructor(readonly errorCode: string) {
+    super('recognition session not established');
+    this.name = 'RecognitionStartError';
   }
 }
 
@@ -65,9 +76,10 @@ export async function fetchSpeechToken(signal?: AbortSignal): Promise<SpeechToke
       ...(signal ? { signal } : {}),
     });
   } catch {
-    throw new SpeechTokenError();
+    throw new SpeechTokenError('unreachable');
   }
-  if (!response.ok) throw new SpeechTokenError();
+  if (response.status === 429) throw new SpeechTokenError('throttled');
+  if (!response.ok) throw new SpeechTokenError('unreachable');
   const body: unknown = await response.json().catch(() => undefined);
   if (!isSpeechTokenResponse(body)) throw new SpeechTokenError();
   return body;
@@ -83,6 +95,12 @@ export interface RecognitionHandlers {
 }
 
 export interface RecognitionSession {
+  /**
+   * Resolves once the SDK reports sessionStarted (014 TD-1407). Rejects with RecognitionStartError when, while
+   * starting, the SDK reports an error cancellation, a stopped session or a failure, or the session is disposed; those
+   * events are not passed to onFailure / onSessionEnded. Never settles while the connection hangs (the caller's
+   * start deadline covers that).
+   */
   start(): Promise<void>;
   updateToken(token: string): void;
   /** Stops recognition and releases the SDK; errors are ignored. */
@@ -119,7 +137,21 @@ export function createRecognitionSession(
     for (const phrase of phrases) phraseList.addPhrase(phrase);
   }
   let disposed = false;
+  let starting: { resolve: () => void; reject: (error: RecognitionStartError) => void } | undefined;
+  /** Ends the start phase; returns false when no start was pending. */
+  const settleStart = (error?: RecognitionStartError): boolean => {
+    const pending = starting;
+    if (!pending) return false;
+    starting = undefined;
+    if (error) pending.reject(error);
+    else pending.resolve();
+    return true;
+  };
 
+  recognizer.sessionStarted = () => {
+    if (disposed) return;
+    settleStart();
+  };
   recognizer.recognizing = (_sender, event) => {
     if (disposed) return;
     handlers.onRecognizing(event.result.text ?? '', detectedLanguage(event.result));
@@ -131,18 +163,26 @@ export function createRecognitionSession(
   };
   recognizer.canceled = (_sender, event) => {
     if (disposed) return;
+    if (event.reason === CancellationReason.Error && settleStart(new RecognitionStartError(String(event.errorCode)))) return;
     if (event.reason === CancellationReason.Error) handlers.onFailure(String(event.errorCode));
     else if (event.reason === CancellationReason.EndOfStream) handlers.onSessionEnded('end_of_stream');
   };
   recognizer.sessionStopped = () => {
     if (disposed) return;
+    if (settleStart(new RecognitionStartError('session_stopped'))) return;
     handlers.onSessionEnded('session_stopped');
   };
 
   return {
     start: () =>
       new Promise<void>((resolve, reject) => {
-        recognizer.startContinuousRecognitionAsync(resolve, (error) => reject(new Error(String(error))));
+        starting = { resolve, reject };
+        // The success callback also follows a failed connection (after its error cancellation), so only
+        // sessionStarted establishes the session.
+        recognizer.startContinuousRecognitionAsync(
+          () => undefined,
+          () => settleStart(new RecognitionStartError('start_failed')),
+        );
       }),
     updateToken: (value) => {
       if (!disposed) recognizer.authorizationToken = value;
@@ -150,6 +190,7 @@ export function createRecognitionSession(
     dispose: async () => {
       if (disposed) return;
       disposed = true;
+      settleStart(new RecognitionStartError('disposed'));
       await new Promise<void>((resolve) => {
         try {
           recognizer.stopContinuousRecognitionAsync(resolve, () => resolve());

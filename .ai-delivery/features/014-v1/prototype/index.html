@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>原型 · 会议实时中文字幕 · 连不上服务时给出明确错误</title>
+    <link rel="stylesheet" href="proto.css" />
+    <script src="proto.js" defer></script>
+  </head>
+  <body data-state="idle" data-source="microphone" class="ctl-open">
+    <p id="browser-bar" class="browser-bar" hidden>（模拟的浏览器提示条）<b>●</b> <span id="browser-bar-text">此页面正在使用你的麦克风</span></p>
+    <header class="topbar">
+      <h1>会议实时中文字幕</h1>
+      <div class="controls">
+        <fieldset id="input-source" class="segmented">
+          <legend>输入方式</legend>
+          <span class="opts">
+            <label><input type="radio" name="input-source" value="microphone" checked />麦克风</label>
+            <label><input type="radio" name="input-source" value="system" />系统声音</label>
+          </span>
+        </fieldset>
+        <button id="start" type="button" class="primary">开始</button>
+        <button id="stop" type="button" disabled>停止</button>
+        <span class="status-box"><span id="status-icon" aria-hidden="true">○</span><span class="cap">当前状态</span><strong id="status" role="status">未开始</strong></span>
+        <button type="button" disabled title="现有功能，原型中不演示">字幕显示 ▾</button>
+        <button type="button" disabled title="现有功能，原型中不演示">弹出字幕小窗</button>
+        <button type="button" disabled title="现有功能，原型中不演示">术语表</button>
+        <button type="button" disabled title="现有功能，原型中不演示">? 使用引导</button>
+      </div>
+    </header>
+    <p id="notice" class="notice" role="alert" data-kind="error" hidden></p>
+
+    <main class="workspace">
+      <section class="caption-panel" aria-label="中文字幕">
+        <div class="caption-toolbar">
+          <button type="button" disabled title="现有功能，原型中不演示">导出字幕</button>
+          <p class="hint-text">（导出为现有功能，本次不变）</p>
+        </div>
+        <div class="caption-scroll" id="caption-scroll">
+          <p class="hint" id="caption-hint">选择输入方式后点击“开始”，发言内容会自动识别并以中文字幕显示在这里。</p>
+          <ol class="captions" id="captions" aria-live="polite"></ol>
+        </div>
+      </section>
+      <aside id="system-panel" class="system-panel" hidden>
+        <details id="system-details" open>
+          <summary>系统声音：操作步骤与支持的浏览器</summary>
+          <ol>
+            <li>先在其它标签页或软件中准备好要翻译的视频或会议。</li>
+            <li>点击“开始”，浏览器会弹出共享选择窗口。</li>
+            <li>选择正在播放的标签页或整个屏幕，并打开“同时分享音频”。</li>
+            <li>点击“分享”，状态变为“正在听”后即开始出字幕。</li>
+            <li>结束：点击本页“停止”，或点击浏览器提示条上的“停止共享”。</li>
+          </ol>
+          <p style="color:var(--muted)">（现有说明栏，原型中简写；本次不改。）</p>
+        </details>
+      </aside>
+    </main>
+
+    <div id="browser-prompt" class="browser-prompt" role="dialog" hidden>
+      <p class="by">（模拟的浏览器授权窗口，不是本产品界面）</p>
+      <p id="browser-prompt-text">localhost 想要使用你的麦克风</p>
+      <div class="row">
+        <button type="button" id="prompt-deny">拒绝</button>
+        <button type="button" id="prompt-allow" class="primary">允许</button>
+      </div>
+    </div>
+
+    <details class="proto-ctl" id="proto-ctl" open>
+      <summary>原型控制（不是产品界面）</summary>
+      <div class="inner">
+        <p class="note">先在“连接情形”里选一种，再点顶栏“开始”。数据都写死在页面里，刷新页面恢复。本轮没有待定规则；第 1 轮的 R1–R5 已由产品负责人决定，见 ROUNDS.md。</p>
+        <fieldset>
+          <legend>连接情形（随时可切换）</legend>
+          <label><input type="radio" name="p-case" value="ok" checked /><span>连接正常：约 2 秒进入“正在听”并出字幕（AC-6 恢复后再开始也用这一项）</span></label>
+          <label><input type="radio" name="p-case" value="load" /><span>另有 20 场会议同时在翻译：新开这一场照常进入“正在听”、出字幕（AC-2、AC-3）</span></label>
+          <label><input type="radio" name="p-case" value="token" /><span>服务端取不到语音令牌：服务端很快回复“失败”，页面立即进入“出错”（AC-4）</span></label>
+          <label><input type="radio" name="p-case" value="noresp" /><span>服务端无响应：开始请求一直没有回复，满 30 秒进入“出错”（AC-5）</span></label>
+          <label><input type="radio" name="p-case" value="session" /><span>识别会话迟迟建立不起来：满 30 秒进入“出错”（AC-5）</span></label>
+          <label><input type="radio" name="p-case" value="limited" /><span>开始请求被按客户端限流拒绝：显示单独的“请求过于频繁”提示，不用“连不上服务”（R4 已定）</span></label>
+          <label><input type="radio" name="p-case" value="overflow" /><span>会议多到连接全部占用（超过 20 场）：能开始，但第 3 句等空闲连接超过 20 秒，显示“这句没能翻译”（意图 Q5 已定）</span></label>
+          <p class="note">演示 AC-6：先选一种连不上的情形点“开始”，进入“出错”后改选“连接正常”，再点“开始”，不需要刷新页面。</p>
+        </fieldset>
+        <fieldset>
+          <legend>等待时长</legend>
+          <label><input type="radio" name="p-speed" value="1" /><span>按实际时长（30 秒）</span></label>
+          <label><input type="radio" name="p-speed" value="6" checked /><span>压缩演示（30 秒缩成 5 秒，计时读数仍按实际秒数显示）</span></label>
+          <label><input type="checkbox" id="p-autogrant" /><span>自动通过浏览器授权（不弹模拟授权窗口）</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>读数（产品中没有）</legend>
+          <table>
+            <tr><td>点“开始”后</td><td id="p-elapsed-click">—</td></tr>
+            <tr><td>授权通过后（时限计时）</td><td id="p-elapsed-conn">—</td></tr>
+            <tr><td>麦克风 / 共享</td><td id="p-device"><span class="pill off">未占用</span></td></tr>
+          </table>
+          <ol class="log" id="p-log"></ol>
+        </fieldset>
+        <fieldset>
+          <legend>本次涉及的提示文字（对照）</legend>
+          <ol class="proto-msgs">
+            <li>本次新增，开始时连不上（AC-4、AC-5，R1）：
+              <p class="notice" id="p-msg-connect"></p></li>
+            <li>本次新增，开始请求被按客户端限流拒绝（R4，限流额度与规则不变）：
+              <p class="notice" id="p-msg-limited"></p></li>
+            <li>现有，会议进行中翻译连不上（不变）：
+              <p class="notice">翻译已中断，请稍后重新开始。</p></li>
+            <li>现有，麦克风被拒绝等采集问题（不变，原型中点授权窗口的“拒绝”可看到）。</li>
+          </ol>
+        </fieldset>
+        <fieldset>
+          <legend>“正在启动…”期间</legend>
+          <p class="note" style="margin-top:0">只显示“正在启动…”，不加倒计时或“仍在连接”之类的提示；“停止”可用，点了回到“已停止”（现有）。</p>
+        </fieldset>
+        <fieldset>
+          <legend>其他</legend>
+          <a href="ROUNDS.md">本原型的修改说明与规则清单（ROUNDS.md）</a>
+          <p class="note">AC-1（连接数有上限、不随时长增长）与 AC-7（复现测试）是服务端与测试方面的要求，页面上看不到，不在原型中画。</p>
+        </fieldset>
+      </div>
+    </details>
+  </body>
+</html>

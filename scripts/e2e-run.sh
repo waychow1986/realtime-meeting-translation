@@ -9,6 +9,8 @@
 #
 # Usage: bash scripts/e2e-run.sh <display number> <playwright test arguments...>
 # Example: AIDH_SERVICE_WEB_URL=http://localhost:8099 bash scripts/e2e-run.sh 151 tests/e2e/captionFlow.spec.ts -g "FIN-1"
+# Optional E2E_CONFIG selects the Playwright configuration (default playwright.functional.config.ts), e.g.
+#   E2E_CONFIG=playwright.load.config.ts bash scripts/e2e-run.sh 211 tests/e2e/meetingLoad.load.ts
 set -euo pipefail
 
 usage() {
@@ -27,6 +29,12 @@ if [[ -z "${AIDH_SERVICE_WEB_URL:-}" ]]; then
 fi
 
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+config="${E2E_CONFIG:-playwright.functional.config.ts}"
+if [[ ! "$config" =~ ^playwright(\.[a-z]+)?\.config\.ts$ || ! -f "$repo/$config" ]]; then
+  echo "e2e-run.sh: E2E_CONFIG 必须是仓库根目录下存在的 playwright[.<名称>].config.ts" >&2
+  exit 2
+fi
 work="$(mktemp -d "${TMPDIR:-/tmp}/rtmt-e2e-${display}-XXXXXX")"
 cleanup() { rm -rf "$work"; }
 trap cleanup EXIT
@@ -44,7 +52,7 @@ npm ci --no-audit --no-fund --loglevel=error
 echo "e2e-run.sh [$display]: running playwright test $*"
 set +e
 TMPDIR="$work/.tmp" xvfb-run -a -n "$display" --server-args="-screen 0 1920x1080x24" \
-  npx playwright test -c playwright.functional.config.ts "$@"
+  npx playwright test -c "$config" "$@"
 status=$?
 set -e
 

@@ -1,0 +1,139 @@
+[
+  {
+    "k": "starting",
+    "v": {
+      "t": 1796386656532,
+      "state": "starting",
+      "status": "正在启动…",
+      "noticeHidden": true,
+      "notice": "",
+      "noticeKind": "error",
+      "states": [
+        {
+          "s": "idle",
+          "t": 1796386653924,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386655019,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386655019,
+          "notice": null
+        }
+      ],
+      "tracks": [
+        "audio:live"
+      ],
+      "gum": 1,
+      "gumAt": 1796386655046
+    },
+    "at": "2026-12-04T12:17:36.534Z"
+  },
+  {
+    "k": "controls.starting",
+    "v": {
+      "start": false,
+      "stop": true,
+      "mic": false,
+      "sys": false
+    },
+    "at": "2026-12-04T12:17:36.550Z"
+  },
+  {
+    "k": "afterStop",
+    "v": {
+      "t": 1796386660141,
+      "state": "stopped",
+      "status": "已停止",
+      "noticeHidden": true,
+      "notice": "",
+      "noticeKind": "error",
+      "states": [
+        {
+          "s": "idle",
+          "t": 1796386653924,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386655019,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386655019,
+          "notice": null
+        },
+        {
+          "s": "stopped",
+          "t": 1796386659636,
+          "notice": null
+        }
+      ],
+      "tracks": [
+        "audio:ended"
+      ],
+      "gum": 1,
+      "gumAt": 1796386655046
+    },
+    "at": "2026-12-04T12:17:40.142Z"
+  },
+  {
+    "k": "after32s",
+    "v": {
+      "t": 1796386692144,
+      "state": "stopped",
+      "status": "已停止",
+      "noticeHidden": true,
+      "notice": "",
+      "noticeKind": "error",
+      "states": [
+        {
+          "s": "idle",
+          "t": 1796386653924,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386655019,
+          "notice": null
+        },
+        {
+          "s": "starting",
+          "t": 1796386655019,
+          "notice": null
+        },
+        {
+          "s": "stopped",
+          "t": 1796386659636,
+          "notice": null
+        }
+      ],
+      "tracks": [
+        "audio:ended"
+      ],
+      "gum": 1,
+      "gumAt": 1796386655046
+    },
+    "at": "2026-12-04T12:18:12.145Z"
+  },
+  {
+    "k": "controls",
+    "v": {
+      "start": true,
+      "stop": false,
+      "mic": true,
+      "sys": true
+    },
+    "at": "2026-12-04T12:18:12.153Z"
+  },
+  {
+    "k": "tokenResponses",
+    "v": [],
+    "at": "2026-12-04T12:18:12.192Z"
+  }
+]

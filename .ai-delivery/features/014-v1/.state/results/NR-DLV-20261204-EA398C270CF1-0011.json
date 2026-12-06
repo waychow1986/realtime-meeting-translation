@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "spec",
+  "result": "done",
+  "summary": "按 spec.accept 退回意见修订 spec.md：新增 FR-020～FR-022，服务端每个实例每分钟在日志中记录到各外部服务的同时打开连接数（只含服务名与数字，不含内容和机密，不改变用户可见行为），纳入 AC-1 的覆盖与 SC-001，并把原“连接数观测”建议改为只保留看板/告警展示的范围外建议；无新的待决问题。",
+  "asks": [],
+  "outputs": [".ai-delivery/features/014-v1/spec.md"]
+}
