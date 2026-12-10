@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "stepId": "spec",
+  "result": "done",
+  "summary": "写出 spec.md：导出文件中每条中文定稿字幕与没能翻译的句子在时刻后加中文语言名称标注（四种以外写语言代码、未给出写“【语言未识别】”），其余导出内容与页面显示保持现状，AC-1～AC-6 均有对应功能需求覆盖，无新的待决问题。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/015-v1/spec.md"
+  ]
+}
