@@ -1,0 +1,9 @@
+console.error: Failed to load resource: the server responded with a status of 404 ()
+export button disabled before start: true | hint: 还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。
+pip opened: true
+running at 2026-12-11T09:47:36.387Z
+statuses before stop: final,final,final,final
+export button disabled after stop: false
+export 1: 字幕-20261211-174824.txt; requests during export: 0
+export 2: 字幕-20261211-174827.txt; requests during export: 0
+sameMain true samePip true hscroll390 {"scrollWidth":390,"clientWidth":390}
