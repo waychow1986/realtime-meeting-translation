@@ -98,6 +98,7 @@ HH:MM:SS 【<语言>】【这句没能翻译】原文：<识别原文>\n
    - `SentenceLanguage` 增加 `'mix'`，`SentenceSetName` 增加 `'mix-languages'`，`resolveSet` 的前缀增加 `mix`。
    - `SentenceSet` 增加可选字段 `speakers?: { voice: string; locale: string }[]`；有这个字段时，长度必须等于句数，否则抛错。
    - `ensureSpeechAudio` 逐句使用 `speakers[i]`（没有时用 fixture 的 `voice` / `locale`）构造 SSML。缓存摘要本来就包含每句的 SSML，不需要改缓存逻辑。
+   - **实现时的调整（按 §9.1 后备做法 1 与 R3，只改测试素材）**：首版素材在浏览器中出现两次拆句：日语句在“、”处被拆成两段；韩语句开头“비가”在语言切换处被识别成日语并单独成段。最终素材：句组 `gapMs` 3000、新增按句组的开头静音 `leadingSilenceMs` 3000（识别连接较慢时不丢第一句；`tts.ts` 增加这个可选字段）；4 句换成更长且不含逗号停顿的句子（英语约 6 秒，日语、韩语、中文各约 5～6 秒），韩语句改为“오늘 저녁에…”。产品代码与证明方式不变。
 3. `tests/integration/speechRecognition.int.test.ts`：新增 1 个用例，用与浏览器相同的识别配置（现有的 `recognize`）识别 `mix-languages`。断言恰好 4 个定稿结果，每句的 `language` 依次为 `en-US`、`ja-JP`、`ko-KR`、`zh-CN`。这一步就是 H-1 的验证；不通过时按 §9.1 的后备做法处理。
 
 ### 步骤 2：单元测试先行（在旧代码上运行，确认失败）

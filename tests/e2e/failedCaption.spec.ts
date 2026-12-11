@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import type { Page, TestInfo } from '@playwright/test';
 import { ensureSpeechAudio, type SpeechAudio } from '../support/tts.js';
 import { audioPath } from './audio.js';
@@ -21,6 +21,7 @@ import {
   test,
   type Harness,
 } from './fixtures.js';
+import { expectAllLanguage, readExportFile } from './exportLines.js';
 import { overrideTranslations, translationCalls, type OverrideRule, type TranslationCall } from './translationOverride.js';
 
 /**
@@ -37,7 +38,6 @@ const LABEL = '⚠ 这句没能翻译';
 const EXPORT_PREFIX = '【这句没能翻译】原文：';
 const INTERRUPTED = '翻译已中断，请稍后重新开始。';
 const FAILED = '#captions > li.caption[data-status="failed"]';
-const LINE = /^(\d{2}):(\d{2}):(\d{2}) (.+)$/;
 const LINE_BREAKS = /\r\n|[\r\n\u2028\u2029]/g;
 
 /** One caption entry with text, as shown on the main page or in the caption window. */
@@ -102,19 +102,11 @@ async function exportCaptions(page: Page): Promise<ExportFile> {
     page.waitForEvent('download', { timeout: 30_000 }),
     page.getByRole('button', { name: '导出字幕', exact: true }).click(),
   ]);
-  expect(await download.failure()).toBeNull();
-  const rows = (await readFile(await download.path(), 'utf8')).split('\n');
-  expect(rows.pop(), 'every line ends with \\n').toBe('');
-  expect(rows[0]).toMatch(/^导出日期：\d{4}-\d{2}-\d{2}$/);
-  expect(rows[1]).toBe('');
-  const times: string[] = [];
-  const texts: string[] = [];
-  for (const row of rows.slice(2)) {
-    const match = LINE.exec(row);
-    expect(match, `caption line: ${row}`).not.toBeNull();
-    times.push(`${match![1]}:${match![2]}:${match![3]}`);
-    texts.push(match![4]!);
-  }
+  // 015: `HH:MM:SS 【语言】text`; the meeting material is English, failed sentences included.
+  const file = await readExportFile(download);
+  expectAllLanguage(file.lines, '英语');
+  const times = file.lines.map((line) => line.time);
+  const texts = file.lines.map((line) => line.body);
   // Times never go backwards (FR-015); HH:MM:SS compares as text within one run.
   for (let i = 1; i < times.length; i += 1) expect(times[i]! >= times[i - 1]!, `time of line ${i + 1}`).toBe(true);
   return { times, texts };
