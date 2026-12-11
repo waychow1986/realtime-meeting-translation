@@ -1,0 +1,171 @@
+{
+  "mode": "normal",
+  "before": {
+    "main": "<li class=\"caption\" data-status=\"final\" data-segment-id=\"1\">在我们讨论明年的新营销计划之前，先审阅一下季度预算报告。</li><li class=\"caption\" data-status=\"final\" data-segment-id=\"2\">下周的会议上，预计将详细说明新产品的销售战略。</li><li class=\"caption\" data-status=\"final\" data-segment-id=\"3\">今天下午打算和客服支持团队一起详细讨论服务改进方案。</li><li class=\"caption\" data-status=\"final\" data-segment-id=\"4\">下个月我们会在上海举办一次新产品发布会，并邀请主要客户参加。</li>",
+    "mainText": "在我们讨论明年的新营销计划之前，先审阅一下季度预算报告。\n下周的会议上，预计将详细说明新产品的销售战略。\n今天下午打算和客服支持团队一起详细讨论服务改进方案。\n下个月我们会在上海举办一次新产品发布会，并邀请主要客户参加。",
+    "pip": "<li class=\"caption\" data-status=\"final\" data-segment-id=\"1\">在我们讨论明年的新营销计划之前，先审阅一下季度预算报告。</li><li class=\"caption\" data-status=\"final\" data-segment-id=\"2\">下周的会议上，预计将详细说明新产品的销售战略。</li><li class=\"caption\" data-status=\"final\" data-segment-id=\"3\">今天下午打算和客服支持团队一起详细讨论服务改进方案。</li><li class=\"caption\" data-status=\"final\" data-segment-id=\"4\">下个月我们会在上海举办一次新产品发布会，并邀请主要客户参加。</li>",
+    "pipText": "在我们讨论明年的新营销计划之前，先审阅一下季度预算报告。\n下周的会议上，预计将详细说明新产品的销售战略。\n今天下午打算和客服支持团队一起详细讨论服务改进方案。\n下个月我们会在上海举办一次新产品发布会，并邀请主要客户参加。",
+    "pipStyle": {
+      "bg": "rgb(13, 17, 23)",
+      "cls": "pip",
+      "sheets": 1,
+      "links": [
+        "https://cand-529e37c3473c.eastus2.cloudapp.azure.com/styles.css"
+      ]
+    },
+    "failedStyle": null,
+    "rows": [
+      {
+        "id": "1",
+        "status": "final",
+        "kind": null,
+        "text": "在我们讨论明年的新营销计划之前，先审阅一下季度预算报告。"
+      },
+      {
+        "id": "2",
+        "status": "final",
+        "kind": null,
+        "text": "下周的会议上，预计将详细说明新产品的销售战略。"
+      },
+      {
+        "id": "3",
+        "status": "final",
+        "kind": null,
+        "text": "今天下午打算和客服支持团队一起详细讨论服务改进方案。"
+      },
+      {
+        "id": "4",
+        "status": "final",
+        "kind": null,
+        "text": "下个月我们会在上海举办一次新产品发布会，并邀请主要客户参加。"
+      }
+    ]
+  },
+  "after": {
+    "main": "<li class=\"caption\" data-status=\"final\" data-segment-id=\"1\">在我们讨论明年的新营销计划之前，先审阅一下季度预算报告。</li><li class=\"caption\" data-status=\"final\" data-segment-id=\"2\">下周的会议上，预计将详细说明新产品的销售战略。</li><li class=\"caption\" data-status=\"final\" data-segment-id=\"3\">今天下午打算和客服支持团队一起详细讨论服务改进方案。</li><li class=\"caption\" data-status=\"final\" data-segment-id=\"4\">下个月我们会在上海举办一次新产品发布会，并邀请主要客户参加。</li>",
+    "mainText": "在我们讨论明年的新营销计划之前，先审阅一下季度预算报告。\n下周的会议上，预计将详细说明新产品的销售战略。\n今天下午打算和客服支持团队一起详细讨论服务改进方案。\n下个月我们会在上海举办一次新产品发布会，并邀请主要客户参加。",
+    "pip": "<li class=\"caption\" data-status=\"final\" data-segment-id=\"1\">在我们讨论明年的新营销计划之前，先审阅一下季度预算报告。</li><li class=\"caption\" data-status=\"final\" data-segment-id=\"2\">下周的会议上，预计将详细说明新产品的销售战略。</li><li class=\"caption\" data-status=\"final\" data-segment-id=\"3\">今天下午打算和客服支持团队一起详细讨论服务改进方案。</li><li class=\"caption\" data-status=\"final\" data-segment-id=\"4\">下个月我们会在上海举办一次新产品发布会，并邀请主要客户参加。</li>",
+    "pipText": "在我们讨论明年的新营销计划之前，先审阅一下季度预算报告。\n下周的会议上，预计将详细说明新产品的销售战略。\n今天下午打算和客服支持团队一起详细讨论服务改进方案。\n下个月我们会在上海举办一次新产品发布会，并邀请主要客户参加。",
+    "pipStyle": {
+      "bg": "rgb(13, 17, 23)",
+      "cls": "pip",
+      "sheets": 1,
+      "links": [
+        "https://cand-529e37c3473c.eastus2.cloudapp.azure.com/styles.css"
+      ]
+    },
+    "failedStyle": null,
+    "rows": [
+      {
+        "id": "1",
+        "status": "final",
+        "kind": null,
+        "text": "在我们讨论明年的新营销计划之前，先审阅一下季度预算报告。"
+      },
+      {
+        "id": "2",
+        "status": "final",
+        "kind": null,
+        "text": "下周的会议上，预计将详细说明新产品的销售战略。"
+      },
+      {
+        "id": "3",
+        "status": "final",
+        "kind": null,
+        "text": "今天下午打算和客服支持团队一起详细讨论服务改进方案。"
+      },
+      {
+        "id": "4",
+        "status": "final",
+        "kind": null,
+        "text": "下个月我们会在上海举办一次新产品发布会，并邀请主要客户参加。"
+      }
+    ]
+  },
+  "sameMain": true,
+  "samePip": true,
+  "exports": [
+    {
+      "n": 1,
+      "clickAt": "2026-12-11T09:48:24.603Z",
+      "clickLocal": "2026-12-11 17:48:24",
+      "fileName": "字幕-20261211-174824.txt",
+      "savedAs": "export-1-字幕-20261211-174824.txt",
+      "requestsDuringExport": []
+    },
+    {
+      "n": 2,
+      "clickAt": "2026-12-11T09:48:27.352Z",
+      "clickLocal": "2026-12-11 17:48:27",
+      "fileName": "字幕-20261211-174827.txt",
+      "savedAs": "export-2-字幕-20261211-174827.txt",
+      "requestsDuringExport": []
+    }
+  ],
+  "finals": [
+    {
+      "id": "1",
+      "status": "final",
+      "kind": null,
+      "at": 1796982465772,
+      "local": "17:47:45"
+    },
+    {
+      "id": "2",
+      "status": "final",
+      "kind": null,
+      "at": 1796982476263,
+      "local": "17:47:56"
+    },
+    {
+      "id": "3",
+      "status": "final",
+      "kind": null,
+      "at": 1796982485126,
+      "local": "17:48:05"
+    },
+    {
+      "id": "4",
+      "status": "final",
+      "kind": null,
+      "at": 1796982494798,
+      "local": "17:48:14"
+    }
+  ],
+  "translationFinalCalls": [
+    {
+      "t": 1796982465210,
+      "sourceLanguage": "en-US",
+      "retranslate": false,
+      "text": "Let's review the quarterly budget report before we discuss the new marketing plan for next year."
+    },
+    {
+      "t": 1796982475658,
+      "sourceLanguage": "ja-JP",
+      "retranslate": false,
+      "text": "来週の会議では、新しい製品の販売戦略について詳しく説明する予定です。"
+    },
+    {
+      "t": 1796982484521,
+      "sourceLanguage": "ko-KR",
+      "retranslate": false,
+      "text": "오늘 오후에는 고객지원팀과 함께 서비스 개선방안을 자세히 논의할 예정입니다."
+    },
+    {
+      "t": 1796982494223,
+      "sourceLanguage": "zh-CN",
+      "retranslate": false,
+      "text": "下个月我们会在上海举办一次新产品发布会，并邀请主要客户参加。"
+    }
+  ],
+  "storage": {
+    "local": {
+      "rtmt.guideSeen": "1"
+    },
+    "session": {}
+  },
+  "hscroll390": {
+    "scrollWidth": 390,
+    "clientWidth": 390
+  }
+}

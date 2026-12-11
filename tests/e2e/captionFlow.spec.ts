@@ -1,8 +1,9 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import type { Page, TestInfo } from '@playwright/test';
 import { annotationsOf, ensureSpeechAudio, type SpeechAudio } from '../support/tts.js';
 import { audioPath } from './audio.js';
 import { failSentence, failedSentences, mainRows, overriddenSentences, pipRows } from './captionRows.js';
+import { expectAllLanguage, readExportFile } from './exportLines.js';
 import { EXPORT_FAILED_PREFIX, FAILED_LABEL, isMarkedFailed, judgeCaptions, judgeExport, judgeMeaning, judgeOrder, settledSlots, type ShownRow } from './captionVerdict.js';
 import {
   NOT_RUNNING,
@@ -171,7 +172,6 @@ function timelineLength(page: Page): Promise<number> {
 
 const FINAL_CAPTIONS = '#captions li.caption[data-status="final"]:not([data-kind])';
 const PENDING_CAPTIONS = '#captions li.caption[data-status="interim"], #captions li.caption[data-status="finalizing"]';
-const LINE = /^\d{2}:\d{2}:\d{2} (.+)$/;
 
 /** Page-order Chinese final captions (line breaks written as one space, as the export does). */
 async function pageFinals(page: Page): Promise<string[]> {
@@ -180,24 +180,18 @@ async function pageFinals(page: Page): Promise<string[]> {
 }
 
 /**
- * Clicks “导出字幕” and returns the caption texts of the downloaded file (date line and clock times removed). Failure
- * messages name the line number only (no caption text in the report, 013 TD-1313).
+ * Clicks “导出字幕” and returns the caption texts of the downloaded file (date line, clock times and the 015 language
+ * label removed). The meeting material is English, so every line is labelled 【英语】. Failure messages name the line
+ * number only (no caption text in the report, 013 TD-1313).
  */
 async function exportedTexts(page: Page): Promise<string[]> {
   const [download] = await Promise.all([
     page.waitForEvent('download', { timeout: 30_000 }),
     page.getByRole('button', { name: '导出字幕', exact: true }).click(),
   ]);
-  expect(await download.failure()).toBeNull();
-  const rows = (await readFile(await download.path(), 'utf8')).split(/\r?\n/);
-  if (rows.at(-1) === '') rows.pop();
-  expect(rows[0]).toMatch(/^导出日期：\d{4}-\d{2}-\d{2}$/);
-  expect(rows[1]).toBe('');
-  return rows.slice(2).map((row, i) => {
-    const match = LINE.exec(row);
-    expect(match === null, `export line ${i + 3} is \`HH:MM:SS text\``).toBe(false);
-    return match![1]!;
-  });
+  const file = await readExportFile(download);
+  expectAllLanguage(file.lines, '英语');
+  return file.lines.map((line) => line.body);
 }
 
 async function openCaptionWindow(page: Page): Promise<void> {

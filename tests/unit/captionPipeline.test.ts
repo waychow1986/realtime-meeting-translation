@@ -33,8 +33,15 @@ class FakeView implements CaptionView {
     this.failed.set(id, { source: sourceText, language: sourceLanguage });
     this.text.set(id, sourceText);
   }
-  setStatus(id: number, status: SegmentStatus): void {
-    this.status.set(id, status);
+  /** Every setStatus call with the arguments actually received (015: the third one is the source language). */
+  readonly statusCalls: unknown[][] = [];
+  setStatus(...args: [id: number, status: SegmentStatus, sourceLanguage?: string]): void {
+    this.statusCalls.push(args);
+    this.status.set(args[0], args[1]);
+  }
+  /** The setStatus call that moved the segment to the given status, if any. */
+  statusCall(id: number, status: SegmentStatus): unknown[] | undefined {
+    return this.statusCalls.find((call) => call[0] === id && call[1] === status);
   }
   remove(id: number): void {
     this.order.splice(this.order.indexOf(id), 1);
@@ -937,5 +944,87 @@ describe('CaptionPipeline keeps failed sentences as failed captions', () => {
     expect(view.failed.has(2)).toBe(false);
     expect(view.notices.get(2)).toBe(UNTRANSLATED_NOTICE);
     expect(view.visible()).toEqual(['Hello.', UNTRANSLATED_NOTICE]);
+  });
+});
+
+describe('CaptionPipeline hands the source language to the transcript (015 TD-1501, TD-1502)', () => {
+  async function finalOk(call: Call | undefined, text: string): Promise<void> {
+    call?.onDelta(text);
+    call?.resolve({ ok: true });
+    await flush();
+  }
+
+  it('passes the language of the final translation request with the final status', async () => {
+    const { view, pipeline, finals } = setup();
+    const epoch = pipeline.beginRun();
+    pipeline.handleRecognizing(epoch, '来年の夏', 'ja-JP');
+    pipeline.handleRecognized(epoch, '来年の夏、北海道へ行きます。', 'ja-JP');
+    await finalOk(finals()[0], '明年夏天去北海道。');
+    expect(finals()[0]?.req.sourceLanguage).toBe('ja-JP');
+    expect(view.statusCall(1, 'final')).toEqual([1, 'final', 'ja-JP']);
+  });
+
+  it('uses the language last given while recognizing when the final result gives none (A-3)', async () => {
+    const { view, pipeline, finals } = setup();
+    const epoch = pipeline.beginRun();
+    pipeline.handleRecognizing(epoch, '来年の夏', 'ja-JP');
+    pipeline.handleRecognized(epoch, '来年の夏、北海道へ行きます。', undefined);
+    await finalOk(finals()[0], '明年夏天去北海道。');
+    expect(finals()[0]?.req.sourceLanguage).toBe('ja-JP');
+    expect(view.statusCall(1, 'final')).toEqual([1, 'final', 'ja-JP']);
+  });
+
+  it('passes undefined when recognition gave no usable language code', async () => {
+    const { view, pipeline, finals } = setup();
+    const epoch = pipeline.beginRun();
+    pipeline.handleRecognized(epoch, 'Hello.', 'Unknown');
+    await finalOk(finals()[0], '你好。');
+    expect(view.statusCall(1, 'final')).toEqual([1, 'final', undefined]);
+  });
+
+  it('passes the language of the last final request with the failed status', async () => {
+    const { view, pipeline, finals } = setup();
+    const epoch = pipeline.beginRun();
+    pipeline.handleRecognized(epoch, '기차가 늦게 도착했어요.', 'ko-KR');
+    finals()[0]?.resolve({ ok: false, reason: 'upstream_unavailable' });
+    await flush();
+    finals()[1]?.resolve({ ok: false, reason: 'upstream_unavailable' });
+    await flush();
+    expect(finals()).toHaveLength(2);
+    expect(view.statusCall(1, 'failed')).toEqual([1, 'failed', finals().at(-1)?.req.sourceLanguage]);
+    expect(view.statusCall(1, 'failed')?.[2]).toBe('ko-KR');
+  });
+
+  it('passes undefined with the failed status when recognition gave no language', async () => {
+    const { view, pipeline, finals } = setup();
+    const epoch = pipeline.beginRun();
+    pipeline.handleRecognized(epoch, 'Hello.', undefined);
+    finals()[0]?.resolve({ ok: false, reason: 'upstream_rejected' });
+    await flush();
+    expect(view.statusCall(1, 'failed')).toEqual([1, 'failed', undefined]);
+  });
+
+  it('also passes the language with the final status of a notice entry (not exported anyway)', async () => {
+    const { view, pipeline, finals } = setup();
+    const epoch = pipeline.beginRun();
+    pipeline.handleRecognized(epoch, '안녕하세요.', 'ko-KR');
+    await finalOk(finals()[0], '안녕하세요.');
+    await finalOk(finals()[1], 'こんにちは。');
+    expect(view.notices.get(1)).toBe(UNTRANSLATED_NOTICE);
+    expect(view.statusCall(1, 'final')).toEqual([1, 'final', 'ko-KR']);
+  });
+
+  it('passes no language with any other status', async () => {
+    const { view, pipeline, finals } = setup();
+    const epoch = pipeline.beginRun();
+    pipeline.handleRecognizing(epoch, 'Hello', 'en-US');
+    pipeline.handleRecognized(epoch, 'Hello.', 'en-US');
+    await finalOk(finals()[0], '你好。');
+    pipeline.handleRecognizing(epoch, 'Again', 'en-US');
+    pipeline.endRun();
+    pipeline.beginRun();
+    const others = view.statusCalls.filter((call) => call[1] !== 'final' && call[1] !== 'failed');
+    expect(others.length).toBeGreaterThan(0);
+    for (const call of others) expect(call).toHaveLength(2);
   });
 });

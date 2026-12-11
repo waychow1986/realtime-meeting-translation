@@ -1,0 +1,7 @@
+{"status":"ok","readAt":"2026-12-11T09:54:40.602197117Z","reason":null,"logsReadAt":"2026-12-11T09:54:40.602197117Z","lines":1444,"droppedOldest":0,"pending":false,"refreshSeconds":30,"gaps":[]}
+lines: 1444
+grep caption fragments (上海|quarterly|来週|오늘|营销|语言未识别): 0
+events since 09:44Z:
+{('request_completed', 'info'): 472, ('translation_completed', 'info'): 293, ('upstream_connections', 'info'): 44}
+sample translation_completed line:
+{"time":"2026-12-11T09:53:41.667855939Z","service":"web","instance":"web-bbf5b5496-fvdl8","text":"{\"level\":\"info\",\"time\":\"2026-12-11T09:53:41.667Z\",\"event\":\"translation_completed\",\"reqId\":\"c1d86490-a0c3-4428-b1c2-bc99db5f249c\",\"kind\":\"final\",\"textLength\":30,\"sourceLanguage\":\"zh-CN\",\"inputSource\":\"microphone\",\"deltaCount\":18,\"ttfbMs\":396,\"durationMs\":618,\"reasoningTokens\":0,\"model\":\"gpt-5.1-2025-11-13\",\"glossaryTerms\":0,\"msg\":\"translation completed\"}"}
