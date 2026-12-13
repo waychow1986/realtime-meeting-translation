@@ -7,7 +7,7 @@
       "purpose": "Azure AI Foundry 语音转文字服务：浏览器经 Speech SDK 以实时（流式）连续识别并开启连续语言自动识别（候选语言 en-US、zh-CN、ja-JP、ko-KR），把麦克风或经浏览器共享取得的电脑系统声音（两种输入二选一）转成文字；服务端只向其 STS 换取 10 分钟语音授权令牌下发给浏览器。测试另用同一资源的语音合成（经自定义子域，以 Entra 令牌认证）生成英语、韩语、日语测试素材（韩语、日语用于验证非英语素材的定稿字幕只显示中文），以及依次说英语、日语、韩语、中文的混合语言素材（用于验证导出字幕中每句的原文语言）。",
       "recommendation": {
         "form": "cloud",
-        "reason": "客户要求沿用现有 Azure Foundry 语音转文本（实时、自动语言识别）并沿用现有依赖实例，本交付不新建语音实例：推荐在依赖与机密任务中为 dev、test 选择“沿用”第 1 版已绑定并探测通过的实例。系统声音模式与麦克风模式使用同一实时识别端点与令牌方式，约束不变。声明形态保留 cloud 与 infra/speech 的 Terraform，仅在现有实例不可用、经人决定重建时使用。认证只用 platform-identity（宪章：支持时使用 managed identity）：组织安全策略已关闭该资源的密钥认证，不声明密钥字段，应用配置为 credential 时拒绝启动；准备依赖时 dev 与 test 都须选择 platform-identity。identityAccess 的角色见编码计划 016 待决事项 D-1：dev 探测证实 “Cognitive Services Speech User” 可直接以 Entra 令牌使用实时识别与合成，但 STS 以 401 PermissionDenied 拒绝用它换取短时语音令牌。"
+        "reason": "客户要求沿用现有 Azure Foundry 语音转文本（实时、自动语言识别）并沿用现有依赖实例，本交付不新建语音实例：推荐在依赖与机密任务中为 dev、test 选择“沿用”第 1 版已绑定并探测通过的实例。系统声音模式与麦克风模式使用同一实时识别端点与令牌方式，约束不变。声明形态保留 cloud 与 infra/speech 的 Terraform，仅在现有实例不可用、经人决定重建时使用。认证只用 platform-identity（宪章：支持时使用 managed identity）：组织安全策略已关闭该资源的密钥认证，不声明密钥字段，应用配置为 credential 时拒绝启动；准备依赖时 dev 与 test 都须选择 platform-identity。identityAccess 的角色为 “Cognitive Services User”，范围只限这一个语音账户（编码计划 016 的 D-1，技术负责人选 A）：dev 探测证实 “Cognitive Services Speech User” 可直接以 Entra 令牌使用实时识别与合成，但 STS 以 401 PermissionDenied 拒绝用它换取短时语音令牌，而服务端必须经 STS 换取短时令牌交给浏览器。准备依赖时请按此角色为 dev 与 test 的探测身份和服务身份授权，探测中 STS issueToken 返回 200 即证明可用。"
       },
       "constraints": {
         "realtime-streaming-stt": "实时（流式）语音识别 WebSocket 端点可用并接受本应用的认证（客户要求：开启实时听录功能即流式）",
@@ -50,7 +50,7 @@
         },
         "identityAccess": [
           {
-            "role": "Cognitive Services Speech User",
+            "role": "Cognitive Services User",
             "resource": "resourceId"
           }
         ]

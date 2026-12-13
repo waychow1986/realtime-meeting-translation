@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "按技术负责人对 D-1 的回答（选 A）修订编码计划第 3 版：docs/dependencies.json 中 speech 的 identityAccess 改为 “Cognitive Services User”（范围只限该语音账户）并改写 recommendation.reason；infra/probes/speech.sh 成功时在说明中写出 “STS issueToken returned HTTP 200”，第 6 步探测可直接证明 ①；plan.md §9.0 说明了为什么没选可能更窄的 “Speech Contributor”（无证据证明它能调用 issueToken，本会话不能授权实测），§9.3 记录意图假设 1 的修订以及规格中仍写旧角色的几处（由技术负责人决定是否退回规格）；对 dev 重跑探测仍为 401，符合新角色尚未授权的预期；其余设计与验收标准不变。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/016-v1/plan.md",
+    "docs/dependencies.json",
+    "infra/probes/speech.sh"
+  ],
+  "narrowings": [],
+  "testChanges": [
+    "tests/unit/config.test.ts",
+    "tests/unit/app.test.ts",
+    "tests/unit/glossaryApi.test.ts",
+    "tests/unit/tokenService.test.ts",
+    "tests/unit/translator.test.ts",
+    "tests/support/secretScan.ts",
+    "tests/support/tts.ts",
+    "tests/e2e/startFailure.spec.ts"
+  ]
+}

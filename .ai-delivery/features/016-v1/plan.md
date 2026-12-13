@@ -4,6 +4,8 @@
 
 > **第 2 版修订（准备依赖退回）**：技术负责人在第 6 步反馈 speech 探测两次都是 401，要求核实 Entra 身份下取得语音令牌的正确方式，并先在 dev 实例上证明。本版在 dev 实例上做了实验（§1）：H-1 被证伪，原因已查明。**speech 的方案需要技术负责人在 D-1 中做出决定（§9.0）**，本步骤以 `needs-answer` 结束。与 D-1 无关、已在 dev 上证明的改动已经写入本版：探测脚本增加诊断（TD-1612），测试语音合成改为经自定义子域用 Entra 令牌认证，并删除 `TTS_HOST`（TD-1609、TD-1613）。chat-model 不受影响。
 
+> **第 3 版修订（D-1 已由技术负责人回答：选 A）**：`docs/dependencies.json` 中 speech 的 `identityAccess.role` 已改为 “Cognitive Services User”，`resource` 仍为 `resourceId`，范围只限这一个语音账户（TD-1614）。`recommendation.reason` 同步改写。探测脚本成功时的说明里写出“STS issueToken 返回 200”，第 6 步的探测结果因此可以直接证明 ①（TD-1615）。按回答 ②，§9.0 说明了为什么没有选更窄的语音角色。按回答 ③，§9.3 记录对意图假设 1 的修订。其余设计、假设与验收标准都不变。本版重新对 dev 运行了探测：仍然是 `401 (PermissionDenied)`。这符合预期，因为新角色要在第 6 步由平台授权后才生效。
+
 回退方式：回退合并提交。本次不改数据结构，不写业务数据。依赖绑定的认证方式保持 `platform-identity`，回退后的旧代码同样支持这种方式，所以回退不需要改绑定。有一处撤不回：如果在第 6 步按新的 IaC **新建**了 speech 或 chat-model 实例，这些实例关闭了密钥认证，也没有 `key` 输出。回退后，旧依赖声明里的 `KEY` 映射在这些实例上取不到值。回退后仍要用 `platform-identity` 绑定，不能改回 `credential`。这是组织策略本身的结果，与回退无关。第 2 版补充：回退后，旧的 `tests/support/tts.ts` 会读取 `AIDH_DEP_SPEECH_TTS_HOST`，而这个字段已从声明中删除。这只影响测试素材的合成，不影响服务。回退时，旧代码的测试需要旧版依赖声明重新绑定这个字段。
 
 ## 0. 结论摘要
@@ -21,7 +23,7 @@
   - 新增集成测试，用 dev 真实实例和真实托管身份证明 AC-2、AC-4 和 AC-6 的服务端部分，其中“没有权限”用受众不对的真实 Entra 令牌产生真实的 401。
   - 新增一个端到端用例：本地模式下，服务的托管身份取不到令牌时，页面按“开始失败”处理。
   - 全量端到端用例在关闭密钥认证的测试实例上全部通过（AC-3）。
-- **待决 D-1（第 2 版新增）**：在 dev 实例上，“Cognitive Services Speech User” 的 Entra 令牌可以直接用于实时识别（WebSocket 101）和语音合成（200），但 STS `issueToken` 以 `401 PermissionDenied` 拒绝把它换成短时语音令牌（§1 E-1～E-6）。微软文档给的两种 Entra 用法都会让浏览器拿到 Entra 令牌本身，违反意图“不做的事”第 3 条和 AC-4。推荐做法是：speech 的 `identityAccess` 改为 “Cognitive Services User”，STS 路线和其余设计不变，在第 6 步由平台探测验证。备选做法见 §9.0，由技术负责人决定。
+- **D-1（第 2 版提出，第 3 版已决定：A）**：在 dev 实例上，“Cognitive Services Speech User” 的 Entra 令牌可以直接用于实时识别（WebSocket 101）和语音合成（200），但 STS `issueToken` 以 `401 PermissionDenied` 拒绝把它换成短时语音令牌（§1 E-1～E-6）。微软文档给的两种 Entra 用法都会让浏览器拿到 Entra 令牌本身，违反意图“不做的事”第 3 条和 AC-4。技术负责人选 A：speech 的 `identityAccess` 改为 “Cognitive Services User”，范围只限这个语音账户；STS 路线和其余设计不变。第 6 步平台授权后，探测中 STS `issueToken` 返回 200 即证明可用（H-6）。
 - 不需要拆分。计划不比规格窄。第 6 步准备依赖时，技术负责人**必须**为两个依赖的 dev 和 test 都选 `platform-identity`（§5.1），这是配置要求，不是待决问题。
 
 ## 1. 一次性实验
@@ -41,6 +43,8 @@
 
 E-1 的错误是授权失败。这说明 STS 换取令牌需要一个 “Cognitive Services Speech User” 不包含的数据操作。“Cognitive Services User” 的数据操作是 `Microsoft.CognitiveServices/*`，应当包含它。但本会话不能授予角色（`execution/cloud.md` S-3），这一点只能在第 6 步按新声明授权后，由平台探测证明。因此写成待验证假设 H-6，并配合 D-1。
 
+第 3 版（D-1 选 A 之后）用修订后的探测脚本对 dev 再运行一次：退出码 0，说明仍是 `STS issueToken returned HTTP 401 (PermissionDenied); diagnostic: … returned HTTP 101 -> …`。新声明还没有经平台授权，所以这个结果符合预期，不改变结论。另用假的 `curl` 在本机离线运行成功路径：两条约束为 `satisfied`，说明以 `STS issueToken returned HTTP 200 for the managed identity's Entra token` 开头，结果文件中没有假令牌（TD-1615）。
+
 ## 2. 技术决定
 
 | 编号 | 决定 | 理由 / 指回 |
@@ -51,11 +55,13 @@ E-1 的错误是授权失败。这说明 STS 换取令牌需要一个 “Cogniti
 | TD-1604 | 日志：`authMode` 白名单的取值集合 `['credential','platform-identity']` 不变（FR-009 要求取值集合不变）；speech 与 chat 相关日志的 `authMode` 现在恒为 `platform-identity`。`services.ts` 的 `identityInUse` 表达式不改，结果恒为 true，`upstream_connections` 中因此始终有 `identity` 一项（意图假设 3） | FR-009 |
 | TD-1605 | 探测脚本 `infra/probes/speech.sh`、`infra/probes/chat-model.sh`：<br>• `AUTH_MODE` 缺省值从 `credential` 改为 `platform-identity`。<br>• 删除 `credential` 分支。脚本不再引用 `AIDH_DEP_*_KEY`，也不再生成 `Ocp-Apim-Subscription-Key` / `api-key` 头。<br>• `platform-identity` 以外的任何取值（含 `credential`）：不发任何网络请求，写入 `reachable: false`、`authenticated: false`，每条约束的说明固定为 `auth mode not supported: only platform-identity is accepted`（不回显取值），以 0 退出。<br>• 取 Entra 令牌（先 workload identity，再 IMDS）、取不到令牌时的处理、STS / WebSocket / Chat Completions 的约束判定都不改 | FR-015、FR-016、FR-017、A-3、AC-5 |
 | TD-1606 | Terraform `infra/speech/main.tf`、`infra/chat-model/main.tf`：`local_auth_enabled = false`，同时把注释改为“组织策略已关闭密钥认证，只用 Microsoft Entra（platform-identity）”；删除 `output "key"`。资源种类、SKU、自定义子域（Entra 换取 STS 令牌必需）、公网访问、模型部署与容量、其余输出都不变。`infra/glossary-store` 不改 | FR-018、AC-5；意图“不做的事”第 1、4 条 |
-| TD-1607 | `docs/dependencies.json`：删除 `speech`、`chat-model` 两项中 `access.fields` 的 `KEY`，以及 `cloud.connection.KEY`。`recommendation.reason` 中“认证推荐 platform-identity，credential 同样支持”改为“认证只用 platform-identity：组织策略已关闭这两个资源的密钥认证，应用配置为 credential 时拒绝启动”。`identityAccess` 角色、约束、`realInstance`、`probe.path`、`sharing` 和 `glossary-store` 整项都不变 | FR-019、AC-5 |
+| TD-1607 | `docs/dependencies.json`：删除 `speech`、`chat-model` 两项中 `access.fields` 的 `KEY`，以及 `cloud.connection.KEY`。`recommendation.reason` 中“认证推荐 platform-identity，credential 同样支持”改为“认证只用 platform-identity：组织策略已关闭这两个资源的密钥认证，应用配置为 credential 时拒绝启动”。`identityAccess` 角色（speech 的角色在第 3 版另按 D-1 改，见 TD-1614）、约束、`realInstance`、`probe.path`、`sharing` 和 `glossary-store` 整项都不变 | FR-019、AC-5 |
 | TD-1608 | 测试泄露扫描 `tests/support/secretScan.ts`：<br>• 新增模式规则 `entra-access-token`：在文本中找 JWT（`eyJ…​.eyJ…​.…`），把载荷按 base64url 解码。`iss` 以 `https://sts.windows.net/` 或 `https://login.microsoftonline.com/` 开头的，判为 Entra 访问令牌。命中记录只含规则名与位置，不含令牌。<br>• 去掉“没有 `_KEY` 值就抛错”的构造检查。`_KEY` 变量的值仍作为查找目标（`glossary-store` 用 `credential` 时还会有）；模式规则始终生效，所以扫描不会落空。<br>远程模式（测试环境）下，服务的 Entra 令牌由服务身份取得，测试进程拿不到它的值，只能按签发方识别 | AC-4、FR-012；现有 `captions`、`pip`、`system` 端到端用例和 `translation.int` 集成测试里的扫描，在没有这两个密钥时仍能运行（AC-3） |
 | TD-1609 | （第 2 版改）`tests/support/tts.ts`：不再向 STS 换取令牌。合成改为调用 `POST https://<AIDH_DEP_SPEECH_ENDPOINT>/tts/cognitiveservices/v1`，请求头取 `speechAuth(config.speech.auth).headers()`，也就是 `Authorization: Bearer <Entra 令牌>`。SSML、输出格式、`User-Agent`、60 秒时限和重试规则都不变。删除 `createSpeechTokenService` 的导入和模块级 `tokenService`，并改写注释 | FR-013、AC-3；E-3 已在 dev 上证明。合成素材因此不受 D-1 影响，第 1 版的 H-4 风险也随之消除 |
 | TD-1612 | （第 2 版新增，本计划已改）`infra/probes/speech.sh`：判定标准仍是应用的路线，即 Entra → STS → 短时令牌 → WebSocket 101。STS 不返回 200 时：<br>• 说明中写 HTTP 状态和响应体里的 `error.code`，只保留字母、数字、`_`、`-`，最长 40 个字符，不复制整个响应体。<br>• 再做一次诊断握手：Entra 令牌直接发往区域主机的 `/speech/universal/v2?Ocp-Apim-Custom-Domain-Name=<自定义子域>`，把诊断的状态写进说明；返回 101 时，补充一句“身份可用于实时识别，但 STS 拒绝换取令牌”。诊断**不会**让约束判为 `satisfied`。<br>• 两个握手共用新函数 `ws_handshake_with <头文件> <路径>`，只取状态码，丢弃响应体（重定向响应中会带令牌）。 | AC-5、FR-015、FR-017；第 6 步的反馈要求“据此修订探测脚本”；E-6 |
 | TD-1613 | （第 2 版新增，本计划已改）删除不再使用的接入字段 `TTS_HOST`：从 `docs/dependencies.json` 的 `speech.access.fields` 和 `cloud.connection` 中删除，同时删除 `infra/speech/main.tf` 的 `output "ttsHost"`。`ENDPOINT` 的用途说明补上“测试以 Entra 令牌调用其语音合成”。平台只放行目标字段，所以少一个对外地址 | TD-1609 之后没有代码再读取 `AIDH_DEP_SPEECH_TTS_HOST`；最简单做法 |
+| TD-1614 | （第 3 版新增，本计划已改）`docs/dependencies.json` 中 speech 的 `cloud.identityAccess` 改为 `[{ "role": "Cognitive Services User", "resource": "resourceId" }]`，授权范围只限 `infra/speech` 输出的这一个语音账户。`recommendation.reason` 写明角色和理由，并说明第 6 步要为 dev 和 test 的探测身份与服务身份按此授权。chat-model 仍为 “Cognitive Services OpenAI User”，`glossary-store` 不变。IaC 不创建角色分配（S-3、T-8），授权由平台按声明执行 | 技术负责人对 D-1 的回答（选 A）；E-1～E-6；AC-2、AC-5 |
+| TD-1615 | （第 3 版新增，本计划已改）`infra/probes/speech.sh`：STS 返回 200 之后，两条约束的说明都以 `STS issueToken returned HTTP 200 for the managed identity's Entra token; ` 开头，后接 WebSocket 握手结果。判定规则、失败路径和诊断都不改 | 技术负责人回答 ①：在第 6 步探测里确认 `issueToken` 返回 200 |
 | TD-1610 | `docs/deployment.json` 不改：其中没有任何关于认证方式的说明（服务描述只写到“身份认证服务的连接复用”，现在仍然成立）；全量端到端命令也不变，本次新增的端到端用例写在已列入命令 `141` 的 `startFailure.spec.ts` 中，`e2eCommands.test.ts` 的覆盖规则不受影响 | FR-020（没有需要改的说明）；最简单做法 |
 | TD-1611 | 不新增依赖、npm 包、日志事件、接口或产品配置项。仓库已有的持续集成、`Dockerfile`、部署脚本不改 | 范围控制；宪章“最简单架构” |
 
@@ -74,7 +80,7 @@ E-1 的错误是授权失败。这说明 STS 换取令牌需要一个 “Cogniti
 
 | 上游 | 请求 | 认证头（本次之后唯一的方式） |
 | --- | --- | --- |
-| speech STS | `POST https://<AIDH_DEP_SPEECH_ENDPOINT>/sts/v1.0/issueToken`，空请求体 | `Authorization: Bearer <Entra 令牌，作用域 https://cognitiveservices.azure.com/.default>`。按 D-1 推荐，需要 “Cognitive Services User” 角色；只有 “Speech User” 时，dev 实测返回 401 `PermissionDenied`（E-1） |
+| speech STS | `POST https://<AIDH_DEP_SPEECH_ENDPOINT>/sts/v1.0/issueToken`，空请求体 | `Authorization: Bearer <Entra 令牌，作用域 https://cognitiveservices.azure.com/.default>`。按 D-1 的决定（A），身份在这个语音账户上具有 “Cognitive Services User” 角色（TD-1614）；只有 “Speech User” 时，dev 实测返回 401 `PermissionDenied`（E-1） |
 | chat-model | `POST https://<AIDH_DEP_CHAT_MODEL_ENDPOINT>/openai/v1/chat/completions`（流式，请求体不变） | `Authorization: Bearer <Entra 令牌>`（同上作用域） |
 | speech TTS（仅测试，第 2 版改） | `POST https://<AIDH_DEP_SPEECH_ENDPOINT>/tts/cognitiveservices/v1` | `Authorization: Bearer <Entra 令牌>`，不经 STS（E-3：200） |
 | speech STT（浏览器直连） | `wss://<STT_HOST>/speech/universal/v2` | STS 短时语音令牌（不变） |
@@ -124,7 +130,7 @@ export function chatAuth(_config: IdentityAuthConfig): AuthProvider;          //
 
 ### 步骤 1：验证假设 H-1、H-2（dev 实例，真实托管身份）
 
-- 第 2 版说明：H-1 在只有 “Speech User” 时已被证伪（§1）。本步骤按 D-1 的决定执行，前提是第 6 步的平台探测已经通过（H-6）。
+- 第 2 版说明：H-1 在只有 “Speech User” 时已被证伪（§1）。第 3 版：D-1 已选 A。进入实现的前提是第 6 步平台已按 “Cognitive Services User” 授权，并且探测通过，说明中写有 `STS issueToken returned HTTP 200`（H-6）。
 - 先写新集成测试 `tests/integration/managedIdentity.int.test.ts` 中的 MI-1、MI-2（§7.2），在**旧代码**上对 dev 实例运行。旧代码在 `platform-identity` 下已能运行；第 6 步要求 dev 绑定为 `platform-identity`。
 - 预期：两项都通过。H-6：授予 D-1 中选定的角色后，STS 接受 Entra 令牌，识别主机接受换来的短时令牌。H-2：STS 令牌的签发方不是 Entra。如果 MI-1 仍然返回 401，说明 D-1 的前提不成立：停止实现，提交已做的改动，以 `replan` 结束，附上状态码与错误码。
 - 这一步只运行不依赖 `entra-access-token` 规则的断言：字段、101 握手、令牌值比较、`iss` 解码。`SecretScanner` 的断言在步骤 4 之后补跑。
@@ -152,7 +158,7 @@ export function chatAuth(_config: IdentityAuthConfig): AuthProvider;          //
 
 1. `infra/probes/speech.sh`、`infra/probes/chat-model.sh`（TD-1605）：本计划已改。第 1 版会话已在没有网络请求的情况下，以 `credential` 运行两者，结果符合 §3.5 第 2 行，退出码 0。`speech.sh` 的诊断（TD-1612）已在第 2 版中对 dev 实例运行过，结果见 E-6。
 2. `infra/speech/main.tf`、`infra/chat-model/main.tf`（TD-1606、TD-1613）：本计划已改。
-3. `docs/dependencies.json`（TD-1607、TD-1613）：本计划已写入。speech 的 `identityAccess.role` 按 D-1 的回答修订：选 A 时改为 “Cognitive Services User”。这一项在回答之后由本步骤修改，不由实现修改。
+3. `docs/dependencies.json`（TD-1607、TD-1613）：本计划已写入。speech 的 `identityAccess.role` 已按 D-1 的回答（A）在第 3 版改为 “Cognitive Services User”（TD-1614），实现不改。`infra/probes/speech.sh` 成功说明的改动（TD-1615）同样已在第 3 版完成。
 
 这些文件属于编码计划（见 `runtime/dependency-declaration.md`）。实现时如发现需要再改，属于实质变化，提交已做的改动后以 `replan` 结束。实现只为它们补单元测试 PRB-1～PRB-4、DEC-1～DEC-3。
 
@@ -182,13 +188,13 @@ export function chatAuth(_config: IdentityAuthConfig): AuthProvider;          //
 - 仍是 `speech`、`chat-model`、`glossary-store` 三项；`realInstance` dev 与 test 都为 true；形态都是 `cloud`；`secrets` 为空。本次没有新的外部服务。
 - `speech`：
   - `access.fields` 删除 `KEY` 和 `TTS_HOST`（TD-1613），余下 `ENDPOINT`、`STT_HOST`、`REGION`；`cloud.connection` 同样删除这两项。
-  - `identityAccess` 目前仍为 “Cognitive Services Speech User” → `resourceId`。**这一项待 D-1 决定**：推荐改为 “Cognitive Services User”，因为 dev 实测 “Speech User” 不能经 STS 换取令牌（E-1）。
-  - `recommendation.reason` 改为只用 platform-identity，并指向 D-1（TD-1607）。
+  - `identityAccess` 为 “Cognitive Services User” → `resourceId`（第 3 版，D-1 选 A，TD-1614），因为 dev 实测 “Speech User” 不能经 STS 换取令牌（E-1）。
+  - `recommendation.reason` 改为只用 platform-identity，并写明角色、理由和第 6 步的授权要求（TD-1607、TD-1614）。
 - `chat-model`：`access.fields` 删除 `KEY`，余下 `ENDPOINT`、`DEPLOYMENT`；`cloud.connection` 删除 `KEY`；`identityAccess` 仍为 “Cognitive Services OpenAI User” → `resourceId`；`recommendation.reason` 同上。
 - `glossary-store`：不变（意图“不做的事”第 1 条）。
 - 推荐来源仍是“沿用”第 1 版已绑定的实例。IaC（`infra/speech`、`infra/chat-model`，本计划已改，TD-1606）只在人决定新建实例时执行，形态 `terraform`，只新增资源，满足 `execution/cloud.md` T-1～T-11。
 - 探测脚本（`infra/probes/speech.sh`、`infra/probes/chat-model.sh`，本计划已改，TD-1605）只用托管身份。
-- **第 6 步的要求**：技术负责人为 `speech`、`chat-model` 的 dev 与 test 选择认证方式时，必须选 `platform-identity`。选 `credential` 时，服务按 AC-8 拒绝启动；而且这两项已不再声明 `KEY` 字段，也给不出密钥。平台在这一步用实际会使用它的身份探测，探测通过即为 AC-5 中“探测脚本在没有密钥时通过托管身份完成探测并以成功退出”的平台证据。`glossary-store` 的认证方式按现有绑定，不受影响。
+- **第 6 步的要求**：技术负责人为 `speech`、`chat-model` 的 dev 与 test 选择认证方式时，必须选 `platform-identity`。选 `credential` 时，服务按 AC-8 拒绝启动；而且这两项已不再声明 `KEY` 字段，也给不出密钥。平台按声明为本项目的身份授予 speech 的 “Cognitive Services User”（第 3 版）和 chat-model 的 “Cognitive Services OpenAI User”，然后用实际会使用它的身份探测。speech 的两条约束说明都应以 `STS issueToken returned HTTP 200` 开头，这就是技术负责人要求的“issueToken 返回 200”的证据（D-1 ①）。探测通过即为 AC-5 中“探测脚本在没有密钥时通过托管身份完成探测并以成功退出”的平台证据。`glossary-store` 的认证方式按现有绑定，不受影响。
 
 ### 5.2 部署声明（`docs/deployment.json`）：不变
 
@@ -263,10 +269,10 @@ export function chatAuth(_config: IdentityAuthConfig): AuthProvider;          //
 | APP-2 | 同上 | 假 STS 返回 `sts-short-token` 时，200 响应恰好有 5 个字段，`token` 为 `sts-short-token`，不含 Entra 哨兵 | AC-2、AC-4、FR-006 |
 | PRB-1 | `tests/unit/probes.test.ts` | 对两个探测脚本，在临时目录中运行 `bash`。`PATH` 前置一个假的 `curl`，它把参数记到文件。环境只保留 `PATH`、`AIDH_PROBE_RESULT` 与本例变量。认证方式为 `credential` 且 `_KEY` 为哨兵值时：结果为 `authenticated: false`，每条约束的说明为 §3.5 的“不受支持”文字；假 `curl` 没有被调用；结果文件不含哨兵；退出码 0 | FR-016、FR-017 |
 | PRB-2 | 同上 | 认证方式未设置、没有 `AZURE_*` 时，走托管身份分支：说明为“取不到身份令牌”的现有文字；假 `curl` 的参数中没有 `Ocp-Apim-Subscription-Key`、`api-key` 和哨兵 | FR-015、A-3 |
-| PRB-3 | 同上 | 认证方式未设置时，假 `curl` 模拟成功：IMDS 返回令牌，STS 返回 200 与令牌，WebSocket 握手返回 101，Chat Completions 返回 200 且 `reasoning_tokens: 0`。结果为 `reachable: true`、`authenticated: true`，各约束 `satisfied`，退出码 0；结果文件不含假令牌 | AC-5、FR-015、FR-017 |
+| PRB-3 | 同上 | 认证方式未设置时，假 `curl` 模拟成功：IMDS 返回令牌，STS 返回 200 与令牌，WebSocket 握手返回 101，Chat Completions 返回 200 且 `reasoning_tokens: 0`。结果为 `reachable: true`、`authenticated: true`，各约束 `satisfied`，退出码 0；speech 两条约束的说明以 `STS issueToken returned HTTP 200` 开头（TD-1615）；结果文件不含假令牌 | AC-5、FR-015、FR-017 |
 | PRB-4 | 同上 | 认证方式为 `platform-identity` 时，结果与 PRB-3 相同 | FR-015 |
 | DEC-1 | `tests/unit/keylessDeclarations.test.ts` | `infra/speech/main.tf`、`infra/chat-model/main.tf` 含 `local_auth_enabled = false`，不含 `local_auth_enabled = true`、`primary_access_key`、`output "key"` | AC-5、FR-018 |
-| DEC-2 | 同上 | `docs/dependencies.json` 中 `speech`、`chat-model` 的 `access.fields[].name` 与 `cloud.connection` 的键不含 `KEY`；`identityAccess` 角色分别为 “Cognitive Services Speech User”、“Cognitive Services OpenAI User”。`glossary-store` 仍有 `KEY`（证明不在范围内的项没有被改）。第 2 版补充：speech 不再有 `TTS_HOST`，`infra/speech/main.tf` 中没有 `ttsHost` 输出 | AC-5、FR-019、FR-004、TD-1613 |
+| DEC-2 | 同上 | `docs/dependencies.json` 中 `speech`、`chat-model` 的 `access.fields[].name` 与 `cloud.connection` 的键不含 `KEY`；`identityAccess` 角色分别为 “Cognitive Services User”（第 3 版，D-1 选 A）、“Cognitive Services OpenAI User”，`resource` 都是 `resourceId`。`glossary-store` 仍有 `KEY`（证明不在范围内的项没有被改）。第 2 版补充：speech 不再有 `TTS_HOST`，`infra/speech/main.tf` 中没有 `ttsHost` 输出 | AC-5、FR-019、FR-004、TD-1613 |
 | DEC-3 | 同上 | 两个探测脚本不含 `_KEY`、`Ocp-Apim-Subscription-Key`、`api-key`；`AUTH_MODE` 的缺省值为 `platform-identity` | AC-5、FR-015 |
 | SCN-1 | `tests/unit/secretScan.test.ts` | 自造 JWT，`iss` 为 `https://sts.windows.net/<租户>/` 或 `https://login.microsoftonline.com/<租户>/v2.0`，以 `Bearer …` 出现在文本中时命中 `entra-access-token`；命中记录不含令牌 | AC-4 |
 | SCN-2 | 同上 | `iss` 为其他值（如 `urn:ms.cognitiveservices`）的 JWT、非 JWT 文本不命中 | AC-4（不把 STS 短时令牌误判） |
@@ -307,7 +313,7 @@ export function chatAuth(_config: IdentityAuthConfig): AuthProvider;          //
 | AC-2 | APP-2、MI-1；端到端 `captions`、`microphone`、`system` |
 | AC-3 | 全量端到端四条命令在测试环境通过；SCN-3 |
 | AC-4 | APP-1、APP-2、SCN-1、SCN-2、MI-1、MI-2；端到端 `captions` IQA-001/009、`system`、`pip` 的扫描 |
-| AC-5 | DEC-1～DEC-3、PRB-1～PRB-4；第 6 步平台以托管身份执行探测并通过（平台证据）；如新建实例，平台对 IaC 的预览清单 |
+| AC-5 | DEC-1～DEC-3、PRB-1～PRB-4；第 6 步平台以托管身份执行探测并通过，speech 的说明中写有 STS `issueToken` 返回 200（平台证据）；如新建实例，平台对 IaC 的预览清单 |
 | AC-6 | TOK-1、TRN-1、APP-1、MI-3～MI-5、E2E-1、SF-1、`failedCaption` |
 | AC-7 | 发布后由人确认，本次不判定 |
 | AC-8 | CFG-2、CFG-3、MI-6 |
@@ -316,12 +322,14 @@ export function chatAuth(_config: IdentityAuthConfig): AuthProvider;          //
 ## 8. 宪章对照
 
 - 产品与架构：不改业务意图与范围，沿用现有的 `identityAuth`，不新增组件（TD-1602、TD-1611）。
-- 安全与隐私：两个服务只用 managed identity，凭据只留在服务端；Entra 令牌不进日志、不进响应（TD-1603、TD-1608，AC-4）；托管身份沿用现有角色，不新增，符合最小权限。
+- 安全与隐私：两个服务只用 managed identity，凭据只留在服务端；Entra 令牌不进日志、不进响应（TD-1603、TD-1608，AC-4）；chat-model 沿用现有角色。speech 按技术负责人对 D-1 的决定换为 “Cognitive Services User”，因为 “Speech User” 没有 STS 换取令牌的权限（E-1～E-6）。新角色比原角色宽，这是对最小权限的有理由的例外：授权范围只限这一个语音账户；该账户已关闭密钥认证，角色附带的 `listKeys` 取到的密钥不能用来访问；没有选更窄语音角色的原因见 §9.0。
 - 测试与质量：AC-2、AC-4、AC-6 都有针对真实 dev 实例的集成测试；AC-3 由真实 test 实例上的全量端到端证明；Mock 只用于真实服务无法产生的分支，并另有真实服务的对应用例。
 
 ## 9. 风险、待验证假设与规格问题
 
-### 9.0 待决事项 D-1（第 2 版新增，见结果信封 `asks`）：在 Entra 身份下，浏览器拿到语音令牌的方式
+### 9.0 D-1：在 Entra 身份下，浏览器拿到语音令牌的方式（第 2 版提出，第 3 版已决定：A）
+
+**决定**（技术负责人的回答）：选 A。speech 的 `identityAccess` 角色改为 “Cognitive Services User”，范围只限这个语音账户。① 平台授权后，在第 6 步的探测里确认 `issueToken` 返回 200（TD-1615 让探测说明直接写出这一点）。② 如果有比它更窄、又能调用 `issueToken` 的语音角色，要说明为什么没选，见下面的“为什么没选更窄的语音角色”。③ 意图假设 1 按这个决定修订，见 §9.3。下面的选项表保留作为决定的依据。
 
 **前提**：浏览器直接连接识别端点（意图“不做的事”第 3 条）。AC-4 要求 `/api/speech-token` 只把 STS 签发的短时语音令牌交给浏览器。§1 证明在 “Speech User” 角色下，STS 不为 Entra 身份签发令牌。
 
@@ -331,13 +339,31 @@ export function chatAuth(_config: IdentityAuthConfig): AuthProvider;          //
 | B | 服务端中转识别连接：浏览器的 Speech SDK 改为连接本服务的 WebSocket，本服务用 Entra 令牌连接区域端点（E-4 的做法），音频与结果都经过本服务 | 改变浏览器连接方式（意图“不做的事”第 3 条）；`/api/speech-token` 的 `token`、`sttEndpoint` 含义改变，违反 AC-2 中“字段与改动前相同”和 AC-4 | E-4 证明服务端用 Entra 令牌能连上（101） | 新增组件和长连接中转，音频流经服务，涉及负载、延迟、伸缩和部署；属于范围变更，需要退回意图或规格。工作量大，建议单独交付 |
 | C | 把 Entra 令牌交给浏览器：可以是 `aad#<资源 ID>#<令牌>`，也可以是 E-4 的做法 | 违反意图“不做的事”第 3 条、AC-4 和宪章“凭据保留在服务端” | E-4 已证实；`aad#` 形式未证实（E-5） | Entra 令牌的有效期约 1 小时，受众是所有 Cognitive Services 资源：拿到它的浏览器还能用同一身份直接调用 chat-model（Cognitive Services OpenAI User）。**不推荐** |
 
-选 A 之后，本步骤只改 `docs/dependencies.json` 中 speech 的 `identityAccess.role` 和 `recommendation.reason`，同时修订意图假设 1 的说明（写进 §9.3），然后以 `done` 结束。第 6 步再次探测通过（H-6），就是“在 dev 实例上证明可用”的证据。选 B 或 C 会改变已确认的意图，要先退回意图或规格。
+第 3 版已按 A 修改 `docs/dependencies.json` 中 speech 的 `identityAccess.role` 和 `recommendation.reason`（TD-1614），并修订意图假设 1 的说明（§9.3）。第 6 步再次探测通过（H-6），就是“在 dev 实例上证明可用”的证据。
+
+**为什么没选更窄的语音角色（回答 ②）**
+
+Azure 内置角色中，能用于语音账户数据面的只有三个：“Cognitive Services Speech User”、“Cognitive Services Speech Contributor” 和 “Cognitive Services User”。前两个是语音专用角色。
+
+| 角色 | 数据操作（按内置角色定义） | 能否调用 `issueToken` | 结论 |
+| --- | --- | --- | --- |
+| Cognitive Services Speech User | 语音服务的读取、实时识别（`frontend`）与转写等，只是 `SpeechServices/*` 中的一部分 | **不能**：dev 实测 401 `PermissionDenied`（E-1） | 不可用 |
+| Cognitive Services Speech Contributor | `SpeechServices/*`、`CustomVoice/*` 等语音数据操作的全部，含自定义模型、端点、数据集的写入与删除；管理面只有读取 | **未知**：微软文档没有写 `issueToken` 对应哪个数据操作，不能断言它在 `SpeechServices/*` 之内。本会话不能授予角色（S-3），无法实测 | 理论上比 Cognitive Services User 窄，但能否满足需求没有证据 |
+| Cognitive Services User | `Microsoft.CognitiveServices/*`，即该账户上的全部数据操作；管理面另有 `listKeys` | 预期能：E-1 是授权失败，全部数据操作应当包含所需的操作。由第 6 步探测证明（H-6） | 已选（D-1 A） |
+
+没有选 “Speech Contributor” 的理由：
+
+1. **没有证据表明它能调用 `issueToken`**。如果按它声明，而第 6 步探测仍然是 401，就要再退回一次编码计划。技术负责人已经明确要求用 “Cognitive Services User”。
+2. **在这个账户上，权限收窄的收益很小**。授权范围只是一个仅有语音能力的账户。在这个账户上，两者的数据面差别只在 Speech Contributor 没有列入的那些操作，而 `issueToken` 所需的操作可能正好在其中。Speech Contributor 同样能写入和删除该账户上的全部语音数据。管理面多出的 `listKeys` 取到的密钥不能用，因为该账户已关闭密钥认证。
+3. **应用只用到其中很少的操作**：只换取令牌，测试另外合成语音。应用不创建也不保存任何数据（见 `sharing` 说明），所以选哪个角色都不影响数据完整性。
+
+如果技术负责人仍希望改用更窄的角色，可以在第 6 步按 “Speech Contributor” 授权后用同一个探测脚本验证。验证通过时，只需改 `identityAccess.role` 和 DEC-2 中的期望值，代码不用改。本计划不把它作为待决问题。
 
 ### 9.1 待验证假设（实现中验证，附验证失败时的后备做法）
 
 | 编号 | 假设 | 何时、怎么验证 | 验证失败时 |
 | --- | --- | --- | --- |
-| H-6（第 2 版新增） | 授予 “Cognitive Services User” 后，STS 接受该身份的 Entra 令牌并签发短时语音令牌，区域识别主机接受这个令牌 | 第 6 步：平台按新声明授权，再运行 `infra/probes/speech.sh`；两条约束都为 `satisfied` 即证明。实现第 1 步再用 MI-1 确认一次 | 探测说明仍是 `401 (PermissionDenied)` 时，说明 A 不可行。由技术负责人在 D-1 的 B 和 C 中选择，本计划按选择重写 |
+| H-6（第 2 版新增） | 授予 “Cognitive Services User” 后，STS 接受该身份的 Entra 令牌并签发短时语音令牌，区域识别主机接受这个令牌 | 第 6 步：平台按新声明授权，再运行 `infra/probes/speech.sh`；两条约束都为 `satisfied`，说明以 `STS issueToken returned HTTP 200` 开头，即证明。实现第 1 步再用 MI-1 确认一次 | 探测说明仍是 `401 (PermissionDenied)` 时：先确认授权已超过生效时间、授给的是探测身份和服务身份。仍失败说明 A 不可行，由技术负责人在第 6 步退回编码计划，在 D-1 的 B 和 C 中重新选择；B 和 C 都会改变已确认的意图，要先退回意图或规格 |
 | ~~H-1~~（第 2 版：已证伪） | 在已关闭密钥认证的 speech 资源上，用 Entra 令牌经自定义子域 `/sts/v1.0/issueToken` 能换到短时语音令牌，区域识别主机与合成主机接受这个令牌（意图假设 2）。**在 “Speech User” 角色下不成立（E-1）**，后续见 D-1 和 H-6；合成已改为直接用 Entra 令牌（E-3） | 实现第 1 步，MI-1 加现有 `speechToken`、`speechRecognition` 集成测试，在 dev 实例上运行 | 如果 STS 拒绝 Entra 令牌，唯一的替代做法是让浏览器直接持有 Entra 令牌，这违反意图“不做的事”第 3 条和宪章“凭据保留在服务端”。此时停止实现，提交已做的改动，以 `asks`（`decide`，`business` + `technical`）附证据提出。如果只是合成主机不接受，只改测试辅助 `tts.ts`，改为直接用 Entra 令牌调用 TTS，不影响产品 |
 | H-2 | STS 签发的短时语音令牌，其 `iss` 不是 Entra 签发方（`sts.windows.net` / `login.microsoftonline.com`） | 实现第 1 步，MI-2 | `entra-access-token` 规则改为按 `aud` 识别：`aud` 为 `https://cognitiveservices.azure.com` 即判为 Entra 令牌；本地模式另外按本进程取得的 Entra 令牌值精确查找。只改测试辅助 |
 | H-3 | 平台的探测环境能取得托管身份令牌（workload identity 或 IMDS），并能到达身份认证服务。现有的 `platform-identity` 分支就依赖这一点 | 第 6 步平台探测 | 这是平台条件，与代码无关。在第 6 步按平台反馈，以 `asks`（`decide`，`technical`）附探测证据提出；不退回密钥（组织策略已关闭） |
@@ -354,6 +380,10 @@ export function chatAuth(_config: IdentityAuthConfig): AuthProvider;          //
 
 - **AC-5 中的“更新”**：平台规则 S-4、T-7 只允许 IaC 新增资源，不能用 IaC 更新已有实例。推荐沿用的已有实例，其密钥认证状态由组织策略决定，不由本仓库的 IaC 决定。因此 AC-5 的“按 IaC 创建或更新的资源”只能这样证明：IaC 静态内容（DEC-1），加上新建时平台的预览清单。对沿用实例，证据是第 6 步探测在没有密钥时通过，以及 MI-1 在 dev 实例上通过。
 - **AC-6 中的“没有权限”**：Agent 与 IaC 都不能修改角色分配（S-3）。真实环境中，用受众不对的真实 Entra 令牌制造 speech 和 chat-model 的真实拒绝（MI-4、MI-5），以此代替“身份缺少角色”。两者在上游表现为同类的 401 / 403，服务端处理路径相同。
+- **speech 的角色（第 3 版，D-1 选 A）**：技术负责人的决定改变了几处文字，涉及意图和规格：
+  - 意图假设 1 原为“不需要新增角色，speech 为 Cognitive Services Speech User”。按回答 ③，本计划将它理解为：speech 换为更宽的 “Cognitive Services User”，范围只限这个语音账户，原因是 Speech User 没有 `issueToken` 的权限（E-1～E-6 已实测）；chat-model 仍为 “Cognitive Services OpenAI User”，不新增角色。
+  - 意图范围第 3 条（“沿用现有角色，speech 为 Speech User”）、规格的参与者表（第 17 行）、FR-019 中“角色仍为 Cognitive Services Speech User”以及规格“最小权限”一条（第 138 行）都写着旧角色，与这个决定不一致。本计划按人的决定实施（TD-1614、DEC-2），不自行改意图和规格。是否退回规格同步文字，由技术负责人在批准时决定。
+  - 其余假设和全部验收标准都不变。AC-5 不涉及角色名，不受影响。
 - **FR-020 中的 `docs/deployment.json`**：现有部署声明里没有关于认证方式的说明，所以不用改（TD-1610）。
 
 ## 10. 拆分建议

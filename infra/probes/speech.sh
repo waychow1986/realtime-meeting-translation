@@ -137,23 +137,25 @@ if [ "$STS_CODE" != "200" ] || [ ! -s "$WORK/sts.token" ]; then
 fi
 rm -f "$HDR_FILE"
 authenticated=true
+# Stated in every evidence so the platform probe shows the STS exchange itself succeeded (016 D-1, H-6).
+STS_OK="STS issueToken returned HTTP 200 for the managed identity's Entra token"
 
 # --- 2. WebSocket upgrade on the real-time endpoints with the short-lived token ---
 
 RT_CODE="$(ws_handshake '/speech/recognition/conversation/cognitiveservices/v1?language=en-US&format=simple')"
 if [ "$RT_CODE" = "101" ]; then
   rt_status=satisfied
-  rt_evidence="real-time conversation recognition WebSocket accepted the token (HTTP 101 Switching Protocols)"
+  rt_evidence="${STS_OK}; real-time conversation recognition WebSocket accepted the short-lived token (HTTP 101 Switching Protocols)"
 else
-  rt_evidence="real-time recognition WebSocket upgrade returned HTTP ${RT_CODE}"
+  rt_evidence="${STS_OK}; real-time recognition WebSocket upgrade returned HTTP ${RT_CODE}"
 fi
 
 LID_CODE="$(ws_handshake '/speech/universal/v2')"
 if [ "$LID_CODE" = "101" ]; then
   lid_status=satisfied
-  lid_evidence="universal/v2 endpoint (continuous language identification) accepted the token (HTTP 101 Switching Protocols)"
+  lid_evidence="${STS_OK}; universal/v2 endpoint (continuous language identification) accepted the short-lived token (HTTP 101 Switching Protocols)"
 else
-  lid_evidence="universal/v2 WebSocket upgrade returned HTTP ${LID_CODE}"
+  lid_evidence="${STS_OK}; universal/v2 WebSocket upgrade returned HTTP ${LID_CODE}"
 fi
 
 write_result
