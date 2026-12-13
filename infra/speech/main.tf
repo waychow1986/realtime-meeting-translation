@@ -80,7 +80,3 @@ output "endpointHost" {
 output "sttHost" {
   value = "${local.region}.stt.speech.microsoft.com:443"
 }
-
-output "ttsHost" {
-  value = "${local.region}.tts.speech.microsoft.com:443"
-}

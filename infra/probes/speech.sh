@@ -4,6 +4,10 @@
 #   realtime-streaming-stt, language-auto-detection
 # Authenticates only with the managed identity (platform-identity, the default when the auth mode is
 # not set): the organisation's policy has disabled key authentication, so no key is read (016 TD-1605).
+# Pass criterion = the application's path: Entra token -> STS issueToken -> short-lived speech token ->
+# real-time WebSocket. When STS refuses the Entra token, a diagnostic handshake with the Entra token sent
+# directly to the regional host (with Ocp-Apim-Custom-Domain-Name) tells "STS refuses this identity/role"
+# apart from "the identity has no access at all" (016 TD-1612). The diagnostic never satisfies a constraint.
 # Never prints secrets or tokens. Uses only bash/curl/jq/openssl/timeout/sed.
 set -u
 
@@ -68,6 +72,24 @@ get_entra_token() {
   printf '%s' "$tok"
 }
 
+# WebSocket upgrade on the regional real-time host. $1 = file holding the Authorization header line,
+# $2 = path. Prints the HTTP status of the upgrade response (101 = accepted). The response body is discarded.
+ws_handshake_with() {
+  local code
+  code="$(timeout 20 curl -sS --http1.1 -o /dev/null -w '%{http_code}' --max-time 8 \
+    -H 'Connection: Upgrade' -H 'Upgrade: websocket' -H 'Sec-WebSocket-Version: 13' \
+    -H "Sec-WebSocket-Key: $(openssl rand -base64 16)" -H "X-ConnectionId: $(openssl rand -hex 16)" \
+    -H @"$1" "https://${STT_HOST}$2" 2>/dev/null || true)"
+  printf '%s' "${code:-000}"
+}
+
+ws_handshake() { # $1 = path ; uses the short-lived STS token
+  printf 'Authorization: Bearer %s\n' "$(cat "$WORK/sts.token")" > "$WORK/ws.hdr"
+  local code; code="$(ws_handshake_with "$WORK/ws.hdr" "$1")"
+  rm -f "$WORK/ws.hdr"
+  printf '%s' "$code"
+}
+
 # --- 1. Exchange for a short-lived speech token at the STS endpoint ---
 HDR_FILE="$WORK/sts.hdr"
 case "$AUTH_MODE" in
@@ -93,7 +115,6 @@ esac
 STS_CODE="$(curl -sS -o "$WORK/sts.token" -w '%{http_code}' --max-time 20 -X POST \
   -H @"$HDR_FILE" -H 'Content-Length: 0' \
   "https://${ENDPOINT_HOST}/sts/v1.0/issueToken" 2>/dev/null || true)"
-rm -f "$HDR_FILE"
 
 if [ -z "$STS_CODE" ] || [ "$STS_CODE" = "000" ]; then
   rt_evidence="STS endpoint did not respond"; lid_evidence="$rt_evidence"
@@ -101,25 +122,23 @@ if [ -z "$STS_CODE" ] || [ "$STS_CODE" = "000" ]; then
 fi
 reachable=true
 if [ "$STS_CODE" != "200" ] || [ ! -s "$WORK/sts.token" ]; then
-  rt_evidence="STS issueToken returned HTTP ${STS_CODE}"; lid_evidence="$rt_evidence"
+  # Error code only (e.g. PermissionDenied); the response body is never copied as a whole.
+  sts_err="$(jq -r '.error.code // empty' "$WORK/sts.token" 2>/dev/null | tr -cd 'A-Za-z0-9_-' | cut -c1-40)"
+  rm -f "$WORK/sts.token"
+  # Diagnostic only: Entra token sent directly to the regional real-time host.
+  diag="$(ws_handshake_with "$HDR_FILE" "/speech/universal/v2?Ocp-Apim-Custom-Domain-Name=${ENDPOINT_HOST}")"
+  rm -f "$HDR_FILE"
+  rt_evidence="STS issueToken returned HTTP ${STS_CODE}${sts_err:+ (${sts_err})}; diagnostic: universal/v2 with the Entra token sent directly returned HTTP ${diag}"
+  if [ "$diag" = "101" ]; then
+    rt_evidence="${rt_evidence} -> the identity can use real-time STT but STS refuses to exchange its Entra token (role lacks the STS token operation)"
+  fi
+  lid_evidence="$rt_evidence"
   write_result; exit 0
 fi
+rm -f "$HDR_FILE"
 authenticated=true
 
 # --- 2. WebSocket upgrade on the real-time endpoints with the short-lived token ---
-ws_handshake() { # $1 = path ; prints HTTP status of the upgrade response
-  local key conn
-  key="$(openssl rand -base64 16)"
-  conn="$(openssl rand -hex 16)"
-  printf 'Authorization: Bearer %s\n' "$(cat "$WORK/sts.token")" > "$WORK/ws.hdr"
-  local code
-  code="$(timeout 20 curl -sS --http1.1 -o /dev/null -w '%{http_code}' --max-time 8 \
-    -H 'Connection: Upgrade' -H 'Upgrade: websocket' -H 'Sec-WebSocket-Version: 13' \
-    -H "Sec-WebSocket-Key: ${key}" -H "X-ConnectionId: ${conn}" -H @"$WORK/ws.hdr" \
-    "https://${STT_HOST}$1" 2>/dev/null || true)"
-  rm -f "$WORK/ws.hdr"
-  printf '%s' "${code:-000}"
-}
 
 RT_CODE="$(ws_handshake '/speech/recognition/conversation/cognitiveservices/v1?language=en-US&format=simple')"
 if [ "$RT_CODE" = "101" ]; then

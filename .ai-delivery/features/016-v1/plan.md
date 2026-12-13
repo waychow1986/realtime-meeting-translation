@@ -2,7 +2,9 @@
 
 > 依据：意图第 3 版（已接受，Q1 已有答案：去掉密钥方式）、`spec.md`（FR-001～FR-020、AC-1～AC-8、A-1～A-5）、系统现状 `.ai-delivery/system-current.md`（下称“现状”）与仓库代码。现状中已有的约定沿用：模块划分、`AIDH_DEP_<依赖>_<字段>` 变量、`sharedDefaultCredential`、连接池、日志白名单、测试与命令。本计划只写本次改什么。
 
-回退方式：回退合并提交。本次不改数据结构，不写业务数据。依赖绑定的认证方式保持 `platform-identity`，回退后的旧代码同样支持这种方式，所以回退不需要改绑定。有一处撤不回：如果在第 6 步按新的 IaC **新建**了 speech 或 chat-model 实例，这些实例关闭了密钥认证，也没有 `key` 输出。回退后，旧依赖声明里的 `KEY` 映射在这些实例上取不到值。回退后仍要用 `platform-identity` 绑定，不能改回 `credential`。这是组织策略本身的结果，与回退无关。
+> **第 2 版修订（准备依赖退回）**：技术负责人在第 6 步反馈 speech 探测两次都是 401，要求核实 Entra 身份下取得语音令牌的正确方式，并先在 dev 实例上证明。本版在 dev 实例上做了实验（§1）：H-1 被证伪，原因已查明。**speech 的方案需要技术负责人在 D-1 中做出决定（§9.0）**，本步骤以 `needs-answer` 结束。与 D-1 无关、已在 dev 上证明的改动已经写入本版：探测脚本增加诊断（TD-1612），测试语音合成改为经自定义子域用 Entra 令牌认证，并删除 `TTS_HOST`（TD-1609、TD-1613）。chat-model 不受影响。
+
+回退方式：回退合并提交。本次不改数据结构，不写业务数据。依赖绑定的认证方式保持 `platform-identity`，回退后的旧代码同样支持这种方式，所以回退不需要改绑定。有一处撤不回：如果在第 6 步按新的 IaC **新建**了 speech 或 chat-model 实例，这些实例关闭了密钥认证，也没有 `key` 输出。回退后，旧依赖声明里的 `KEY` 映射在这些实例上取不到值。回退后仍要用 `platform-identity` 绑定，不能改回 `credential`。这是组织策略本身的结果，与回退无关。第 2 版补充：回退后，旧的 `tests/support/tts.ts` 会读取 `AIDH_DEP_SPEECH_TTS_HOST`，而这个字段已从声明中删除。这只影响测试素材的合成，不影响服务。回退时，旧代码的测试需要旧版依赖声明重新绑定这个字段。
 
 ## 0. 结论摘要
 
@@ -19,11 +21,25 @@
   - 新增集成测试，用 dev 真实实例和真实托管身份证明 AC-2、AC-4 和 AC-6 的服务端部分，其中“没有权限”用受众不对的真实 Entra 令牌产生真实的 401。
   - 新增一个端到端用例：本地模式下，服务的托管身份取不到令牌时，页面按“开始失败”处理。
   - 全量端到端用例在关闭密钥认证的测试实例上全部通过（AC-3）。
-- 不需要拆分。`asks` 为空，计划不比规格窄。第 6 步准备依赖时，技术负责人**必须**为两个依赖的 dev 和 test 都选 `platform-identity`（§5.1），这是配置要求，不是待决问题。
+- **待决 D-1（第 2 版新增）**：在 dev 实例上，“Cognitive Services Speech User” 的 Entra 令牌可以直接用于实时识别（WebSocket 101）和语音合成（200），但 STS `issueToken` 以 `401 PermissionDenied` 拒绝把它换成短时语音令牌（§1 E-1～E-6）。微软文档给的两种 Entra 用法都会让浏览器拿到 Entra 令牌本身，违反意图“不做的事”第 3 条和 AC-4。推荐做法是：speech 的 `identityAccess` 改为 “Cognitive Services User”，STS 路线和其余设计不变，在第 6 步由平台探测验证。备选做法见 §9.0，由技术负责人决定。
+- 不需要拆分。计划不比规格窄。第 6 步准备依赖时，技术负责人**必须**为两个依赖的 dev 和 test 都选 `platform-identity`（§5.1），这是配置要求，不是待决问题。
 
 ## 1. 一次性实验
 
-没有做实验。本会话没有注入任何 `AIDH_DEP_*` 变量，无法调用真实的 speech 和 chat-model。会影响决定、而文档和代码都回答不了的技术事实，写成待验证假设 H-1～H-4（§9.1）。H-1、H-2 放在实现的第 1 步，用 dev 实例上的集成测试验证。每条都附了验证失败时的后备做法。
+第 1 版没有做实验，因为当时没有注入 `AIDH_DEP_*`。第 2 版的会话注入了 dev 绑定（`platform-identity`）和本项目的 workload identity，所以在 dev 的 speech 实例上做了下面的实验。实验脚本放在仓库外的临时目录，结束前已删除；不打印令牌，只记录 HTTP 状态和错误码。Entra 令牌的作用域为 `https://cognitiveservices.azure.com/.default`，令牌声明为 `aud=https://cognitiveservices.azure.com`，`iss=https://sts.windows.net/<租户>/`，`idtyp=app`。
+
+| 编号 | 请求 | 结果 | 结论 |
+| --- | --- | --- | --- |
+| E-1 | `POST https://<自定义子域>/sts/v1.0/issueToken`，`Authorization: Bearer <Entra>`（应用和探测脚本现在的做法） | **401** `{"error":{"code":"PermissionDenied","message":"Principal does not have access to API/Operation."}}` | 复现了第 6 步的结果。错误是“主体无权执行该操作”（授权），不是“令牌无效”（认证），见 E-5 对照 |
+| E-2 | `GET https://<自定义子域>/tts/cognitiveservices/voices/list` 和 `GET https://<自定义子域>/speechtotext/v3.2/models/base?top=1`，Bearer Entra | 都是 **200** | 身份对这个资源有数据面权限，角色已经生效 |
+| E-3 | `POST https://<自定义子域>/tts/cognitiveservices/v1`（SSML，`riff-16khz-16bit-mono-pcm`），Bearer Entra | **200**，`audio/x-wav` | 测试素材可以不经 STS，直接用 Entra 令牌合成（TD-1609） |
+| E-4 | `wss://<区域>.stt.speech.microsoft.com/speech/universal/v2?Ocp-Apim-Custom-Domain-Name=<自定义子域>`，Bearer Entra | **101** | 实时识别和语言识别端点接受这个身份的 Entra 令牌，这就是文档中 Speech SDK 用 `TokenCredential` 加自定义域名端点的做法：`wss://<自定义子域>/stt/speech/universal/v2` 返回 301，重定向到这个地址，并把 Entra 令牌放在查询串里。去掉 `Ocp-Apim-Custom-Domain-Name` 时返回 401；对区域合成主机直接用 Entra 令牌也返回 401 |
+| E-5 | STS 与区域 WebSocket，`Authorization: Bearer aad#<资源 ID>#<Entra>`，资源 ID 由订阅、猜测的资源组和账户名拼成 | STS 返回 **401** “invalid subscription key or wrong API endpoint”；WebSocket 返回 **401** | 资源 ID 不对时，错误文字和 E-1 不同，说明 E-1 中的 Entra 令牌已经通过认证。真实资源 ID 要读 ARM 才能拿到（本会话不执行云命令），所以 `aad#` 用法**没有验证**。不过这种用法交给浏览器的同样是 Entra 令牌，见 §9.0 选项 C |
+| E-6 | 修订后的探测脚本 `infra/probes/speech.sh`，用 dev 的注入变量运行 | 退出码 0，`reachable: true`，`authenticated: false`，两条约束 `unsatisfied`，说明为 `STS issueToken returned HTTP 401 (PermissionDenied); diagnostic: universal/v2 with the Entra token sent directly returned HTTP 101 -> the identity can use real-time STT but STS refuses to exchange its Entra token (role lacks the STS token operation)`；结果文件中没有令牌 | 探测脚本如实反映应用路线走不通，并给出可以区分原因的证据（TD-1612） |
+
+**结论**：微软文档没有写 STS 接受 Entra 令牌，dev 实例上实测也不接受（在 “Cognitive Services Speech User” 角色下）。文档给的两种 Entra 用法（E-4 和 E-5）都把 Entra 令牌交给识别端点；在本应用中，连接识别端点的是浏览器，所以这两种用法都会让浏览器拿到 Entra 令牌。H-1 不成立。H-2 不再相关，因为还没有拿到 STS 令牌。其余待验证假设见 §9.1。
+
+E-1 的错误是授权失败。这说明 STS 换取令牌需要一个 “Cognitive Services Speech User” 不包含的数据操作。“Cognitive Services User” 的数据操作是 `Microsoft.CognitiveServices/*`，应当包含它。但本会话不能授予角色（`execution/cloud.md` S-3），这一点只能在第 6 步按新声明授权后，由平台探测证明。因此写成待验证假设 H-6，并配合 D-1。
 
 ## 2. 技术决定
 
@@ -37,7 +53,9 @@
 | TD-1606 | Terraform `infra/speech/main.tf`、`infra/chat-model/main.tf`：`local_auth_enabled = false`，同时把注释改为“组织策略已关闭密钥认证，只用 Microsoft Entra（platform-identity）”；删除 `output "key"`。资源种类、SKU、自定义子域（Entra 换取 STS 令牌必需）、公网访问、模型部署与容量、其余输出都不变。`infra/glossary-store` 不改 | FR-018、AC-5；意图“不做的事”第 1、4 条 |
 | TD-1607 | `docs/dependencies.json`：删除 `speech`、`chat-model` 两项中 `access.fields` 的 `KEY`，以及 `cloud.connection.KEY`。`recommendation.reason` 中“认证推荐 platform-identity，credential 同样支持”改为“认证只用 platform-identity：组织策略已关闭这两个资源的密钥认证，应用配置为 credential 时拒绝启动”。`identityAccess` 角色、约束、`realInstance`、`probe.path`、`sharing` 和 `glossary-store` 整项都不变 | FR-019、AC-5 |
 | TD-1608 | 测试泄露扫描 `tests/support/secretScan.ts`：<br>• 新增模式规则 `entra-access-token`：在文本中找 JWT（`eyJ…​.eyJ…​.…`），把载荷按 base64url 解码。`iss` 以 `https://sts.windows.net/` 或 `https://login.microsoftonline.com/` 开头的，判为 Entra 访问令牌。命中记录只含规则名与位置，不含令牌。<br>• 去掉“没有 `_KEY` 值就抛错”的构造检查。`_KEY` 变量的值仍作为查找目标（`glossary-store` 用 `credential` 时还会有）；模式规则始终生效，所以扫描不会落空。<br>远程模式（测试环境）下，服务的 Entra 令牌由服务身份取得，测试进程拿不到它的值，只能按签发方识别 | AC-4、FR-012；现有 `captions`、`pip`、`system` 端到端用例和 `translation.int` 集成测试里的扫描，在没有这两个密钥时仍能运行（AC-3） |
-| TD-1609 | `tests/support/tts.ts`：代码不改。它用 `speechAuth(config.speech.auth)` 向 STS 换取短时令牌后调用 TTS，配置收窄后自然只走托管身份；只把注释改为只用托管身份 | FR-013、AC-3 |
+| TD-1609 | （第 2 版改）`tests/support/tts.ts`：不再向 STS 换取令牌。合成改为调用 `POST https://<AIDH_DEP_SPEECH_ENDPOINT>/tts/cognitiveservices/v1`，请求头取 `speechAuth(config.speech.auth).headers()`，也就是 `Authorization: Bearer <Entra 令牌>`。SSML、输出格式、`User-Agent`、60 秒时限和重试规则都不变。删除 `createSpeechTokenService` 的导入和模块级 `tokenService`，并改写注释 | FR-013、AC-3；E-3 已在 dev 上证明。合成素材因此不受 D-1 影响，第 1 版的 H-4 风险也随之消除 |
+| TD-1612 | （第 2 版新增，本计划已改）`infra/probes/speech.sh`：判定标准仍是应用的路线，即 Entra → STS → 短时令牌 → WebSocket 101。STS 不返回 200 时：<br>• 说明中写 HTTP 状态和响应体里的 `error.code`，只保留字母、数字、`_`、`-`，最长 40 个字符，不复制整个响应体。<br>• 再做一次诊断握手：Entra 令牌直接发往区域主机的 `/speech/universal/v2?Ocp-Apim-Custom-Domain-Name=<自定义子域>`，把诊断的状态写进说明；返回 101 时，补充一句“身份可用于实时识别，但 STS 拒绝换取令牌”。诊断**不会**让约束判为 `satisfied`。<br>• 两个握手共用新函数 `ws_handshake_with <头文件> <路径>`，只取状态码，丢弃响应体（重定向响应中会带令牌）。 | AC-5、FR-015、FR-017；第 6 步的反馈要求“据此修订探测脚本”；E-6 |
+| TD-1613 | （第 2 版新增，本计划已改）删除不再使用的接入字段 `TTS_HOST`：从 `docs/dependencies.json` 的 `speech.access.fields` 和 `cloud.connection` 中删除，同时删除 `infra/speech/main.tf` 的 `output "ttsHost"`。`ENDPOINT` 的用途说明补上“测试以 Entra 令牌调用其语音合成”。平台只放行目标字段，所以少一个对外地址 | TD-1609 之后没有代码再读取 `AIDH_DEP_SPEECH_TTS_HOST`；最简单做法 |
 | TD-1610 | `docs/deployment.json` 不改：其中没有任何关于认证方式的说明（服务描述只写到“身份认证服务的连接复用”，现在仍然成立）；全量端到端命令也不变，本次新增的端到端用例写在已列入命令 `141` 的 `startFailure.spec.ts` 中，`e2eCommands.test.ts` 的覆盖规则不受影响 | FR-020（没有需要改的说明）；最简单做法 |
 | TD-1611 | 不新增依赖、npm 包、日志事件、接口或产品配置项。仓库已有的持续集成、`Dockerfile`、部署脚本不改 | 范围控制；宪章“最简单架构” |
 
@@ -56,9 +74,9 @@
 
 | 上游 | 请求 | 认证头（本次之后唯一的方式） |
 | --- | --- | --- |
-| speech STS | `POST https://<AIDH_DEP_SPEECH_ENDPOINT>/sts/v1.0/issueToken`，空请求体 | `Authorization: Bearer <Entra 令牌，作用域 https://cognitiveservices.azure.com/.default>` |
-| chat-model | `POST https://<AIDH_DEP_CHAT_MODEL_ENDPOINT>/openai/v1/chat/completions`（流式，请求体不变） | 同上 |
-| speech TTS（仅测试） | `POST https://<AIDH_DEP_SPEECH_TTS_HOST>/cognitiveservices/v1` | `Authorization: Bearer <STS 短时语音令牌>`（与现状相同，换取方式改为托管身份） |
+| speech STS | `POST https://<AIDH_DEP_SPEECH_ENDPOINT>/sts/v1.0/issueToken`，空请求体 | `Authorization: Bearer <Entra 令牌，作用域 https://cognitiveservices.azure.com/.default>`。按 D-1 推荐，需要 “Cognitive Services User” 角色；只有 “Speech User” 时，dev 实测返回 401 `PermissionDenied`（E-1） |
+| chat-model | `POST https://<AIDH_DEP_CHAT_MODEL_ENDPOINT>/openai/v1/chat/completions`（流式，请求体不变） | `Authorization: Bearer <Entra 令牌>`（同上作用域） |
+| speech TTS（仅测试，第 2 版改） | `POST https://<AIDH_DEP_SPEECH_ENDPOINT>/tts/cognitiveservices/v1` | `Authorization: Bearer <Entra 令牌>`，不经 STS（E-3：200） |
 | speech STT（浏览器直连） | `wss://<STT_HOST>/speech/universal/v2` | STS 短时语音令牌（不变） |
 
 不再出现的请求头：`Ocp-Apim-Subscription-Key`、`api-key`。
@@ -106,8 +124,9 @@ export function chatAuth(_config: IdentityAuthConfig): AuthProvider;          //
 
 ### 步骤 1：验证假设 H-1、H-2（dev 实例，真实托管身份）
 
+- 第 2 版说明：H-1 在只有 “Speech User” 时已被证伪（§1）。本步骤按 D-1 的决定执行，前提是第 6 步的平台探测已经通过（H-6）。
 - 先写新集成测试 `tests/integration/managedIdentity.int.test.ts` 中的 MI-1、MI-2（§7.2），在**旧代码**上对 dev 实例运行。旧代码在 `platform-identity` 下已能运行；第 6 步要求 dev 绑定为 `platform-identity`。
-- 预期：两项都通过。H-1：STS 接受 Entra 令牌，识别与合成主机接受换来的短时令牌。H-2：STS 令牌的签发方不是 Entra。如果不通过，按 §9.1 的后备做法处理，再继续后面的步骤。
+- 预期：两项都通过。H-6：授予 D-1 中选定的角色后，STS 接受 Entra 令牌，识别主机接受换来的短时令牌。H-2：STS 令牌的签发方不是 Entra。如果 MI-1 仍然返回 401，说明 D-1 的前提不成立：停止实现，提交已做的改动，以 `replan` 结束，附上状态码与错误码。
 - 这一步只运行不依赖 `entra-access-token` 规则的断言：字段、101 握手、令牌值比较、`iss` 解码。`SecretScanner` 的断言在步骤 4 之后补跑。
 
 ### 步骤 2：单元测试先行（在旧代码上运行，确认失败）
@@ -126,14 +145,14 @@ export function chatAuth(_config: IdentityAuthConfig): AuthProvider;          //
 ### 步骤 4：测试辅助
 
 1. `tests/support/secretScan.ts`（TD-1608）。
-2. `tests/support/tts.ts`：只改注释（TD-1609）。
+2. `tests/support/tts.ts`：改为经自定义子域、用 Entra 令牌合成（TD-1609）。完成后在 dev 上运行 `speechRecognition` 集成测试，确认素材能合成。
 3. 先 `npm run build`，再跑 `npm run test:integration`：现有集成测试与 MI-1～MI-7 全部通过。MI-6、MI-7 运行构建产物。
 
 ### 步骤 5：探测脚本、IaC 与依赖声明（本计划已完成，实现不改）
 
-1. `infra/probes/speech.sh`、`infra/probes/chat-model.sh`（TD-1605）：本计划已改。本会话已在没有网络请求的情况下，以 `credential` 运行两者，结果符合 §3.5 第 2 行，退出码 0。
-2. `infra/speech/main.tf`、`infra/chat-model/main.tf`（TD-1606）：本计划已改。
-3. `docs/dependencies.json`（TD-1607）：本计划已写入。
+1. `infra/probes/speech.sh`、`infra/probes/chat-model.sh`（TD-1605）：本计划已改。第 1 版会话已在没有网络请求的情况下，以 `credential` 运行两者，结果符合 §3.5 第 2 行，退出码 0。`speech.sh` 的诊断（TD-1612）已在第 2 版中对 dev 实例运行过，结果见 E-6。
+2. `infra/speech/main.tf`、`infra/chat-model/main.tf`（TD-1606、TD-1613）：本计划已改。
+3. `docs/dependencies.json`（TD-1607、TD-1613）：本计划已写入。speech 的 `identityAccess.role` 按 D-1 的回答修订：选 A 时改为 “Cognitive Services User”。这一项在回答之后由本步骤修改，不由实现修改。
 
 这些文件属于编码计划（见 `runtime/dependency-declaration.md`）。实现时如发现需要再改，属于实质变化，提交已做的改动后以 `replan` 结束。实现只为它们补单元测试 PRB-1～PRB-4、DEC-1～DEC-3。
 
@@ -161,7 +180,10 @@ export function chatAuth(_config: IdentityAuthConfig): AuthProvider;          //
 ### 5.1 依赖（`docs/dependencies.json`，本计划已写入）
 
 - 仍是 `speech`、`chat-model`、`glossary-store` 三项；`realInstance` dev 与 test 都为 true；形态都是 `cloud`；`secrets` 为空。本次没有新的外部服务。
-- `speech`：`access.fields` 删除 `KEY`，余下 `ENDPOINT`、`STT_HOST`、`TTS_HOST`、`REGION`；`cloud.connection` 删除 `KEY`；`identityAccess` 仍为 “Cognitive Services Speech User” → `resourceId`；`recommendation.reason` 改为只用 platform-identity（TD-1607）。
+- `speech`：
+  - `access.fields` 删除 `KEY` 和 `TTS_HOST`（TD-1613），余下 `ENDPOINT`、`STT_HOST`、`REGION`；`cloud.connection` 同样删除这两项。
+  - `identityAccess` 目前仍为 “Cognitive Services Speech User” → `resourceId`。**这一项待 D-1 决定**：推荐改为 “Cognitive Services User”，因为 dev 实测 “Speech User” 不能经 STS 换取令牌（E-1）。
+  - `recommendation.reason` 改为只用 platform-identity，并指向 D-1（TD-1607）。
 - `chat-model`：`access.fields` 删除 `KEY`，余下 `ENDPOINT`、`DEPLOYMENT`；`cloud.connection` 删除 `KEY`；`identityAccess` 仍为 “Cognitive Services OpenAI User” → `resourceId`；`recommendation.reason` 同上。
 - `glossary-store`：不变（意图“不做的事”第 1 条）。
 - 推荐来源仍是“沿用”第 1 版已绑定的实例。IaC（`infra/speech`、`infra/chat-model`，本计划已改，TD-1606）只在人决定新建实例时执行，形态 `terraform`，只新增资源，满足 `execution/cloud.md` T-1～T-11。
@@ -244,7 +266,7 @@ export function chatAuth(_config: IdentityAuthConfig): AuthProvider;          //
 | PRB-3 | 同上 | 认证方式未设置时，假 `curl` 模拟成功：IMDS 返回令牌，STS 返回 200 与令牌，WebSocket 握手返回 101，Chat Completions 返回 200 且 `reasoning_tokens: 0`。结果为 `reachable: true`、`authenticated: true`，各约束 `satisfied`，退出码 0；结果文件不含假令牌 | AC-5、FR-015、FR-017 |
 | PRB-4 | 同上 | 认证方式为 `platform-identity` 时，结果与 PRB-3 相同 | FR-015 |
 | DEC-1 | `tests/unit/keylessDeclarations.test.ts` | `infra/speech/main.tf`、`infra/chat-model/main.tf` 含 `local_auth_enabled = false`，不含 `local_auth_enabled = true`、`primary_access_key`、`output "key"` | AC-5、FR-018 |
-| DEC-2 | 同上 | `docs/dependencies.json` 中 `speech`、`chat-model` 的 `access.fields[].name` 与 `cloud.connection` 的键不含 `KEY`；`identityAccess` 角色分别为 “Cognitive Services Speech User”、“Cognitive Services OpenAI User”。`glossary-store` 仍有 `KEY`（证明不在范围内的项没有被改） | AC-5、FR-019、FR-004 |
+| DEC-2 | 同上 | `docs/dependencies.json` 中 `speech`、`chat-model` 的 `access.fields[].name` 与 `cloud.connection` 的键不含 `KEY`；`identityAccess` 角色分别为 “Cognitive Services Speech User”、“Cognitive Services OpenAI User”。`glossary-store` 仍有 `KEY`（证明不在范围内的项没有被改）。第 2 版补充：speech 不再有 `TTS_HOST`，`infra/speech/main.tf` 中没有 `ttsHost` 输出 | AC-5、FR-019、FR-004、TD-1613 |
 | DEC-3 | 同上 | 两个探测脚本不含 `_KEY`、`Ocp-Apim-Subscription-Key`、`api-key`；`AUTH_MODE` 的缺省值为 `platform-identity` | AC-5、FR-015 |
 | SCN-1 | `tests/unit/secretScan.test.ts` | 自造 JWT，`iss` 为 `https://sts.windows.net/<租户>/` 或 `https://login.microsoftonline.com/<租户>/v2.0`，以 `Bearer …` 出现在文本中时命中 `entra-access-token`；命中记录不含令牌 | AC-4 |
 | SCN-2 | 同上 | `iss` 为其他值（如 `urn:ms.cognitiveservices`）的 JWT、非 JWT 文本不命中 | AC-4（不把 STS 短时令牌误判） |
@@ -299,14 +321,27 @@ export function chatAuth(_config: IdentityAuthConfig): AuthProvider;          //
 
 ## 9. 风险、待验证假设与规格问题
 
+### 9.0 待决事项 D-1（第 2 版新增，见结果信封 `asks`）：在 Entra 身份下，浏览器拿到语音令牌的方式
+
+**前提**：浏览器直接连接识别端点（意图“不做的事”第 3 条）。AC-4 要求 `/api/speech-token` 只把 STS 签发的短时语音令牌交给浏览器。§1 证明在 “Speech User” 角色下，STS 不为 Entra 身份签发令牌。
+
+| 选项 | 做法 | 对已确认行为的影响 | 已有的证据 | 代价与风险 |
+| --- | --- | --- | --- | --- |
+| **A（推荐）** | 把 `docs/dependencies.json` 中 speech 的 `identityAccess.role` 改为 “Cognitive Services User”，代码设计与第 1 版相同（Entra → STS → 短时令牌） | 无：接口、浏览器连接方式、AC-4 都不变 | E-1 返回的是授权失败，不是认证失败，E-5 做了对照。“Cognitive Services User” 的数据操作是 `Microsoft.CognitiveServices/*`。**还没有实测**（H-6），要在第 6 步按新声明授权后由平台探测证明 | 意图假设 1（“不需要新增角色”）要随之改变。这个角色比 “Speech User” 宽：可以执行该语音账户上的全部数据操作，管理面还包括 `listKeys`，但该资源已关闭密钥认证，取到的密钥用不了。范围只限于这一个账户。如果第 6 步探测仍然返回 401，转为 B 或 C |
+| B | 服务端中转识别连接：浏览器的 Speech SDK 改为连接本服务的 WebSocket，本服务用 Entra 令牌连接区域端点（E-4 的做法），音频与结果都经过本服务 | 改变浏览器连接方式（意图“不做的事”第 3 条）；`/api/speech-token` 的 `token`、`sttEndpoint` 含义改变，违反 AC-2 中“字段与改动前相同”和 AC-4 | E-4 证明服务端用 Entra 令牌能连上（101） | 新增组件和长连接中转，音频流经服务，涉及负载、延迟、伸缩和部署；属于范围变更，需要退回意图或规格。工作量大，建议单独交付 |
+| C | 把 Entra 令牌交给浏览器：可以是 `aad#<资源 ID>#<令牌>`，也可以是 E-4 的做法 | 违反意图“不做的事”第 3 条、AC-4 和宪章“凭据保留在服务端” | E-4 已证实；`aad#` 形式未证实（E-5） | Entra 令牌的有效期约 1 小时，受众是所有 Cognitive Services 资源：拿到它的浏览器还能用同一身份直接调用 chat-model（Cognitive Services OpenAI User）。**不推荐** |
+
+选 A 之后，本步骤只改 `docs/dependencies.json` 中 speech 的 `identityAccess.role` 和 `recommendation.reason`，同时修订意图假设 1 的说明（写进 §9.3），然后以 `done` 结束。第 6 步再次探测通过（H-6），就是“在 dev 实例上证明可用”的证据。选 B 或 C 会改变已确认的意图，要先退回意图或规格。
+
 ### 9.1 待验证假设（实现中验证，附验证失败时的后备做法）
 
 | 编号 | 假设 | 何时、怎么验证 | 验证失败时 |
 | --- | --- | --- | --- |
-| H-1 | 在已关闭密钥认证的 speech 资源上，用 Entra 令牌经自定义子域 `/sts/v1.0/issueToken` 能换到短时语音令牌，区域识别主机与合成主机接受这个令牌（意图假设 2） | 实现第 1 步，MI-1 加现有 `speechToken`、`speechRecognition` 集成测试，在 dev 实例上运行 | 如果 STS 拒绝 Entra 令牌，唯一的替代做法是让浏览器直接持有 Entra 令牌，这违反意图“不做的事”第 3 条和宪章“凭据保留在服务端”。此时停止实现，提交已做的改动，以 `asks`（`decide`，`business` + `technical`）附证据提出。如果只是合成主机不接受，只改测试辅助 `tts.ts`，改为直接用 Entra 令牌调用 TTS，不影响产品 |
+| H-6（第 2 版新增） | 授予 “Cognitive Services User” 后，STS 接受该身份的 Entra 令牌并签发短时语音令牌，区域识别主机接受这个令牌 | 第 6 步：平台按新声明授权，再运行 `infra/probes/speech.sh`；两条约束都为 `satisfied` 即证明。实现第 1 步再用 MI-1 确认一次 | 探测说明仍是 `401 (PermissionDenied)` 时，说明 A 不可行。由技术负责人在 D-1 的 B 和 C 中选择，本计划按选择重写 |
+| ~~H-1~~（第 2 版：已证伪） | 在已关闭密钥认证的 speech 资源上，用 Entra 令牌经自定义子域 `/sts/v1.0/issueToken` 能换到短时语音令牌，区域识别主机与合成主机接受这个令牌（意图假设 2）。**在 “Speech User” 角色下不成立（E-1）**，后续见 D-1 和 H-6；合成已改为直接用 Entra 令牌（E-3） | 实现第 1 步，MI-1 加现有 `speechToken`、`speechRecognition` 集成测试，在 dev 实例上运行 | 如果 STS 拒绝 Entra 令牌，唯一的替代做法是让浏览器直接持有 Entra 令牌，这违反意图“不做的事”第 3 条和宪章“凭据保留在服务端”。此时停止实现，提交已做的改动，以 `asks`（`decide`，`business` + `technical`）附证据提出。如果只是合成主机不接受，只改测试辅助 `tts.ts`，改为直接用 Entra 令牌调用 TTS，不影响产品 |
 | H-2 | STS 签发的短时语音令牌，其 `iss` 不是 Entra 签发方（`sts.windows.net` / `login.microsoftonline.com`） | 实现第 1 步，MI-2 | `entra-access-token` 规则改为按 `aud` 识别：`aud` 为 `https://cognitiveservices.azure.com` 即判为 Entra 令牌；本地模式另外按本进程取得的 Entra 令牌值精确查找。只改测试辅助 |
 | H-3 | 平台的探测环境能取得托管身份令牌（workload identity 或 IMDS），并能到达身份认证服务。现有的 `platform-identity` 分支就依赖这一点 | 第 6 步平台探测 | 这是平台条件，与代码无关。在第 6 步按平台反馈，以 `asks`（`decide`，`technical`）附探测证据提出；不退回密钥（组织策略已关闭） |
-| H-4 | 测试环境中执行端到端命令的身份能取得 Entra 令牌，并在 test 的 speech 实例上有 “Cognitive Services Speech User”，用于合成测试素材。改动前若 speech 绑定为 `credential`，素材是用密钥合成的 | 第 8 步准备测试环境（全量端到端） | 后备做法：在 dev（Agent 身份，用托管身份）预先合成全部素材，把 WAV 与时间轴提交到 `tests/fixtures/audio/`。`tts.ts` 先读取已提交的素材，没有时才合成。素材同样是在不提供密钥的情况下合成的（AC-3），只改测试。仍不可行时以 `asks`（`technical`）请技术负责人为该身份授予现有角色 |
+| H-4 | 测试环境中执行端到端命令的身份能取得 Entra 令牌，并在 test 的 speech 实例上有 speech 的声明角色，用于合成测试素材。第 2 版起，合成直接用 Entra 令牌，不经 STS（E-3 在 dev 上证明，“Speech User” 已足够） | 第 8 步准备测试环境（全量端到端） | 后备做法：在 dev（Agent 身份，用托管身份）预先合成全部素材，把 WAV 与时间轴提交到 `tests/fixtures/audio/`。`tts.ts` 先读取已提交的素材，没有时才合成。素材同样是在不提供密钥的情况下合成的（AC-3），只改测试。仍不可行时以 `asks`（`technical`）请技术负责人为该身份授予现有角色 |
 | H-5 | E2E-1 中，`AZURE_FEDERATED_TOKEN_FILE` 指向不存在的文件、`AZURE_AUTHORITY_HOST` 指向不可达地址时，`DefaultAzureCredential` 在 STS 两次尝试的时限内失败，页面 30 秒内出错 | 实现第 6 步本地运行 | 另把 `AZURE_CLIENT_ID` 设为随机 GUID，并设 `AZURE_POD_IDENTITY_AUTHORITY_HOST` / `IDENTITY_ENDPOINT` 指向 `127.0.0.1:1`，让 IMDS 也立即失败；只改用例的环境 |
 
 ### 9.2 风险
@@ -335,5 +370,5 @@ export function chatAuth(_config: IdentityAuthConfig): AuthProvider;          //
 | `tests/unit/tokenService.test.ts` | 原来用 `staticHeaderAuth` 和 `Ocp-Apim-Subscription-Key`，这个函数已删除。改用 `identityAuth(假凭据)`，并新增 TOK-1 |
 | `tests/unit/translator.test.ts` | 原来用 `staticHeaderAuth` 和 `api-key`，这个函数已删除。改用 `identityAuth(假凭据)`，并新增 TRN-1 |
 | `tests/support/secretScan.ts` | 没有 `_KEY` 时构造即抛错，会让现有扫描在 AC-1 环境中失败。新增 Entra 令牌识别（TD-1608） |
-| `tests/support/tts.ts` | 只改注释，不再提密钥（TD-1609） |
+| `tests/support/tts.ts` | 第 2 版：STS 不为 “Speech User” 签发令牌（E-1），而直接用 Entra 令牌调用自定义子域的合成接口可以成功（E-3）。合成改为后者，不再读取 `TTS_HOST`（TD-1609、TD-1613） |
 | `tests/e2e/startFailure.spec.ts` | 新增 E2E-1（AC-6），现有用例不变 |
