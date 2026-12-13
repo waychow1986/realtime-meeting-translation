@@ -6,6 +6,14 @@
 
 > **第 3 版修订（D-1 已由技术负责人回答：选 A）**：`docs/dependencies.json` 中 speech 的 `identityAccess.role` 已改为 “Cognitive Services User”，`resource` 仍为 `resourceId`，范围只限这一个语音账户（TD-1614）。`recommendation.reason` 同步改写。探测脚本成功时的说明里写出“STS issueToken 返回 200”，第 6 步的探测结果因此可以直接证明 ①（TD-1615）。按回答 ②，§9.0 说明了为什么没有选更窄的语音角色。按回答 ③，§9.3 记录对意图假设 1 的修订。其余设计、假设与验收标准都不变。本版重新对 dev 运行了探测：仍然是 `401 (PermissionDenied)`。这符合预期，因为新角色要在第 6 步由平台授权后才生效。
 
+> **第 4 版修订（处理计划评审的观察项，不改设计）**：
+> 1. 改正说明文档步骤（§4 步骤 7）和 §6.6 中测试素材合成的写法，与 TD-1609 一致：用托管身份取得的 Entra 令牌直接调用自定义子域的语音合成，不经 STS。
+> 2. 更新 H-4 中过时的角色说法。
+> 3. §9.0 补充为什么不用自定义角色。
+> 4. §7.3 写明测试环境上 AC-6 页面部分的证据性质，并要求实现报告照写。
+>
+> 本版对 dev 再运行两个探测：speech 仍是 `401 (PermissionDenied)`，诊断握手为 101，说明新角色还没有授权；chat-model 为 `authenticated: true`。代码设计、依赖声明、探测脚本和验收标准都不变。
+
 回退方式：回退合并提交。本次不改数据结构，不写业务数据。依赖绑定的认证方式保持 `platform-identity`，回退后的旧代码同样支持这种方式，所以回退不需要改绑定。有一处撤不回：如果在第 6 步按新的 IaC **新建**了 speech 或 chat-model 实例，这些实例关闭了密钥认证，也没有 `key` 输出。回退后，旧依赖声明里的 `KEY` 映射在这些实例上取不到值。回退后仍要用 `platform-identity` 绑定，不能改回 `credential`。这是组织策略本身的结果，与回退无关。第 2 版补充：回退后，旧的 `tests/support/tts.ts` 会读取 `AIDH_DEP_SPEECH_TTS_HOST`，而这个字段已从声明中删除。这只影响测试素材的合成，不影响服务。回退时，旧代码的测试需要旧版依赖声明重新绑定这个字段。
 
 ## 0. 结论摘要
@@ -173,7 +181,7 @@ export function chatAuth(_config: IdentityAuthConfig): AuthProvider;          //
   - 配置表第 31～32 行：两项依赖只列 `..._AUTH_MODE`，写明只接受 `platform-identity`，配置为 `credential` 或其他值时启动报 `config_invalid`；不再列两个 `_KEY` 变量。
   - 第 33 行 glossary-store 的“同上”改写为完整说明，内容不变。
   - 第 40 行：“密钥只在服务端使用”改为“语音与模型服务只用托管身份；术语表存储的密钥或托管身份只在服务端使用；浏览器只拿到短时语音令牌”。
-  - 第 73 行 TTS 鉴权：改为“用托管身份向 STS 换取短时令牌后以 `Authorization: Bearer` 调用，不需要密钥”。
+  - 第 73 行 TTS 鉴权（第 4 版改正）：原文是“TTS 鉴权与应用相同，按 `AIDH_DEP_SPEECH_AUTH_MODE` 签发短时令牌后以 `Authorization: Bearer` 调用”，改为“TTS 用托管身份取得的 Entra 令牌，以 `Authorization: Bearer` 直接调用语音资源自定义子域（`AIDH_DEP_SPEECH_ENDPOINT`）的 `/tts/cognitiveservices/v1`，不经 STS，不需要密钥”。这与 TD-1609、FR-013 一致。
   - 依赖说明中提到 credential 的地方同步改写。
 - `system-current.md` 不改，由第 12 步更新。
 
@@ -250,7 +258,7 @@ export function chatAuth(_config: IdentityAuthConfig): AuthProvider;          //
 ### 6.6 端到端用例怎么运行
 
 - 本地：`npm run build && xvfb-run -a --server-args="-screen 0 1920x1080x24" npx playwright test tests/e2e/startFailure.spec.ts`（约 4 分钟）。需要 dev 依赖变量和 dev 实例的 `platform-identity` 绑定。
-- 对已部署环境：设置 `AIDH_SERVICE_WEB_URL` 后运行 `bash scripts/e2e-run.sh <编号> <用例文件…>`。全量用 `docs/deployment.json` 的四条命令。素材合成通过托管身份换取 STS 令牌完成（`tests/support/tts.ts`）。
+- 对已部署环境：设置 `AIDH_SERVICE_WEB_URL` 后运行 `bash scripts/e2e-run.sh <编号> <用例文件…>`。全量用 `docs/deployment.json` 的四条命令。素材由 `tests/support/tts.ts` 合成：用托管身份取得的 Entra 令牌直接调用自定义子域的语音合成，不经 STS（TD-1609，第 4 版改正）。
 
 ## 7. 怎么证明做对
 
@@ -299,6 +307,7 @@ export function chatAuth(_config: IdentityAuthConfig): AuthProvider;          //
 - **E2E-1**（新增，`tests/e2e/startFailure.spec.ts`），标题为 `AC-6 服务的托管身份取不到令牌：点“开始”后 30 秒内转为出错并提示连不上服务`。
   - 本地模式：用 `launchLocalServer` 另起一个服务，环境设 `AZURE_FEDERATED_TOKEN_FILE=/nonexistent/aidh-016-token`、`AZURE_AUTHORITY_HOST=https://127.0.0.1:1/`。断言：`/api/speech-token` 收到 `[502]`；30 秒内状态为“出错”，提示为 `START_UNREACHABLE`；该服务日志中有 `speech_token_failed`，`SecretScanner` 对日志没有命中。
   - 远程模式：已部署的服务不能重新配置，沿用 SF-1 的做法，以注解说明后重放 502；服务端部分由 MI-3、MI-4 证明。
+  - 证据性质（第 4 版补充，宪章“测试与质量”）：在测试环境，AC-6 的页面部分是**浏览器侧重放 502** 的证据。托管身份真实失败的证据来自两处：本地模式下运行 E2E-1（服务真实取不到令牌），以及 dev 上的 MI-3～MI-5（真实身份、真实上游拒绝）。实现报告要照此写明，并附本地运行 E2E-1 的结果，供第 9 步判断。
 - **全量端到端**（AC-3）：`docs/deployment.json` 的四条命令。在测试环境中，两个依赖绑定为 `platform-identity`，没有两个 `_KEY`。其中：
   - `captions`（IQA-001/003/007/008：打开即用、出中文字幕、浏览器无长期凭据；IQA-009：日志无客户内容和凭据）、`microphone`、`system`、`pip` 覆盖 AC-2、AC-4，扫描已能识别 Entra 令牌；
   - `startFailure`（SF-1～SF-9，加 E2E-1）覆盖 AC-6 的页面部分；
@@ -357,6 +366,14 @@ Azure 内置角色中，能用于语音账户数据面的只有三个：“Cogni
 2. **在这个账户上，权限收窄的收益很小**。授权范围只是一个仅有语音能力的账户。在这个账户上，两者的数据面差别只在 Speech Contributor 没有列入的那些操作，而 `issueToken` 所需的操作可能正好在其中。Speech Contributor 同样能写入和删除该账户上的全部语音数据。管理面多出的 `listKeys` 取到的密钥不能用，因为该账户已关闭密钥认证。
 3. **应用只用到其中很少的操作**：只换取令牌，测试另外合成语音。应用不创建也不保存任何数据（见 `sharing` 说明），所以选哪个角色都不影响数据完整性。
 
+**为什么不用自定义角色（第 4 版补充）**：理论上，最窄的做法是自定义角色，只包含 `issueToken` 所需的那一个数据操作。本计划不采用，原因如下：
+
+1. 微软文档没有写 `issueToken` 对应哪个数据操作。E-1 的 401 只说“没有权限”，没有说缺哪个操作，所以写不出这个角色的定义。
+2. 平台只为本项目的身份授予声明的角色（`runtime/dependency-declaration.md`）。IaC 和本会话都不能创建角色定义或分配角色（`execution/cloud.md` S-3、T-8）。自定义角色要由组织在平台之外另行创建，这超出本次范围。
+3. 即使能创建，也要反复授权、探测，才能试出所需的操作。
+
+如果组织以后提供了这样的自定义角色，只需改 `identityAccess.role` 和 DEC-2 的期望值，代码不用改。
+
 如果技术负责人仍希望改用更窄的角色，可以在第 6 步按 “Speech Contributor” 授权后用同一个探测脚本验证。验证通过时，只需改 `identityAccess.role` 和 DEC-2 中的期望值，代码不用改。本计划不把它作为待决问题。
 
 ### 9.1 待验证假设（实现中验证，附验证失败时的后备做法）
@@ -367,7 +384,7 @@ Azure 内置角色中，能用于语音账户数据面的只有三个：“Cogni
 | ~~H-1~~（第 2 版：已证伪） | 在已关闭密钥认证的 speech 资源上，用 Entra 令牌经自定义子域 `/sts/v1.0/issueToken` 能换到短时语音令牌，区域识别主机与合成主机接受这个令牌（意图假设 2）。**在 “Speech User” 角色下不成立（E-1）**，后续见 D-1 和 H-6；合成已改为直接用 Entra 令牌（E-3） | 实现第 1 步，MI-1 加现有 `speechToken`、`speechRecognition` 集成测试，在 dev 实例上运行 | 如果 STS 拒绝 Entra 令牌，唯一的替代做法是让浏览器直接持有 Entra 令牌，这违反意图“不做的事”第 3 条和宪章“凭据保留在服务端”。此时停止实现，提交已做的改动，以 `asks`（`decide`，`business` + `technical`）附证据提出。如果只是合成主机不接受，只改测试辅助 `tts.ts`，改为直接用 Entra 令牌调用 TTS，不影响产品 |
 | H-2 | STS 签发的短时语音令牌，其 `iss` 不是 Entra 签发方（`sts.windows.net` / `login.microsoftonline.com`） | 实现第 1 步，MI-2 | `entra-access-token` 规则改为按 `aud` 识别：`aud` 为 `https://cognitiveservices.azure.com` 即判为 Entra 令牌；本地模式另外按本进程取得的 Entra 令牌值精确查找。只改测试辅助 |
 | H-3 | 平台的探测环境能取得托管身份令牌（workload identity 或 IMDS），并能到达身份认证服务。现有的 `platform-identity` 分支就依赖这一点 | 第 6 步平台探测 | 这是平台条件，与代码无关。在第 6 步按平台反馈，以 `asks`（`decide`，`technical`）附探测证据提出；不退回密钥（组织策略已关闭） |
-| H-4 | 测试环境中执行端到端命令的身份能取得 Entra 令牌，并在 test 的 speech 实例上有 speech 的声明角色，用于合成测试素材。第 2 版起，合成直接用 Entra 令牌，不经 STS（E-3 在 dev 上证明，“Speech User” 已足够） | 第 8 步准备测试环境（全量端到端） | 后备做法：在 dev（Agent 身份，用托管身份）预先合成全部素材，把 WAV 与时间轴提交到 `tests/fixtures/audio/`。`tts.ts` 先读取已提交的素材，没有时才合成。素材同样是在不提供密钥的情况下合成的（AC-3），只改测试。仍不可行时以 `asks`（`technical`）请技术负责人为该身份授予现有角色 |
+| H-4 | 测试环境中执行端到端命令的身份能取得 Entra 令牌，并在 test 的 speech 实例上有 speech 的声明角色，用于合成测试素材。第 2 版起，合成直接用 Entra 令牌，不经 STS。E-3 在 dev 上证明，只有 “Speech User” 时合成已经可以成功。第 3 版起，声明的角色为 “Cognitive Services User”，它包含合成所需的权限。按 §5.1，第 6 步要为测试环境中运行端到端的身份按这个角色授权 | 第 8 步准备测试环境（全量端到端） | 后备做法：在 dev（Agent 身份，用托管身份）预先合成全部素材，把 WAV 与时间轴提交到 `tests/fixtures/audio/`。`tts.ts` 先读取已提交的素材，没有时才合成。素材同样是在不提供密钥的情况下合成的（AC-3），只改测试。仍不可行时以 `asks`（`technical`）请技术负责人为该身份授予现有角色 |
 | H-5 | E2E-1 中，`AZURE_FEDERATED_TOKEN_FILE` 指向不存在的文件、`AZURE_AUTHORITY_HOST` 指向不可达地址时，`DefaultAzureCredential` 在 STS 两次尝试的时限内失败，页面 30 秒内出错 | 实现第 6 步本地运行 | 另把 `AZURE_CLIENT_ID` 设为随机 GUID，并设 `AZURE_POD_IDENTITY_AUTHORITY_HOST` / `IDENTITY_ENDPOINT` 指向 `127.0.0.1:1`，让 IMDS 也立即失败；只改用例的环境 |
 
 ### 9.2 风险
