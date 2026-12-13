@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "stepId": "spec",
+  "result": "done",
+  "summary": "写出 spec.md：speech 与 chat-model 在服务端、测试素材合成、集成与端到端测试、探测脚本中只用托管身份访问，credential 配置启动失败（人的答案 Q1，补充 AC-8），IaC 关闭密钥认证且不输出密钥，依赖声明不映射 KEY，对外行为与失败表现不变；AC-1～AC-8 均有规格覆盖，无新的待决问题。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/016-v1/spec.md"
+  ],
+  "qualityTargets": [
+    "托管身份取不到令牌或无 speech 权限时，点“开始”后 30 秒内转为“出错”并提示连不上服务（沿用现有开始阶段时限）"
+  ]
+}
