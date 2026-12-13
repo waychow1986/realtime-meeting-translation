@@ -53,8 +53,9 @@ resource "azurerm_cognitive_account" "speech" {
   # at https://{subdomain}.cognitiveservices.azure.com/sts/v1.0/issueToken.
   custom_subdomain_name         = local.account_name
   public_network_access_enabled = true
-  # Key auth stays enabled so that the "credential" auth mode remains selectable.
-  local_auth_enabled = true
+  # The organisation's security policy has disabled key authentication on this service; only
+  # Microsoft Entra (platform-identity) is used, so no access key is enabled or output (016 TD-1606).
+  local_auth_enabled = false
 
   tags = var.aidh_tags
 }
@@ -82,9 +83,4 @@ output "sttHost" {
 
 output "ttsHost" {
   value = "${local.region}.tts.speech.microsoft.com:443"
-}
-
-output "key" {
-  value     = azurerm_cognitive_account.speech.primary_access_key
-  sensitive = true
 }

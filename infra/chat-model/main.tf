@@ -56,8 +56,9 @@ resource "azurerm_cognitive_account" "chat" {
   sku_name                      = "S0"
   custom_subdomain_name         = local.account_name
   public_network_access_enabled = true
-  # Key auth stays enabled so that the "credential" auth mode remains selectable.
-  local_auth_enabled = true
+  # The organisation's security policy has disabled key authentication on this service; only
+  # Microsoft Entra (platform-identity) is used, so no access key is enabled or output (016 TD-1606).
+  local_auth_enabled = false
 
   tags = var.aidh_tags
 }
@@ -88,9 +89,4 @@ output "endpointHost" {
 
 output "deploymentName" {
   value = azurerm_cognitive_deployment.chat.name
-}
-
-output "key" {
-  value     = azurerm_cognitive_account.chat.primary_access_key
-  sensitive = true
 }

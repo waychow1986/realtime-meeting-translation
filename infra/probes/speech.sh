@@ -2,6 +2,8 @@
 # Probe for dependency "speech" (Azure AI Foundry speech-to-text).
 # Reports: reachable, authenticated, and constraints
 #   realtime-streaming-stt, language-auto-detection
+# Authenticates only with the managed identity (platform-identity, the default when the auth mode is
+# not set): the organisation's policy has disabled key authentication, so no key is read (016 TD-1605).
 # Never prints secrets or tokens. Uses only bash/curl/jq/openssl/timeout/sed.
 set -u
 
@@ -35,7 +37,7 @@ host_of() { # "host:443" -> "host"; "host:8443" -> "host:8443"
 
 ENDPOINT_HOST="$(host_of "${AIDH_DEP_SPEECH_ENDPOINT:-}")"
 STT_HOST="$(host_of "${AIDH_DEP_SPEECH_STT_HOST:-}")"
-AUTH_MODE="${AIDH_DEP_SPEECH_AUTH_MODE:-credential}"
+AUTH_MODE="${AIDH_DEP_SPEECH_AUTH_MODE:-platform-identity}"
 
 if [ -z "$ENDPOINT_HOST" ] || [ -z "$STT_HOST" ]; then
   rt_evidence="ENDPOINT or STT_HOST access field is empty"
@@ -69,12 +71,6 @@ get_entra_token() {
 # --- 1. Exchange for a short-lived speech token at the STS endpoint ---
 HDR_FILE="$WORK/sts.hdr"
 case "$AUTH_MODE" in
-  credential)
-    if [ -z "${AIDH_DEP_SPEECH_KEY:-}" ]; then
-      rt_evidence="auth mode credential but KEY access field is empty"; lid_evidence="$rt_evidence"
-      write_result; exit 0
-    fi
-    printf 'Ocp-Apim-Subscription-Key: %s\n' "$AIDH_DEP_SPEECH_KEY" > "$HDR_FILE" ;;
   platform-identity)
     ENTRA="$(get_entra_token)"
     if [ -z "$ENTRA" ]; then
@@ -89,7 +85,9 @@ case "$AUTH_MODE" in
     fi
     printf 'Authorization: Bearer %s\n' "$ENTRA" > "$HDR_FILE" ;;
   *)
-    rt_evidence="unknown auth mode"; lid_evidence="$rt_evidence"; write_result; exit 0 ;;
+    # credential or any other value: never fall back to a key (FR-016); the value itself is not echoed.
+    rt_evidence="auth mode not supported: only platform-identity is accepted"; lid_evidence="$rt_evidence"
+    write_result; exit 0 ;;
 esac
 
 STS_CODE="$(curl -sS -o "$WORK/sts.token" -w '%{http_code}' --max-time 20 -X POST \
