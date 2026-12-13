@@ -20,16 +20,5 @@
     "docs/dependencies.json",
     "infra/probes/speech.sh",
     "infra/speech/main.tf"
-  ],
-  "narrowings": [],
-  "testChanges": [
-    "tests/unit/config.test.ts",
-    "tests/unit/app.test.ts",
-    "tests/unit/glossaryApi.test.ts",
-    "tests/unit/tokenService.test.ts",
-    "tests/unit/translator.test.ts",
-    "tests/support/secretScan.ts",
-    "tests/support/tts.ts",
-    "tests/e2e/startFailure.spec.ts"
   ]
 }
