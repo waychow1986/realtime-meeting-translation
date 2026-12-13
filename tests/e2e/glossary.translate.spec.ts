@@ -188,7 +188,7 @@ test.describe('GL-09 changing a term while listening (AC4, AC5, AC9, AC11, LF-01
       .split(/\r?\n/)
       .slice(2)
       .filter((l) => l)
-      .map((l) => l.replace(/^\d{2}:\d{2}:\d{2} /, ''));
+      .map((l) => l.replace(/^\d{2}:\d{2}:\d{2} 【英语】/, ''));
     expect(exported).toEqual(shown);
     expect(exported.some((l) => l.includes('日神计划'))).toBe(true);
     expect(exported.some((l) => l.includes('日神号'))).toBe(true);

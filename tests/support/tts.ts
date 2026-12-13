@@ -9,10 +9,13 @@ import { loadConfig } from '../../src/server/config.js';
 import { createSpeechTokenService, type SpeechTokenService } from '../../src/server/speech/tokenService.js';
 import { hostToHttpsBase, requireEnv } from './env.js';
 
-export type SentenceLanguage = 'en' | 'ko' | 'ja';
+export type SentenceLanguage = 'en' | 'ko' | 'ja' | 'mix';
 type EnglishSetName = 'single' | 'multi' | 'meeting' | 'long' | 'interference' | 'glossary' | 'glossary-short';
-/** English sets keep their plain names; other languages are `<language>-<set>` (e.g. `ko-drama`, TD-313). */
-export type SentenceSetName = EnglishSetName | 'ko-drama' | 'ja-drama';
+/**
+ * English sets keep their plain names; other languages are `<language>-<set>` (e.g. `ko-drama`, TD-313). `mix-*` sets
+ * speak each sentence in its own language (015 TD-1507).
+ */
+export type SentenceSetName = EnglishSetName | 'ko-drama' | 'ja-drama' | 'mix-languages';
 
 /** Reference translation and meaning checks for one sentence (regex sources; every key point must match). */
 export interface SentenceAnnotation {
@@ -25,8 +28,21 @@ interface SentenceSet {
   description: string;
   /** Silence between sentences for this set; defaults to SENTENCE_GAP_MS. */
   gapMs?: number;
+  /**
+   * Silence before the first sentence; defaults to LEADING_SILENCE_MS. Longer for a set whose first sentence must not be
+   * lost while recognition is still connecting (015 mix-languages).
+   */
+  leadingSilenceMs?: number;
   sentences: string[];
+  /** Per-sentence voice (015 TD-1507); when present it has one entry per sentence. */
+  speakers?: Speaker[];
   annotations?: SentenceAnnotation[];
+}
+
+interface Speaker {
+  voice: string;
+  /** SSML `xml:lang` of the voice. */
+  locale: string;
 }
 
 interface Fixture {
@@ -57,7 +73,7 @@ const SAMPLE_RATE = 16000;
 
 /** Language of the fixture file and the set name inside it. */
 export function resolveSet(set: SentenceSetName): { language: SentenceLanguage; name: string } {
-  const match = /^(ko|ja)-(.+)$/.exec(set);
+  const match = /^(ko|ja|mix)-(.+)$/.exec(set);
   return match ? { language: match[1] as SentenceLanguage, name: match[2]! } : { language: 'en', name: set };
 }
 
@@ -70,6 +86,9 @@ function setOf(set: SentenceSetName): { fixture: Fixture; data: SentenceSet } {
   const fixture = loadFixture(language);
   const data = fixture.sets[name];
   if (!data) throw new Error(`unknown sentence set ${set}`);
+  if (data.speakers && data.speakers.length !== data.sentences.length) {
+    throw new Error(`set ${set} must have one speaker per sentence`);
+  }
   return { fixture, data };
 }
 
@@ -192,9 +211,13 @@ async function writeAtomic(file: string, data: Buffer | string): Promise<void> {
 export async function ensureSpeechAudio(set: SentenceSetName, gapOverrideMs?: number): Promise<SpeechAudio> {
   const { fixture, data } = setOf(set);
   const gapMs = gapOverrideMs ?? data.gapMs ?? SENTENCE_GAP_MS;
-  const ssmls = data.sentences.map((sentence) => buildSentenceSsml(fixture.voice, fixture.locale, sentence));
+  const leadingMs = data.leadingSilenceMs ?? LEADING_SILENCE_MS;
+  const ssmls = data.sentences.map((sentence, index) => {
+    const speaker = data.speakers?.[index] ?? fixture;
+    return buildSentenceSsml(speaker.voice, speaker.locale, sentence);
+  });
   const digest = createHash('sha256')
-    .update(JSON.stringify([ssmls, LEADING_SILENCE_MS, gapMs, TRAILING_SILENCE_MS]))
+    .update(JSON.stringify([ssmls, leadingMs, gapMs, TRAILING_SILENCE_MS]))
     .digest('hex')
     .slice(0, 16);
   const dir = path.join(os.tmpdir(), 'rtmt-tts-cache');
@@ -204,9 +227,9 @@ export async function ensureSpeechAudio(set: SentenceSetName, gapOverrideMs?: nu
     return JSON.parse(await readFile(timingsFile, 'utf8')) as SpeechAudio;
   }
   await mkdir(dir, { recursive: true });
-  const parts: Buffer[] = [silence(LEADING_SILENCE_MS)];
+  const parts: Buffer[] = [silence(leadingMs)];
   const timings: SentenceTiming[] = [];
-  let cursorMs = LEADING_SILENCE_MS;
+  let cursorMs = leadingMs;
   for (const [index, ssml] of ssmls.entries()) {
     if (index > 0 && gapMs > 0) {
       parts.push(silence(gapMs));

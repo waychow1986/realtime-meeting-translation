@@ -1,0 +1,71 @@
+{
+  "voice": "en-US-JennyNeural",
+  "locale": "en-US",
+  "sets": {
+    "languages": {
+      "description": "4 句会议发言，依次为英语、日语、韩语、中文，每句用该语言的声音合成；开头静音 3 秒（识别连接较慢时不丢第一句），句间停顿 3 秒（语言切换处给识别留出余量）；用于导出原文语言（015 AC-1、AC-2、AC-3）",
+      "sentences": [
+        "First, let us review the sales results from the last quarter and discuss what we have learned.",
+        "来年の夏は家族みんなで北海道へ旅行に行く予定なので早めにホテルを予約しておきます。",
+        "오늘 저녁에 우리 가족은 할머니 댁에서 함께 맛있는 저녁을 먹을 거예요.",
+        "接下来我们讨论一下明年的招聘计划和新员工的培训安排。"
+      ],
+      "speakers": [
+        {
+          "voice": "en-US-JennyNeural",
+          "locale": "en-US"
+        },
+        {
+          "voice": "ja-JP-NanamiNeural",
+          "locale": "ja-JP"
+        },
+        {
+          "voice": "ko-KR-SunHiNeural",
+          "locale": "ko-KR"
+        },
+        {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "locale": "zh-CN"
+        }
+      ],
+      "annotations": [
+        {
+          "reference": "首先，我们来回顾一下上个季度的销售业绩，并讨论一下我们学到了什么。",
+          "keyPoints": [
+            "销售|销量|业绩",
+            "季度"
+          ],
+          "anchor": "销售|销量|业绩"
+        },
+        {
+          "reference": "明年夏天全家人打算去北海道旅行，所以我会提前预订酒店。",
+          "keyPoints": [
+            "明年",
+            "北海道",
+            "酒店|宾馆|旅馆"
+          ],
+          "anchor": "北海道"
+        },
+        {
+          "reference": "今天晚上我们全家要在奶奶家一起吃一顿美味的晚饭。",
+          "keyPoints": [
+            "晚",
+            "奶奶|外婆|祖母|姥姥",
+            "吃|饭"
+          ],
+          "anchor": "奶奶|外婆|祖母|姥姥"
+        },
+        {
+          "reference": "接下来我们讨论一下明年的招聘计划和新员工的培训安排。",
+          "keyPoints": [
+            "招聘",
+            "培训"
+          ],
+          "anchor": "招聘"
+        }
+      ],
+      "gapMs": 3000,
+      "leadingSilenceMs": 3000
+    }
+  }
+}

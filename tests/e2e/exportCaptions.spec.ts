@@ -1,4 +1,3 @@
-import { readFile } from "node:fs/promises";
 import type { Download, Page, Request } from "@playwright/test";
 import {
   ERROR,
@@ -21,11 +20,11 @@ import {
   overrideTranslations,
   translationCalls,
 } from "./translationOverride.js";
+import { expectAllLanguage, readExportFile } from "./exportLines.js";
 
 const HINT = "还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。";
 const FINAL_CAPTIONS =
   '#captions li.caption[data-status="final"]:not([data-kind="notice"])';
-const LINE = /^(\d{2}):(\d{2}):(\d{2}) (.+)$/;
 
 function exportButton(page: Page) {
   return page.getByRole("button", { name: "导出字幕", exact: true });
@@ -46,24 +45,18 @@ async function exportCaptions(page: Page): Promise<ExportFile> {
   return readExport(download);
 }
 
+/**
+ * 015: lines are `HH:MM:SS 【语言】text`; `text` is everything after the language label. The materials of these cases
+ * are English only, so every line is labelled 【英语】.
+ */
 async function readExport(download: Download): Promise<ExportFile> {
-  expect(await download.failure()).toBeNull();
-  const raw = await readFile(await download.path(), "utf8");
-  const rows = raw.split(/\r?\n/);
-  if (rows.at(-1) === "") rows.pop();
-  const header = /^导出日期：(\d{4}-\d{2}-\d{2})$/.exec(rows[0] ?? "");
-  expect(header, `first line: ${rows[0]}`).not.toBeNull();
-  expect(rows[1]).toBe("");
-  const lines = rows.slice(2).map((row) => {
-    const match = LINE.exec(row);
-    expect(match, `caption line: ${row}`).not.toBeNull();
-    return { time: `${match![1]}:${match![2]}:${match![3]}`, text: match![4]! };
-  });
+  const file = await readExportFile(download);
+  expectAllLanguage(file.lines, "英语");
   return {
-    fileName: download.suggestedFilename(),
-    date: header![1]!,
-    lines,
-    raw,
+    fileName: file.fileName,
+    date: file.date,
+    lines: file.lines.map((line) => ({ time: line.time, text: line.body })),
+    raw: file.raw,
   };
 }
 

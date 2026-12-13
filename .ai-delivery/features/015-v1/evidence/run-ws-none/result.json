@@ -1,0 +1,467 @@
+{
+  "rows": [
+    {
+      "id": "1",
+      "status": "final",
+      "kind": null,
+      "text": "在我们讨论明年新的营销计划之前，先回顾一下季度预算报告。"
+    },
+    {
+      "id": "2",
+      "status": "final",
+      "kind": null,
+      "text": "下周的会议上，计划详细说明新产品的销售战略。"
+    },
+    {
+      "id": "3",
+      "status": "final",
+      "kind": null,
+      "text": "今天下午我们打算和客户支持团队一起详细讨论服务改进方案。"
+    },
+    {
+      "id": "4",
+      "status": "final",
+      "kind": null,
+      "text": "下个月我们会在上海举办一次新产品发布会，并邀请主要客户参加。"
+    }
+  ],
+  "translationFinalCalls": [
+    {
+      "sourceLanguage": null,
+      "retranslate": false,
+      "text": "Let's review the quarterly budget report before we discuss the new marketing plan for next year."
+    },
+    {
+      "sourceLanguage": null,
+      "retranslate": false,
+      "text": "来週の会議では、新しい製品の販売戦略について詳しく説明する予定です。"
+    },
+    {
+      "sourceLanguage": null,
+      "retranslate": false,
+      "text": "오늘 오후에는 고객지원팀과 함께 서비스 개선방안을 자세히 논의할 예정입니다."
+    },
+    {
+      "sourceLanguage": null,
+      "retranslate": false,
+      "text": "下个月我们会在上海举办一次新产品发布会，并邀请主要客户参加。"
+    }
+  ],
+  "rewrites": {
+    "fr": 0,
+    "removed": 58
+  },
+  "wsSamples": [
+    {
+      "t": 1796982661566,
+      "path": "speech.hypothesis",
+      "offset": 30800000,
+      "text": "let's review the quarterl",
+      "lang": "en-US"
+    },
+    {
+      "t": 1796982661871,
+      "path": "speech.hypothesis",
+      "offset": 30800000,
+      "text": "let's review the quarterl",
+      "lang": "en-US"
+    },
+    {
+      "t": 1796982662466,
+      "path": "speech.hypothesis",
+      "offset": 30800000,
+      "text": "let's review the quarterl",
+      "lang": "en-US"
+    },
+    {
+      "t": 1796982662867,
+      "path": "speech.hypothesis",
+      "offset": 30800000,
+      "text": "let's review the quarterl",
+      "lang": "en-US"
+    },
+    {
+      "t": 1796982663469,
+      "path": "speech.hypothesis",
+      "offset": 30800000,
+      "text": "let's review the quarterl",
+      "lang": "en-US"
+    },
+    {
+      "t": 1796982663773,
+      "path": "speech.hypothesis",
+      "offset": 30800000,
+      "text": "let's review the quarterl",
+      "lang": "en-US"
+    },
+    {
+      "t": 1796982663870,
+      "path": "speech.hypothesis",
+      "offset": 30800000,
+      "text": "let's review the quarterl",
+      "lang": "en-US"
+    },
+    {
+      "t": 1796982664073,
+      "path": "speech.hypothesis",
+      "offset": 30800000,
+      "text": "let's review the quarterl",
+      "lang": "en-US"
+    },
+    {
+      "t": 1796982664473,
+      "path": "speech.hypothesis",
+      "offset": 30800000,
+      "text": "let's review the quarterl",
+      "lang": "en-US"
+    },
+    {
+      "t": 1796982664771,
+      "path": "speech.hypothesis",
+      "offset": 30800000,
+      "text": "let's review the quarterl",
+      "lang": "en-US"
+    },
+    {
+      "t": 1796982665073,
+      "path": "speech.hypothesis",
+      "offset": 30800000,
+      "text": "let's review the quarterl",
+      "lang": "en-US"
+    },
+    {
+      "t": 1796982665802,
+      "path": "speech.phrase",
+      "offset": 30800000,
+      "status": "Success",
+      "text": "Let's review the quarterl",
+      "lang": "en-US"
+    },
+    {
+      "t": 1796982671722,
+      "path": "speech.hypothesis",
+      "offset": 119800000,
+      "text": "来週の",
+      "lang": "ja-JP"
+    },
+    {
+      "t": 1796982671822,
+      "path": "speech.hypothesis",
+      "offset": 119800000,
+      "text": "来週の会議では",
+      "lang": "ja-JP"
+    },
+    {
+      "t": 1796982671921,
+      "path": "speech.hypothesis",
+      "offset": 119800000,
+      "text": "来週の会議では新しい",
+      "lang": "ja-JP"
+    },
+    {
+      "t": 1796982672522,
+      "path": "speech.hypothesis",
+      "offset": 119800000,
+      "text": "来週の会議では新しい製品の",
+      "lang": "ja-JP"
+    },
+    {
+      "t": 1796982673122,
+      "path": "speech.hypothesis",
+      "offset": 119800000,
+      "text": "来週の会議では新しい製品の販売",
+      "lang": "ja-JP"
+    },
+    {
+      "t": 1796982673826,
+      "path": "speech.hypothesis",
+      "offset": 119800000,
+      "text": "来週の会議では新しい製品の販売戦略に",
+      "lang": "ja-JP"
+    },
+    {
+      "t": 1796982674123,
+      "path": "speech.hypothesis",
+      "offset": 119800000,
+      "text": "来週の会議では新しい製品の販売戦略について",
+      "lang": "ja-JP"
+    },
+    {
+      "t": 1796982674725,
+      "path": "speech.hypothesis",
+      "offset": 119800000,
+      "text": "来週の会議では新しい製品の販売戦略について詳しく",
+      "lang": "ja-JP"
+    },
+    {
+      "t": 1796982675425,
+      "path": "speech.hypothesis",
+      "offset": 119800000,
+      "text": "来週の会議では新しい製品の販売戦略について詳しく説",
+      "lang": "ja-JP"
+    },
+    {
+      "t": 1796982675727,
+      "path": "speech.hypothesis",
+      "offset": 119800000,
+      "text": "来週の会議では新しい製品の販売戦略について詳しく説",
+      "lang": "ja-JP"
+    },
+    {
+      "t": 1796982676336,
+      "path": "speech.phrase",
+      "offset": 119800000,
+      "status": "Success",
+      "text": "来週の会議では、新しい製品の販売戦略について詳しく",
+      "lang": "ja-JP"
+    },
+    {
+      "t": 1796982679769,
+      "path": "speech.hypothesis",
+      "offset": 216100000,
+      "text": "お塗るオフ",
+      "lang": "ja-JP"
+    },
+    {
+      "t": 1796982680369,
+      "path": "speech.hypothesis",
+      "offset": 216100000,
+      "text": "お塗るオフエ",
+      "lang": "ja-JP"
+    },
+    {
+      "t": 1796982680469,
+      "path": "speech.hypothesis",
+      "offset": 216100000,
+      "text": "おぬるおふえねん",
+      "lang": "ja-JP"
+    },
+    {
+      "t": 1796982680769,
+      "path": "speech.hypothesis",
+      "offset": 216100000,
+      "text": "おぬるおふえねんこげ",
+      "lang": "ja-JP"
+    },
+    {
+      "t": 1796982680970,
+      "path": "speech.hypothesis",
+      "offset": 216100000,
+      "text": "おぬるおふえねんこげっちょ",
+      "lang": "ja-JP"
+    },
+    {
+      "t": 1796982681467,
+      "path": "speech.hypothesis",
+      "offset": 216100000,
+      "text": "오늘",
+      "lang": "ko-KR"
+    },
+    {
+      "t": 1796982681567,
+      "path": "speech.hypothesis",
+      "offset": 216100000,
+      "text": "오늘 오후에는",
+      "lang": "ko-KR"
+    },
+    {
+      "t": 1796982681668,
+      "path": "speech.hypothesis",
+      "offset": 216100000,
+      "text": "오늘 오후에는 고객지원",
+      "lang": "ko-KR"
+    },
+    {
+      "t": 1796982681768,
+      "path": "speech.hypothesis",
+      "offset": 216100000,
+      "text": "오늘 오후에는 고객지원팀과 함께",
+      "lang": "ko-KR"
+    },
+    {
+      "t": 1796982682169,
+      "path": "speech.hypothesis",
+      "offset": 216100000,
+      "text": "오늘 오후에는 고객지원팀과 함께 서비스",
+      "lang": "ko-KR"
+    },
+    {
+      "t": 1796982682468,
+      "path": "speech.hypothesis",
+      "offset": 216100000,
+      "text": "오늘 오후에는 고객지원팀과 함께 서비스 개선",
+      "lang": "ko-KR"
+    },
+    {
+      "t": 1796982682869,
+      "path": "speech.hypothesis",
+      "offset": 216100000,
+      "text": "오늘 오후에는 고객지원팀과 함께 서비스 개선방",
+      "lang": "ko-KR"
+    },
+    {
+      "t": 1796982683369,
+      "path": "speech.hypothesis",
+      "offset": 216100000,
+      "text": "오늘 오후에는 고객지원팀과 함께 서비스 개선방",
+      "lang": "ko-KR"
+    },
+    {
+      "t": 1796982683774,
+      "path": "speech.hypothesis",
+      "offset": 216100000,
+      "text": "오늘 오후에는 고객지원팀과 함께 서비스 개선방",
+      "lang": "ko-KR"
+    },
+    {
+      "t": 1796982684069,
+      "path": "speech.hypothesis",
+      "offset": 216100000,
+      "text": "오늘 오후에는 고객지원팀과 함께 서비스 개선방",
+      "lang": "ko-KR"
+    },
+    {
+      "t": 1796982684168,
+      "path": "speech.hypothesis",
+      "offset": 216100000,
+      "text": "오늘 오후에는 고객지원팀과 함께 서비스 개선방",
+      "lang": "ko-KR"
+    },
+    {
+      "t": 1796982684468,
+      "path": "speech.hypothesis",
+      "offset": 216100000,
+      "text": "오늘 오후에는 고객지원팀과 함께 서비스 개선방",
+      "lang": "ko-KR"
+    },
+    {
+      "t": 1796982685308,
+      "path": "speech.phrase",
+      "offset": 216100000,
+      "status": "Success",
+      "text": "오늘 오후에는 고객지원팀과 함께 서비스 개선방",
+      "lang": "ko-KR"
+    },
+    {
+      "t": 1796982690751,
+      "path": "speech.hypothesis",
+      "offset": 322300000,
+      "text": "샹하이",
+      "lang": "ko-KR"
+    },
+    {
+      "t": 1796982691152,
+      "path": "speech.hypothesis",
+      "offset": 322300000,
+      "text": "샹하이 주",
+      "lang": "ko-KR"
+    },
+    {
+      "t": 1796982691352,
+      "path": "speech.hypothesis",
+      "offset": 316100000,
+      "text": "下个",
+      "lang": "zh-CN"
+    },
+    {
+      "t": 1796982691552,
+      "path": "speech.hypothesis",
+      "offset": 312900000,
+      "text": "下个月我们",
+      "lang": "zh-CN"
+    },
+    {
+      "t": 1796982691652,
+      "path": "speech.hypothesis",
+      "offset": 312900000,
+      "text": "下个月我们会",
+      "lang": "zh-CN"
+    },
+    {
+      "t": 1796982691752,
+      "path": "speech.hypothesis",
+      "offset": 312900000,
+      "text": "下个月我们会在上海",
+      "lang": "zh-CN"
+    },
+    {
+      "t": 1796982691852,
+      "path": "speech.hypothesis",
+      "offset": 312900000,
+      "text": "下个月我们会在上海举",
+      "lang": "zh-CN"
+    },
+    {
+      "t": 1796982691954,
+      "path": "speech.hypothesis",
+      "offset": 312900000,
+      "text": "下个月我们会在上海举办一次",
+      "lang": "zh-CN"
+    },
+    {
+      "t": 1796982692054,
+      "path": "speech.hypothesis",
+      "offset": 312900000,
+      "text": "下个月我们会在上海举办一次新",
+      "lang": "zh-CN"
+    },
+    {
+      "t": 1796982692155,
+      "path": "speech.hypothesis",
+      "offset": 312900000,
+      "text": "下个月我们会在上海举办一次新产",
+      "lang": "zh-CN"
+    },
+    {
+      "t": 1796982692255,
+      "path": "speech.hypothesis",
+      "offset": 312900000,
+      "text": "下个月我们会在上海举办一次新产品发布会",
+      "lang": "zh-CN"
+    },
+    {
+      "t": 1796982693256,
+      "path": "speech.hypothesis",
+      "offset": 312900000,
+      "text": "下个月我们会在上海举办一次新产品发布会并",
+      "lang": "zh-CN"
+    },
+    {
+      "t": 1796982693555,
+      "path": "speech.hypothesis",
+      "offset": 312900000,
+      "text": "下个月我们会在上海举办一次新产品发布会并邀请",
+      "lang": "zh-CN"
+    },
+    {
+      "t": 1796982693857,
+      "path": "speech.hypothesis",
+      "offset": 312900000,
+      "text": "下个月我们会在上海举办一次新产品发布会并邀请主要",
+      "lang": "zh-CN"
+    },
+    {
+      "t": 1796982694157,
+      "path": "speech.hypothesis",
+      "offset": 312900000,
+      "text": "下个月我们会在上海举办一次新产品发布会并邀请主要客",
+      "lang": "zh-CN"
+    },
+    {
+      "t": 1796982694902,
+      "path": "speech.phrase",
+      "offset": 312900000,
+      "status": "Success",
+      "text": "下个月我们会在上海举办一次新产品发布会，并邀请主要",
+      "lang": "zh-CN"
+    },
+    {
+      "t": 1796982704212,
+      "path": "speech.phrase",
+      "offset": 471400000,
+      "status": "EndOfDictation",
+      "text": "",
+      "lang": "zh-CN"
+    }
+  ]
+}

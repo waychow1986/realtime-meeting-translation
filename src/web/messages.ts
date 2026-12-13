@@ -44,6 +44,20 @@ export const FAILED_CAPTION_LABEL = '这句没能翻译';
 /** 012 TD-1207: export line prefix of a failed sentence, followed by its recognized text. */
 export const EXPORT_FAILED_PREFIX = '【这句没能翻译】原文：';
 
+/**
+ * Chinese names of the source language in the export (015 FR-004, TD-1503), keyed by the primary language subtag;
+ * regional variants are not told apart. Any other valid code is written as the code itself (FR-005).
+ */
+export const EXPORT_LANGUAGE_NAMES: Readonly<Record<string, string>> = Object.freeze({
+  en: '英语',
+  zh: '中文',
+  ja: '日语',
+  ko: '韩语',
+});
+
+/** Written when recognition gave no usable language for the sentence (015 FR-006). */
+export const EXPORT_LANGUAGE_UNKNOWN = '语言未识别';
+
 const SHARE_NO_AUDIO_PREFIX = '所选的共享内容没有包含声音，无法翻译。';
 const SHARE_NO_AUDIO_RETRY = '然后再次点击“开始”。';
 

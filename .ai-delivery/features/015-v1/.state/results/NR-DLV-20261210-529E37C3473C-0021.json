@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "system-current",
+  "result": "done",
+  "summary": "按本交付代码更新系统现状：导出每行在时刻后标明原文语言（英语/中文/日语/韩语、其他写代码、语言未识别），setStatus 携带语言只供导出记录、页面与小窗不显示，以及相应测试、素材、部署声明与依赖说明，每条注明出处。",
+  "asks": [],
+  "outputs": [".ai-delivery/system-current.md"]
+}

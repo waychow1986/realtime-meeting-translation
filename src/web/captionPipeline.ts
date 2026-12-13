@@ -20,7 +20,12 @@ export interface CaptionView {
    * The pipeline calls setStatus(id, 'failed') right after.
    */
   setFailed(id: number, sourceText: string, sourceLanguage?: string): void;
-  setStatus(id: number, status: SegmentStatus): void;
+  /**
+   * 015 TD-1502: with 'final' and 'failed' the pipeline also passes the language the final translation was requested
+   * with (checked against LANGUAGE_CODE_PATTERN, undefined when recognition gave none) for the export record only.
+   * Rendering views ignore it: the page and the mini window never show the source language (015 FR-009).
+   */
+  setStatus(id: number, status: SegmentStatus, sourceLanguage?: string): void;
   remove(id: number): void;
 }
 
@@ -211,7 +216,7 @@ export class CaptionPipeline {
     this.stopPartials(seg);
     seg.status = 'failed';
     this.deps.view.setFailed(seg.id, seg.sourceText, seg.sourceLanguage);
-    this.deps.view.setStatus(seg.id, 'failed');
+    this.deps.view.setStatus(seg.id, 'failed', seg.sourceLanguage);
     this.release(seg);
   }
 
@@ -353,7 +358,7 @@ export class CaptionPipeline {
         this.deps.view.setNotice(seg.id, UNTRANSLATED_NOTICE);
       }
       seg.status = 'final';
-      this.deps.view.setStatus(seg.id, 'final');
+      this.deps.view.setStatus(seg.id, 'final', seg.sourceLanguage);
       this.release(seg);
       return;
     }

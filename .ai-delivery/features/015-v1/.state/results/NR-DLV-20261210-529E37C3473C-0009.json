@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "写出编码计划：识别语言经 CaptionView.setStatus 可选参数只交给导出记录，formatExport 在时刻后写【语言】（四种中文名、其他写代码、缺失写“语言未识别”），页面与小窗渲染不改；用新增的英日韩中混合语言素材以真实服务做端到端验收，并更新部署声明的全量端到端命令。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/015-v1/plan.md",
+    ".ai-delivery/features/015-v1/runtime/deployment.json",
+    "docs/deployment.json",
+    "docs/dependencies.json"
+  ],
+  "narrowings": [],
+  "testChanges": [
+    "tests/unit/exportText.test.ts",
+    "tests/unit/captionTranscript.test.ts",
+    "tests/unit/captionPipeline.test.ts",
+    "tests/integration/speechRecognition.int.test.ts",
+    "tests/support/tts.ts",
+    "tests/e2e/globalSetup.ts",
+    "tests/e2e/translationOverride.ts",
+    "tests/e2e/exportCaptions.spec.ts",
+    "tests/e2e/failedCaption.spec.ts",
+    "tests/e2e/captionFlow.spec.ts",
+    "tests/e2e/glossary.translate.spec.ts"
+  ]
+}

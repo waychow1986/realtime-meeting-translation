@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "导出文件每行在时刻后标明原文语言（【英语】【中文】【日语】【韩语】、其他语言写代码、无语言写【语言未识别】，失败句为【语言】【这句没能翻译】原文：…），页面与小窗不变；本会话实际运行并通过：lint、typecheck、build；npm test 33 文件 518 例（6 秒）；npm run test:integration 10 文件 36 例（114 秒，含新增混合语言识别用例）；新增 exportLanguage.spec.ts（LANG-1、LANG-2，真实服务，本机连续 3 次通过，约 1.4 分钟/次，且在旧代码上失败）；改动的现有端到端 exportCaptions、failedCaption、captionFlow、glossary.translate 共 20 例本机通过（14.4 分钟）；functionalTests 两条命令以远程模式对本机服务端运行 7/7（3.2 分钟）、5/5（5.4 分钟）通过。测试素材按计划后备做法 1 调整（句间与开头静音 3 秒、换句子），已记入 plan.md。未运行其余既有端到端用例，未在测试环境验证。",
+  "asks": [],
+  "outputs": [
+    "src/web/captionPipeline.ts",
+    "src/web/captionTranscript.ts",
+    "src/web/exportText.ts",
+    "src/web/messages.ts",
+    "tests/fixtures/sentences.mix.json",
+    "tests/support/tts.ts",
+    "tests/integration/speechRecognition.int.test.ts",
+    "tests/unit/exportText.test.ts",
+    "tests/unit/captionTranscript.test.ts",
+    "tests/unit/captionPipeline.test.ts",
+    "tests/e2e/exportLines.ts",
+    "tests/e2e/exportLanguage.spec.ts",
+    "tests/e2e/translationOverride.ts",
+    "tests/e2e/globalSetup.ts",
+    "tests/e2e/exportCaptions.spec.ts",
+    "tests/e2e/failedCaption.spec.ts",
+    "tests/e2e/captionFlow.spec.ts",
+    "tests/e2e/glossary.translate.spec.ts",
+    "README.md",
+    ".ai-delivery/features/015-v1/plan.md",
+    ".ai-delivery/features/015-v1/reports/implementation.md"
+  ]
+}

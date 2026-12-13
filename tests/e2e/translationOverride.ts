@@ -49,6 +49,8 @@ export interface TranslationCall {
   overridden: 'hangul' | 'delay' | 'error' | null;
   /** Recognized text sent in a final request (012: compared with the failed caption and the export); null for partials. */
   text: string | null;
+  /** 015 TD-1508: `sourceLanguage` of a final request (null when absent, and for partials). */
+  sourceLanguage: string | null;
   /**
    * Epoch ms at which a Hangul override delivered its first delta (null otherwise). The page can react to the
    * override only from this moment on; `at` is taken synchronously in the same task in which the app may have just
@@ -110,6 +112,7 @@ export function translationOverrideScript(rules: OverrideRule[]): string {
     const call = {
       at: Date.now(), kind: body.kind, retranslate, sentence: null, partialNth: null, overridden: null, firstDeltaAt: null,
       text: body.kind === 'final' && typeof body.text === 'string' ? body.text : null,
+      sourceLanguage: body.kind === 'final' && typeof body.sourceLanguage === 'string' ? body.sourceLanguage : null,
     };
     let rule;
     if (body.kind === 'partial') {

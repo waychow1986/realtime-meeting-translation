@@ -132,4 +132,10 @@ describe('Azure Speech streaming recognition with automatic language identificat
     expect(trace.recognized).toHaveLength(1);
     expect(trace.recognized[0]?.language).toBe('en-US');
   });
+
+  it('identifies the language of every sentence when speakers switch between English, Japanese, Korean and Chinese (015 H-1)', async () => {
+    const trace = await recognize('mix-languages');
+    expect(trace.canceled).toBeUndefined();
+    expect(trace.recognized.map((result) => result.language)).toEqual(['en-US', 'ja-JP', 'ko-KR', 'zh-CN']);
+  });
 });

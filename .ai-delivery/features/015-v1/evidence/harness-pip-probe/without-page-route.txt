@@ -1,0 +1,4 @@
+500 {"sheets":1,"bg":"rgb(13, 17, 23)","linkSheet":true,"html":"<html lang=\"zh-CN\"><head><title>中文字幕小窗</title><link rel=\"stylesheet\" href=\"http
+3000 {"sheets":1,"bg":"rgb(13, 17, 23)","linkSheet":true,"html":"<html lang=\"zh-CN\"><head><title>中文字幕小窗</title><link rel=\"stylesheet\" href=\"htt
+8000 {"sheets":1,"bg":"rgb(13, 17, 23)","linkSheet":true,"html":"<html lang=\"zh-CN\"><head><title>中文字幕小窗</title><link rel=\"stylesheet\" href=\"htt
+main sheets 1

@@ -10,6 +10,11 @@ export interface TranscriptEntry {
   text: string;
   /** When the caption became final, or the sentence was judged failed, on the page (Date.now() milliseconds). */
   finalizedAt: number;
+  /**
+   * 015 TD-1501: the language code the final translation of this sentence was requested with (already checked against
+   * LANGUAGE_CODE_PATTERN); left out when recognition gave none.
+   */
+  sourceLanguage?: string;
 }
 
 /**
@@ -63,7 +68,8 @@ export class CaptionTranscript implements CaptionView {
     if (item) item.failedSource = sourceText;
   }
 
-  setStatus(id: number, status: SegmentStatus): void {
+  /** 015 TD-1502: the source language is only recorded; the inner view never gets it (FR-009). */
+  setStatus(id: number, status: SegmentStatus, sourceLanguage?: string): void {
     this.inner.setStatus(id, status);
     if (status !== 'final' && status !== 'failed') return;
     const item = this.pending.get(id);
@@ -79,6 +85,7 @@ export class CaptionTranscript implements CaptionView {
       }
       entry = { id, kind: 'caption', text: item.text, finalizedAt: this.now() };
     }
+    if (sourceLanguage !== undefined) entry.sourceLanguage = sourceLanguage;
     this.pending.delete(id);
     let index = this.records.length;
     while (index > 0 && this.records[index - 1]!.id > id) index -= 1;

@@ -18,8 +18,9 @@ class RecordingView implements CaptionView {
   setFailed(id: number, sourceText: string, sourceLanguage?: string): void {
     this.calls.push(['setFailed', id, sourceText, sourceLanguage]);
   }
-  setStatus(id: number, status: SegmentStatus): void {
-    this.calls.push(['setStatus', id, status]);
+  /** Records exactly the arguments received, so a forwarded source language would show up (015 TD-1502). */
+  setStatus(...args: [id: number, status: SegmentStatus, sourceLanguage?: string]): void {
+    this.calls.push(['setStatus', ...args]);
   }
   remove(id: number): void {
     this.calls.push(['remove', id]);
@@ -205,5 +206,57 @@ describe('CaptionTranscript', () => {
     transcript.setText(4, '被中断');
     transcript.setStatus(4, 'interrupted');
     expect(transcript.entries()).toEqual([{ id: 1, kind: 'failed', text: 'Once.', finalizedAt: 0 }]);
+  });
+
+  describe('source language (015 TD-1502)', () => {
+    it('records the language passed with the final status of a Chinese caption', () => {
+      const transcript = new CaptionTranscript(new RecordingView(), () => 7);
+      transcript.append(1);
+      transcript.setText(1, '明年夏天去北海道。');
+      transcript.setStatus(1, 'finalizing');
+      transcript.setStatus(1, 'final', 'ja-JP');
+      expect(transcript.entries()).toEqual([
+        { id: 1, kind: 'caption', text: '明年夏天去北海道。', finalizedAt: 7, sourceLanguage: 'ja-JP' },
+      ]);
+    });
+
+    it('records the language passed with the failed status of a failed sentence', () => {
+      const transcript = new CaptionTranscript(new RecordingView(), () => 7);
+      transcript.append(1);
+      transcript.setFailed(1, '기차가 늦게 도착했어요.', 'ko-KR');
+      transcript.setStatus(1, 'failed', 'ko-KR');
+      expect(transcript.entries()).toEqual([
+        { id: 1, kind: 'failed', text: '기차가 늦게 도착했어요.', finalizedAt: 7, sourceLanguage: 'ko-KR' },
+      ]);
+    });
+
+    it('leaves the field out when no language is passed', () => {
+      const transcript = new CaptionTranscript(new RecordingView(), () => 7);
+      transcript.append(1);
+      transcript.setText(1, '一');
+      transcript.setStatus(1, 'final', undefined);
+      transcript.append(2);
+      transcript.setFailed(2, 'Two.');
+      transcript.setStatus(2, 'failed');
+      const entries = transcript.entries();
+      expect(entries).toHaveLength(2);
+      for (const entry of entries) expect(Object.hasOwn(entry, 'sourceLanguage')).toBe(false);
+    });
+
+    it('never forwards the language to the inner view, so the page and the mini window cannot show it (FR-009)', () => {
+      const inner = new RecordingView();
+      const transcript = new CaptionTranscript(inner, () => 0);
+      transcript.append(1);
+      transcript.setText(1, '一');
+      transcript.setStatus(1, 'final', 'en-US');
+      transcript.append(2);
+      transcript.setFailed(2, 'Two.', 'ja-JP');
+      transcript.setStatus(2, 'failed', 'ja-JP');
+      const statusCalls = inner.calls.filter((call) => call[0] === 'setStatus');
+      expect(statusCalls).toEqual([
+        ['setStatus', 1, 'final'],
+        ['setStatus', 2, 'failed'],
+      ]);
+    });
   });
 });

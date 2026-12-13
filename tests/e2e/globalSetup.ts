@@ -6,6 +6,7 @@ import { AUDIO_DIR, audioPath } from './audio.js';
 /** Audio of every end-to-end case; the whole suite also runs against the deployed test environment (functionalTests). */
 const ALL_SETS: SentenceSetName[] = [
   'single', 'multi', 'meeting', 'long', 'interference', 'ko-drama', 'ja-drama', 'glossary', 'glossary-short',
+  'mix-languages',
 ];
 
 export default async function globalSetup(): Promise<void> {
