@@ -1,0 +1,178 @@
+{
+  "tag": "ac2-desktop",
+  "viewport": [
+    1440,
+    900
+  ],
+  "speechToken": [
+    {
+      "t": 291,
+      "status": 200,
+      "fields": [
+        "token",
+        "sttEndpoint",
+        "candidateLanguages",
+        "segmentationSilenceMs",
+        "refreshAfterSeconds"
+      ],
+      "tokenClaims": {
+        "iss": "urn:ms.cognitiveservices",
+        "aud": [
+          "urn:ms.speech",
+          "urn:ms.speechservices.eastus2",
+          "urn:ms.vision.eastus2",
+          "urn:ms.microsofttranslator"
+        ]
+      },
+      "sttEndpoint": "wss://eastus2.stt.speech.microsoft.com/speech/universal/v2",
+      "candidateLanguages": [
+        "en-US",
+        "zh-CN",
+        "ja-JP",
+        "ko-KR"
+      ],
+      "segmentationSilenceMs": 800,
+      "refreshAfterSeconds": 240
+    }
+  ],
+  "translations": [
+    {
+      "status": 200,
+      "body": "{\"type\":\"delta\",\"text\":\"大家\"}\n{\"type\":\"delta\",\"text\":\"早\"}\n{\"type\":\"delta\",\"text\":\"上\"}\n{\"type\":\"delta\",\"text\":\"好\"}\n{\"type\":\"delta\",\"text\":\"。\"}\n{\"type\":\"done\"}\n"
+    },
+    {
+      "status": 200,
+      "body": "{\"type\":\"delta\",\"text\":\"今天\"}\n{\"type\":\"delta\",\"text\":\"我们\"}\n{\"type\":\"delta\",\"text\":\"将\"}\n{\"type\":\"delta\",\"text\":\"回\"}\n{\"type\":\"delta\",\"text\":\"顾\"}\n{\"type\":\"done\"}\n"
+    },
+    {
+      "status": 200,
+      "body": "{\"type\":\"delta\",\"text\":\"今天\"}\n{\"type\":\"delta\",\"text\":\"我们\"}\n{\"type\":\"delta\",\"text\":\"将\"}\n{\"type\":\"delta\",\"text\":\"回\"}\n{\"type\":\"delta\",\"text\":\"顾\"}\n{\"type\":\"delta\",\"text\":\"这个\"}\n{\"type\":\"delta\",\"text\":\"季度\"}\n{\"type\":\"done\"}\n"
+    },
+    {
+      "status": 200,
+      "body": "{\"type\":\"delta\",\"text\":\"今天\"}\n{\"type\":\"delta\",\"text\":\"我们\"}\n{\"type\":\"delta\",\"text\":\"将\"}\n{\"type\":\"delta\",\"text\":\"回\"}\n{\"type\":\"delta\",\"text\":\"顾\"}\n{\"type\":\"delta\",\"text\":\"这\"}\n{\"type\":\"delta\",\"text\":\"季度\"}\n{\"type\":\"delta\",\"text\":\"的\"}\n{\"type\":\"done\"}\n"
+    },
+    {
+      "status": 200,
+      "body": "{\"type\":\"delta\",\"text\":\"今天\"}\n{\"type\":\"delta\",\"text\":\"我们\"}\n{\"type\":\"delta\",\"text\":\"将\"}\n{\"type\":\"delta\",\"text\":\"回\"}\n{\"type\":\"delta\",\"text\":\"顾\"}\n{\"type\":\"delta\",\"text\":\"本\"}\n{\"type\":\"delta\",\"text\":\"季度\"}\n{\"type\":\"delta\",\"text\":\"的\"}\n{\"type\":\"delta\",\"text\":\"销售\"}\n{\"type\":\"delta\",\"text\":\"业\"}\n{\"type\":\"delta\",\"text\":\"绩\"}\n{\"type\":\"done\"}\n"
+    },
+    {
+      "status": 200,
+      "body": "{\"type\":\"delta\",\"text\":\"今天\"}\n{\"type\":\"delta\",\"text\":\"我们\"}\n{\"type\":\"delta\",\"text\":\"将\"}\n{\"type\":\"delta\",\"text\":\"回\"}\n{\"type\":\"delta\",\"text\":\"顾\"}\n{\"type\":\"delta\",\"text\":\"季度\"}\n{\"type\":\"delta\",\"text\":\"销售\"}\n{\"type\":\"delta\",\"text\":\"业\"}\n{\"type\":\"delta\",\"text\":\"绩\"}\n{\"type\":\"delta\",\"text\":\"并\"}\n{\"type\":\"done\"}\n"
+    },
+    {
+      "status": 200,
+      "body": "{\"type\":\"delta\",\"text\":\"今天\"}\n{\"type\":\"delta\",\"text\":\"我们\"}\n{\"type\":\"delta\",\"text\":\"将\"}\n{\"type\":\"delta\",\"text\":\"回\"}\n{\"type\":\"delta\",\"text\":\"顾\"}\n{\"type\":\"delta\",\"text\":\"季度\"}\n{\"type\":\"delta\",\"text\":\"销售\"}\n{\"type\":\"delta\",\"text\":\"业\"}\n{\"type\":\"delta\",\"text\":\"绩\"}\n{\"type\":\"delta\",\"text\":\"并\"}\n{\"type\":\"delta\",\"text\":\"讨论\"}\n{\"type\":\"delta\",\"text\":\"预算\"}\n{\"type\":\"done\"}\n"
+    },
+    {
+      "status": 200,
+      "body": "{\"type\":\"delta\",\"text\":\"今天\"}\n{\"type\":\"delta\",\"text\":\"我们\"}\n{\"type\":\"delta\",\"text\":\"将\"}\n{\"type\":\"delta\",\"text\":\"回\"}\n{\"type\":\"delta\",\"text\":\"顾\"}\n{\"type\":\"delta\",\"text\":\"本\"}\n{\"type\":\"delta\",\"text\":\"季度\"}\n{\"type\":\"delta\",\"text\":\"的\"}\n{\"type\":\"delta\",\"text\":\"销售\"}\n{\"type\":\"delta\",\"text\":\"业\"}\n{\"type\":\"delta\",\"text\":\"绩\"}\n{\"type\":\"delta\",\"text\":\"并\"}\n{\"type\":\"delta\",\"text\":\"讨论\"}\n{\"type\":\"delta\",\"text\":\"预算\"}\n{\""
+    },
+    {
+      "status": 200,
+      "body": "{\"type\":\"delta\",\"text\":\"今天\"}\n{\"type\":\"delta\",\"text\":\"我们\"}\n{\"type\":\"delta\",\"text\":\"将\"}\n{\"type\":\"delta\",\"text\":\"回\"}\n{\"type\":\"delta\",\"text\":\"顾\"}\n{\"type\":\"delta\",\"text\":\"季度\"}\n{\"type\":\"delta\",\"text\":\"销售\"}\n{\"type\":\"delta\",\"text\":\"业\"}\n{\"type\":\"delta\",\"text\":\"绩\"}\n{\"type\":\"delta\",\"text\":\"并\"}\n{\"type\":\"delta\",\"text\":\"讨论\"}\n{\"type\":\"delta\",\"text\":\"明\"}\n{\"type\":\"delta\",\"text\":\"年的\"}\n{\"type\":\"delta\",\"text\":\"预算\"}\n{"
+    },
+    {
+      "status": 200,
+      "body": "{\"type\":\"delta\",\"text\":\"今天\"}\n{\"type\":\"delta\",\"text\":\"我们\"}\n{\"type\":\"delta\",\"text\":\"将\"}\n{\"type\":\"delta\",\"text\":\"回\"}\n{\"type\":\"delta\",\"text\":\"顾\"}\n{\"type\":\"delta\",\"text\":\"本\"}\n{\"type\":\"delta\",\"text\":\"季度\"}\n{\"type\":\"delta\",\"text\":\"的\"}\n{\"type\":\"delta\",\"text\":\"销售\"}\n{\"type\":\"delta\",\"text\":\"结果\"}\n{\"type\":\"delta\",\"text\":\"，并\"}\n{\"type\":\"delta\",\"text\":\"讨论\"}\n{\"type\":\"delta\",\"text\":\"明\"}\n{\"type\":\"delta\",\"text\":\"年的\"}\n"
+    },
+    {
+      "status": 200,
+      "body": "{\"type\":\"delta\",\"text\":\"早\"}\n{\"type\":\"delta\",\"text\":\"上\"}\n{\"type\":\"delta\",\"text\":\"好\"}\n{\"type\":\"done\"}\n"
+    },
+    {
+      "status": 200,
+      "body": "{\"type\":\"delta\",\"text\":\"大家\"}\n{\"type\":\"delta\",\"text\":\"早\"}\n{\"type\":\"delta\",\"text\":\"上\"}\n{\"type\":\"delta\",\"text\":\"好\"}\n{\"type\":\"done\"}\n"
+    },
+    {
+      "status": 200,
+      "body": "{\"type\":\"delta\",\"text\":\"大家\"}\n{\"type\":\"delta\",\"text\":\"早\"}\n{\"type\":\"delta\",\"text\":\"上\"}\n{\"type\":\"delta\",\"text\":\"好\"}\n{\"type\":\"delta\",\"text\":\"。\"}\n{\"type\":\"done\"}\n"
+    },
+    {
+      "status": 200,
+      "body": "{\"type\":\"delta\",\"text\":\"今天\"}\n{\"type\":\"delta\",\"text\":\"我们\"}\n{\"type\":\"done\"}\n"
+    },
+    {
+      "status": 200,
+      "body": "{\"type\":\"delta\",\"text\":\"今天\"}\n{\"type\":\"delta\",\"text\":\"我们\"}\n{\"type\":\"delta\",\"text\":\"将\"}\n{\"type\":\"delta\",\"text\":\"回\"}\n{\"type\":\"delta\",\"text\":\"顾\"}\n{\"type\":\"done\"}\n"
+    },
+    {
+      "status": 200,
+      "body": "{\"type\":\"delta\",\"text\":\"今天\"}\n{\"type\":\"delta\",\"text\":\"我们\"}\n{\"type\":\"delta\",\"text\":\"将\"}\n{\"type\":\"delta\",\"text\":\"回\"}\n{\"type\":\"delta\",\"text\":\"顾\"}\n{\"type\":\"delta\",\"text\":\"这个\"}\n{\"type\":\"delta\",\"text\":\"季度\"}\n{\"type\":\"done\"}\n"
+    },
+    {
+      "status": 200,
+      "body": "{\"type\":\"delta\",\"text\":\"今天\"}\n{\"type\":\"delta\",\"text\":\"我们\"}\n{\"type\":\"delta\",\"text\":\"将\"}\n{\"type\":\"delta\",\"text\":\"回\"}\n{\"type\":\"delta\",\"text\":\"顾\"}\n{\"type\":\"delta\",\"text\":\"这\"}\n{\"type\":\"delta\",\"text\":\"季度\"}\n{\"type\":\"delta\",\"text\":\"的\"}\n{\"type\":\"done\"}\n"
+    },
+    {
+      "status": 200,
+      "body": "{\"type\":\"delta\",\"text\":\"今天\"}\n{\"type\":\"delta\",\"text\":\"我们\"}\n{\"type\":\"delta\",\"text\":\"将\"}\n{\"type\":\"delta\",\"text\":\"回\"}\n{\"type\":\"delta\",\"text\":\"顾\"}\n{\"type\":\"delta\",\"text\":\"本\"}\n{\"type\":\"delta\",\"text\":\"季度\"}\n{\"type\":\"delta\",\"text\":\"的\"}\n{\"type\":\"delta\",\"text\":\"销售\"}\n{\"type\":\"delta\",\"text\":\"业\"}\n{\"type\":\"delta\",\"text\":\"绩\"}\n{\"type\":\"done\"}\n"
+    },
+    {
+      "status": 200,
+      "body": "{\"type\":\"delta\",\"text\":\"今天\"}\n{\"type\":\"delta\",\"text\":\"我们\"}\n{\"type\":\"delta\",\"text\":\"将\"}\n{\"type\":\"delta\",\"text\":\"回\"}\n{\"type\":\"delta\",\"text\":\"顾\"}\n{\"type\":\"delta\",\"text\":\"季度\"}\n{\"type\":\"delta\",\"text\":\"销售\"}\n{\"type\":\"delta\",\"text\":\"业\"}\n{\"type\":\"delta\",\"text\":\"绩\"}\n{\"type\":\"delta\",\"text\":\"并\"}\n{\"type\":\"delta\",\"text\":\"讨论\"}\n{\"type\":\"done\"}\n"
+    },
+    {
+      "status": 200,
+      "body": "{\"type\":\"delta\",\"text\":\"今天\"}\n{\"type\":\"delta\",\"text\":\"我们\"}\n{\"type\":\"delta\",\"text\":\"将\"}\n{\"type\":\"delta\",\"text\":\"审\"}\n{\"type\":\"delta\",\"text\":\"查\"}\n{\"type\":\"delta\",\"text\":\"季度\"}\n{\"type\":\"delta\",\"text\":\"销售\"}\n{\"type\":\"delta\",\"text\":\"业\"}\n{\"type\":\"delta\",\"text\":\"绩\"}\n{\"type\":\"delta\",\"text\":\"并\"}\n{\"type\":\"delta\",\"text\":\"讨论\"}\n{\"type\":\"delta\",\"text\":\"预算\"}\n{\"type\":\"done\"}\n"
+    },
+    {
+      "status": 200,
+      "body": "{\"type\":\"delta\",\"text\":\"今天\"}\n{\"type\":\"delta\",\"text\":\"我们\"}\n{\"type\":\"delta\",\"text\":\"将\"}\n{\"type\":\"delta\",\"text\":\"回\"}\n{\"type\":\"delta\",\"text\":\"顾\"}\n{\"type\":\"delta\",\"text\":\"季度\"}\n{\"type\":\"delta\",\"text\":\"销售\"}\n{\"type\":\"delta\",\"text\":\"业\"}\n{\"type\":\"delta\",\"text\":\"绩\"}\n{\"type\":\"delta\",\"text\":\"并\"}\n{\"type\":\"delta\",\"text\":\"讨论\"}\n{\"type\":\"delta\",\"text\":\"下一\"}\n{\"type\":\"delta\",\"text\":\"步\"}\n{\"type\":\"delta\",\"text\":\"的\"}\n{\""
+    },
+    {
+      "status": 200,
+      "body": ""
+    },
+    {
+      "status": 200,
+      "body": "{\"type\":\"delta\",\"text\":\"今天\"}\n{\"type\":\"delta\",\"text\":\"我们\"}\n{\"type\":\"delta\",\"text\":\"将\"}\n{\"type\":\"delta\",\"text\":\"回\"}\n{\"type\":\"delta\",\"text\":\"顾\"}\n{\"type\":\"delta\",\"text\":\"本\"}\n{\"type\":\"delta\",\"text\":\"季度\"}\n{\"type\":\"delta\",\"text\":\"的\"}\n{\"type\":\"delta\",\"text\":\"销售\"}\n{\"type\":\"delta\",\"text\":\"业\"}\n{\"type\":\"delta\",\"text\":\"绩\"}\n{\"type\":\"delta\",\"text\":\"，并\"}\n{\"type\":\"delta\",\"text\":\"讨论\"}\n{\"type\":\"delta\",\"text\":\"明\"}\n{\""
+    }
+  ],
+  "jwtFindings": [
+    {
+      "path": "/api/speech-token",
+      "iss": "urn:ms.cognitiveservices",
+      "aud": [
+        "urn:ms.speech",
+        "urn:ms.speechservices.eastus2",
+        "urn:ms.vision.eastus2",
+        "urn:ms.microsofttranslator"
+      ]
+    }
+  ],
+  "keyLike": [],
+  "ws": [
+    {
+      "host": "eastus2.stt.speech.microsoft.com",
+      "path": "/speech/universal/v2",
+      "queryKeys": [
+        "language",
+        "format",
+        "lidEnabled",
+        "segmentationSilenceTimeoutMs",
+        "Authorization",
+        "X-ConnectionId",
+        "connectionId"
+      ],
+      "hasAuthInQuery": true
+    }
+  ],
+  "status": [
+    [
+      257,
+      "正在启动…"
+    ],
+    [
+      1262,
+      "正在听"
+    ]
+  ],
+  "consoleErrors": [],
+  "captionText": "会议实时中文字幕\n输入方式\n麦克风\n系统声音\n开始\n停止\n●\n当前状态\n正在听\n字幕显示\n▾\n弹出字幕小窗\n术语表\n?\n使用引导\n导出字幕\n大家早上好。\n今天我们将回顾本季度的销售结果，并讨论明年的预算。\n大家早上好。\n今天我们将回顾本季度的销售业绩，并讨论明年的预算。",
+  "scroll": [
+    1440,
+    1440
+  ],
+  "listenedAtMs": 1262
+}

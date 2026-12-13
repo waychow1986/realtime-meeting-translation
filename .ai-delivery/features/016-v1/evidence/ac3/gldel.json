@@ -1,0 +1,10 @@
+{
+  "glossary": [
+    200,
+    "{\"terms\":[],\"maxTerms\":500,\"maxChars\":100}"
+  ],
+  "tr": [
+    200,
+    "{\"type\":\"delta\",\"text\":\"Z\"}\n{\"type\":\"delta\",\"text\":\"or\"}\n{\"type\":\"delta\",\"text\":\"v\"}\n{\"type\":\"delta\",\"text\":\"ex\"}\n{\"type\":\"delta\",\"text\":\"qa\"}\n{\"type\":\"delta\",\"text\":\"878\"}\n{\"type\":\"delta\",\"text\":\"83\"}\n{\"type\":\"delta\",\"text\":\"c\"}\n{\"type\":\"delta\",\"text\":\" 项\"}\n{\"type\":\"delta\",\"text\":\"目\"}\n{\"type\":\"delta\",\"text\":\"今天\"}\n{\"type\":\"delta\",\"text\":\"启动\"}\n{\"type\":\"delta\",\"text\":\"。\"}\n{\"type\":\"done\"}\n"
+  ]
+}

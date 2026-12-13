@@ -1,0 +1,18 @@
+# AC-2/AC-4 接口证据（2026-12-13T22:21:08Z），服务 https://cand-b40ac76b8e96.eastus2.cloudapp.azure.com
+令牌值已遮盖，只保留签发方与长度
+
+## 同源 POST /api/speech-token，请求体 {}（与浏览器相同）
+HTTP/2 200 
+{"token": "<STS 短时语音令牌，已遮盖；JWT iss=urn:ms.cognitiveservices，长度=946>", "sttEndpoint": "wss://eastus2.stt.speech.microsoft.com/speech/universal/v2", "candidateLanguages": ["en-US", "zh-CN", "ja-JP", "ko-KR"], "segmentationSilenceMs": 800, "refreshAfterSeconds": 240}
+
+## 同源 POST /api/speech-token，无请求体
+HTTP/2 200 
+{"token": "<STS 短时语音令牌，已遮盖；JWT iss=urn:ms.cognitiveservices，长度=946>", "sttEndpoint": "wss://eastus2.stt.speech.microsoft.com/speech/universal/v2", "candidateLanguages": ["en-US", "zh-CN", "ja-JP", "ko-KR"], "segmentationSilenceMs": 800, "refreshAfterSeconds": 240}
+
+## 跨源 POST（Origin: https://evil.example）→ 同源校验不变
+HTTP/2 403 
+{"error": "forbidden_origin"}
+
+## GET /healthz
+HTTP/2 200 
+{"status": "ok"}

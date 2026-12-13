@@ -1,0 +1,190 @@
+{
+  "tag": "ac6-final-error-desktop",
+  "mode": "final-error",
+  "events": [
+    [
+      207,
+      "status",
+      "正在启动…"
+    ],
+    [
+      238,
+      "/api/speech-token",
+      200
+    ],
+    [
+      243,
+      "/api/glossary",
+      200
+    ],
+    [
+      1212,
+      "status",
+      "正在听"
+    ],
+    [
+      5262,
+      "/api/translations",
+      200
+    ],
+    [
+      5416,
+      "/api/translations",
+      200
+    ],
+    [
+      6145,
+      "/api/translations",
+      200
+    ],
+    [
+      6419,
+      "/api/translations",
+      200
+    ],
+    [
+      6539,
+      "/api/translations",
+      200
+    ],
+    [
+      7120,
+      "/api/translations",
+      200
+    ],
+    [
+      7632,
+      "/api/translations",
+      200
+    ],
+    [
+      8188,
+      "/api/translations",
+      200
+    ],
+    [
+      8704,
+      "/api/translations",
+      200
+    ],
+    [
+      9201,
+      "/api/translations",
+      200
+    ],
+    [
+      9446,
+      "/api/translations",
+      200
+    ],
+    [
+      10450,
+      "/api/translations",
+      200
+    ],
+    [
+      15247,
+      "/api/translations",
+      200
+    ],
+    [
+      15777,
+      "/api/translations",
+      200
+    ],
+    [
+      15974,
+      "/api/translations",
+      200
+    ],
+    [
+      16976,
+      "/api/translations",
+      200
+    ],
+    [
+      17281,
+      "status",
+      "出错"
+    ]
+  ],
+  "tr": [
+    {
+      "t": 4874,
+      "kind": "partial"
+    },
+    {
+      "t": 5373,
+      "kind": "partial"
+    },
+    {
+      "t": 5413,
+      "kind": "final"
+    },
+    {
+      "t": 5705,
+      "kind": "partial"
+    },
+    {
+      "t": 6229,
+      "kind": "partial"
+    },
+    {
+      "t": 6417,
+      "kind": "final"
+    },
+    {
+      "t": 6729,
+      "kind": "partial"
+    },
+    {
+      "t": 7282,
+      "kind": "partial"
+    },
+    {
+      "t": 7783,
+      "kind": "partial"
+    },
+    {
+      "t": 8331,
+      "kind": "partial"
+    },
+    {
+      "t": 8830,
+      "kind": "partial"
+    },
+    {
+      "t": 9444,
+      "kind": "final"
+    },
+    {
+      "t": 10447,
+      "kind": "final"
+    },
+    {
+      "t": 14816,
+      "kind": "partial"
+    },
+    {
+      "t": 15355,
+      "kind": "partial"
+    },
+    {
+      "t": 15972,
+      "kind": "final"
+    },
+    {
+      "t": 16752,
+      "kind": "partial"
+    },
+    {
+      "t": 16975,
+      "kind": "final"
+    }
+  ],
+  "clickAt": 194,
+  "firstSignalAt": 7238,
+  "secondsFromClick": 7.044,
+  "bodyText": "会议实时中文字幕\n输入方式\n麦克风\n系统声音\n开始\n停止\n⚠\n当前状态\n出错\n字幕显示\n▾\n弹出字幕小窗\n术语表\n?\n使用引导\n\n翻译已中断，请稍后重新开始。\n\n导出字幕\n⚠ 这句没能翻译Good morning, everyone.\n⚠ 这句没能翻译Today we will review the quarterly sales results and discuss the budget for next year.\n⚠ 这句没能翻译Good morning, everyone.",
+  "startEnabled": true
+}
