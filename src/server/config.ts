@@ -1,6 +1,9 @@
 import { LANGUAGE_CODE_PATTERN } from '../shared/contracts.js';
 
-export type AuthConfig = { mode: 'credential'; key: string } | { mode: 'platform-identity' };
+/** speech and chat-model: the organisation's policy disabled key authentication, so only the managed identity (016 TD-1601). */
+export type IdentityAuthConfig = { mode: 'platform-identity' };
+/** Only the glossary store still accepts a key (016 FR-004). */
+export type AuthConfig = { mode: 'credential'; key: string } | IdentityAuthConfig;
 
 export interface AppConfig {
   port: number;
@@ -13,12 +16,12 @@ export interface AppConfig {
     sttHost: string;
     sttEndpoint: string;
     region: string;
-    auth: AuthConfig;
+    auth: IdentityAuthConfig;
   };
   chat: {
     baseUrl: string;
     deployment: string;
-    auth: AuthConfig;
+    auth: IdentityAuthConfig;
   };
   /** Team glossary document store (TD-1001). */
   glossary: {
@@ -81,6 +84,14 @@ export function loadConfig(env: NodeJS.ProcessEnv): AppConfig {
     return { mode: 'platform-identity' };
   };
 
+  /** `<prefix>_AUTH_MODE` must be platform-identity; `<prefix>_KEY` is never read (016 FR-002, A-2). */
+  const identityOnlyAuth = (prefix: string): IdentityAuthConfig => {
+    const modeName = `${prefix}_AUTH_MODE`;
+    const mode = required(modeName);
+    if (mode && mode !== 'platform-identity') problems.push(modeName);
+    return { mode: 'platform-identity' };
+  };
+
   const integer = (name: string, fallback: number, min: number, max: number): number => {
     const raw = env[name]?.trim();
     if (raw === undefined || raw === '') {
@@ -99,10 +110,10 @@ export function loadConfig(env: NodeJS.ProcessEnv): AppConfig {
   const speechEndpoint = host('AIDH_DEP_SPEECH_ENDPOINT');
   const sttHost = host('AIDH_DEP_SPEECH_STT_HOST');
   const region = required('AIDH_DEP_SPEECH_REGION');
-  const speechAuth = auth('AIDH_DEP_SPEECH');
+  const speechAuth = identityOnlyAuth('AIDH_DEP_SPEECH');
   const chatEndpoint = host('AIDH_DEP_CHAT_MODEL_ENDPOINT');
   const deployment = required('AIDH_DEP_CHAT_MODEL_DEPLOYMENT');
-  const chatAuth = auth('AIDH_DEP_CHAT_MODEL');
+  const chatAuth = identityOnlyAuth('AIDH_DEP_CHAT_MODEL');
   const glossaryEndpoint = host('AIDH_DEP_GLOSSARY_STORE_ENDPOINT');
   const glossaryAccount = required('AIDH_DEP_GLOSSARY_STORE_ACCOUNT');
   if (glossaryAccount && !STORAGE_ACCOUNT_PATTERN.test(glossaryAccount)) problems.push('AIDH_DEP_GLOSSARY_STORE_ACCOUNT');

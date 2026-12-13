@@ -13,7 +13,30 @@ const PATTERNS: { rule: string; pattern: RegExp }[] = [
   { rule: 'api-key-assignment', pattern: /["']api-key["']\s*[:=]\s*["'][A-Za-z0-9]{32,}/i },
 ];
 
-/** Scans text for the injected dependency credentials (raw / base64 / url-encoded) and credential patterns. */
+const JWT = /eyJ[A-Za-z0-9_-]+\.(eyJ[A-Za-z0-9_-]+)\.[A-Za-z0-9_-]*/g;
+const ENTRA_ISSUER = /^https:\/\/(sts\.windows\.net|login\.microsoftonline\.com)\//;
+
+/**
+ * True when the text contains a JWT issued by Microsoft Entra (016 TD-1608). In remote mode the service's Entra token
+ * is obtained by the service identity, so tests cannot know its value and recognise it by issuer instead. The STS
+ * speech token handed to the browser has another issuer and does not match.
+ */
+export function containsEntraAccessToken(text: string): boolean {
+  for (const match of text.matchAll(JWT)) {
+    try {
+      const payload = JSON.parse(Buffer.from(match[1]!, 'base64url').toString('utf8')) as { iss?: unknown };
+      if (typeof payload.iss === 'string' && ENTRA_ISSUER.test(payload.iss)) return true;
+    } catch {
+      // not a JSON payload: not a token
+    }
+  }
+  return false;
+}
+
+/**
+ * Scans text for the injected dependency credentials (raw / base64 / url-encoded), credential patterns and Entra
+ * access tokens. Hits record the rule name and location only, never the secret.
+ */
 export class SecretScanner {
   private readonly needles: { rule: string; value: string }[];
   readonly hits: SecretHit[] = [];
@@ -25,7 +48,6 @@ export class SecretScanner {
       { rule: `${name}(base64)`, value: Buffer.from(value).toString('base64') },
       ...(encodeURIComponent(value) !== value ? [{ rule: `${name}(urlencoded)`, value: encodeURIComponent(value) }] : []),
     ]);
-    if (this.needles.length === 0) throw new Error('no credential values available to scan for');
   }
 
   scan(location: string, content: string | Buffer | undefined | null): void {
@@ -38,5 +60,6 @@ export class SecretScanner {
     for (const { rule, pattern } of PATTERNS) {
       if (pattern.test(text)) this.hits.push({ rule, location });
     }
+    if (containsEntraAccessToken(text)) this.hits.push({ rule: 'entra-access-token', location });
   }
 }

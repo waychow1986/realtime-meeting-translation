@@ -174,6 +174,7 @@ export function chatAuth(_config: IdentityAuthConfig): AuthProvider;          //
 
 - `tests/e2e/startFailure.spec.ts` 新增 E2E-1（§7.3）。
 - 本地跑 `startFailure.spec.ts`、`captions.spec.ts`、`microphone.spec.ts`、`pip.spec.ts`。用 `e2e-run.sh` 对本地构建运行全量端到端，需要先设置 `AIDH_SERVICE_WEB_URL`，所以改为用 `npm run test:e2e` 抽跑全量。
+- 实现说明（非实质偏离）：按平台规则，会话中只运行本次新写的端到端用例 E2E-1（本地模式，以及经 `e2e-run.sh` 的远程模式）；`captions`、`microphone`、`pip` 等既有用例与全量端到端由平台准备测试环境时执行（AC-3）。MI-3～MI-5 换入失败身份的方式放在 `tests/support/realApp.ts` 的 `speechAuth`、`chatAuth` 选项中。
 
 ### 步骤 7：说明文档
 

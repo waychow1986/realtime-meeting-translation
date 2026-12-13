@@ -13,7 +13,6 @@ import type { GlossaryTerm } from '../../src/shared/glossary.js';
 import { MemoryLogSink } from '../support/memoryLogSink.js';
 import { MemoryStore } from '../support/memoryGlossaryStore.js';
 
-const SECRET = 'unit-glossary-secret-key-123';
 const SAME = { origin: 'http://app.test', host: 'app.test', 'sec-fetch-site': 'same-origin' };
 const READ_SAME = { host: 'app.test', 'sec-fetch-site': 'same-origin' };
 const JSON_HEADERS = { ...SAME, 'content-type': 'application/json' };
@@ -60,12 +59,10 @@ async function harness(limits: Partial<RateLimits> = {}, output = '日神号发�
       AIDH_DEP_SPEECH_ENDPOINT: 'speech.example:443',
       AIDH_DEP_SPEECH_STT_HOST: 'eastus2.stt.speech.microsoft.com:443',
       AIDH_DEP_SPEECH_REGION: 'eastus2',
-      AIDH_DEP_SPEECH_AUTH_MODE: 'credential',
-      AIDH_DEP_SPEECH_KEY: SECRET,
+      AIDH_DEP_SPEECH_AUTH_MODE: 'platform-identity',
       AIDH_DEP_CHAT_MODEL_ENDPOINT: 'llm.example:443',
       AIDH_DEP_CHAT_MODEL_DEPLOYMENT: 'gpt-5.1',
-      AIDH_DEP_CHAT_MODEL_AUTH_MODE: 'credential',
-      AIDH_DEP_CHAT_MODEL_KEY: SECRET,
+      AIDH_DEP_CHAT_MODEL_AUTH_MODE: 'platform-identity',
       AIDH_DEP_GLOSSARY_STORE_ENDPOINT: 'glossary.blob.example:443',
       AIDH_DEP_GLOSSARY_STORE_ACCOUNT: 'glossaryunit',
       AIDH_DEP_GLOSSARY_STORE_CONTAINER: 'glossary',

@@ -28,16 +28,16 @@ AIDelivery Hub project: 会议中把外语发言实时翻译成中文字幕的 W
 
 | 变量 | 说明 |
 | --- | --- |
-| `AIDH_DEP_SPEECH_ENDPOINT`、`AIDH_DEP_SPEECH_STT_HOST`、`AIDH_DEP_SPEECH_REGION`、`AIDH_DEP_SPEECH_AUTH_MODE`、`AIDH_DEP_SPEECH_KEY` | 语音依赖（平台注入）；`AUTH_MODE` 为 `credential` 时需要 `KEY`，为 `platform-identity` 时使用托管身份 |
-| `AIDH_DEP_CHAT_MODEL_ENDPOINT`、`AIDH_DEP_CHAT_MODEL_DEPLOYMENT`、`AIDH_DEP_CHAT_MODEL_AUTH_MODE`、`AIDH_DEP_CHAT_MODEL_KEY` | 大模型依赖（平台注入），同上 |
-| `AIDH_DEP_GLOSSARY_STORE_ENDPOINT`、`AIDH_DEP_GLOSSARY_STORE_ACCOUNT`、`AIDH_DEP_GLOSSARY_STORE_CONTAINER`、`AIDH_DEP_GLOSSARY_STORE_AUTH_MODE`、`AIDH_DEP_GLOSSARY_STORE_KEY` | 术语表存储依赖（Azure Blob，平台注入），同上；整份术语表是容器中的一个 JSON 文档 `glossary.json` |
+| `AIDH_DEP_SPEECH_ENDPOINT`、`AIDH_DEP_SPEECH_STT_HOST`、`AIDH_DEP_SPEECH_REGION`、`AIDH_DEP_SPEECH_AUTH_MODE` | 语音依赖（平台注入）；组织策略已关闭该服务的密钥认证，`AUTH_MODE` 只接受 `platform-identity`（托管身份），配置为 `credential` 或其他值时启动报 `config_invalid` 并以退出码 1 结束；不读取 `AIDH_DEP_SPEECH_KEY` |
+| `AIDH_DEP_CHAT_MODEL_ENDPOINT`、`AIDH_DEP_CHAT_MODEL_DEPLOYMENT`、`AIDH_DEP_CHAT_MODEL_AUTH_MODE` | 大模型依赖（平台注入），同上：只接受 `platform-identity`，不读取 `AIDH_DEP_CHAT_MODEL_KEY` |
+| `AIDH_DEP_GLOSSARY_STORE_ENDPOINT`、`AIDH_DEP_GLOSSARY_STORE_ACCOUNT`、`AIDH_DEP_GLOSSARY_STORE_CONTAINER`、`AIDH_DEP_GLOSSARY_STORE_AUTH_MODE`、`AIDH_DEP_GLOSSARY_STORE_KEY` | 术语表存储依赖（Azure Blob，平台注入）；`AUTH_MODE` 为 `credential` 时需要 `KEY`，为 `platform-identity` 时使用托管身份；整份术语表是容器中的一个 JSON 文档 `glossary.json` |
 | `PORT` | 监听端口，默认 `8080` |
 | `LOG_LEVEL` | 默认 `info` |
 | `CANDIDATE_LANGUAGES` | 连续语言识别候选语言，默认 `en-US,zh-CN,ja-JP,ko-KR`（1～10 项） |
 | `SEGMENTATION_SILENCE_MS` | 断句静音阈值，默认 `800`（300～2000） |
 | `TRUSTED_PROXY_HOPS` | 可信代理跳数（限流取网关追加的客户端地址），默认 `1`（0～3） |
 
-配置缺失或不合法时进程以 `event=config_invalid` 退出，日志只列出变量名，不输出取值。密钥只在服务端使用，浏览器只拿到短时语音令牌。
+配置缺失或不合法时进程以 `event=config_invalid` 退出，日志只列出变量名，不输出取值。语音与模型服务只用托管身份（Microsoft Entra 令牌，作用域 `https://cognitiveservices.azure.com/.default`；语音服务以它向 STS 换取短时语音令牌）；术语表存储的密钥或托管身份只在服务端使用；浏览器只拿到短时语音令牌。
 
 ## 界面（v1 产品化，设计依据见 `.ai-delivery/features/002-v1/design.md`）
 
@@ -70,7 +70,7 @@ npm run test:load                   # 构建后运行负载验收 ML-1（tests/e
 
 本地运行：`npm run build && node dist/server/main.js`，访问 `http://localhost:8080`（localhost 为安全上下文，可使用麦克风）。
 
-端到端测试说明：`npm run test:e2e` 在 `xvfb-run`（虚拟屏幕 1920×1080）下以有界面（headed）Chromium 运行，`workers: 1` 串行执行（各用例共用依赖实例的并发与配额）；本机需安装 `xvfb`。服务端在本机端口 `18180+` 启动构建产物，服务端输出写入 `test-results/server-logs/`（用于检查日志不含客户内容）；浏览器使用完整版 Chromium（`channel: 'chromium'`，headless shell 不支持假音频采集），以 `--use-fake-device-for-media-stream --use-file-for-fake-audio-capture` 把 TTS 合成的英语 WAV 作为麦克风输入。测试素材见 `tests/fixtures/sentences.en.json`（`meeting` 组为 6 句会议发言，附参考译文、关键要素与唯一锚点，用于流式临时字幕、含义一致与多句不重不漏的测试）。TTS 按句合成后拼接（前导静音 1 秒、句间 2 秒、末尾 4 秒），WAV 与每句起止时间（`.json`）缓存在系统临时目录；TTS 鉴权与应用相同，按 `AIDH_DEP_SPEECH_AUTH_MODE` 签发短时令牌后以 `Authorization: Bearer` 调用。假麦克风会循环播放 WAV，因此“字幕条数恰好等于句数”的断言在末尾静音之后、循环重放第一句之前进行。
+端到端测试说明：`npm run test:e2e` 在 `xvfb-run`（虚拟屏幕 1920×1080）下以有界面（headed）Chromium 运行，`workers: 1` 串行执行（各用例共用依赖实例的并发与配额）；本机需安装 `xvfb`。服务端在本机端口 `18180+` 启动构建产物，服务端输出写入 `test-results/server-logs/`（用于检查日志不含客户内容）；浏览器使用完整版 Chromium（`channel: 'chromium'`，headless shell 不支持假音频采集），以 `--use-fake-device-for-media-stream --use-file-for-fake-audio-capture` 把 TTS 合成的英语 WAV 作为麦克风输入。测试素材见 `tests/fixtures/sentences.en.json`（`meeting` 组为 6 句会议发言，附参考译文、关键要素与唯一锚点，用于流式临时字幕、含义一致与多句不重不漏的测试）。TTS 按句合成后拼接（前导静音 1 秒、句间 2 秒、末尾 4 秒），WAV 与每句起止时间（`.json`）缓存在系统临时目录；TTS 用托管身份取得的 Entra 令牌，以 `Authorization: Bearer` 直接调用语音资源自定义子域（`AIDH_DEP_SPEECH_ENDPOINT`）的 `/tts/cognitiveservices/v1`，不经 STS，不需要密钥。假麦克风会循环播放 WAV，因此“字幕条数恰好等于句数”的断言在末尾静音之后、循环重放第一句之前进行。
 
 系统声音验收在 `tests/e2e/system.spec.ts`（IQA-101～112、114～117）：每个 worker 用 Playwright 路由打开一个标题为 `RTMT-player-<worker 序号>` 的“播放器”标签页（`tests/support/player.ts`），播放 TTS 合成的 `multi` 组素材；Chromium 以 `--auto-select-tab-capture-source-by-title=…` 自动选中该标签页并共享其音频，同时假麦克风播放 `interference` 组（干扰句，用于验证只翻译所选来源）。取消共享用不存在的标题让共享窗口停留，再由 `tests/support/xkey.py`（Python 3 + `libX11`/`libXtst`，通过 XTest 发送 Esc）关闭；“共享内容没有声音”用 `--auto-select-desktop-capture-source=Entire screen`。默认设备模拟为 Windows Chrome，与 Linux 相关的断言用 `test.use({ userAgent })` 覆盖。IQA-109 需要 Playwright Firefox（`npx playwright install firefox`）；Playwright Firefox 中 Speech SDK 的 AudioWorklet（blob 脚本）被 CSP `script-src 'self'` 拦截，麦克风识别停在“正在启动…”，该用例只验证改回麦克风后可以发起采集（既有限制，v1 端到端测试只覆盖 Chromium）；同一用例也验证 IQA-123（“弹出字幕小窗”不可用并显示原因）。注意 Playwright 自带的 Firefox 159 在安全上下文（如 `http://localhost`）中已提供 Document Picture-in-Picture，该用例在页面脚本运行前移除这个 API 来模拟不支持的浏览器。
 
@@ -115,7 +115,7 @@ npm run test:load                   # 构建后运行负载验收 ML-1（tests/e
 
 - 服务端到语音令牌服务（STS）、翻译服务、术语表存储与身份认证服务的连接由进程内唯一的 `src/server/upstream/connections.ts` 管理：STS 与翻译服务各用一个 undici `Pool`，术语表存储（`BlobServiceClient` 的 `agent`）与身份认证服务（`DefaultAzureCredential` 的 `agent`）各用一个 keep-alive `https.Agent`。每个外部服务每个实例最多 128 个连接（`MAX_CONNECTIONS_PER_UPSTREAM`），空闲连接保留供之后的请求复用；超过上限的请求在池内等待，等待时间计入该请求原有的时限（翻译临时 10 秒、定稿 20 秒，STS 单次 10 秒，术语表读取 5 秒），超时按原有规则处理。服务装配在 `src/server/services.ts`（`main.ts` 与集成测试共用）。
 - 浏览器中途中止翻译请求（例如一句话定稿时中止它的临时翻译）时，服务端照旧立即记一条 `client_aborted` 并停止写回，但不再中止上游响应，而是在后台读完丢弃（以原时限为界），连接回池；`[DONE]` 之后最多再读 500 ms 等响应结束，不立即取消。这样每句话不必新建 TCP+TLS 连接。
-- 每 60 秒按外部服务各写一行 `{"event":"upstream_connections","upstream":"<speech-sts|chat-model|glossary-store|identity>","connections":<当时已建立的连接数>}`（`identity` 只在有依赖使用 `platform-identity` 时出现）。部署声明的错误日志规则 `upstream-connections-over-cap` 在连接数超过 128 时报告。
+- 每 60 秒按外部服务各写一行 `{"event":"upstream_connections","upstream":"<speech-sts|chat-model|glossary-store|identity>","connections":<当时已建立的连接数>}`（语音与模型服务只用托管身份，所以 `identity` 一项始终出现）。部署声明的错误日志规则 `upstream-connections-over-cap` 在连接数超过 128 时报告。
 - 注意：生产镜像是 Node 22，全局 `fetch` 用 HTTP/1.1；Node 26 起全局 `fetch` 与 Azure 协商 HTTP/2，因此集成测试 IT-1（`tests/integration/connectionReuse.int.test.ts`）把测试进程的全局分发器设为与 Node 22 相同的 HTTP/1.1，以复现生产行为。
 
 点“开始”后的开始阶段（Feature 014）：从拿到麦克风或共享起最多 30 秒（`src/web/startPhase.ts`）。识别会话只有在语音 SDK 报告 `sessionStarted` 后才算建立。期间服务端回复失败（如取不到语音令牌的 502）、识别连接被明确报告失败时立即进入“出错”；没有响应或识别会话迟迟建立不起来时满 30 秒进入“出错”。两种情况都提示“连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。”；被按客户端限流拒绝（429）时提示“请求过于频繁，请稍候再点击“开始”。”。都会释放麦克风或共享，“开始”重新可用，不自动重试；超时后才到的结果不改变状态。“正在启动…”期间点“停止”仍回到“已停止”。会议进行中翻译连不上时的处理（“翻译已中断，请稍后重新开始。”）不变。
@@ -140,4 +140,4 @@ npm run test:load                   # 构建后运行负载验收 ML-1（tests/e
 
 ## 待人工确认的事项
 
-以下事项由技术方案提出、随设计确认决定（见设计“开放决策”），实现未替人选择：认证方式（两种方式均已实现）、是否仅部署测试环境、依赖 IaC 资源清单。
+以下事项由技术方案提出、随设计确认决定（见设计“开放决策”），实现未替人选择：是否仅部署测试环境、依赖 IaC 资源清单。认证方式已由 Feature 016 决定：语音与模型服务只用托管身份（组织策略已关闭其密钥认证），术语表存储仍支持两种方式。
