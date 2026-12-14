@@ -2,6 +2,8 @@
 # Probe for dependency "chat-model" (Azure AI Foundry chat model deployment, gpt-5.1 by default).
 # Reports: reachable, authenticated, and constraint
 #   reasoning-disabled : a call with reasoning_effort "none" succeeds and uses 0 reasoning tokens
+# Authenticates only with the managed identity (platform-identity, the default when the auth mode is
+# not set): the organisation's policy has disabled key authentication, so no key is read (016 TD-1605).
 # Never prints secrets, tokens or model output text.
 set -u
 
@@ -30,7 +32,7 @@ host_of() {
 
 HOST="$(host_of "${AIDH_DEP_CHAT_MODEL_ENDPOINT:-}")"
 DEPLOYMENT="${AIDH_DEP_CHAT_MODEL_DEPLOYMENT:-}"
-AUTH_MODE="${AIDH_DEP_CHAT_MODEL_AUTH_MODE:-credential}"
+AUTH_MODE="${AIDH_DEP_CHAT_MODEL_AUTH_MODE:-platform-identity}"
 
 if [ -z "$HOST" ] || [ -z "$DEPLOYMENT" ]; then
   rd_evidence="ENDPOINT or DEPLOYMENT access field is empty"; write_result; exit 0
@@ -60,11 +62,6 @@ get_entra_token() {
 
 HDR_FILE="$WORK/auth.hdr"
 case "$AUTH_MODE" in
-  credential)
-    if [ -z "${AIDH_DEP_CHAT_MODEL_KEY:-}" ]; then
-      rd_evidence="auth mode credential but KEY access field is empty"; write_result; exit 0
-    fi
-    printf 'api-key: %s\n' "$AIDH_DEP_CHAT_MODEL_KEY" > "$HDR_FILE" ;;
   platform-identity)
     ENTRA="$(get_entra_token)"
     if [ -z "$ENTRA" ]; then
@@ -75,7 +72,8 @@ case "$AUTH_MODE" in
     fi
     printf 'Authorization: Bearer %s\n' "$ENTRA" > "$HDR_FILE" ;;
   *)
-    rd_evidence="unknown auth mode"; write_result; exit 0 ;;
+    # credential or any other value: never fall back to a key (FR-016); the value itself is not echoed.
+    rd_evidence="auth mode not supported: only platform-identity is accepted"; write_result; exit 0 ;;
 esac
 
 jq -n --arg model "$DEPLOYMENT" '{

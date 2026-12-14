@@ -1,5 +1,8 @@
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import type { Page, Route } from '@playwright/test';
 import { requireEnv } from '../support/env.js';
+import { SecretScanner } from '../support/secretScan.js';
 import {
   ERROR,
   RUNNING,
@@ -288,6 +291,58 @@ test.describe('开始时服务端取不到语音令牌（014）', () => {
       await expectStartFailed(page, START_UNREACHABLE);
     } finally {
       await ownServer?.stop();
+    }
+  });
+});
+
+test.describe('服务的托管身份取不到令牌（016）', () => {
+  test('AC-6 服务的托管身份取不到令牌：点“开始”后 30 秒内转为出错并提示连不上服务', async ({ harness, server }, testInfo) => {
+    test.setTimeout(120_000);
+    const { page } = harness;
+    let target = '/';
+    let ownServer: Awaited<ReturnType<typeof launchLocalServer>> | undefined;
+    const logName = `e2e1-${testInfo.workerIndex}`;
+    if (server.remote) {
+      // The deployed service's identity cannot be taken away: replay its documented 502 in the browser. The real
+      // identity failures are proven by this test in local mode and by MI-3..MI-5 against dev (016 §7.3).
+      testInfo.annotations.push({ type: 'injected-response', description: 'POST /api/speech-token → 502 upstream_unavailable (contract §3.1)' });
+      await page.route('**/api/speech-token', (route) =>
+        route.fulfill({ status: 502, contentType: 'application/json', body: '{"error":"upstream_unavailable"}' }),
+      );
+    } else {
+      // A real server whose managed identity cannot obtain a token: no federated token file, unreachable authority.
+      ownServer = await launchLocalServer(logName, 18_290 + testInfo.workerIndex, {
+        AZURE_FEDERATED_TOKEN_FILE: '/nonexistent/aidh-016-token',
+        AZURE_AUTHORITY_HOST: 'https://127.0.0.1:1/',
+      });
+      target = `${ownServer.baseURL}/`;
+    }
+    try {
+      await page.goto(target);
+      const responses: number[] = [];
+      page.on('response', (response) => {
+        if (response.url().endsWith('/api/speech-token')) responses.push(response.status());
+      });
+      await startButton(page).click();
+      const elapsed = await msUntilError(page, DEADLINE_WITH_MARGIN_MS);
+      expect(elapsed).toBeLessThanOrEqual(DEADLINE_WITH_MARGIN_MS);
+      expect(responses).toEqual([502]);
+      await expectStartFailed(page, START_UNREACHABLE);
+    } finally {
+      await ownServer?.stop();
+    }
+    if (ownServer) {
+      const log = await readFile(path.resolve('test-results', 'server-logs', `${logName}.log`), 'utf8');
+      const failures = log
+        .split('\n')
+        .filter((line) => line.trim().startsWith('{'))
+        .map((line) => JSON.parse(line) as Record<string, unknown>)
+        .filter((record) => record.event === 'speech_token_failed');
+      expect(failures.length).toBeGreaterThan(0);
+      expect(failures[0]).toMatchObject({ upstream: 'speech-sts', errorCode: 'upstream_unavailable', authMode: 'platform-identity' });
+      const scanner = new SecretScanner();
+      scanner.scan('server log', log);
+      expect(scanner.hits).toEqual([]);
     }
   });
 });

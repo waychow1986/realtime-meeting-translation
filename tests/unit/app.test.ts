@@ -7,6 +7,8 @@ import { buildApp, type AppDeps } from '../../src/server/http/app.js';
 import { loadConfig } from '../../src/server/config.js';
 import { createLogger } from '../../src/server/logger.js';
 import { UpstreamError } from '../../src/server/errors.js';
+import { identityAuth } from '../../src/server/auth/azureAuth.js';
+import { createSpeechTokenService } from '../../src/server/speech/tokenService.js';
 import type { Translator, TranslateResult } from '../../src/server/translation/translator.js';
 import { MemoryLogSink } from '../support/memoryLogSink.js';
 import { MemoryStore } from '../support/memoryGlossaryStore.js';
@@ -43,12 +45,10 @@ function config(overrides: Record<string, string> = {}) {
     AIDH_DEP_SPEECH_ENDPOINT: 'speech.example:443',
     AIDH_DEP_SPEECH_STT_HOST: 'eastus2.stt.speech.microsoft.com:443',
     AIDH_DEP_SPEECH_REGION: 'eastus2',
-    AIDH_DEP_SPEECH_AUTH_MODE: 'credential',
-    AIDH_DEP_SPEECH_KEY: SECRET,
+    AIDH_DEP_SPEECH_AUTH_MODE: 'platform-identity',
     AIDH_DEP_CHAT_MODEL_ENDPOINT: 'llm.example:443',
     AIDH_DEP_CHAT_MODEL_DEPLOYMENT: 'gpt-5.1',
-    AIDH_DEP_CHAT_MODEL_AUTH_MODE: 'credential',
-    AIDH_DEP_CHAT_MODEL_KEY: SECRET,
+    AIDH_DEP_CHAT_MODEL_AUTH_MODE: 'platform-identity',
     AIDH_DEP_GLOSSARY_STORE_ENDPOINT: 'glossary.blob.example:443',
     AIDH_DEP_GLOSSARY_STORE_ACCOUNT: 'glossaryunit',
     AIDH_DEP_GLOSSARY_STORE_CONTAINER: 'glossary',
@@ -577,6 +577,75 @@ describe('error handling', () => {
     expect(res.body).not.toContain(SECRET);
     expect(sink.raw()).not.toContain(SECRET);
     expect(sink.raw()).not.toContain('boom');
+    await app.close();
+  });
+});
+
+describe('POST /api/speech-token with the managed identity (016 APP-1, APP-2)', () => {
+  // An Entra-style access token carrying a sentinel; it must never reach the response or the logs (AC-4, FR-012).
+  const ENTRA_SENTINEL = 'entra-sentinel-7f3c9a';
+  const entraToken = [
+    Buffer.from(JSON.stringify({ alg: 'RS256', typ: 'JWT' })).toString('base64url'),
+    Buffer.from(JSON.stringify({ iss: 'https://sts.windows.net/00000000-0000-0000-0000-000000000000/', sub: ENTRA_SENTINEL })).toString('base64url'),
+    ENTRA_SENTINEL,
+  ].join('.');
+
+  function stsTokenService(getToken: () => Promise<{ token: string } | null>, sts: (headers: Record<string, string>) => Response) {
+    return createSpeechTokenService({
+      stsBaseUrl: 'https://speech.example',
+      auth: identityAuth({ getToken }),
+      fetch: async (_url, init) => sts((init?.headers ?? {}) as Record<string, string>),
+      retryDelayMs: 1,
+    });
+  }
+
+  it.each([
+    [
+      'the identity token cannot be obtained',
+      stsTokenService(
+        async () => {
+          throw new Error(`identity failure ${ENTRA_SENTINEL}`);
+        },
+        () => new Response('sts-short-token', { status: 200 }),
+      ),
+    ],
+    [
+      'STS rejects the identity (401)',
+      stsTokenService(
+        async () => ({ token: entraToken }),
+        () => new Response(JSON.stringify({ error: { code: 'PermissionDenied', message: ENTRA_SENTINEL } }), { status: 401 }),
+      ),
+    ],
+  ])('APP-1 returns 502 upstream_unavailable when %s, logging no token (AC-6, AC-4)', async (_label, tokenService) => {
+    const { app, sink } = await harness({ tokenService });
+    const res = await app.inject({ method: 'POST', url: '/api/speech-token', headers: SAME });
+    expect(res.statusCode).toBe(502);
+    expect(res.json()).toEqual({ error: 'upstream_unavailable' });
+    const failure = sink.records().find((r) => r.event === 'speech_token_failed');
+    expect(failure).toMatchObject({ level: 'error', upstream: 'speech-sts', errorCode: 'upstream_unavailable', authMode: 'platform-identity' });
+    expect(res.body).not.toContain(ENTRA_SENTINEL);
+    expect(sink.raw()).not.toContain(ENTRA_SENTINEL);
+    await app.close();
+  });
+
+  it('APP-2 returns exactly the five fields with the STS token, never the Entra token (AC-2, AC-4)', async () => {
+    let authorization: string | undefined;
+    const tokenService = stsTokenService(
+      async () => ({ token: entraToken }),
+      (headers) => {
+        authorization = headers.Authorization;
+        return new Response('sts-short-token', { status: 200 });
+      },
+    );
+    const { app, sink } = await harness({ tokenService });
+    const res = await app.inject({ method: 'POST', url: '/api/speech-token', headers: SAME });
+    expect(res.statusCode).toBe(200);
+    const body = res.json<Record<string, unknown>>();
+    expect(Object.keys(body).sort()).toEqual(['candidateLanguages', 'refreshAfterSeconds', 'segmentationSilenceMs', 'sttEndpoint', 'token']);
+    expect(body.token).toBe('sts-short-token');
+    expect(authorization).toBe(`Bearer ${entraToken}`);
+    expect(res.body).not.toContain(ENTRA_SENTINEL);
+    expect(sink.raw()).not.toContain(ENTRA_SENTINEL);
     await app.close();
   });
 });

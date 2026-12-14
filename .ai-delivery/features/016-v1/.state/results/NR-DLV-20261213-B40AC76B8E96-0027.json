@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "编码计划第 4 版：设计沿用第 3 版（D-1 选 A，speech 的 identityAccess 为 “Cognitive Services User”，范围只限该语音账户，第 6 步探测中 STS issueToken 返回 200 即证明可用），只处理计划评审的 4 条观察项：改正 README 与 §6.6 中测试素材合成的写法（Entra 令牌直接调用自定义子域合成，不经 STS），更新 H-4 的角色说法，§9.0 补充不用自定义角色的理由，§7.3 写明测试环境上 AC-6 页面部分是浏览器侧重放、真实失败的证据另有来源；对 dev 重跑探测，speech 仍为 401 PermissionDenied（新角色尚未授权，符合预期），chat-model 通过。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/016-v1/plan.md"
+  ],
+  "narrowings": [],
+  "testChanges": [
+    "tests/unit/config.test.ts",
+    "tests/unit/app.test.ts",
+    "tests/unit/glossaryApi.test.ts",
+    "tests/unit/tokenService.test.ts",
+    "tests/unit/translator.test.ts",
+    "tests/support/secretScan.ts",
+    "tests/support/tts.ts",
+    "tests/e2e/startFailure.spec.ts"
+  ]
+}

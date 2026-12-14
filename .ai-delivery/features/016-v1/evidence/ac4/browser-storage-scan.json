@@ -1,0 +1,9 @@
+{
+ "localStorageKeys": [
+  "rtmt.guideSeen"
+ ],
+ "sessionStorageKeys": [],
+ "jwtInStorage": false,
+ "cookies": "",
+ "jwtInDOM": false
+}

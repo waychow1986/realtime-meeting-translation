@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "needs-answer",
+  "summary": "已在 dev 实例上核实：Speech User 角色的 Entra 令牌可以直接用于实时识别（WebSocket 101，需带 Ocp-Apim-Custom-Domain-Name）和自定义子域的语音合成（200），但 STS issueToken 以 401 PermissionDenied 拒绝换取短时令牌（授权失败，不是认证失败）。文档给的两种 Entra 用法都会让浏览器拿到 Entra 令牌，与意图和 AC-4 冲突。已修订：探测脚本增加错误码与直连诊断，并已在 dev 上运行；测试合成改为直接用 Entra 令牌；删除 TTS_HOST。浏览器取得语音令牌的方式需要按 D-1 决定。",
+  "asks": [
+    {
+      "kind": "decide",
+      "category": "technical",
+      "question": "D-1（speech，dev 与 test）：dev 实测显示，“Cognitive Services Speech User” 的 Entra 令牌在 STS /sts/v1.0/issueToken 上返回 401 PermissionDenied（“Principal does not have access to API/Operation”），但同一令牌在实时识别 WebSocket 上返回 101（区域主机加 Ocp-Apim-Custom-Domain-Name），在自定义子域的 TTS 和 speechtotext 接口上返回 200。资源 ID 错误的 aad# 形式返回的是另一种 401（“invalid subscription key”），说明 E-1 的令牌已通过认证、只是没有权限。浏览器要直接连接识别端点（意图“不做的事”第 3 条），而 AC-4 要求只给浏览器 STS 短时令牌。应该如何让 Entra 身份取得语音令牌？证据见 plan.md §1 E-1～E-6，选项比较见 §9.0。",
+      "recommended": "A：把 docs/dependencies.json 中 speech 的 identityAccess 角色改为 “Cognitive Services User”（数据操作 Microsoft.CognitiveServices/*，范围只限这一个语音账户）。代码设计与第 1 版相同（Entra → STS → 短时令牌），已确认的行为全部不变。代价：意图假设 1（“不需要新增角色”）要随之修订；角色比 Speech User 宽，但该资源已关闭密钥认证，取到的密钥用不了。这一选项本会话无法授权验证（S-3），要在第 6 步重新授权后由平台探测证明（H-6）；如果仍然返回 401，再在 B 和 C 中选择。",
+      "alternatives": [
+        "B：服务端中转识别 WebSocket。服务用 Entra 令牌连接区域端点，dev 已证明可连（101），浏览器改为连接本服务。这会改变浏览器连接方式和 /api/speech-token 的字段含义（违反意图“不做的事”第 3 条、AC-2 和 AC-4），属于范围变更，需要退回意图或规格，工作量大，建议单独交付。",
+        "C：把 Entra 令牌交给浏览器（aad#<资源 ID>#<令牌>，或 SDK 用自定义域名加令牌）。这违反意图“不做的事”第 3 条、AC-4 和宪章“凭据保留在服务端”；该令牌约 1 小时有效，还能直接调用 chat-model。不推荐。"
+      ]
+    }
+  ],
+  "outputs": [
+    ".ai-delivery/features/016-v1/plan.md",
+    "docs/dependencies.json",
+    "infra/probes/speech.sh",
+    "infra/speech/main.tf"
+  ]
+}

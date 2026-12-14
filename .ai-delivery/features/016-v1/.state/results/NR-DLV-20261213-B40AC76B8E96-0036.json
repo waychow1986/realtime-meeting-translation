@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "system-current",
+  "result": "done",
+  "summary": "按分支代码把系统现状更新为 Feature 016 发布后的状态：语音与模型服务只用托管身份（配置、鉴权模块、IaC 关闭密钥认证、依赖声明去掉 KEY 与 TTS_HOST 且 speech 角色改为 Cognitive Services User、探测脚本、测试语音合成与新增测试），其余部分保持原样。",
+  "asks": [],
+  "outputs": [".ai-delivery/system-current.md"]
+}

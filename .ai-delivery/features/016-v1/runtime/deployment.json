@@ -1,0 +1,24 @@
+{
+  "developerSetupCommands": [
+    "npm ci"
+  ],
+  "developerValidationCommands": {
+    "staticAnalysis": [
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "build": [
+      "npm run build"
+    ],
+    "developerTests": [
+      "npm test"
+    ],
+    "integrationTests": [
+      "npm run test:integration"
+    ],
+    "functionalTests": [
+      "bash scripts/e2e-run.sh 201 tests/e2e/startFailure.spec.ts tests/e2e/captions.spec.ts",
+      "bash scripts/e2e-run.sh 211 tests/e2e/microphone.spec.ts tests/e2e/pip.spec.ts"
+    ]
+  }
+}

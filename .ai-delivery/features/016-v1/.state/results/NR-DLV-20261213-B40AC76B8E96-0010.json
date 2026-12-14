@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "编码计划已写出：speech 与 chat-model 的配置只接受 platform-identity（credential 报 config_invalid 退出 1），删除按密钥生成鉴权头的代码；IaC 关闭密钥认证并删除 key 输出，依赖声明删除两项 KEY，探测脚本默认且只用托管身份（以上声明文件已随计划改好）；测试泄露扫描改为按签发方识别 Entra 令牌；以单元、dev 真实实例集成测试（含真实身份失败与受众错误令牌）和全量端到端证明 AC-1～AC-8；第 6 步须为两项依赖的 dev 与 test 都选 platform-identity。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/016-v1/plan.md",
+    ".ai-delivery/features/016-v1/runtime/deployment.json",
+    "docs/dependencies.json",
+    "infra/probes/speech.sh",
+    "infra/probes/chat-model.sh",
+    "infra/speech/main.tf",
+    "infra/chat-model/main.tf"
+  ],
+  "narrowings": [],
+  "testChanges": [
+    "tests/unit/config.test.ts",
+    "tests/unit/app.test.ts",
+    "tests/unit/glossaryApi.test.ts",
+    "tests/unit/tokenService.test.ts",
+    "tests/unit/translator.test.ts",
+    "tests/support/secretScan.ts",
+    "tests/support/tts.ts",
+    "tests/e2e/startFailure.spec.ts"
+  ]
+}

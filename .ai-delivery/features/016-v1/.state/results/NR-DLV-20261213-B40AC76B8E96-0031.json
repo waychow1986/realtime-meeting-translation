@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "speech 与 chat-model 改为只接受托管身份（platform-identity）：配置成 credential 时报 config_invalid 并以退出码 1 结束；删除密钥鉴权头；测试泄露扫描能识别 Entra 令牌；测试语音合成用 Entra 令牌直接调用自定义子域；新增 E2E-1；README 同步。dev 上已确认 STS issueToken 对 Cognitive Services User 角色返回 200（H-6），两个探测脚本均成功。本会话实际运行：lint、typecheck、build 通过；npm test 554/554 通过（6 秒）；npm run test:integration 对 dev 45/45 通过（120 秒，含 MI-1～MI-7）；E2E-1 本地模式通过（45 秒），经 e2e-run.sh 远程模式通过（48 秒，Playwright 退出码 0；脚本因本 Pod 只读的 .ai-delivery/smoke 清理失败而以 1 退出，这是环境问题，详见报告）。未运行：其余既有端到端用例与全量端到端命令，由平台在测试环境执行；没有在测试环境验证过任何用例。",
+  "asks": [],
+  "outputs": [
+    "src/server/config.ts",
+    "src/server/auth/azureAuth.ts",
+    "tests/support/secretScan.ts",
+    "tests/support/tts.ts",
+    "tests/support/realApp.ts",
+    "tests/unit/config.test.ts",
+    "tests/unit/tokenService.test.ts",
+    "tests/unit/translator.test.ts",
+    "tests/unit/app.test.ts",
+    "tests/unit/glossaryApi.test.ts",
+    "tests/unit/probes.test.ts",
+    "tests/unit/keylessDeclarations.test.ts",
+    "tests/unit/secretScan.test.ts",
+    "tests/integration/managedIdentity.int.test.ts",
+    "tests/e2e/startFailure.spec.ts",
+    "README.md",
+    ".ai-delivery/features/016-v1/plan.md",
+    ".ai-delivery/features/016-v1/reports/implementation.md"
+  ]
+}

@@ -1,0 +1,9 @@
+lines 931 from 2026-12-13T22:13:28.314794050Z to 2026-12-13T22:23:34.483186203Z
+instances Counter({'web-5c8557b8fc-x7cl9': 931})
+events {'translation_completed': 317, 'request_completed': 574, 'upstream_connections': 40}
+authMode {}
+upstream_connections {'speech-sts': 10, 'chat-model': 10, 'glossary-store': 10, 'identity': 10}
+config_invalid []
+server_started []
+warn/error []
+secret-like hits []

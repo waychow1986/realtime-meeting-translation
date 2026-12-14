@@ -1,0 +1,32 @@
+{
+  "tag": "ac6-token502-desktop",
+  "mode": "token502",
+  "events": [
+    [
+      256,
+      "status",
+      "正在启动…"
+    ],
+    [
+      289,
+      "/api/speech-token",
+      502
+    ],
+    [
+      299,
+      "/api/glossary",
+      200
+    ],
+    [
+      1261,
+      "status",
+      "出错"
+    ]
+  ],
+  "tr": [],
+  "clickAt": 250,
+  "firstSignalAt": 1261,
+  "secondsFromClick": 1.011,
+  "bodyText": "会议实时中文字幕\n输入方式\n麦克风\n系统声音\n开始\n停止\n⚠\n当前状态\n出错\n字幕显示\n▾\n弹出字幕小窗\n术语表\n?\n使用引导\n\n连不上服务，暂时无法开始翻译。请稍后再点击“开始”重试。\n\n导出字幕\n\n还没有可导出的字幕。出现中文定稿字幕或没能翻译的句子后即可导出。\n\n选择输入方式后点击“开始”，发言内容会自动识别并以中文字幕显示在这里。",
+  "startEnabled": true
+}

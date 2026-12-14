@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildChatRequestBody, createTranslator, isChineseSource, type FetchLike } from '../../src/server/translation/translator.js';
-import { staticHeaderAuth } from '../../src/server/auth/azureAuth.js';
+import { identityAuth } from '../../src/server/auth/azureAuth.js';
 
 function sseResponse(events: string[], status = 200): Response {
   const encoder = new TextEncoder();
@@ -17,7 +17,7 @@ function chunk(content: string | null, extra: Record<string, unknown> = {}): str
   return `data: ${JSON.stringify({ model: 'gpt-5.1-2025-11-13', choices: [{ index: 0, delta: content === null ? {} : { content }, finish_reason: null }], ...extra })}\n\n`;
 }
 
-const auth = staticHeaderAuth('api-key', 'unit-key');
+const auth = identityAuth({ getToken: async () => ({ token: 'unit-entra-token' }) });
 
 function makeTranslator(fetchImpl: FetchLike, timeouts = { partialMs: 10_000, finalMs: 20_000 }) {
   return createTranslator({ baseUrl: 'https://llm.example', deployment: 'gpt-5.1', auth, fetch: fetchImpl, timeouts });
@@ -118,7 +118,8 @@ describe('translator.translate', () => {
     expect(deltas).toEqual(['大家', '早上好']);
     expect(result).toMatchObject({ ok: true, deltaCount: 2, reasoningTokens: 0, model: 'gpt-5.1-2025-11-13' });
     expect(captured?.url).toBe('https://llm.example/openai/v1/chat/completions');
-    expect((captured?.init.headers as Record<string, string>)['api-key']).toBe('unit-key');
+    expect((captured?.init.headers as Record<string, string>).Authorization).toBe('Bearer unit-entra-token');
+    expect(captured?.init.headers as Record<string, string>).not.toHaveProperty('api-key');
   });
 
   it('handles SSE events split across network chunks', async () => {
@@ -467,5 +468,34 @@ describe('client aborts keep the upstream connection reusable (TD-1405, FR-001)'
     release?.();
     await new Promise((resolve) => setTimeout(resolve, 20));
     expect(deltas).toEqual([]);
+  });
+});
+
+describe('managed identity failures (016 TRN-1, FR-011, A-4)', () => {
+  it('returns upstream_unavailable without calling the model when the identity token cannot be obtained', async () => {
+    let fetchCount = 0;
+    const translator = createTranslator({
+      baseUrl: 'https://llm.example',
+      deployment: 'gpt-5.1',
+      auth: identityAuth({
+        getToken: async () => {
+          throw new Error('identity endpoint unreachable');
+        },
+      }),
+      fetch: async () => {
+        fetchCount += 1;
+        return sseResponse(['data: [DONE]\n\n']);
+      },
+    });
+    const result = await translator.translate({ kind: 'final', text: 'Hi' }, { signal: new AbortController().signal, onDelta: () => undefined });
+    expect(result).toMatchObject({ ok: false, code: 'upstream_unavailable' });
+    expect(fetchCount).toBe(0);
+  });
+
+  it.each([401, 403])('maps a model rejection of the identity (HTTP %i) the same way as before', async (status) => {
+    const result = await makeTranslator(async () =>
+      new Response(JSON.stringify({ error: { code: 'PermissionDenied' } }), { status, headers: { 'content-type': 'application/json' } }),
+    ).translate({ kind: 'final', text: 'Hi' }, { signal: new AbortController().signal, onDelta: () => undefined });
+    expect(result).toMatchObject({ ok: false, code: 'upstream_unavailable', upstreamStatus: status });
   });
 });

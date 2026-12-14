@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { createSpeechTokenService } from '../../src/server/speech/tokenService.js';
-import { staticHeaderAuth } from '../../src/server/auth/azureAuth.js';
+import { identityAuth } from '../../src/server/auth/azureAuth.js';
 import type { FetchLike } from '../../src/server/translation/translator.js';
 
-const auth = staticHeaderAuth('Ocp-Apim-Subscription-Key', 'unit-key');
+const fakeCredential = { getToken: async () => ({ token: 'unit-entra-token' }) };
+const auth = identityAuth(fakeCredential);
 
 describe('speech token service', () => {
   it('posts to issueToken with an empty body and caches for four minutes', async () => {
@@ -17,7 +18,8 @@ describe('speech token service', () => {
     expect(await svc.getToken()).toBe('token-1');
     expect(calls[0]?.url).toBe('https://speech.example/sts/v1.0/issueToken');
     expect(calls[0]?.init?.method).toBe('POST');
-    expect((calls[0]?.init?.headers as Record<string, string>)['Ocp-Apim-Subscription-Key']).toBe('unit-key');
+    expect((calls[0]?.init?.headers as Record<string, string>).Authorization).toBe('Bearer unit-entra-token');
+    expect(calls[0]?.init?.headers as Record<string, string>).not.toHaveProperty('Ocp-Apim-Subscription-Key');
     expect((calls[0]?.init?.headers as Record<string, string>)['Content-Length']).toBe('0');
     now += 239_000;
     expect(await svc.getToken()).toBe('token-1');
@@ -68,5 +70,35 @@ describe('speech token service', () => {
     });
     await Promise.all([svc.getToken(), svc.getToken(), svc.getToken()]);
     expect(count).toBe(1);
+  });
+
+  it.each([
+    ['returns null', async () => null],
+    [
+      'throws',
+      async () => {
+        throw new Error('identity endpoint unreachable');
+      },
+    ],
+  ])('TOK-1 retries once and fails with an upstream error when the managed identity token %s, without calling STS (016 FR-010, A-5)', async (_label, getToken) => {
+    let fetchCount = 0;
+    let tokenCalls = 0;
+    const svc = createSpeechTokenService({
+      stsBaseUrl: 'https://speech.example',
+      auth: identityAuth({
+        getToken: async () => {
+          tokenCalls += 1;
+          return getToken();
+        },
+      }),
+      fetch: async () => {
+        fetchCount += 1;
+        return new Response('tok', { status: 200 });
+      },
+      retryDelayMs: 1,
+    });
+    await expect(svc.getToken()).rejects.toMatchObject({ name: 'UpstreamError', upstream: 'speech-sts' });
+    expect(tokenCalls).toBe(2);
+    expect(fetchCount).toBe(0);
   });
 });

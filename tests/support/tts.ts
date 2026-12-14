@@ -6,8 +6,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { speechAuth } from '../../src/server/auth/azureAuth.js';
 import { loadConfig } from '../../src/server/config.js';
-import { createSpeechTokenService, type SpeechTokenService } from '../../src/server/speech/tokenService.js';
-import { hostToHttpsBase, requireEnv } from './env.js';
 
 export type SentenceLanguage = 'en' | 'ko' | 'ja' | 'mix';
 type EnglishSetName = 'single' | 'multi' | 'meeting' | 'long' | 'interference' | 'glossary' | 'glossary-short';
@@ -159,27 +157,23 @@ export function wavDurationMs(wav: Buffer): number {
   return (pcmOf(wav).length / (SAMPLE_RATE * 2)) * 1000;
 }
 
-let tokenService: SpeechTokenService | undefined;
-
 /**
- * Authenticates like the application (AIDH_DEP_SPEECH_AUTH_MODE: key or managed identity) and calls TTS with
- * a short-lived STS token, which the TTS REST API accepts in both modes.
+ * TTS is called on the speech resource's custom subdomain (AIDH_DEP_SPEECH_ENDPOINT) with the managed identity's
+ * Entra token, without STS and without any key (016 TD-1609): the organisation's policy disabled key authentication.
  */
-async function ttsAuthHeaders(): Promise<Record<string, string>> {
-  if (!tokenService) {
-    const config = loadConfig(process.env);
-    tokenService = createSpeechTokenService({ stsBaseUrl: config.speech.stsBaseUrl, auth: speechAuth(config.speech.auth) });
-  }
-  return { Authorization: `Bearer ${await tokenService.getToken()}` };
+function ttsTarget(): { url: string; headers: () => Promise<Record<string, string>> } {
+  const config = loadConfig(process.env);
+  const auth = speechAuth(config.speech.auth);
+  return { url: `${config.speech.stsBaseUrl}/tts/cognitiveservices/v1`, headers: () => auth.headers() };
 }
 
 async function synthesize(ssml: string): Promise<Buffer> {
-  const url = `${hostToHttpsBase(requireEnv('AIDH_DEP_SPEECH_TTS_HOST'))}/cognitiveservices/v1`;
+  const target = ttsTarget();
   for (let attempt = 0; ; attempt += 1) {
-    const response = await fetch(url, {
+    const response = await fetch(target.url, {
       method: 'POST',
       headers: {
-        ...(await ttsAuthHeaders()),
+        ...(await target.headers()),
         'Content-Type': 'application/ssml+xml',
         'X-Microsoft-OutputFormat': 'riff-16khz-16bit-mono-pcm',
         'User-Agent': 'realtime-meeting-translation-tests',

@@ -1,19 +1,15 @@
 import type { Agent } from 'node:https';
-import type { AuthConfig } from '../config.js';
+import type { IdentityAuthConfig } from '../config.js';
 
 export const COGNITIVE_SERVICES_SCOPE = 'https://cognitiveservices.azure.com/.default';
 
-/** Supplies authentication headers for an upstream request; secrets never leave this module's output headers. */
+/**
+ * Supplies authentication headers for a speech or chat-model request. Both are reached with the managed identity only
+ * (016 TD-1602); tokens never leave this module's output headers.
+ */
 export interface AuthProvider {
-  readonly mode: AuthConfig['mode'];
+  readonly mode: IdentityAuthConfig['mode'];
   headers(): Promise<Record<string, string>>;
-}
-
-export function staticHeaderAuth(headerName: string, value: string): AuthProvider {
-  return {
-    mode: 'credential',
-    headers: async () => ({ [headerName]: value }),
-  };
 }
 
 interface TokenCredentialLike {
@@ -51,10 +47,11 @@ export function identityAuth(credential?: TokenCredentialLike): AuthProvider {
   };
 }
 
-export function speechAuth(config: AuthConfig): AuthProvider {
-  return config.mode === 'credential' ? staticHeaderAuth('Ocp-Apim-Subscription-Key', config.key) : identityAuth();
+/** The configuration type guarantees callers can only ask for the managed identity (016 TD-1602). */
+export function speechAuth(_config: IdentityAuthConfig): AuthProvider {
+  return identityAuth();
 }
 
-export function chatAuth(config: AuthConfig): AuthProvider {
-  return config.mode === 'credential' ? staticHeaderAuth('api-key', config.key) : identityAuth();
+export function chatAuth(_config: IdentityAuthConfig): AuthProvider {
+  return identityAuth();
 }

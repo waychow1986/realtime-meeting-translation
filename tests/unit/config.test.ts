@@ -10,12 +10,10 @@ function baseEnv(overrides: Record<string, string | undefined> = {}): NodeJS.Pro
     AIDH_DEP_SPEECH_ENDPOINT: 'example-speech.cognitiveservices.azure.com:443',
     AIDH_DEP_SPEECH_STT_HOST: 'eastus2.stt.speech.microsoft.com:443',
     AIDH_DEP_SPEECH_REGION: 'eastus2',
-    AIDH_DEP_SPEECH_AUTH_MODE: 'credential',
-    AIDH_DEP_SPEECH_KEY: SECRET_A,
+    AIDH_DEP_SPEECH_AUTH_MODE: 'platform-identity',
     AIDH_DEP_CHAT_MODEL_ENDPOINT: 'example-llm.openai.azure.com:443',
     AIDH_DEP_CHAT_MODEL_DEPLOYMENT: 'gpt-5.1',
-    AIDH_DEP_CHAT_MODEL_AUTH_MODE: 'credential',
-    AIDH_DEP_CHAT_MODEL_KEY: SECRET_B,
+    AIDH_DEP_CHAT_MODEL_AUTH_MODE: 'platform-identity',
     AIDH_DEP_GLOSSARY_STORE_ENDPOINT: 'exampleglossary.blob.core.windows.net:443',
     AIDH_DEP_GLOSSARY_STORE_ACCOUNT: 'exampleglossary',
     AIDH_DEP_GLOSSARY_STORE_CONTAINER: 'glossary',
@@ -47,7 +45,7 @@ describe('loadConfig', () => {
     expect(cfg.speech.sttEndpoint).toBe('wss://eastus2.stt.speech.microsoft.com/speech/universal/v2');
     expect(cfg.chat.baseUrl).toBe('https://example-llm.openai.azure.com');
     expect(cfg.chat.deployment).toBe('gpt-5.1');
-    expect(cfg.speech.auth).toEqual({ mode: 'credential', key: SECRET_A });
+    expect(cfg.speech.auth).toEqual({ mode: 'platform-identity' });
   });
 
   it('keeps non-default ports in URLs', () => {
@@ -55,32 +53,51 @@ describe('loadConfig', () => {
     expect(hostToHttpsBase('host.example')).toBe('https://host.example');
   });
 
-  it('accepts platform-identity without keys', () => {
-    const cfg = loadConfig(
-      baseEnv({
-        AIDH_DEP_SPEECH_AUTH_MODE: 'platform-identity',
-        AIDH_DEP_SPEECH_KEY: undefined,
-        AIDH_DEP_CHAT_MODEL_AUTH_MODE: 'platform-identity',
-        AIDH_DEP_CHAT_MODEL_KEY: undefined,
-      }),
-    );
-    expect(cfg.speech.auth.mode).toBe('platform-identity');
-    expect(cfg.chat.auth.mode).toBe('platform-identity');
+  it('CFG-1 speech and chat-model load with platform-identity and no keys (016 AC-1, FR-003)', () => {
+    const cfg = loadConfig(baseEnv());
+    expect(cfg.speech.auth).toEqual({ mode: 'platform-identity' });
+    expect(cfg.chat.auth).toEqual({ mode: 'platform-identity' });
+  });
+
+  it.each([
+    ['AIDH_DEP_SPEECH_AUTH_MODE', 'AIDH_DEP_SPEECH_KEY'],
+    ['AIDH_DEP_CHAT_MODEL_AUTH_MODE', 'AIDH_DEP_CHAT_MODEL_KEY'],
+  ])('CFG-2/CFG-3 %s=credential is rejected naming only that variable (016 AC-8, FR-002)', (modeName, keyName) => {
+    const withKey = captureError(() => loadConfig(baseEnv({ [modeName]: 'credential', [keyName]: SECRET_A })));
+    expect(withKey.problems).toEqual([modeName]);
+    expect(withKey.message).not.toContain(SECRET_A);
+    const withoutKey = captureError(() => loadConfig(baseEnv({ [modeName]: 'credential' })));
+    expect(withoutKey.problems).toEqual([modeName]);
+  });
+
+  it('CFG-4 keys set next to platform-identity are neither used nor kept (016 A-2)', () => {
+    const cfg = loadConfig(baseEnv({ AIDH_DEP_SPEECH_KEY: SECRET_A, AIDH_DEP_CHAT_MODEL_KEY: SECRET_B }));
+    expect(cfg.speech.auth).toEqual({ mode: 'platform-identity' });
+    expect(cfg.chat.auth).toEqual({ mode: 'platform-identity' });
+    expect(JSON.stringify(cfg)).not.toContain(SECRET_A);
+    expect(JSON.stringify(cfg)).not.toContain(SECRET_B);
+  });
+
+  it.each([
+    ['AIDH_DEP_SPEECH_AUTH_MODE', undefined],
+    ['AIDH_DEP_SPEECH_AUTH_MODE', ''],
+    ['AIDH_DEP_SPEECH_AUTH_MODE', 'anonymous'],
+    ['AIDH_DEP_CHAT_MODEL_AUTH_MODE', undefined],
+    ['AIDH_DEP_CHAT_MODEL_AUTH_MODE', ''],
+    ['AIDH_DEP_CHAT_MODEL_AUTH_MODE', 'anonymous'],
+  ])('CFG-5 rejects %s=%s naming the variable (016 A-1)', (name, value) => {
+    const err = captureError(() => loadConfig(baseEnv({ [name]: value })));
+    expect(err.problems).toEqual([name]);
   });
 
   it('lists missing variable names without echoing secret values', () => {
     const err = captureError(() =>
-      loadConfig(baseEnv({ AIDH_DEP_CHAT_MODEL_DEPLOYMENT: undefined, AIDH_DEP_SPEECH_KEY: '' })),
+      loadConfig(baseEnv({ AIDH_DEP_CHAT_MODEL_DEPLOYMENT: undefined, AIDH_DEP_GLOSSARY_STORE_KEY: '' })),
     );
     expect(err.problems).toContain('AIDH_DEP_CHAT_MODEL_DEPLOYMENT');
-    expect(err.problems).toContain('AIDH_DEP_SPEECH_KEY');
-    expect(err.message).not.toContain(SECRET_B);
-    expect(JSON.stringify(err.problems)).not.toContain(SECRET_B);
-  });
-
-  it('rejects unknown auth modes', () => {
-    const err = captureError(() => loadConfig(baseEnv({ AIDH_DEP_SPEECH_AUTH_MODE: 'anonymous' })));
-    expect(err.problems).toContain('AIDH_DEP_SPEECH_AUTH_MODE');
+    expect(err.problems).toContain('AIDH_DEP_GLOSSARY_STORE_KEY');
+    expect(err.message).not.toContain(SECRET_C);
+    expect(JSON.stringify(err.problems)).not.toContain(SECRET_C);
   });
 
   it.each([
